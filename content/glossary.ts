@@ -22,6 +22,7 @@ export interface GlossaryEntry {
 
 const O2 = 'atmung-sauerstofftransport'
 const CVS = 'kreislauf-herzfunktion'
+const NMJ = 'neuro-erregung-endplatte'
 
 export const GLOSSARY: GlossaryEntry[] = [
   {
@@ -273,5 +274,131 @@ export const GLOSSARY: GlossaryEntry[] = [
     chapter: CVS,
     section: 'koronardurchblutung-und-sauerstoffbilanz',
     short: 'Systolischer Druck mal Herzfrequenz, grobes Maß des myokardialen O₂-Verbrauchs.',
+  },
+  {
+    term: 'Ruhemembranpotenzial',
+    aliases: ['Ruhepotenzial', 'resting membrane potential'],
+    chapter: NMJ,
+    section: 'ruhemembranpotenzial',
+    short: 'Spannung der ruhenden Zelle von −70 bis −90 mV, bestimmt vor allem vom Kalium.',
+  },
+  {
+    term: 'Nernst-Gleichung',
+    aliases: ['Gleichgewichtspotenzial', 'Nernst equation'],
+    chapter: NMJ,
+    section: 'ruhemembranpotenzial',
+    short: 'E = (61 mV / z) · log([außen]/[innen]); Spannung, bei der ein Ion im Gleichgewicht steht.',
+  },
+  {
+    term: 'Natrium-Kalium-ATPase',
+    aliases: ['Na⁺/K⁺-ATPase', 'Natrium-Kalium-Pumpe'],
+    chapter: NMJ,
+    section: 'ruhemembranpotenzial',
+    short: 'Transportiert unter ATP-Verbrauch drei Na⁺ nach außen und zwei K⁺ nach innen.',
+  },
+  {
+    term: 'Aktionspotenzial',
+    aliases: ['Aktionspotenziale', 'action potential'],
+    chapter: NMJ,
+    section: 'aktionspotenzial',
+    short: 'Alles-oder-nichts-Antwort ab der Schwelle von etwa −55 mV, getragen vom Natriumeinstrom.',
+  },
+  {
+    term: 'Refraktärzeit',
+    aliases: ['refraktär', 'absolute Refraktärzeit', 'relative Refraktärzeit'],
+    chapter: NMJ,
+    section: 'aktionspotenzial',
+    short: 'Zeit nach einem Aktionspotenzial, in der keine oder nur eine abgeschwächte Erregung möglich ist.',
+  },
+  {
+    term: 'Saltatorische Erregungsleitung',
+    aliases: ['saltatorisch', 'saltatory conduction'],
+    chapter: NMJ,
+    section: 'nervenleitung-und-fasertypen',
+    short: 'Sprung der Erregung von Schnürring zu Schnürring in markhaltigen Fasern.',
+  },
+  {
+    term: 'Nervenfasertypen',
+    aliases: ['Aδ-Fasern', 'C-Fasern', 'B-Fasern', 'Aα-Fasern'],
+    chapter: NMJ,
+    section: 'nervenleitung-und-fasertypen',
+    short: 'Einteilung nach Durchmesser und Myelinisierung, von Aα mit 120 m/s bis C mit 0,5 m/s.',
+  },
+  {
+    term: 'Motorische Endplatte',
+    aliases: ['neuromuskuläre Endplatte', 'Endplatte', 'neuromuscular junction'],
+    chapter: NMJ,
+    section: 'die-motorische-endplatte',
+    short: 'Synapse zwischen Motoneuron und Muskelfaser mit nikotinergen Rezeptoren.',
+  },
+  {
+    term: 'Nikotinerger Acetylcholinrezeptor',
+    aliases: ['nikotinerge Rezeptoren', 'nikotinergen Rezeptor', 'nicotinic acetylcholine receptor'],
+    chapter: NMJ,
+    section: 'die-motorische-endplatte',
+    short: 'Ionenkanal aus zwei α-, β-, δ- und ε-Untereinheit; öffnet erst bei zwei besetzten α.',
+  },
+  {
+    term: 'Sicherheitsreserve der Endplatte',
+    aliases: ['margin of safety'],
+    chapter: NMJ,
+    section: 'die-motorische-endplatte',
+    short: 'Erst ab etwa 75 Prozent blockierter Rezeptoren fällt die Einzelzuckung ab.',
+  },
+  {
+    term: 'Extrajunktionale Rezeptoren',
+    aliases: ['extrajunktionaler Rezeptor'],
+    chapter: NMJ,
+    section: 'die-motorische-endplatte',
+    short: 'Unreife Rezeptoren mit γ-Untereinheit, hochreguliert nach Denervierung, Verbrennung und Immobilisation.',
+  },
+  {
+    term: 'Succinylcholin',
+    aliases: ['Suxamethonium'],
+    chapter: NMJ,
+    section: 'depolarisierende-und-nichtdepolarisierende-blockade',
+    short: 'Depolarisierendes Relaxans; Dauererregung des Rezeptors, kein Fade, Kaliumanstieg.',
+  },
+  {
+    term: 'Phase-II-Block',
+    aliases: ['Phase-I-Block'],
+    chapter: NMJ,
+    section: 'depolarisierende-und-nichtdepolarisierende-blockade',
+    short: 'Wandel des depolarisierenden Blocks nach hoher Dosis: Fade und posttetanische Potenzierung treten auf.',
+  },
+  {
+    term: 'Plasmacholinesterase',
+    aliases: ['Pseudocholinesterase', 'Dibucainzahl'],
+    chapter: NMJ,
+    section: 'depolarisierende-und-nichtdepolarisierende-blockade',
+    short: 'Spaltet Succinylcholin und Mivacurium im Plasma; atypische Varianten verlängern die Wirkung.',
+  },
+  {
+    term: 'Train-of-four',
+    aliases: ['TOF', 'TOF-Ratio', 'TOF-Count'],
+    chapter: NMJ,
+    section: 'neuromuskuläres-monitoring',
+    short: 'Vier Reize mit 2 Hz; Zahl der Antworten und Verhältnis T4/T1 beschreiben die Blockade.',
+  },
+  {
+    term: 'Fade',
+    aliases: [],
+    chapter: NMJ,
+    section: 'neuromuskuläres-monitoring',
+    short: 'Abnahme der Antworten innerhalb einer Reizserie, typisch für nichtdepolarisierende Blockade.',
+  },
+  {
+    term: 'Post-Tetanic Count',
+    aliases: ['PTC', 'posttetanische Potenzierung'],
+    chapter: NMJ,
+    section: 'neuromuskuläres-monitoring',
+    short: 'Zählt Antworten nach einem Tetanus und misst die Tiefe einer Blockade ohne TOF-Antwort.',
+  },
+  {
+    term: 'Restblockade',
+    aliases: ['residual curarisation', 'Restrelaxierung'],
+    chapter: NMJ,
+    section: 'neuromuskuläres-monitoring',
+    short: 'TOF-Ratio unter 0,9 mit gestörten Schutzreflexen und abgeschwächter hypoxischer Atemantwort.',
   },
 ]
