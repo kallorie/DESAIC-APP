@@ -65,6 +65,33 @@ werden gezeichnet und nicht nur beschrieben.
   gestrichelt, Beschriftung am Objekt statt in einer entfernten Legende, wo es der Platz zulässt.
 - Alle Farben sind Variablen und in hellem wie dunklem Erscheinungsbild definiert.
 
+## Lerntiefe
+
+Jeder Abschnitt wird dreistufig geschrieben:
+
+```mdx
+## Überschrift
+
+<Kurz>
+- drei bis fünf Stichpunkte mit den Kernaussagen, Zahlen inklusive
+</Kurz>
+
+<Abbildung … />   <!-- die Leitabbildung steht außerhalb von <Lang>, damit sie in jeder Stufe sichtbar ist -->
+
+<Lang>
+
+voller Abschnittstext mit Tabellen, Boxen und weiteren Abbildungen
+
+<Vertiefung title="…">
+Herleitungen, Formelvarianten, Zahlenbeispiele: nur in der Stufe „Ausführlich“
+</Vertiefung>
+
+</Lang>
+```
+
+`<Kurz>` enthält keine neuen Aussagen, sondern verdichtet den Abschnitt; die Stichpunkte stehen für sich
+und sind ohne den Langtext verständlich. `<Pruefung>` und `<Klinik>` gehören in den Langtext.
+
 ## Inhaltliche Sorgfalt
 
 - Alle Aussagen werden aus den in `meta.ts` genannten Quellen erarbeitet und **in eigenen Worten**

@@ -11,6 +11,22 @@ mixed venous saturation (SvO₂) · functional residual capacity · closing capa
 
 ## Die Sauerstoffkaskade
 
+<Kurz>
+- Der PO₂ fällt von 159 mmHg (21,2 kPa) in der Inspirationsluft über 104 mmHg in der Alveole und 95 mmHg arteriell auf 1 bis 5 mmHg im
+  Mitochondrium.
+- Die größten Einzelstufen sind die Anfeuchtung der Atemluft und die Mischung mit CO₂-haltigem Alveolargas.
+- Die Kaskade gibt das diagnostische Vorgehen bei Hypoxie vor: alveoläres Angebot, Übertritt ins Blut, Transport, Abgabe im Gewebe.
+- Maßgeblich für die Gewebeoxygenierung sind O₂-Gehalt und O₂-Angebot, nicht der PaO₂ allein.
+</Kurz>
+
+<OxygenCascade
+  nr="1.1"
+  legend="Partialdruckgefälle des Sauerstoffs von der Inspirationsluft bis zum Mitochondrium. Unter jeder Stufe steht die Ursache des jeweiligen Abfalls; der größte Einzelschritt liegt zwischen Trachea und Alveole."
+  source="Striebel, Die Anästhesie, Kap. 2 und Kap. 8"
+/>
+
+<Lang>
+
 Sauerstoff wandert immer entlang eines Partialdruckgefälles, vom hohen Druck in der Luft zum niedrigen Druck in der Zelle. Jede Stufe
 dieser Kaskade senkt den PO₂:
 
@@ -23,12 +39,6 @@ dieser Kaskade senkt den PO₂:
 | Gemischtvenöses Blut (PvO₂) | ca. 5,3 | ca. 40 | O₂-Abgabe an das Gewebe |
 | Mitochondrium | 0,1–0,7 | 1–5 | Verbrauch in der Atmungskette |
 
-<OxygenCascade
-  nr="1.1"
-  legend="Partialdruckgefälle des Sauerstoffs von der Inspirationsluft bis zum Mitochondrium. Unter jeder Stufe steht die Ursache des jeweiligen Abfalls; der größte Einzelschritt liegt zwischen Trachea und Alveole."
-  source="Striebel, Die Anästhesie, Kap. 2 und Kap. 8"
-/>
-
 Die Kaskade gibt zugleich das diagnostische Vorgehen bei Hypoxie vor: Zu prüfen sind nacheinander das alveoläre Angebot, der Übertritt
 ins Blut, die Bindung und der Transport im Blut sowie die Abgabe und Verwertung im Gewebe.
 
@@ -37,7 +47,23 @@ Maßgeblich für die Gewebeoxygenierung sind nicht der PaO₂ allein, sondern **
 niedrigem Herzzeitvolumen kann trotz normalem PaO₂ eine Gewebehypoxie bestehen.
 </Merke>
 
+</Lang>
+
 ## Alveoläre Gasgleichung
+
+<Kurz>
+- PAO₂ = FiO₂ · (PB − PH₂O) − PaCO₂ / RQ, mit PH₂O 47 mmHg (6,3 kPa) und RQ etwa 0,8.
+- Jeder Anstieg des PaCO₂ senkt den PAO₂ um etwa das 1,25-Fache; das erklärt die Hypoxämie bei Hypoventilation unter Raumluft.
+- Der Vergleich von errechnetem PAO₂ und gemessenem PaO₂ ergibt den A-a-Gradienten.
+- Unter erhöhter FiO₂ steigt der PAO₂ so stark, dass eine Hypoventilation lange ohne Abfall der Sättigung bleibt.
+</Kurz>
+
+<AlveolarGas
+  nr="1.2"
+  legend="Die Gleichung lässt sich mit FiO₂, Barometerdruck, PaCO₂ und respiratorischem Quotienten durchrechnen; der alveoläre PO₂ und der daraus errechnete A-a-Gradient werden mitgeführt."
+/>
+
+<Lang>
 
 Den alveolären O₂-Partialdruck kann man nicht direkt messen, aber gut berechnen. Die Idee: Vom inspiratorischen PO₂ (nach Anfeuchtung)
 wird der Anteil abgezogen, den der O₂-Verbrauch wegnimmt. Dieser Verbrauch zeigt sich indirekt am CO₂, das im Gegenzug in der Alveole
@@ -53,11 +79,6 @@ Drei Stellschrauben bestimmen den PAO₂: die **FiO₂** (der stärkste Hebel, d
 sinkt er, während die FiO₂ unverändert 0,21 bleibt) und der **PaCO₂** (Hypoventilation lässt ihn steigen und verdrängt Sauerstoff aus
 der Alveole).
 
-<AlveolarGas
-  nr="1.2"
-  legend="Die Gleichung lässt sich mit FiO₂, Barometerdruck, PaCO₂ und respiratorischem Quotienten durchrechnen; der alveoläre PO₂ und der daraus errechnete A-a-Gradient werden mitgeführt."
-/>
-
 Die Grafik verdeutlicht die Größenordnungen: Unter Raumluft führt ein Anstieg des PaCO₂ auf 10 kPa zu einem PAO₂ im hypoxämischen
 Bereich, während bereits eine FiO₂ von 0,3 die Hypoventilationshypoxämie vollständig kompensiert.
 
@@ -72,7 +93,36 @@ Der Wasserdampfdruck ist ausschließlich temperaturabhängig und beträgt bei 37
 Umgebungsdruck. Sein relativer Anteil am Gesamtdruck nimmt mit sinkendem Barometerdruck entsprechend zu.
 </Pruefung>
 
+<Vertiefung title="Vollständige Form der Gasgleichung">
+Die gebräuchliche Form PAO₂ = FiO₂ · (PB − PH₂O) − PaCO₂ / RQ ist eine Näherung. Vollständig lautet der Korrekturterm
+
+$$
+P_AO_2 = F_iO_2 \cdot (P_B - P_{H_2O}) - P_aCO_2 \cdot \left[ F_iO_2 + \frac{1 - F_iO_2}{RQ} \right]
+$$
+
+Der Klammerausdruck nähert sich für kleine FiO₂ dem Wert 1/RQ, weshalb die einfache Form unter Raumluft gut passt. Unter einer FiO₂
+von 1,0 wird der Klammerausdruck zu 1, und der alveoläre PO₂ sinkt dann nur noch um den PaCO₂ selbst, nicht um das 1,25-Fache. Das ist
+der formale Grund dafür, dass eine Hypoventilation unter hoher FiO₂ erst sehr spät zur Hypoxämie führt.
+</Vertiefung>
+
+</Lang>
+
 ## A-a-Gradient und Mechanismen der Hypoxämie
+
+<Kurz>
+- Der A-a-Gradient beträgt beim jungen Lungengesunden unter Raumluft unter 15 mmHg (2 kPa) und nimmt mit dem Alter zu.
+- Fünf Mechanismen: niedriger inspiratorischer PO₂, Hypoventilation, Diffusionsstörung, V̇/Q̇-Missverhältnis und Shunt.
+- Normaler Gradient bedeutet eine Störung außerhalb des Gasaustauschs, erhöhter Gradient eine pulmonale Ursache.
+- Bleibt die Hypoxämie trotz hoher FiO₂ bestehen, liegt ein Shunt vor.
+</Kurz>
+
+<HypoxiaMechanisms
+  nr="1.3"
+  legend="Alveole und Lungenkapillare im Normalfall und bei den vier pulmonalen Mechanismen. Die Farbe des abfließenden Blutes zeigt die resultierende Sättigung: Nur beim Shunt bleibt das Kapillarblut gemischtvenös, weil es keine ventilierte Alveole erreicht."
+  source="Striebel, Die Anästhesie, Kap. 2"
+/>
+
+<Lang>
 
 Der arterielle PaO₂ liegt immer etwas unter dem alveolären PAO₂. Diese Differenz, der **alveolo-arterielle Gradient (AaDO₂)**, beträgt
 beim jungen Lungengesunden unter Raumluft weniger als etwa 2 kPa (15 mmHg) und nimmt mit dem Alter auf 3–4 kPa (20–30 mmHg) zu. Ursache
@@ -88,12 +138,6 @@ Faustregel für den erwarteten PaO₂ unter Raumluft, in mmHg: etwa **102 − Al
 | Diffusionsstörung | erhöht | ja | Lungenfibrose, Belastung in der Höhe |
 | V/Q-Missverhältnis | erhöht | ja | COPD, Pneumonie, Lagerung |
 | Rechts-Links-Shunt | erhöht | kaum | Atelektase, ARDS, intrakardialer Shunt |
-
-<HypoxiaMechanisms
-  nr="1.3"
-  legend="Alveole und Lungenkapillare im Normalfall und bei den vier pulmonalen Mechanismen. Die Farbe des abfließenden Blutes zeigt die resultierende Sättigung: Nur beim Shunt bleibt das Kapillarblut gemischtvenös, weil es keine ventilierte Alveole erreicht."
-  source="Striebel, Die Anästhesie, Kap. 2"
-/>
 
 Ein niedriger gemischtvenöser PO₂ (niedriges Herzzeitvolumen, Anämie, hoher Verbrauch) verstärkt zusätzlich die Wirkung jedes
 vorhandenen Shunts, weil das Shuntblut dann noch weniger Sauerstoff mitbringt.
@@ -122,18 +166,44 @@ verdünnt dort Sauerstoff und Kohlendioxid (Fink-Effekt). Bei gleichzeitiger Rau
 Prophylaxe besteht in einer erhöhten FiO₂ während der ersten Minuten nach Ausleitung.
 </Klinik>
 
+<Vertiefung title="Shuntgleichung">
+Der Shuntanteil am Herzzeitvolumen lässt sich aus den Sauerstoffgehalten berechnen:
+
+$$
+\frac{\dot{Q}_s}{\dot{Q}_t} = \frac{C_cO_2 - C_aO_2}{C_cO_2 - C_vO_2}
+$$
+
+CcO₂ ist der Gehalt des endkapillären Blutes, berechnet aus dem alveolären PO₂ bei angenommener vollständiger Sättigung. Der Nenner
+enthält die arteriovenöse Differenz: Je niedriger der gemischtvenöse Gehalt, desto stärker senkt ein gegebener Shunt den arteriellen
+Gehalt. Daraus folgt die klinisch wichtige Kopplung von Herzzeitvolumen und Oxygenierung: Ein Abfall des Herzzeitvolumens senkt die
+SvO₂ und verschlechtert damit bei unverändertem Shunt die arterielle Oxygenierung.
+
+Als Faustregel gilt unter einer FiO₂ von 1,0 ein Shunt von etwa einem Prozent je 20 mmHg A-a-Gradient.
+</Vertiefung>
+
+</Lang>
+
 ## FRC und Closing Capacity
 
-Die **funktionelle Residualkapazität (FRC)** ist das Volumen, das am Ende einer normalen Ausatmung in der Lunge bleibt, beim Erwachsenen
-etwa 30 ml/kg, also rund 2–3 l. Sie ist der Sauerstoffspeicher des Körpers und bestimmt, wie lange eine Apnoe toleriert wird. Bei einer
-FRC von 3 l und einer FiO₂ von 1,0 stehen rund 3000 ml Sauerstoff zur Verfügung, bei Raumluft nur etwa 450 ml. Genau das ist der Sinn
-der Präoxygenierung.
+<Kurz>
+- Die FRC beträgt etwa 30 ml/kg und ist der Sauerstoffspeicher, von dem die Apnoetoleranz und der Nutzen der Präoxygenierung abhängen.
+- Rückenlage, Allgemeinanästhesie, Relaxierung und Adipositas senken die FRC, das Alter hebt die Closing Capacity.
+- Überschreitet die Closing Capacity die FRC, kollabieren Atemwege bereits bei Atemruhelage: Es entstehen Atelektasen und Shunt.
+- Gegenmaßnahmen sind Oberkörperhochlagerung, PEEP und Rekrutierung.
+</Kurz>
 
 <Spirogram
   nr="1.4"
   legend="Spirogramm eines Erwachsenen von 70 kg. Die funktionelle Residualkapazität ist die Summe aus Residualvolumen und exspiratorischem Reservevolumen; das Residualvolumen ist spirometrisch nicht messbar und deshalb schraffiert dargestellt."
   source="Striebel, Die Anästhesie, Abb. 2.17, S. 42"
 />
+
+<Lang>
+
+Die **funktionelle Residualkapazität (FRC)** ist das Volumen, das am Ende einer normalen Ausatmung in der Lunge bleibt, beim Erwachsenen
+etwa 30 ml/kg, also rund 2–3 l. Sie ist der Sauerstoffspeicher des Körpers und bestimmt, wie lange eine Apnoe toleriert wird. Bei einer
+FRC von 3 l und einer FiO₂ von 1,0 stehen rund 3000 ml Sauerstoff zur Verfügung, bei Raumluft nur etwa 450 ml. Genau das ist der Sinn
+der Präoxygenierung.
 
 Die **Closing Capacity (CC)** ist das Lungenvolumen, bei dem die kleinen, knorpelfreien Atemwege in den abhängigen Lungenpartien zu
 kollabieren beginnen. Alveolen hinter verschlossenen Atemwegen werden weiter perfundiert, aber nicht mehr ventiliert: Es entsteht ein
@@ -163,7 +233,24 @@ der Schwangerschaft, PEEP ab Narkoseeinleitung, Rekrutierungsmanöver nach Atele
 Erhaltungsphase zur Vermeidung von Resorptionsatelektasen.
 </Klinik>
 
+</Lang>
+
 ## Hämoglobin und Sauerstoffbindungskurve
+
+<Kurz>
+- Die Bindungskurve verläuft sigmoid, weil die vier Untereinheiten kooperativ binden; der P50 liegt normal bei 26,8 mmHg (3,5 kPa).
+- Oberhalb eines PaO₂ von etwa 60 mmHg verläuft die Kurve flach: Die Sättigung bleibt trotz fallendem PaO₂ zunächst hoch.
+- Im steilen Abschnitt zwischen 20 und 60 mmHg gibt das Hämoglobin im Gewebe große Mengen Sauerstoff ab.
+- Ein Gramm Hämoglobin bindet 1,34 ml Sauerstoff; physikalisch gelöst sind nur 0,003 ml/dl pro mmHg.
+</Kurz>
+
+<O2Curve
+  nr="1.6"
+  legend="Sauerstoffbindungskurve mit dem Normalverlauf als gestrichelter Vergleichskurve. pH, Temperatur, PaCO₂ und fetales Hämoglobin verschieben die Kurve und damit den P50-Wert."
+  source="Striebel, Die Anästhesie, Abb. 64.1, S. 1225"
+/>
+
+<Lang>
 
 Gelöst transportiert Blut nur wenig Sauerstoff: 0,0225 ml pro dl Blut und kPa (0,003 ml/dl/mmHg), bei normalem PaO₂ also etwa 0,3 ml/dl.
 Das deckt den Bedarf nicht annähernd. Den Transport übernimmt **Hämoglobin**.
@@ -189,13 +276,18 @@ funktionell bedeutsamen Abschnitten:
 Der **P50** ist der PO₂, bei dem Hb zur Hälfte gesättigt ist, beim Erwachsenen etwa **3,5 kPa (26,6 mmHg)**. Ein höherer P50 bedeutet
 geringere Affinität (Rechtsverschiebung), ein niedrigerer P50 höhere Affinität (Linksverschiebung).
 
-<O2Curve
-  nr="1.6"
-  legend="Sauerstoffbindungskurve mit dem Normalverlauf als gestrichelter Vergleichskurve. pH, Temperatur, PaCO₂ und fetales Hämoglobin verschieben die Kurve und damit den P50-Wert."
-  source="Striebel, Die Anästhesie, Abb. 64.1, S. 1225"
-/>
+</Lang>
 
 ## Verschiebungen der Bindungskurve
+
+<Kurz>
+- Rechtsverschiebung durch H⁺, CO₂, Temperatur und 2,3-DPG: Der P50 steigt, die O₂-Abgabe ins Gewebe wird erleichtert.
+- Linksverschiebung durch Alkalose, Hypokapnie, Hypothermie, niedriges 2,3-DPG, fetales Hämoglobin, CO-Hb und Met-Hb.
+- Bohr-Effekt: CO₂ und H⁺ beeinflussen die O₂-Bindung. Haldane-Effekt: O₂ beeinflusst die CO₂-Bindung.
+- Bei CO-Intoxikation ist die Pulsoxymetrie falsch normal, der Nachweis gelingt nur mit der CO-Oxymetrie.
+</Kurz>
+
+<Lang>
 
 <Merke title="Rechtsverschiebung: P50 steigt, Affinität sinkt, O₂-Abgabe erleichtert">
 **H⁺ ↑ (Azidose), CO₂ ↑, Temperatur ↑, 2,3-DPG ↑.** Als Merkhilfe: Sämtliche Stoffwechselprodukte der arbeitenden Muskulatur erhöhen
@@ -257,7 +349,23 @@ Partielle (funktionelle) Sättigung = O₂Hb / (O₂Hb + DesoxyHb). Fraktionelle
 erfasst COHb und MetHb korrekt und gehört in die Gleichung für den O₂-Gehalt.
 </Pruefung>
 
+</Lang>
+
 ## Sauerstoffgehalt, Angebot und Verbrauch
+
+<Kurz>
+- CaO₂ = 1,34 · Hb · SaO₂ + 0,003 · PaO₂, normal etwa 20 ml/dl; der gelöste Anteil bleibt auch unter hoher FiO₂ klein.
+- DO₂ = CaO₂ · HZV · 10, normal etwa 1000 ml/min; VO₂ etwa 250 ml/min, die Ausschöpfung also rund 25 Prozent.
+- Die gemischtvenöse Sättigung von 70 bis 75 Prozent bildet das Verhältnis von Angebot und Verbrauch ab.
+- Anämie und niedriges Herzzeitvolumen senken das Angebot bei normalem PaO₂; eine hohe SvO₂ schließt eine Gewebehypoxie nicht aus.
+</Kurz>
+
+<OxygenContent
+  nr="1.7"
+  legend="Sauerstoffgehalt, Angebot und Ausschöpfung in Abhängigkeit von Hämoglobin, Sättigung und Herzzeitvolumen. Der gelöste Anteil bleibt auch unter hoher FiO₂ klein."
+/>
+
+<Lang>
 
 Der **O₂-Gehalt** des Blutes ist die Summe aus gebundenem und gelöstem Sauerstoff:
 
@@ -277,11 +385,6 @@ $$
 
 Bei 5 l/min Herzzeitvolumen: 5 · 20 · 10 = **1000 ml/min**. Der **O₂-Verbrauch** liegt in Ruhe bei etwa 250 ml/min, also rund 3,5
 ml/kg/min. Die **Extraktionsrate** beträgt damit normalerweise etwa **25 %**, was zur gemischtvenösen Sättigung von etwa 75 % passt.
-
-<OxygenContent
-  nr="1.7"
-  legend="Sauerstoffgehalt, Angebot und Ausschöpfung in Abhängigkeit von Hämoglobin, Sättigung und Herzzeitvolumen. Der gelöste Anteil bleibt auch unter hoher FiO₂ klein."
-/>
 
 Zwei Zusammenhänge sind quantitativ bedeutsam. Erstens trägt der physikalisch gelöste Sauerstoff auch bei hohem PaO₂ nur etwa 1,5
 Prozent zum Gesamtgehalt bei. Zweitens halbiert eine Halbierung der Hämoglobinkonzentration den Sauerstoffgehalt, während ein Abfall der
@@ -305,3 +408,5 @@ Vier Hypoxieformen, deren Abgrenzung regelmäßig geprüft wird: **hypoxische** 
 normaler PaO₂), **zirkulatorische** Hypoxie (niedriges HZV oder regionale Ischämie) und **zytotoxische** Hypoxie (gestörte Verwertung,
 etwa Zyanid). Bei allen außer der hypoxischen Form ist der PaO₂ normal, und bei allen außer der zytotoxischen ist die SvO₂ erniedrigt.
 </Pruefung>
+
+</Lang>

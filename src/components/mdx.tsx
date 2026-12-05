@@ -1,4 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react'
+import { AtLeast, Only } from '../depth'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { setSectionRead } from '../db/progress'
@@ -67,6 +68,25 @@ const Englisch = ({ children }: { children: ReactNode }) => (
   <Box kind="englisch" title="Englische Fachbegriffe">{children}</Box>
 )
 
+/** Kernaussagen eines Abschnitts, nur in der Stufe "Kurz" sichtbar. */
+const Kurz = ({ children }: { children: ReactNode }) => (
+  <Only depth="kurz">
+    <div className="kurzfassung">{children}</div>
+  </Only>
+)
+
+/** Vollständiger Abschnittstext, ab der Stufe "Standard". */
+const Lang = ({ children }: { children: ReactNode }) => <AtLeast depth="standard">{children}</AtLeast>
+
+/** Herleitungen und Feinheiten, nur in der Stufe "Ausführlich". */
+const Vertiefung = ({ children, title = 'Vertiefung' }: { children: ReactNode; title?: string }) => (
+  <AtLeast depth="ausfuehrlich">
+    <Box kind="vertiefung" title={title}>
+      {children}
+    </Box>
+  </AtLeast>
+)
+
 const Table = (props: React.ComponentProps<'table'>) => (
   <div className="table-wrap">
     <table {...props} />
@@ -80,6 +100,9 @@ export const mdxComponents = {
   Klinik,
   Pruefung,
   Englisch,
+  Kurz,
+  Lang,
+  Vertiefung,
   O2Curve,
   AlveolarGas,
   OxygenContent,
