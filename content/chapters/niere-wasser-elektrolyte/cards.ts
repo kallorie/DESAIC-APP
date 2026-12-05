@@ -1,0 +1,136 @@
+import type { Flashcard } from '../../../src/content/types'
+
+const cards: Flashcard[] = [
+  {
+    id: 'fluessigkeitsraeume',
+    front: 'Körperflüssigkeitsräume: Anteile und Volumina bei 70 kg?',
+    back: 'Gesamtkörperwasser 60 % = 42 l (Frau 50 %)\nIntrazellulär 40 % = 28 l, Leitelektrolyt K⁺ 140 mmol/l\nExtrazellulär 20 % = 14 l, Leitelektrolyt Na⁺ 142 mmol/l\ndavon Interstitium 15 % = 10,5 l, Plasma 5 % = 3,5 l',
+  },
+  {
+    id: 'osmolalitaet',
+    front: 'Osmolalität: Berechnung, Normwert und osmolale Lücke?',
+    back: 'Osmolalität ≈ 2 · Na⁺ + Glukose + Harnstoff (alle in mmol/l)\nNormal 285 bis 295 mosmol/kg\nOsmolale Lücke = gemessen − berechnet, normal unter 10 mosmol/kg\nGrößere Lücke: Ethanol, Methanol, Ethylenglykol, Mannitol',
+  },
+  {
+    id: 'tonizitaet',
+    front: 'Unterschied zwischen Osmolalität und Tonizität?',
+    back: 'Osmolalität: alle osmotisch wirksamen Teilchen.\nTonizität: nur die, die die Membran nicht frei passieren und deshalb Wasser verschieben.\nHarnstoff erhöht die Osmolalität, nicht die Tonizität.\nGlukose wird bei Insulinmangel tonisch wirksam.',
+  },
+  {
+    id: 'korrigiertes-natrium',
+    front: 'Korrigiertes Natrium bei Hyperglykämie?',
+    back: 'Je 5,6 mmol/l (100 mg/dl) Glukose über der Norm steigt das Natrium rechnerisch um 1,6 bis 2,4 mmol/l.\nBehandelt wird die Hyperglykämie, nicht das Natrium.\nUnter Insulin steigt das Natrium und mildert den Osmolalitätsabfall.',
+  },
+  {
+    id: 'infusionsverteilung',
+    front: 'Wie verteilen sich 1000 ml Glukose 5 %, Vollelektrolytlösung und Kolloid?',
+    back: 'Glukose 5 %: gesamtes Körperwasser, intravasal bleiben etwa 80 ml.\nVollelektrolytlösung: Extrazellulärraum, intravasal etwa 250 ml.\nKolloid: zunächst vollständig intravasal.\nDaher 500 ml intravasales Defizit ≈ 2000 ml Kristalloid.',
+  },
+  {
+    id: 'nierendurchblutung',
+    front: 'Nierendurchblutung: Menge, Verteilung und Sauerstoffsituation?',
+    back: '1000 bis 1200 ml/min, 20 bis 25 % des HZV, bei 0,4 % des Körpergewichts.\nRinde 90 %, äußeres Mark 9 %, Papille unter 1 %.\nGewebe-PO₂ im Mark nur 10 bis 20 mmHg → dicker aufsteigender Schenkel ischämieempfindlich.',
+  },
+  {
+    id: 'natriumresorption',
+    front: 'Natriumrückresorption je Tubulusabschnitt und die Diuretika?',
+    back: 'Proximaler Tubulus 65 % (Acetazolamid, Mannitol)\nDicker aufsteigender Schenkel 25 %, Na⁺-K⁺-2Cl⁻ (Furosemid)\nDistaler Tubulus 5 %, Na⁺-Cl⁻ (Thiazide)\nSammelrohr 3 %, ENaC, aldosteronabhängig (Spironolacton, Amilorid)',
+  },
+  {
+    id: 'filtrationsdruck',
+    front: 'Effektiver Filtrationsdruck am Glomerulus?',
+    back: 'Kapillardruck 48 mmHg − onkotischer Druck 25 mmHg − Druck in der Bowman-Kapsel 10 mmHg ≈ 13 mmHg.\nGFR etwa 120 ml/min = 180 l am Tag, davon 99 % rückresorbiert.\nFiltrationsfraktion etwa 20 %.',
+  },
+  {
+    id: 'autoregulation',
+    front: 'Autoregulation der Nierendurchblutung: Bereich und Mechanismen?',
+    back: 'Konstant zwischen 80 und 180 mmHg Mitteldruck.\nMyogener Bayliss-Effekt am Vas afferens.\nTubuloglomeruläres Feedback: Macula densa misst Chlorid, setzt Adenosin (Vasokonstriktion) oder Renin frei.\nAngiotensin II verengt das Vas efferens und hält den Filtrationsdruck.',
+  },
+  {
+    id: 'clearance',
+    front: 'Clearance: Formel und das Verhalten der Markersubstanzen?',
+    back: 'C = (U · V̇) / P\nInulin = GFR (Goldstandard)\nKreatinin überschätzt die GFR um 10 bis 20 % (zusätzliche Sekretion)\nHarnstoff unterschätzt sie (Rückresorption)\nPAH = renaler Plasmafluss',
+  },
+  {
+    id: 'kreatinin-grenzen',
+    front: 'Warum ist Kreatinin ein schlechter Frühmarker?',
+    back: 'Kreatininblinder Bereich: Anstieg erst ab etwa 50 % GFR-Verlust.\nVerzögerung um 24 bis 48 Stunden nach akuter Schädigung.\nAbhängig von Muskelmasse, Alter, Ernährung.\nDeshalb zusätzlich Urinausscheidung in der KDIGO-Definition.',
+  },
+  {
+    id: 'gegenstrom',
+    front: 'Gegenstromprinzip: Aufbau des Markgradienten?',
+    back: 'Aufsteigender Schenkel pumpt Salz ohne Wasser heraus → Tubulus hypoton (100), Interstitium hyperton.\nAbsteigender Schenkel verliert Wasser → wird hyperton.\nGegenläufige Strömung multipliziert den Schritt: 300 → 1200 mosmol/kg.\nHarnstoffrezirkulation trägt etwa die Hälfte bei.',
+  },
+  {
+    id: 'adh',
+    front: 'Vasopressin: Reize, Rezeptor, Wirkung?',
+    back: 'Reize: Osmolalitätsanstieg um 1 bis 2 %, Volumenverlust über 8 bis 10 %, Schmerz, Angst, Übelkeit, Opioide, Operation.\nV₂-Rezeptor am Sammelrohr → cAMP → Aquaporin 2 → Wasserrückresorption.\nMit ADH 1200, ohne ADH 50 mosmol/kg Harnosmolalität.',
+  },
+  {
+    id: 'hormone-niere',
+    front: 'Die vier Hormone der Volumen- und Osmoregulation?',
+    back: 'ADH: Wasser zurück (Sammelrohr, V₂, Aquaporin 2)\nAldosteron: Na⁺ zurück, K⁺ und H⁺ hinaus (ENaC)\nAngiotensin II: Vas efferens enger, proximale Na⁺-Resorption, Durst\nANP/BNP: Natriurese, hemmt Renin und Aldosteron',
+  },
+  {
+    id: 'hyponatriaemie-diagnostik',
+    front: 'Hyponatriämie: drei diagnostische Schritte?',
+    back: '1. Osmolalität: nur unter 275 mosmol/kg echte hypotone Form.\n2. Volumenstatus: hypovolämisch, euvolämisch (SIADH), hypervolämisch.\n3. Urin: Osmolalität unter 100 = Wasserintoxikation, darüber ADH-Wirkung; Urin-Na unter 30 = Volumenmangel, über 40 = SIADH oder Diuretika.',
+  },
+  {
+    id: 'hyponatriaemie-therapie',
+    front: 'Hyponatriämie: Therapie nach Symptomatik?',
+    back: 'Akut symptomatisch: 100 bis 150 ml NaCl 3 % über 10 bis 20 min, bis zu 2 Wiederholungen, Ziel +4 bis 6 mmol/l.\nChronisch: Ursache behandeln, Flüssigkeitsrestriktion beim SIADH.\nGrenze in beiden Fällen: 8 bis 10 mmol/l in 24 h.',
+  },
+  {
+    id: 'adrogue-madias',
+    front: 'Adrogué-Madias-Formel?',
+    back: 'ΔNa je Liter = (Na_Infusion − Na_Serum) / (Gesamtkörperwasser + 1)\nNaCl 3 % = 513 mmol/l · NaCl 0,9 % = 154 · NaCl 0,45 % = 77 · Glukose 5 % = 0\nSchätzung ohne laufende Verluste; Kontrolle des Serumnatriums bleibt nötig.',
+  },
+  {
+    id: 'ods',
+    front: 'Osmotisches Demyelinisierungssyndrom: Auslöser, Klinik, Risikogruppen?',
+    back: 'Auslöser: Korrektur einer chronischen Hyponatriämie um mehr als 8 bis 10 mmol/l in 24 h.\nLatenz 2 bis 6 Tage, dann Dysarthrie, Dysphagie, Para- bis Tetraparese, Locked-in.\nRisiko: Alkoholkrankheit, Mangelernährung, Leberkrankheit, Hypokaliämie.',
+  },
+  {
+    id: 'hypernatriaemie',
+    front: 'Hypernatriämie: Ursachen und Berechnung des Defizits?',
+    back: 'Ursachen: ungenügende Zufuhr, Diabetes insipidus, osmotische Diurese, Mannitol.\nDefizit = Gesamtkörperwasser · (Na_ist/140 − 1)\nErsatz über 48 h, höchstens 8 bis 10 mmol/l Änderung am Tag, zuzüglich laufender Verluste.',
+  },
+  {
+    id: 'kalium-verteilung',
+    front: 'Kalium: Bestand und Faktoren der Verteilung?',
+    back: 'Bestand 50 mmol/kg = 3500 mmol, davon 98 % intrazellulär (nur 70 mmol extrazellulär).\nIn die Zelle: Insulin, β₂-Mimetika, Alkalose, Aldosteron.\nAus der Zelle: Azidose, Succinylcholin, Zellzerfall, Hyperosmolalität, β-Blocker.',
+  },
+  {
+    id: 'hyperkaliaemie-therapie',
+    front: 'Hyperkaliämie: Therapie nach Wirkebene?',
+    back: 'Membran: Calciumgluconat 10 %, 10 bis 30 ml, 1 bis 3 min, senkt Kalium nicht.\nVerschiebung: 10 IE Insulin in 50 ml Glukose 50 % (15 bis 30 min), Salbutamol 10 bis 20 mg inhalativ.\nElimination: Furosemid bei erhaltener Funktion, Dialyse.\nBikarbonat nur bei metabolischer Azidose.',
+  },
+  {
+    id: 'succinylcholin-kalium',
+    front: 'Succinylcholin und Kalium: Anstieg und Kontraindikationen?',
+    back: 'Regelhaft +0,5 mmol/l.\nMehrfach erhöht bei Hochregulation extrajunktionaler Rezeptoren: Verbrennung ab 24 bis 48 h, Denervierung (Querschnitt, Schlaganfall, GBS), längere Immobilisation, Myopathie.\nDort kontraindiziert, Gefahr des Kreislaufstillstands.',
+  },
+  {
+    id: 'kdigo',
+    front: 'KDIGO-Stadien der akuten Nierenschädigung?',
+    back: '1: Kreatinin 1,5- bis 1,9-fach oder +0,3 mg/dl; Urin unter 0,5 ml/kg/h über 6 bis 12 h\n2: 2,0- bis 2,9-fach; Urin unter 0,5 ml/kg/h über mehr als 12 h\n3: ab 3,0-fach, ab 4,0 mg/dl oder Nierenersatz; Urin unter 0,3 ml/kg/h über 24 h oder Anurie über 12 h',
+  },
+  {
+    id: 'aki-differenzierung',
+    front: 'Prärenal oder intrarenal: welche Befunde trennen sie?',
+    back: 'Prärenal: Urinosmolalität über 500, Urin-Na unter 20 mmol/l, FENa unter 1 %, FEHarnstoff unter 35 %.\nIntrarenal: Urin isoton, Urin-Na über 40 mmol/l, FENa über 2 %, FEHarnstoff über 50 %.\nUnter Schleifendiuretika nur die FEHarnstoff verwerten.',
+  },
+  {
+    id: 'nierenschutz',
+    front: 'Perioperativer Nierenschutz: was wirkt, was nicht?',
+    back: 'Wirksam: Perfusionsdruck nahe am Ausgangswert halten, Hypovolämie und Volumenüberladung vermeiden, nephrotoxische Medikamente pausieren, Obstruktion ausschließen, HES beim kritisch Kranken meiden.\nNicht wirksam: Dopamin in Nierendosis, Furosemid als Schutz, Mannitol, Routineprophylaxe vor Kontrastmittel über Hydrierung hinaus.',
+  },
+  {
+    id: 'pharmaka-niereninsuffizienz',
+    front: 'Anästhetika bei Niereninsuffizienz: was bevorzugen, was meiden?',
+    back: 'Opioide: Sufentanil und Remifentanil unbedenklich; Morphin (M6G) und Pethidin (Norpethidin) kumulieren.\nRelaxanzien: Atracurium und Cisatracurium (Hofmann-Elimination) bevorzugen, Pancuronium und Rocuronium verlängert.\nSugammadex wirkt, wird aber renal verzögert eliminiert.',
+  },
+]
+
+export default cards

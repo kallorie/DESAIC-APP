@@ -2,6 +2,7 @@ import type { GlossaryEntry } from '../glossary.ts'
 import { entries as atmung } from './atmung-sauerstofftransport.ts'
 import { entries as kreislauf } from './kreislauf-herzfunktion.ts'
 import { entries as neuro } from './neuro-erregung-endplatte.ts'
+import { entries as niere } from './niere-wasser-elektrolyte.ts'
 
 /**
  * Glossar der Physiologie- und Physikkapitel.
@@ -10,4 +11,4 @@ import { entries as neuro } from './neuro-erregung-endplatte.ts'
  * `content/glossary-physio/<kapitel-id>.ts` und hängt sie hier an. Ein Kapitel
  * ohne Begriffe exportiert eine leere Liste. Siehe CONTRIBUTING-Kapitel.md.
  */
-export const PHYSIO_GLOSSARY: GlossaryEntry[] = [...atmung, ...kreislauf, ...neuro]
+export const PHYSIO_GLOSSARY: GlossaryEntry[] = [...atmung, ...kreislauf, ...neuro, ...niere]
