@@ -48,6 +48,23 @@ die App über ihren Link erreichbar ist. Wichtige Abbildungen werden stattdessen
 interaktive Grafik neu umgesetzt. Die Quelle der dargestellten Zusammenhänge wird in `meta.ts` mit
 Kapitel und Seitenzahl angegeben, damit das Original im Buch nachgeschlagen werden kann.
 
+Je Abschnitt gehört in der Regel mindestens eine Abbildung; Zusammenhänge, die sich zeichnen lassen,
+werden gezeichnet und nicht nur beschrieben.
+
+**Gestaltung.** Vorbild ist der Striebel, Die Anästhesie:
+
+- Jede Abbildung steht in `<Figure>`: Grafik in einem dünn gerahmten Feld, darunter eine Legende aus
+  fetter Nummer und Titel (`Abb. 2.4 Reizbildung und Erregungsleitung.`), einem erklärenden Satz und,
+  wo eine Vorlage nachgezeichnet wurde, der Zeile „Eigene Darstellung nach …“ mit Kapitel, Abbildungs-
+  nummer und Seite.
+- Nummerierung je Kapitel, fortlaufend in Lesereihenfolge: `nr="2.4"`.
+- Farbcode durchgängig: `--fig-art` rot für arterialisiertes Blut und Hauptkurven, `--fig-ven` blau für
+  gemischtvenöses Blut und Vergleichskurven, `--fig-cond` gelb für Erregungsleitung, `--fig-muscle` und
+  `--fig-tissue` für Gewebe, `--fig-line` für Konturen, Achsen und Hinweislinien.
+- Dünne Achsen mit Zahlen außen, Achsenbeschriftung mit Einheit in eckigen Klammern, Hilfslinien
+  gestrichelt, Beschriftung am Objekt statt in einer entfernten Legende, wo es der Platz zulässt.
+- Alle Farben sind Variablen und in hellem wie dunklem Erscheinungsbild definiert.
+
 ## Inhaltliche Sorgfalt
 
 - Alle Aussagen werden aus den in `meta.ts` genannten Quellen erarbeitet und **in eigenen Worten**

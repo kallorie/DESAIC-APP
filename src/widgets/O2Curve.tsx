@@ -1,3 +1,4 @@
+import Figure, { type FigureProps } from '../components/Figure'
 import { useMemo, useState } from 'react'
 import Slider from './Slider'
 import { MMHG_PER_KPA, NORMAL, p50, saturation, type Conditions } from './physiology'
@@ -10,7 +11,7 @@ const MAX_MMHG = 105
 const de = (v: number, d = 1) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d })
 
 /** Interactive O2-Hb dissociation curve with Bohr effect, temperature and HbF. */
-export default function O2Curve() {
+export default function O2Curve(props: FigureProps) {
   const [pH, setPH] = useState(7.4)
   const [tempC, setTemp] = useState(37)
   const [pco2Kpa, setPco2] = useState(5.3)
@@ -41,8 +42,7 @@ export default function O2Curve() {
   const reset = () => { setPH(7.4); setTemp(37); setPco2(5.3); setHbf(false) }
 
   return (
-    <figure className="widget">
-      <figcaption className="widget-title">Sauerstoffbindungskurve: interaktiv</figcaption>
+    <Figure title="Sauerstoffbindungskurve" interactive {...props}>
       <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label={`Sauerstoffbindungskurve, P50 ${fmtP(p50Now)}`}>
         {/* grid */}
         {[0, 0.25, 0.5, 0.75, 1].map((s) => (
@@ -111,6 +111,6 @@ export default function O2Curve() {
         Gestrichelt: Normalkurve (pH 7,40, 37 °C, PCO₂ 5,3 kPa). Modell nach Severinghaus; Punkte a und v̄ markieren typische arterielle und
         gemischtvenöse Werte.
       </p>
-    </figure>
+    </Figure>
   )
 }

@@ -1,3 +1,4 @@
+import Figure, { type FigureProps } from '../components/Figure'
 import { useState } from 'react'
 import Slider from './Slider'
 import { closingCapacity, frc, type FrcInput } from './physiology'
@@ -7,7 +8,7 @@ const de = (v: number, d = 1) => v.toLocaleString('de-DE', { minimumFractionDigi
 const MAX_L = 4
 
 /** Schematic FRC vs. closing capacity: shows when airway closure enters tidal breathing. */
-export default function FrcClosing() {
+export default function FrcClosing(props: FigureProps) {
   const [age, setAge] = useState(30)
   const [bmi, setBmi] = useState(24)
   const [supine, setSupine] = useState(false)
@@ -20,8 +21,7 @@ export default function FrcClosing() {
   const pct = (l: number) => `${Math.min(100, (l / MAX_L) * 100)}%`
 
   return (
-    <figure className="widget">
-      <figcaption className="widget-title">FRC und Closing Capacity: interaktiv</figcaption>
+    <Figure title="FRC und Closing Capacity" interactive {...props}>
 
       <div className="volbars" aria-label="Vergleich FRC und Closing Capacity">
         <div className="volbar">
@@ -63,6 +63,6 @@ export default function FrcClosing() {
         Schematisches Modell für einen 175 cm großen Erwachsenen, nur zur Veranschaulichung der Richtung und Größenordnung. Die Closing
         Capacity steigt mit dem Alter und hängt nicht von der Lagerung ab; die FRC fällt in Rückenlage, in Narkose und mit steigendem BMI.
       </p>
-    </figure>
+    </Figure>
   )
 }

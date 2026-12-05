@@ -9,6 +9,13 @@ import OxygenContent from '../widgets/OxygenContent'
 import CoronaryBalance from '../widgets/CoronaryBalance'
 import FrcClosing from '../widgets/FrcClosing'
 import PvLoop from '../widgets/PvLoop'
+import OxygenCascade from '../widgets/OxygenCascade'
+import Spirogram from '../widgets/Spirogram'
+import HypoxiaMechanisms from '../widgets/HypoxiaMechanisms'
+import WiggersDiagram from '../widgets/WiggersDiagram'
+import ConductionSystem from '../widgets/ConductionSystem'
+import FrankStarling from '../widgets/FrankStarling'
+import CoronaryFlow from '../widgets/CoronaryFlow'
 
 export const ChapterContext = createContext<string>('')
 
@@ -79,4 +86,11 @@ export const mdxComponents = {
   FrcClosing,
   PvLoop,
   CoronaryBalance,
+  OxygenCascade,
+  Spirogram,
+  HypoxiaMechanisms,
+  WiggersDiagram,
+  ConductionSystem,
+  FrankStarling,
+  CoronaryFlow,
 }

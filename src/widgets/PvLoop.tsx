@@ -1,3 +1,4 @@
+import Figure, { type FigureProps } from '../components/Figure'
 import { useState } from 'react'
 import Slider from './Slider'
 import { edPressure, esPressure, pvLoop, V0, type VentricleInput } from './cardio'
@@ -13,7 +14,7 @@ const de = (v: number, d = 0) => v.toLocaleString('de-DE', { minimumFractionDigi
 const NORMAL: VentricleInput = { edv: 120, ees: 2.5, ea: 1.6, hr: 70 }
 
 /** Interaktive Druck-Volumen-Schleife: Vorlast, Nachlast, Kontraktilität und Frequenz. */
-export default function PvLoop() {
+export default function PvLoop(props: FigureProps) {
   const [edv, setEdv] = useState(NORMAL.edv)
   const [ees, setEes] = useState(NORMAL.ees)
   const [ea, setEa] = useState(NORMAL.ea)
@@ -54,8 +55,7 @@ export default function PvLoop() {
   }
 
   return (
-    <figure className="widget">
-      <figcaption className="widget-title">Druck-Volumen-Schleife: interaktiv</figcaption>
+    <Figure title="Druck-Volumen-Schleife" interactive {...props}>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="chart"
@@ -150,6 +150,6 @@ export default function PvLoop() {
         Kontraktilität) auf die Nachlast trifft. Die Fläche der Schleife entspricht der Schlagarbeit, hier {de(loop.strokeWork / 1000, 1)} ·10³
         mmHg·ml.
       </p>
-    </figure>
+    </Figure>
   )
 }

@@ -1,3 +1,4 @@
+import Figure, { type FigureProps } from '../components/Figure'
 import { useState } from 'react'
 import Slider from './Slider'
 import { coronaryPerfusionPressure, diastolicFraction, diastolicTime } from './cardio'
@@ -5,7 +6,7 @@ import { coronaryPerfusionPressure, diastolicFraction, diastolicTime } from './c
 const de = (v: number, d = 0) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d })
 
 /** Sauerstoffbilanz des Myokards: Angebot in der Diastole gegen Verbrauch. */
-export default function CoronaryBalance() {
+export default function CoronaryBalance(props: FigureProps) {
   const [hr, setHr] = useState(70)
   const [dia, setDia] = useState(80)
   const [lvedp, setLvedp] = useState(10)
@@ -24,8 +25,7 @@ export default function CoronaryBalance() {
   const critical = cpp < 50 || supplyPct < 60 || demandPct > 150
 
   return (
-    <figure className="widget">
-      <figcaption className="widget-title">Sauerstoffbilanz des Myokards: interaktiv</figcaption>
+    <Figure title="Sauerstoffbilanz des Myokards" interactive {...props}>
 
       <div className="volbars">
         <div className="volbar">
@@ -78,6 +78,6 @@ export default function CoronaryBalance() {
         Angebot und Bedarf sind als Prozent des Normalzustands dargestellt (70/min, 120/80 mmHg, LVEDP 10 mmHg). Das Angebot nähert sich über
         Perfusionsdruck mal Diastolendauer, der Bedarf über das Druck-Frequenz-Produkt. Beides sind Näherungen zum Verständnis, keine Messwerte.
       </p>
-    </figure>
+    </Figure>
   )
 }

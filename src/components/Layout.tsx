@@ -5,6 +5,7 @@ import { chapters } from '../content/registry'
 import { chapterProgress, useReadSections } from '../hooks'
 import { IconBook, IconCards, IconHome, IconQuiz, IconSearch, IconSettings } from './Icons'
 import ProgressBar from './ProgressBar'
+import TermPopover from './TermPopover'
 
 const NAV = [
   { to: '/', label: 'Start', icon: IconHome, end: true },
@@ -98,6 +99,8 @@ export default function Layout() {
           </NavLink>
         ))}
       </nav>
+
+      <TermPopover />
     </div>
   )
 }
