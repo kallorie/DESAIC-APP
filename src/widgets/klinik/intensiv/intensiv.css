@@ -1,0 +1,22 @@
+/* Ergänzende Klassen für die Schemata der klinischen Kapitel. */
+.chart .fig-note.fig-note-dark {
+  fill: var(--text);
+  font-size: 11.5px;
+}
+.chart .fig-small {
+  fill: var(--muted);
+  font-size: 10px;
+}
+.chart .fig-area-art {
+  fill: color-mix(in srgb, var(--fig-art) 14%, transparent);
+  stroke: none;
+}
+.chart .fig-area-ven {
+  fill: color-mix(in srgb, var(--fig-ven) 14%, transparent);
+  stroke: none;
+}
+.chart .fig-cond {
+  stroke: var(--fig-cond);
+  stroke-width: 2.4;
+  fill: none;
+}
