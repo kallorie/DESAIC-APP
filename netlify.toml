@@ -1,0 +1,29 @@
+# Konfiguration für das Hosting bei Netlify.
+# Netlify liest diese Datei automatisch; in der Weboberfläche muss nichts eingestellt werden.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Die App nutzt Hash-Routing, trotzdem landet jeder direkte Aufruf sicher auf der App.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Die Inhalte beruhen auf Fachbüchern und sollen nicht über Suchmaschinen auffindbar sein.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet"
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+
+# Der Service Worker darf nie aus dem Cache kommen, sonst bleiben Updates aus.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

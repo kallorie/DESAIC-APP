@@ -7,6 +7,7 @@ import remarkMath from 'remark-math'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { contentPlugin } from './plugins/content.ts'
+import rehypeGlossary from './plugins/glossary.ts'
 
 export default defineConfig({
   // Relative base: the build runs from any sub-path (e.g. GitHub Pages) without changes.
@@ -17,7 +18,7 @@ export default defineConfig({
       enforce: 'pre',
       ...mdx({
         remarkPlugins: [remarkGfm, remarkMath],
-        rehypePlugins: [rehypeSlug, rehypeKatex],
+        rehypePlugins: [rehypeSlug, rehypeGlossary, rehypeKatex],
       }),
     },
     react({ include: /\.(jsx|js|mdx|md|tsx|ts)$/ }),
