@@ -1,4 +1,4 @@
-import Figure, { type FigureProps } from '../components/Figure'
+import Figure, { type FigureProps } from '../../components/Figure'
 
 /**
  * Schema der motorischen Endplatte: Nervenendigung mit Vesikeln, synaptischer

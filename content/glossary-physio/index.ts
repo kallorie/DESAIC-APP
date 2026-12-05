@@ -1,0 +1,13 @@
+import type { GlossaryEntry } from '../glossary.ts'
+import { entries as atmung } from './atmung-sauerstofftransport.ts'
+import { entries as kreislauf } from './kreislauf-herzfunktion.ts'
+import { entries as neuro } from './neuro-erregung-endplatte.ts'
+
+/**
+ * Glossar der Physiologie- und Physikkapitel.
+ *
+ * Jedes Kapitel pflegt seine Begriffe in einer eigenen Datei
+ * `content/glossary-physio/<kapitel-id>.ts` und hängt sie hier an. Ein Kapitel
+ * ohne Begriffe exportiert eine leere Liste. Siehe CONTRIBUTING-Kapitel.md.
+ */
+export const PHYSIO_GLOSSARY: GlossaryEntry[] = [...atmung, ...kreislauf, ...neuro]

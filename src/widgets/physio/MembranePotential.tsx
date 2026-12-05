@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import Figure, { type FigureProps } from '../components/Figure'
-import Slider from './Slider'
-import { goldman, IONS, nernst, REST_PERM } from './neuro'
+import Figure, { type FigureProps } from '../../components/Figure'
+import Slider from '../Slider'
+import { goldman, IONS, nernst, REST_PERM } from './models/neuro'
 
 /**
  * Gleichgewichtspotenziale und Ruhemembranpotenzial: Wie extrazelluläres

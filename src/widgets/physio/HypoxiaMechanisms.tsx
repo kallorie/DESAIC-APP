@@ -1,4 +1,4 @@
-import Figure, { type FigureProps } from '../components/Figure'
+import Figure, { type FigureProps } from '../../components/Figure'
 
 /**
  * Die fünf Mechanismen der Hypoxämie als Schemazeichnung: Alveole und

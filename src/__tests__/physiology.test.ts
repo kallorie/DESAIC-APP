@@ -7,7 +7,7 @@ import {
   pvLoop,
   svr,
   wallTension,
-} from '../widgets/cardio'
+} from '../widgets/physio/models/cardio'
 import {
   alveolarPO2,
   closingCapacity,
@@ -19,7 +19,7 @@ import {
   p50,
   saturation,
   totalCompliance,
-} from '../widgets/physiology'
+} from '../widgets/physio/models/physiology'
 
 describe('Sauerstoffbindungskurve', () => {
   it('trifft den P50 des Erwachsenen (26,6 mmHg)', () => {

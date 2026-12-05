@@ -4,6 +4,7 @@ import { exportBackup, importBackup, type Backup } from '../db/progress'
 import { readTheme, storeTheme, type Theme } from '../theme'
 import DepthControl from '../components/DepthControl'
 import { setDefaultDepth, useDefaultDepth } from '../depth'
+import { chapters } from '../content/registry'
 
 export default function SettingsPage() {
   const defaultDepth = useDefaultDepth()
@@ -109,6 +110,17 @@ export default function SettingsPage() {
         <p className="muted">
           iPhone und iPad: in Safari auf „Teilen“ und dann „Zum Home-Bildschirm“. Mac: in Safari „Ablage“ → „Zum Dock hinzufügen“, in Chrome über das
           Installieren-Symbol in der Adressleiste. Danach funktioniert die App auch offline.
+        </p>
+      </section>
+
+      <section className="card">
+        <h2>Fassung</h2>
+        <p className="muted small">
+          Stand {new Date(__BUILD_TIME__).toLocaleString('de-DE')} · Commit {__BUILD_COMMIT__} · {chapters.length} Kapitel
+        </p>
+        <p className="muted small">
+          Stimmt die Angabe nicht mit der neuesten Fassung überein, lädt die App noch aus dem Zwischenspeicher: einmal mit
+          Umschalt-Neuladen aktualisieren oder die App schließen und neu öffnen.
         </p>
       </section>
 

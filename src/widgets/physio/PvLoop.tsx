@@ -1,7 +1,7 @@
-import Figure, { type FigureProps } from '../components/Figure'
+import Figure, { type FigureProps } from '../../components/Figure'
 import { useState } from 'react'
-import Slider from './Slider'
-import { edPressure, esPressure, pvLoop, V0, type VentricleInput } from './cardio'
+import Slider from '../Slider'
+import { edPressure, esPressure, pvLoop, V0, type VentricleInput } from './models/cardio'
 
 const W = 560
 const H = 360

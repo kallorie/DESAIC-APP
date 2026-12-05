@@ -1,4 +1,4 @@
-import Figure, { type FigureProps } from '../components/Figure'
+import Figure, { type FigureProps } from '../../components/Figure'
 
 /**
  * Kurvenschar nach Frank und Starling: Schlagvolumen über enddiastolischem

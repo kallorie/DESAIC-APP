@@ -1,4 +1,4 @@
-import Figure, { type FigureProps } from '../components/Figure'
+import Figure, { type FigureProps } from '../../components/Figure'
 
 /**
  * Spirogramm mit den statischen Lungenvolumina eines Erwachsenen von 70 kg.

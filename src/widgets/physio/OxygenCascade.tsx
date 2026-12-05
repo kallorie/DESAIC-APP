@@ -1,5 +1,5 @@
-import Figure, { type FigureProps } from '../components/Figure'
-import { MMHG_PER_KPA } from './physiology'
+import Figure, { type FigureProps } from '../../components/Figure'
+import { MMHG_PER_KPA } from './models/physiology'
 
 /**
  * Sauerstoffkaskade als Stufendiagramm: Partialdruckgefälle von der
