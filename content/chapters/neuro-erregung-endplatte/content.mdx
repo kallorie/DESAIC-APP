@@ -1,0 +1,329 @@
+Jede Narkose greift in die Erregungsbildung und ihre Übertragung ein: Muskelrelaxanzien an der motorischen Endplatte,
+Lokalanästhetika am spannungsabhängigen Natriumkanal, Allgemeinanästhetika an den Synapsen des Zentralnervensystems. Das Kapitel
+entwickelt die Grundlagen vom Ruhepotenzial über die Fortleitung bis zur neuromuskulären Übertragung und schließt mit der Messung der
+Blockade am Patienten.
+
+<Englisch>
+resting membrane potential · equilibrium potential · Nernst equation · action potential · absolute and relative refractory period ·
+saltatory conduction · nerve fibre types · neuromuscular junction · motor endplate · quantal release · nicotinic acetylcholine
+receptor · margin of safety · depolarising and non-depolarising block · fade · train-of-four · post-tetanic count · residual
+curarisation
+</Englisch>
+
+## Ruhemembranpotenzial
+
+<Kurz>
+- Das Ruhepotenzial der Nervenzelle liegt bei −70 bis −90 mV und entsteht aus Ionengradienten und einer selektiven Membranpermeabilität.
+- Die Natrium-Kalium-ATPase hält die Gradienten aufrecht: drei Na⁺ hinaus, zwei K⁺ hinein, unter ATP-Verbrauch.
+- In Ruhe ist die Membran fast nur für Kalium durchlässig, deshalb liegt das Potenzial nahe am Kaliumgleichgewicht von etwa −90 mV.
+- Hyperkaliämie hebt das Ruhepotenzial an und bringt die Zelle näher an die Schwelle; das erklärt die Arrhythmien und die
+  Kontraindikation von Succinylcholin bei Hyperkaliämie.
+</Kurz>
+
+<MembranePotential
+  nr="3.1"
+  legend="Gleichgewichtspotenziale der wichtigsten Ionen und das daraus resultierende Ruhepotenzial. Der Regler für das extrazelluläre Kalium zeigt, wie stark schon kleine Änderungen das Potenzial verschieben."
+/>
+
+<Lang>
+
+Das Membranpotenzial einer Zelle beruht auf zwei Voraussetzungen: ungleich verteilten Ionen und einer Membran, die für diese Ionen
+unterschiedlich durchlässig ist. Die Verteilung stammt aus aktivem Transport, vor allem aus der **Natrium-Kalium-ATPase**, die unter
+Verbrauch von ATP drei Natriumionen nach außen und zwei Kaliumionen nach innen befördert. Dadurch ist sie selbst leicht elektrogen und
+trägt etwa 4 mV zum Potenzial bei.
+
+| Ion | außen (mmol/l) | innen (mmol/l) | Gleichgewichtspotenzial |
+| --- | --- | --- | --- |
+| K⁺ | 4,5 | 140 | −90 mV |
+| Na⁺ | 145 | 15 | +60 mV |
+| Cl⁻ | 110 | 10 | −65 mV |
+| Ca²⁺ | 2,4 | 0,0001 | über +120 mV |
+
+Das **Gleichgewichtspotenzial** eines Ions ist die Spannung, bei der der chemische Gradient durch den elektrischen genau aufgehoben
+wird. Es folgt der Nernst-Gleichung:
+
+$$
+E_{\text{Ion}} = \frac{R \cdot T}{z \cdot F} \cdot \ln \frac{[\text{Ion}]_{\text{außen}}}{[\text{Ion}]_{\text{innen}}}
+$$
+
+Das tatsächliche Membranpotenzial ergibt sich aus allen Ionen zugleich, gewichtet mit ihrer Permeabilität. Das beschreibt die
+Goldman-Hodgkin-Katz-Gleichung. In Ruhe ist die Kaliumpermeabilität etwa 25-mal höher als die für Natrium, weshalb das Ruhepotenzial
+nahe am Kaliumgleichgewicht liegt und nur durch den kleinen Natriumeinstrom auf −70 bis −80 mV angehoben wird.
+
+<Merke>
+Das Ruhepotenzial folgt dem **Kalium**, das Aktionspotenzial dem **Natrium**. Entsprechend verschiebt eine Hyperkaliämie das
+Ruhepotenzial in Richtung Schwelle, während eine Hyponatriämie die Amplitude des Aktionspotenzials vermindert.
+</Merke>
+
+<Klinik>
+Bei einer Hyperkaliämie von 7 mmol/l steigt das Kaliumgleichgewichtspotenzial von −90 auf etwa −78 mV. Die Zelle ist dauerhaft
+teildepolarisiert; die spannungsabhängigen Natriumkanäle gehen in die Inaktivierung über, sodass die Erregbarkeit nach anfänglicher
+Zunahme abnimmt. Im EKG folgt die bekannte Abfolge aus hohen T-Wellen, Verbreiterung des QRS-Komplexes und Kammerflimmern. Calcium
+wirkt sofort, weil es die Schwelle anhebt und damit den Abstand zum Ruhepotenzial wiederherstellt, ohne das Kalium selbst zu senken.
+</Klinik>
+
+<Vertiefung title="Warum die Nernst-Gleichung bei 37 °C zu 61 mV wird">
+Setzt man R = 8,314 J/(mol·K), F = 96 485 C/mol und T = 310 K ein und rechnet vom natürlichen auf den dekadischen Logarithmus um
+(Faktor 2,303), ergibt sich
+
+$$
+E = \frac{61\,\text{mV}}{z} \cdot \log \frac{[\text{außen}]}{[\text{innen}]}
+$$
+
+Für Kalium folgt daraus 61 · log(4,5/140) = −91 mV, für Natrium 61 · log(145/15) = +60 mV. Jede Verzehnfachung des
+Konzentrationsverhältnisses entspricht also 61 mV. Das erklärt zugleich, warum die Messgenauigkeit ionenselektiver Elektroden auf
+diesem Prinzip beruht und warum kleine Konzentrationsänderungen des Kaliums klinisch so stark wirken: Der Logarithmus ist im unteren
+Konzentrationsbereich besonders steil.
+</Vertiefung>
+
+</Lang>
+
+## Aktionspotenzial
+
+<Kurz>
+- Erreicht die Membran die Schwelle von etwa −55 mV, öffnen spannungsabhängige Natriumkanäle schlagartig: Alles-oder-nichts-Antwort.
+- Ablauf: schnelle Depolarisation durch Na⁺-Einstrom bis etwa +35 mV, Repolarisation durch Inaktivierung der Na⁺-Kanäle und
+  verzögerten K⁺-Ausstrom, anschließend kurze Nachhyperpolarisation.
+- Während der absoluten Refraktärzeit ist keine neue Erregung möglich, weil die Natriumkanäle inaktiviert sind; das begrenzt die
+  maximale Entladungsfrequenz.
+- Lokalanästhetika binden an den inaktivierten Natriumkanal von innen; deshalb wirken sie besser an häufig erregten Fasern
+  (use-dependent block).
+</Kurz>
+
+<ActionPotential
+  nr="3.2"
+  legend="Zeitverlauf des Membranpotenzials mit den zugrunde liegenden Leitfähigkeiten. Die Natriumleitfähigkeit steigt schnell und fällt durch Inaktivierung von selbst wieder ab, die Kaliumleitfähigkeit folgt verzögert und erzeugt die Nachhyperpolarisation."
+  source="Striebel, Die Anästhesie, Kap. 6"
+/>
+
+<Lang>
+
+Der spannungsabhängige Natriumkanal kennt drei Zustände: geschlossen und aktivierbar, offen, sowie inaktiviert. Die Depolarisation
+öffnet ihn binnen weniger Zehntelmillisekunden; unmittelbar danach verschließt ein zweiter, langsamerer Mechanismus die Pore von innen
+(Inaktivierung). Erst die Repolarisation hebt die Inaktivierung wieder auf. Aus diesem Zyklus folgen unmittelbar drei Eigenschaften:
+
+1. **Alles-oder-nichts:** Unterhalb der Schwelle bleibt die Antwort lokal und klingt ab; oberhalb läuft der Ablauf stets in derselben
+   Amplitude ab. Die Reizstärke wird über die **Frequenz** der Aktionspotenziale kodiert, nicht über ihre Höhe.
+2. **Absolute Refraktärzeit:** Solange die Natriumkanäle inaktiviert sind, ist keine erneute Erregung auslösbar, unabhängig von der
+   Reizstärke. Sie dauert am Nerv etwa 1 ms und begrenzt die Entladungsfrequenz auf einige hundert pro Sekunde.
+3. **Relative Refraktärzeit:** Danach ist eine Erregung mit überschwelligem Reiz wieder möglich, die Amplitude bleibt aber zunächst
+   vermindert.
+
+Die Repolarisation besorgt der verzögerte Kaliumausstrom. Weil die Kaliumkanäle etwas länger offen bleiben, als es zur Rückkehr auf das
+Ruhepotenzial nötig wäre, folgt eine kurze **Nachhyperpolarisation**.
+
+<Pruefung>
+Die Amplitude des Aktionspotenzials hängt vom **Natriumgradienten** ab, die Dauer der Nachhyperpolarisation von der Kaliumleitfähigkeit.
+Die Natrium-Kalium-ATPase stellt das Potenzial nicht Schlag für Schlag wieder her: Pro Aktionspotenzial bewegt sich nur ein winziger
+Bruchteil der Ionen, sodass eine Nervenfaser auch bei blockierter Pumpe noch tausende Aktionspotenziale fortleiten kann.
+</Pruefung>
+
+<Klinik>
+Lokalanästhetika erreichen den Natriumkanal in ungeladener Form durch die Membran und binden dann in protonierter Form von der
+Innenseite, bevorzugt am offenen und am inaktivierten Kanal. Daraus folgen zwei klinische Beobachtungen: Im entzündeten, sauren Gewebe
+liegt ein größerer Anteil protoniert vor, die Wirkung setzt schlechter ein. Und eine Faser, die häufig feuert, wird stärker blockiert
+als eine ruhende, weil der Kanal häufiger in den bindungsbereiten Zustand übergeht.
+</Klinik>
+
+</Lang>
+
+## Nervenleitung und Fasertypen
+
+<Kurz>
+- Die Leitungsgeschwindigkeit steigt mit dem Faserdurchmesser und sprunghaft mit der Myelinisierung.
+- Markhaltige Fasern leiten saltatorisch von Schnürring zu Schnürring, marklose kontinuierlich und damit langsam.
+- Aα-Fasern (Motorik, Propriozeption) leiten mit 70 bis 120 m/s, C-Fasern (langsamer Schmerz, postganglionär sympathisch) mit 0,5 bis
+  2 m/s.
+- Die Blockadereihenfolge im Regionalblock folgt Durchmesser und Myelinisierung: zuerst Sympathikus, dann Temperatur und Schmerz, dann
+  Berührung, zuletzt Motorik.
+</Kurz>
+
+<SaltatoryConduction
+  nr="3.3"
+  legend="Bei der markhaltigen Faser springt die Erregung von Schnürring zu Schnürring, da nur dort Natriumkanäle in hoher Dichte sitzen. Die marklose Faser muss jeden Membranabschnitt einzeln umladen."
+  source="Striebel, Die Anästhesie, Kap. 6"
+/>
+
+<Lang>
+
+| Typ | Durchmesser | Myelin | Geschwindigkeit | Funktion |
+| --- | --- | --- | --- | --- |
+| Aα | 12–20 µm | ja | 70–120 m/s | Motorik, Propriozeption |
+| Aβ | 5–12 µm | ja | 30–70 m/s | Berührung, Druck |
+| Aγ | 3–6 µm | ja | 15–30 m/s | Muskelspindeln |
+| Aδ | 2–5 µm | ja | 12–30 m/s | schneller, gut lokalisierter Schmerz, Kälte |
+| B | < 3 µm | dünn | 3–15 m/s | präganglionär sympathisch |
+| C | 0,4–1,2 µm | nein | 0,5–2 m/s | langsamer Schmerz, Wärme, postganglionär sympathisch |
+
+Zwei Größen bestimmen die Geschwindigkeit. Der **Durchmesser** senkt den inneren Längswiderstand, sodass der Stromfluss weiter reicht.
+Die **Myelinscheide** erhöht den Membranwiderstand und senkt die Kapazität, sodass nur an den Schnürringen umgeladen werden muss. Bei
+markhaltigen Fasern wächst die Geschwindigkeit etwa linear mit dem Durchmesser, näherungsweise 6 m/s je Mikrometer; bei marklosen nur
+mit der Wurzel.
+
+<Merke>
+Im Regionalblock werden dünne, präganglionär sympathische B-Fasern zuerst blockiert, Aα-Fasern zuletzt. Daraus folgt die klinische
+Abfolge aus Sympathikolyse, Temperatur- und Schmerzverlust, Berührungsverlust und erst zuletzt motorischer Blockade. Das sympathische
+Blockadeniveau liegt in der Spinalanästhesie typisch zwei bis sechs Segmente oberhalb des sensiblen.
+</Merke>
+
+<Pruefung>
+Nicht der Durchmesser allein entscheidet, sondern das Verhältnis von Durchmesser und Myelinisierung: Dünne, aber markhaltige B-Fasern
+werden leichter blockiert als die noch dünneren, marklosen C-Fasern. Deshalb kann die Sympathikolyse vollständig sein, während die
+C-Faser-vermittelte Wärmeempfindung noch erhalten ist.
+</Pruefung>
+
+</Lang>
+
+## Die motorische Endplatte
+
+<Kurz>
+- Das Aktionspotenzial öffnet präsynaptisch spannungsabhängige Calciumkanäle; Calcium löst die Verschmelzung der Vesikel aus.
+- Ein Vesikel enthält etwa 10 000 Moleküle Acetylcholin, ein Aktionspotenzial setzt rund 200 Vesikel frei.
+- Der nikotinerge Rezeptor öffnet erst, wenn beide α-Untereinheiten besetzt sind; die Acetylcholinesterase beendet die Wirkung
+  innerhalb von Millisekunden.
+- Die Endplatte hat eine große Sicherheitsreserve: Erst ab etwa 75 Prozent blockierter Rezeptoren fällt die Antwort ab.
+</Kurz>
+
+<Endplate
+  nr="3.4"
+  legend="Nervenendigung mit Vesikeln, synaptischer Spalt und postsynaptische Faltung. Die Rezeptoren sitzen auf den Faltenkämmen, die Acetylcholinesterase in der Basalmembran des Spalts."
+  source="Striebel, Die Anästhesie, Kap. 6"
+/>
+
+<Lang>
+
+Der Ablauf an der Endplatte verläuft in festen Schritten. Das Aktionspotenzial erreicht die Nervenendigung und öffnet
+spannungsabhängige **Calciumkanäle vom P/Q-Typ**. Der Calciumeinstrom löst die Verschmelzung der Vesikel mit der Membran an den aktiven
+Zonen aus. Die Freisetzung erfolgt **quantal**: Ein Quant entspricht einem Vesikel mit etwa 10 000 Molekülen Acetylcholin; ein
+Aktionspotenzial setzt etwa 200 Quanten frei, weit mehr als zur Auslösung nötig.
+
+Acetylcholin diffundiert über den etwa 50 nm breiten Spalt und bindet an den **nikotinergen Rezeptor** des Erwachsenen aus zwei α-, je
+einer β-, δ- und ε-Untereinheit. Erst wenn **beide** α-Untereinheiten besetzt sind, öffnet der Kanal und lässt Natrium ein- und Kalium
+ausströmen. Daraus entsteht das Endplattenpotenzial, das bei Überschreiten der Schwelle ein fortgeleitetes Muskelaktionspotenzial
+auslöst. Die **Acetylcholinesterase** in der Basalmembran spaltet das Acetylcholin binnen Millisekunden; Cholin wird in die
+Nervenendigung zurücktransportiert.
+
+Zur Sicherheitsreserve tragen zwei Dinge bei: die Zahl der freigesetzten Quanten und die Zahl der Rezeptoren. Rechnerisch können etwa
+drei Viertel der Rezeptoren blockiert sein, ohne dass die Einzelzuckung abnimmt. Umgekehrt bedeutet eine gerade wieder normale
+Einzelzuckung, dass noch immer bis zu 75 Prozent der Rezeptoren besetzt sein können.
+
+<Klinik>
+Die extrajunktionalen Rezeptoren tragen statt der ε- eine γ-Untereinheit. Sie öffnen länger, leiten mehr Kalium nach außen und werden
+bei Denervierung, Verbrennung, Immobilisation, Sepsis und langer Relaxierung hochreguliert. Daraus folgen beide klinisch wichtigen
+Konsequenzen: eine überschießende **Hyperkaliämie nach Succinylcholin** und eine **Resistenz gegenüber nichtdepolarisierenden**
+Relaxanzien. Das Zeitfenster beginnt etwa 24 bis 48 Stunden nach dem Ereignis und hält Monate an.
+</Klinik>
+
+<Pruefung>
+Myasthenia gravis: Antikörper gegen den postsynaptischen Rezeptor, deshalb erhöhte Empfindlichkeit gegenüber nichtdepolarisierenden
+Relaxanzien und relative Resistenz gegenüber Succinylcholin. Lambert-Eaton-Syndrom: Antikörper gegen den präsynaptischen Calciumkanal,
+Empfindlichkeit gegenüber **beiden** Relaxanzientypen, Besserung der Kraft nach wiederholter Betätigung.
+</Pruefung>
+
+</Lang>
+
+## Depolarisierende und nichtdepolarisierende Blockade
+
+<Kurz>
+- Nichtdepolarisierende Relaxanzien sind kompetitive Antagonisten am nikotinergen Rezeptor: Fade im TOF, antagonisierbar.
+- Succinylcholin ist ein Agonist, der nicht von der Acetylcholinesterase gespalten wird: Dauerdepolarisation, Faszikulationen, kein
+  Fade im Phase-I-Block, nicht mit Neostigmin antagonisierbar.
+- Succinylcholin setzt Kalium frei (etwa 0,5 mmol/l) und ist bei Hyperkaliämie, Denervierung, Verbrennung ab 24 h und Myopathien
+  kontraindiziert.
+- Ein Phase-II-Block nach hoher oder wiederholter Dosis verhält sich wie eine nichtdepolarisierende Blockade.
+</Kurz>
+
+<Lang>
+
+| Merkmal | nichtdepolarisierend | depolarisierend (Phase I) |
+| --- | --- | --- |
+| Wirkprinzip | kompetitiver Antagonismus | Dauererregung des Rezeptors |
+| Faszikulationen | nein | ja |
+| Fade im TOF | ja | nein |
+| Posttetanische Potenzierung | ja | nein |
+| Wirkung von Neostigmin | antagonisiert | verstärkt |
+| Wirkung einer Vorgabe nichtdepolarisierender Substanz | — | schwächt ab (Präcurarisierung) |
+
+Der **Fade** ist das entscheidende Unterscheidungsmerkmal und erklärt sich präsynaptisch: Nichtdepolarisierende Substanzen blockieren
+auch präsynaptische nikotinerge Rezeptoren, die normalerweise die Mobilisierung weiterer Vesikel fördern. Bei rascher Reizfolge fällt
+die Freisetzung deshalb von Reiz zu Reiz ab. Ein depolarisierender Block kennt diesen Mechanismus nicht.
+
+Succinylcholin besteht aus zwei verbundenen Acetylcholinmolekülen. Es wird von der **Plasmacholinesterase** gespalten, nicht von der
+Acetylcholinesterase des Spalts, und erreicht die Endplatte nur in der Menge, die der Spaltung entgeht. Die anhaltende Depolarisation
+inaktiviert die perijunktionalen Natriumkanäle, sodass das Muskelaktionspotenzial ausbleibt.
+
+<Klinik>
+Atypische Plasmacholinesterase: Bei homozygoter Variante verlängert sich die Wirkung von Succinylcholin auf Stunden. Die Dibucainzahl
+gibt an, wie stark Dibucain das Enzym hemmt; sie beträgt beim Normaltyp etwa 80, bei Heterozygoten 40 bis 60 und bei Homozygoten um 20.
+Sie beschreibt die Qualität des Enzyms, nicht seine Menge: Leberschaden, Schwangerschaft und Plasmapherese senken die Menge und
+verlängern die Wirkung nur mäßig.
+</Klinik>
+
+<Pruefung>
+Succinylcholin steigert den intrakraniellen, intraokulären und intragastralen Druck und ist der klassische Auslöser der malignen
+Hyperthermie. Die kardialen Nebenwirkungen beruhen auf der Wirkung an muskarinergen Rezeptoren des Sinusknotens: Bradykardie bis zur
+Asystolie, besonders bei Kindern und bei wiederholter Gabe.
+</Pruefung>
+
+<Vertiefung title="Warum ein Phase-II-Block entsteht">
+Ab einer kumulativen Dosis von etwa 4 mg/kg oder bei Dauerinfusion wandelt sich der Charakter der Blockade. Die Endplattenmembran
+repolarisiert allmählich, die Blockade bleibt aber bestehen, und es treten Fade und posttetanische Potenzierung auf. Diskutiert werden
+eine Desensibilisierung des Rezeptors, ein Kanalblock im offenen Kanal und präsynaptische Effekte. Praktisch bedeutsam ist, dass ein
+Phase-II-Block grundsätzlich mit Neostigmin antagonisierbar ist, der Verlauf aber unzuverlässig bleibt; die bessere Entscheidung ist
+abzuwarten und zu beatmen.
+</Vertiefung>
+
+</Lang>
+
+## Neuromuskuläres Monitoring
+
+<Kurz>
+- Der Train-of-four besteht aus vier Reizen mit 2 Hz; beurteilt werden die Zahl der Antworten und das Verhältnis T4/T1.
+- Die TOF-Ratio fällt früher ab als die Einzelzuckung und ist deshalb das empfindlichere Maß der Restblockade.
+- Extubationskriterium ist eine TOF-Ratio von mindestens 0,9, gemessen, nicht geschätzt: Eine Restblockade bleibt klinisch unerkannt.
+- Bei tiefer Blockade ohne TOF-Antwort gibt die Post-Tetanic Count Auskunft, wie weit die Erholung noch entfernt ist.
+</Kurz>
+
+<TofMonitor
+  nr="3.5"
+  legend="Zusammenhang von Rezeptorbesetzung, Zuckungshöhe und Fade. Der Vergleich beider Blockadetypen zeigt, warum der Fade allein der nichtdepolarisierenden Blockade eigen ist."
+  source="Striebel, Die Anästhesie, Kap. 15"
+/>
+
+<Lang>
+
+| Reizmuster | Vorgehen | Aussage |
+| --- | --- | --- |
+| Einzelreiz | 0,1 bis 1 Hz | grobe Aussage, braucht einen Ausgangswert |
+| Train-of-four | 4 Reize mit 2 Hz | Zahl der Antworten und Ratio T4/T1 |
+| Double-Burst | zwei Dreierpakete mit 50 Hz | Fade von Hand besser tastbar |
+| Tetanus | 50 Hz über 5 s | aufwendig, schmerzhaft, Restblockade erkennbar |
+| Post-Tetanic Count | Tetanus, dann Einzelreize | Tiefe der Blockade, wenn der TOF keine Antwort mehr zeigt |
+
+Gemessen wird bevorzugt am **N. ulnaris** mit Antwort des M. adductor pollicis. Dieser Muskel erholt sich später als Zwerchfell und
+Larynxmuskulatur und ist deshalb das sichere Maß: Ist der Daumen erholt, ist es der Rest ebenfalls. Umgekehrt setzt die Blockade am
+Zwerchfell früher aus und erfordert eine höhere Dosis, was die Intubationsbedingungen besser am **M. orbicularis oculi** abbildet.
+
+Die Erholung folgt immer derselben Reihenfolge: Zuerst erscheint T1, dann T2, T3, T4, und erst danach steigt die Ratio. Deshalb sagt
+eine Zahl von vier Antworten noch nichts über die Erholung aus; entscheidend ist die quantitativ gemessene Ratio.
+
+<Merke>
+Eine TOF-Ratio unter 0,9 bedeutet **Restblockade**, auch wenn der Patient die Augen öffnet und den Kopf hebt. Die Folgen sind
+beeinträchtigte Schluckreflexe und eine abgeschwächte hypoxische Atemantwort über die Carotiskörperchen, also ein erhöhtes
+Aspirations- und Hypoxierisiko im Aufwachraum.
+</Merke>
+
+<Klinik>
+Zur Antagonisierung: Neostigmin hemmt die Acetylcholinesterase und erhöht das Angebot an Acetylcholin; es wirkt erst ab einer
+Erholung von zwei bis drei TOF-Antworten zuverlässig und muss wegen der muskarinergen Wirkungen mit Atropin oder Glycopyrronium
+kombiniert werden. Sugammadex bindet Rocuronium und Vecuronium direkt und umhüllt sie, wirkt deshalb unabhängig von der Blockadetiefe
+und auch bei vollständiger Blockade.
+</Klinik>
+
+<Pruefung>
+Häufige Fehlerquelle: Nach Gabe von Succinylcholin ist der TOF zunächst ohne Fade; ein Fade spricht dann für den Übergang in einen
+Phase-II-Block. Außerdem führt eine Elektrodenlage über dem Muskel statt über dem Nerv zu direkter Muskelreizung und damit zu
+Antworten trotz vollständiger Blockade.
+</Pruefung>
+
+</Lang>

@@ -17,6 +17,11 @@ import WiggersDiagram from '../widgets/WiggersDiagram'
 import ConductionSystem from '../widgets/ConductionSystem'
 import FrankStarling from '../widgets/FrankStarling'
 import CoronaryFlow from '../widgets/CoronaryFlow'
+import ActionPotential from '../widgets/ActionPotential'
+import Endplate from '../widgets/Endplate'
+import TofMonitor from '../widgets/TofMonitor'
+import MembranePotential from '../widgets/MembranePotential'
+import SaltatoryConduction from '../widgets/SaltatoryConduction'
 
 export const ChapterContext = createContext<string>('')
 
@@ -116,4 +121,9 @@ export const mdxComponents = {
   ConductionSystem,
   FrankStarling,
   CoronaryFlow,
+  ActionPotential,
+  Endplate,
+  TofMonitor,
+  MembranePotential,
+  SaltatoryConduction,
 }
