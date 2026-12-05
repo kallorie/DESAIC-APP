@@ -23,6 +23,7 @@ import TofMonitor from '../widgets/TofMonitor'
 import MembranePotential from '../widgets/MembranePotential'
 import SaltatoryConduction from '../widgets/SaltatoryConduction'
 import { klinikWidgets } from '../widgets/klinik'
+import { pharmWidgets } from '../widgets/pharm'
 
 export const ChapterContext = createContext<string>('')
 
@@ -128,4 +129,5 @@ export const mdxComponents = {
   MembranePotential,
   SaltatoryConduction,
   ...klinikWidgets,
+  ...pharmWidgets,
 }
