@@ -1,0 +1,418 @@
+Das akute respiratorische Versagen ist der häufigste Grund für die Aufnahme auf eine Intensivstation, und die maschinelle Beatmung ist
+zugleich Therapie und Schadensquelle. Das Kapitel ordnet die Formen der respiratorischen Insuffizienz, erklärt die Beatmungsformen aus der
+Atemmechanik heraus und leitet daraus die lungenprotektive Beatmung, die Therapie des ARDS und die Entwöhnung ab.
+
+<Englisch>
+hypoxaemic and hypercapnic respiratory failure · work of breathing · volume- and pressure-controlled ventilation · pressure support ·
+peak and plateau pressure · driving pressure · intrinsic PEEP · mechanical power · ventilator-induced lung injury (VILI) · volutrauma ·
+atelectrauma · biotrauma · predicted body weight · acute respiratory distress syndrome (ARDS) · P/F ratio · prone positioning ·
+recruitment manoeuvre · veno-venous ECMO · high-flow nasal oxygen (HFNO) · non-invasive ventilation (NIV) · patient self-inflicted
+lung injury (P-SILI) · spontaneous breathing trial (SBT) · rapid shallow breathing index
+</Englisch>
+
+## Respiratorische Insuffizienz
+
+<Kurz>
+- Typ I (hypoxämisch, Oxygenierungsversagen): paO₂ unter 8 kPa (60 mmHg) bei normalem oder erniedrigtem paCO₂; Ursache ist eine
+  Störung des Gasaustauschs (Shunt, V/Q-Missverhältnis, Diffusion).
+- Typ II (hyperkapnisch, Ventilationsversagen): paCO₂ über 6,7 kPa (50 mmHg) mit respiratorischer Azidose; Ursache ist ein Versagen der
+  Atempumpe aus Atemantrieb, Nerv, Muskel, Thoraxwand oder erhöhter Atemlast.
+- Ein Ventilationsversagen ist durch Sauerstoff allein nicht behebbar: Es braucht Unterstützung der Ventilation (NIV, invasive Beatmung).
+- Warnzeichen der Erschöpfung: Atemfrequenz über 30/min, Einsatz der Atemhilfsmuskulatur, paradoxe Atmung, steigender paCO₂.
+</Kurz>
+
+<IcuColumns
+  nr="20.1"
+  title="Formen des respiratorischen Versagens"
+  legend="Das Oxygenierungsversagen betrifft die Lunge als Gasaustauschorgan, das Ventilationsversagen die Atempumpe. Beide Formen gehen häufig ineinander über, etwa wenn eine Pneumonie über die gesteigerte Atemarbeit in eine Erschöpfung mündet."
+  source="Zwißler, Kap. 135 Respiratorische Insuffizienz, S. 1961–1974"
+  cols={[
+    { head: 'Typ I: hypoxämisch', tone: 'ven', items: ['paO₂ unter 8 kPa (60 mmHg)', 'paCO₂ normal oder erniedrigt', 'Mechanismus: Shunt, V/Q-Missverhältnis, selten Diffusionsstörung', 'Beispiele: Pneumonie, ARDS, Lungenödem, Atelektasen, Lungenembolie', 'Therapie: O₂, PEEP, Rekrutierung, Ursache behandeln'] },
+    { head: 'Typ II: hyperkapnisch', tone: 'art', items: ['paCO₂ über 6,7 kPa (50 mmHg), pH unter 7,35', 'Hypoxämie sekundär, A-a-Gradient anfangs normal', 'Mechanismus: Atemantrieb ↓, neuromuskuläre Schwäche, Thoraxwand, Atemlast ↑ (COPD, Asthma)', 'Beispiele: Opioidüberhang, Guillain-Barré, Myasthenie, COPD-Exazerbation', 'Therapie: Ventilation unterstützen (NIV, Intubation)'] },
+  ]}
+/>
+
+<Lang>
+
+Die Lunge hat zwei Aufgaben, die getrennt versagen können: den Gasaustausch über die alveolokapilläre Membran und die Ventilation, also
+den Transport von Luft in die Alveolen durch die Atempumpe aus Atemzentrum, Nerven, Atemmuskulatur und Thoraxwand. Die Einteilung in
+zwei Typen folgt dieser Unterscheidung und hat unmittelbar therapeutische Folgen.
+
+### Typ I: Oxygenierungsversagen
+
+Leitbefund ist die Hypoxämie bei erhöhtem A-a-Gradienten. Der häufigste Mechanismus ist ein V/Q-Missverhältnis, beim ARDS und bei
+ausgedehnten Atelektasen ein echter intrapulmonaler Shunt. Der Unterschied ist für die Therapie entscheidend: Das V/Q-Missverhältnis
+spricht gut auf eine Erhöhung der FiO₂ an, ein Shunt über etwa 30 Prozent dagegen kaum, weil das Blut die belüfteten Alveolen gar nicht
+erreicht. Dort hilft nur, nicht belüftete Lungenabschnitte wieder zu eröffnen und offen zu halten, also PEEP und Rekrutierung. Der
+paCO₂ ist zunächst normal oder durch die reflektorische Hyperventilation erniedrigt, weil CO₂ wesentlich besser diffundiert und die
+CO₂-Bindungskurve im physiologischen Bereich nahezu linear verläuft.
+
+### Typ II: Ventilationsversagen
+
+Die alveoläre Ventilation ist im Verhältnis zur CO₂-Produktion zu gering. Nach der alveolären Gasgleichung sinkt mit steigendem paCO₂ auch
+der alveoläre und damit der arterielle O₂-Partialdruck, der A-a-Gradient bleibt aber normal, solange die Lunge selbst gesund ist. Die
+Ursachen lassen sich entlang der Atempumpe ordnen: zentraler Atemantrieb (Opioide, Hirnstammläsion), Leitung (hohe Querschnittlähmung,
+Guillain-Barré-Syndrom, Phrenikusparese), neuromuskuläre Übertragung (Myasthenie, Restblockade), Muskel (Critical-Illness-Myopathie),
+Thoraxwand (Kyphoskoliose, Adipositas, instabiler Thorax) und eine erhöhte Atemlast bei obstruktiven Erkrankungen.
+
+<Merke>
+Das Verhältnis aus Last und Kapazität bestimmt, ob die Atempumpe versagt. Die Last steigt mit der Resistance, der elastischen Arbeit bei
+niedriger Compliance und dem intrinsischen PEEP; die Kapazität sinkt mit Hyperinflation (ungünstige Zwerchfellstellung), Muskelschwäche,
+Hypophosphatämie, Hypokaliämie und Schock.
+</Merke>
+
+<Klinik>
+Eine Hyperkapnie entwickelt sich langsamer als eine Hypoxämie und wird unter Sauerstoffgabe leicht übersehen, weil die Pulsoxymetrie
+normal bleibt. Bei COPD-Patienten mit chronischer Hyperkapnie gilt ein SpO₂-Ziel von 88 bis 92 Prozent; höhere Sauerstoffgaben steigern
+den paCO₂ vor allem durch Aufhebung der hypoxischen pulmonalen Vasokonstriktion und den Haldane-Effekt, weniger durch Unterdrückung des
+Atemantriebs.
+</Klinik>
+
+<Vertiefung title="Atemarbeit und Erschöpfung">
+Die Atemarbeit lässt sich als Druck-Zeit-Produkt der Atemmuskulatur abschätzen. Gesunde verbrauchen für die Atmung unter 5 Prozent des
+O₂-Verbrauchs, im akuten Versagen bis zu 25 bis 50 Prozent. Diese Umverteilung des Herzzeitvolumens zur Atemmuskulatur ist ein Grund,
+warum Patienten im Schock frühzeitig beatmet werden. Die Erschöpfung kündigt sich durch eine schnelle, flache Atmung an: Der Quotient
+aus Atemfrequenz und Tidalvolumen in Litern (rapid shallow breathing index) steigt über 100 bis 105/min/l.
+</Vertiefung>
+
+</Lang>
+
+## Beatmungsformen
+
+<Kurz>
+- Volumenkontrolliert: Tidalvolumen und Fluss sind vorgegeben, der Druck ergibt sich aus Compliance und Resistance.
+- Druckkontrolliert: Inspirationsdruck ist vorgegeben, das Tidalvolumen ergibt sich aus Compliance, Resistance und Inspirationszeit;
+  dezelerierender Fluss.
+- Assistierte Formen (Druckunterstützung, CPAP) überlassen dem Patienten Frequenz und Zeitverhalten; sie setzen einen ausreichenden
+  Atemantrieb voraus.
+- Spitzendruck minus Plateaudruck spiegelt die Resistance, Plateaudruck minus PEEP die Compliance (Driving Pressure).
+</Kurz>
+
+<IcuColumns
+  nr="20.2"
+  title="Beatmungsformen im Überblick"
+  legend="Kontrollierte Formen legen Volumen oder Druck und die Frequenz fest, assistierte Formen unterstützen einen vom Patienten ausgelösten Atemzug. Moderne Geräte verbinden beides, etwa als druckkontrollierte Form mit garantiertem Zielvolumen."
+  source="Zwißler, Kap. 136 Maschinelle Beatmung und Weaning, S. 1975–2006; Morgan & Mikhail, Kap. 58"
+  cols={[
+    { head: 'Volumenkontrolliert (VC)', tone: 'art', items: ['vorgegeben: VT, Fluss, Frequenz', 'Druck variabel: steigt bei Obstruktion und sinkender Compliance', 'Plateau in der endinspiratorischen Pause messbar', 'Vorteil: konstante Ventilation'] },
+    { head: 'Druckkontrolliert (PC)', tone: 'ven', items: ['vorgegeben: Pinsp, Ti, Frequenz', 'VT variabel: fällt bei sinkender Compliance', 'dezelerierender Fluss, Spitzendruck begrenzt', 'Vorteil: Druckbegrenzung, bessere Synchronie'] },
+    { head: 'Assistiert (PSV, CPAP)', tone: 'cond', items: ['Patient triggert und bestimmt Frequenz', 'PSV: Druckunterstützung bis Flussabfall auf etwa 25 Prozent', 'CPAP: nur PEEP, keine Druckunterstützung', 'Voraussetzung: Atemantrieb, Entwöhnung'] },
+  ]}
+/>
+
+<Lang>
+
+Jeder Beatmungsdruck lässt sich mit der Bewegungsgleichung des respiratorischen Systems zerlegen. Der Druck an der Atemwegsöffnung ist
+die Summe aus dem Druck, der zur Überwindung der Elastizität nötig ist (Volumen geteilt durch Compliance), dem Druck zur Überwindung der
+Resistance (Fluss mal Resistance) und dem endexspiratorischen Druck:
+
+$$
+P_{aw} = \frac{V}{C} + R \cdot \dot V + \text{PEEP}_{\text{gesamt}}
+$$
+
+Bei der **volumenkontrollierten** Beatmung strömt das Gas mit konstantem Fluss ein. Am Ende der Inspiration addieren sich elastischer und
+resistiver Anteil zum Spitzendruck. In einer endinspiratorischen Pause fällt der Fluss auf null, der resistive Anteil entfällt, und
+der Druck sinkt auf das Plateau. Damit wird die Atemmechanik am Bett messbar:
+
+| Größe | Berechnung | Normwert beatmet |
+| --- | --- | --- |
+| statische Compliance | VT / (Pplat − PEEP) | 50 bis 80 ml/cmH₂O |
+| Resistance | (Ppeak − Pplat) / Fluss | 5 bis 10 cmH₂O·s/l (Tubus eingeschlossen) |
+| Driving Pressure | Pplat − PEEP = VT / C | unter 15 cmH₂O |
+| Zeitkonstante τ | R · C | etwa 0,5 s |
+
+Bei der **druckkontrollierten** Beatmung ist der Druck an der Atemwegsöffnung während der Inspiration konstant. Der Fluss ist zu Beginn
+am höchsten und fällt exponentiell ab, sobald sich die Alveolen füllen. Erreicht der Fluss vor Ende der Inspirationszeit null, entspricht
+der eingestellte Inspirationsdruck dem Plateaudruck. Das Tidalvolumen ist nicht garantiert und fällt bei sinkender Compliance oder
+steigender Resistance, worauf der Alarm für das Atemminutenvolumen reagieren muss.
+
+**Assistierte Formen** werden vom Patienten getriggert, über einen Druck- oder Flusstrigger. Bei der Druckunterstützung (pressure support)
+gibt das Gerät einen eingestellten Druck über PEEP, solange der Patient einatmet, und beendet die Inspiration, wenn der Fluss auf einen
+Anteil des Spitzenflusses fällt (Exspirationstrigger, meist 25 Prozent). Biphasische Formen erlauben spontane Atemzüge auf beiden
+Druckniveaus.
+
+<Pruefung>
+Steigt unter volumenkontrollierter Beatmung der Spitzendruck bei unverändertem Plateau, liegt ein Resistanceproblem vor: Bronchospasmus,
+Sekret, abgeknickter oder verlegter Tubus. Steigen Spitzen- und Plateaudruck gemeinsam, ist die Compliance gesunken: Pneumothorax,
+Intubation eines Hauptbronchus, Atelektase, Lungenödem, erhöhter intraabdomineller Druck oder Auto-PEEP.
+</Pruefung>
+
+<Vertiefung title="Intrinsischer PEEP">
+Die Ausatmung ist passiv und folgt einer Exponentialfunktion mit der Zeitkonstante τ = R · C. Nach drei Zeitkonstanten sind 95 Prozent des
+Volumens ausgeatmet. Ist die Exspirationszeit kürzer, bleibt Volumen zurück (dynamische Überblähung), und am Ende der Exspiration herrscht
+in den Alveolen ein höherer Druck als am Gerät, der intrinsische PEEP. Er wird in einer endexspiratorischen Pause gemessen und zeigt sich
+in der Flusskurve daran, dass der exspiratorische Fluss vor dem nächsten Atemzug nicht auf null zurückkehrt. Gegenmaßnahmen sind eine
+niedrigere Frequenz, ein kleineres Tidalvolumen, ein höherer Inspirationsfluss und die Behandlung der Obstruktion. Folgen sind
+Barotrauma, Hypotonie durch verminderten venösen Rückstrom und eine erhöhte Triggerarbeit, weil der Patient den intrinsischen PEEP erst
+überwinden muss, bevor der Trigger anspricht.
+</Vertiefung>
+
+</Lang>
+
+## Lungenprotektive Beatmung
+
+<Kurz>
+- Tidalvolumen 6 ml/kg ideales Körpergewicht (Bereich 4 bis 8), Plateaudruck höchstens 30 cmH₂O, Driving Pressure möglichst unter 15 cmH₂O.
+- Ideales Körpergewicht: Männer 50 + 0,91 · (Größe in cm − 152,4), Frauen 45,5 + 0,91 · (Größe in cm − 152,4).
+- PEEP verhindert Atelektrauma durch zyklisches Öffnen und Schließen von Alveolen; permissive Hyperkapnie mit pH über 7,20 ist toleriert.
+- Mechanismen des beatmungsassoziierten Lungenschadens: Volutrauma, Barotrauma, Atelektrauma, Biotrauma, Sauerstofftoxizität.
+</Kurz>
+
+<VentCurves
+  nr="20.3"
+  legend="Druck- und Flusskurve über zwei Atemzyklen. Aus der Differenz von Spitzen- und Plateaudruck ergibt sich die Resistance, aus Plateau minus PEEP der Driving Pressure. Mit steigender Frequenz und Resistance reicht die Exspirationszeit nicht mehr aus, der Fluss erreicht vor dem nächsten Atemzug nicht null, und ein intrinsischer PEEP baut sich auf."
+  source="Zwißler, Kap. 136, S. 1975–2006; Morgan & Mikhail, Kap. 58"
+/>
+
+<Lang>
+
+Die maschinelle Beatmung kann eine gesunde Lunge schädigen und eine kranke verschlimmern. Unter dem Begriff **beatmungsassoziierter
+Lungenschaden** (ventilator-induced lung injury, VILI) werden vier Mechanismen zusammengefasst:
+
+| Mechanismus | Ursache | Folge |
+| --- | --- | --- |
+| Volutrauma | Überdehnung durch zu große Volumina bezogen auf die belüftete Lunge | Permeabilitätsödem, Entzündung |
+| Barotrauma | hoher transpulmonaler Druck | Pneumothorax, Pneumomediastinum, Emphysem |
+| Atelektrauma | zyklisches Öffnen und Kollabieren instabiler Alveolen | Scherkräfte an der Grenze belüftet und unbelüftet |
+| Biotrauma | Freisetzung von Mediatoren aus gedehntem Gewebe | systemische Entzündung, Multiorganversagen |
+
+Die Schutzstrategie leitet sich daraus ab. Das Tidalvolumen wird auf das **ideale Körpergewicht** bezogen, weil die Lungengröße mit der
+Körpergröße und dem Geschlecht wächst, nicht mit dem tatsächlichen Gewicht. Die ARDS-Network-Studie aus dem Jahr 2000 zeigte mit 6 statt
+12 ml/kg eine absolute Senkung der Letalität um rund 9 Prozentpunkte. Der **Plateaudruck** als Näherung des alveolären Drucks bleibt
+unter 30 cmH₂O.
+
+Der **Driving Pressure** (Pplat − PEEP) ist das Tidalvolumen bezogen auf die Compliance und damit auf die Größe der noch belüfteten Lunge
+(baby lung). In Sekundäranalysen großer Studien war er der stärkste mit der Letalität verknüpfte Beatmungsparameter; Werte über 15 cmH₂O
+gelten als schädlich. Ein PEEP-Anstieg, der den Driving Pressure senkt, hat demnach Lunge rekrutiert, einer, der ihn erhöht, überdehnt.
+
+**Permissive Hyperkapnie** ist die Folge kleiner Tidalvolumina und wird bis zu einem pH von etwa 7,20 toleriert. Kontraindikationen sind
+ein erhöhter intrakranieller Druck, eine schwere pulmonale Hypertonie mit Rechtsherzbelastung und eine ausgeprägte metabolische Azidose.
+
+<Merke>
+Lungenprotektiv: **6 ml/kg ideales Körpergewicht, Plateau ≤ 30 cmH₂O, Driving Pressure ≤ 15 cmH₂O, PEEP nach Oxygenierung,
+SpO₂ 92 bis 96 Prozent bzw. paO₂ 8 bis 10,7 kPa (60 bis 80 mmHg).** Das gilt sinngemäß auch für die intraoperative Beatmung.
+</Merke>
+
+<Klinik>
+Bei 180 cm großen Männern liegt das ideale Körpergewicht bei 75 kg, das Zieltidalvolumen also bei etwa 450 ml, unabhängig davon, ob der
+Patient 70 oder 140 kg wiegt. Bei Adipositas verschiebt das Gewicht der Bauchwand und des Abdomens die Druckverhältnisse: Ein Plateau über
+30 cmH₂O kann hier ohne alveoläre Überdehnung auftreten, weil ein großer Teil des Drucks auf die Thoraxwand entfällt. Die Messung des
+Ösophagusdrucks als Näherung für den Pleuradruck trennt beide Anteile.
+</Klinik>
+
+<Vertiefung title="Transpulmonaler Druck und mechanische Leistung">
+Für die Lunge ist nicht der Atemwegsdruck maßgeblich, sondern der transpulmonale Druck, also Alveolardruck minus Pleuradruck. Über eine
+Ösophagusdrucksonde lässt er sich abschätzen; ein endinspiratorischer transpulmonaler Druck unter 20 bis 25 cmH₂O und ein
+endexspiratorischer um 0 cmH₂O gelten als Ziel. Die **mechanische Leistung** (mechanical power) fasst die pro Minute auf die Lunge
+übertragene Energie zusammen. Die vereinfachte Formel lautet MP = 0,098 · AF · VT · (Ppeak − ΔP/2) in J/min mit VT in Litern. Werte über
+etwa 17 J/min sind mit erhöhter Letalität assoziiert; der Wert macht sichtbar, dass auch die Atemfrequenz Energie überträgt.
+</Vertiefung>
+
+</Lang>
+
+## ARDS: Definition und Pathophysiologie
+
+<Kurz>
+- ARDS: akut innerhalb einer Woche, bilaterale Verschattungen, nicht allein durch Herzinsuffizienz oder Volumenüberladung erklärt,
+  Oxygenierungsstörung.
+- Schweregrad nach Horovitz-Quotient (paO₂/FiO₂) unter PEEP ≥ 5 cmH₂O: mild 201 bis 300, moderat 101 bis 200, schwer ≤ 100 mmHg.
+- Die globale Definition von 2023/2024 lässt zusätzlich SpO₂/FiO₂ ≤ 315 (bei SpO₂ ≤ 97 Prozent), High-Flow mit mindestens 30 l/min und
+  die Lungensonographie zu.
+- Pathophysiologie: Schädigung der alveolokapillären Membran, eiweißreiches Ödem, Surfactantverlust, Atelektasen; exsudative,
+  proliferative und fibrotische Phase.
+</Kurz>
+
+<IcuScale
+  nr="20.4"
+  title="Schweregrade des ARDS nach Horovitz-Quotient"
+  legend="Einteilung des ARDS bei intubierten Patienten unter einem PEEP von mindestens 5 cmH₂O. Der Quotient aus paO₂ in mmHg und FiO₂ als Dezimalzahl hängt vom PEEP und der Beatmungseinstellung ab und ist deshalb nur unter definierten Bedingungen vergleichbar."
+  source="Zwißler, Kap. 135, S. 1961–1974; Berlin-Definition 2012 und globale Definition 2024"
+  min={0}
+  max={500}
+  ticks={[0, 100, 200, 300, 400, 500]}
+  unit="paO₂/FiO₂ [mmHg]"
+  bands={[
+    { from: 0, to: 100, label: 'schwer', tone: 'art' },
+    { from: 100, to: 200, label: 'moderat', tone: 'cond' },
+    { from: 200, to: 300, label: 'mild', tone: 'ven' },
+    { from: 300, to: 500, label: 'kein ARDS (Norm etwa 400 bis 500)', tone: 'neutral' },
+  ]}
+  marks={[{ at: 150, label: 'Bauchlage erwägen' }]}
+/>
+
+<Lang>
+
+Das ARDS ist kein eigenständiges Krankheitsbild, sondern ein Reaktionsmuster der Lunge auf eine direkte oder indirekte Schädigung.
+**Direkte** (pulmonale) Ursachen sind Pneumonie, Aspiration, Inhalationstrauma, Lungenkontusion und Beinahe-Ertrinken; **indirekte**
+(extrapulmonale) Ursachen sind Sepsis, Polytrauma, Massivtransfusion, Pankreatitis und Verbrennungen. Sepsis und Pneumonie machen
+zusammen den größten Teil aus.
+
+### Definition
+
+| Kriterium | Berlin-Definition 2012 | Globale Definition 2024 |
+| --- | --- | --- |
+| Zeitverlauf | innerhalb einer Woche nach Auslöser | unverändert |
+| Bildgebung | bilaterale Verschattungen im Röntgen oder CT | zusätzlich Lungensonographie |
+| Ursache des Ödems | nicht allein kardial oder durch Volumen erklärt | unverändert |
+| Oxygenierung | paO₂/FiO₂ ≤ 300 unter PEEP/CPAP ≥ 5 cmH₂O | zusätzlich SpO₂/FiO₂ ≤ 315; nicht intubiert auch unter High-Flow ≥ 30 l/min |
+
+Die globale Definition erweitert den Begriff auf nicht intubierte Patienten und auf Regionen ohne Blutgasanalyse oder Röntgen. Für
+Intubierte gelten weiterhin die drei Schweregrade nach Horovitz-Quotient; für die SpO₂/FiO₂-Variante lauten die Grenzen 235 und 148.
+
+### Pathophysiologie
+
+In der **exsudativen Phase** (Tag 1 bis 7) schädigen Neutrophile und Mediatoren Endothel und Alveolarepithel. Eiweißreiche Flüssigkeit
+tritt in Interstitium und Alveolen über, hyaline Membranen bilden sich, und der Verlust an Surfactant führt zu Atelektasen. Die Lunge
+ist inhomogen geschädigt: Im CT finden sich in Rückenlage dorsal verdichtete, ventral belüftete Abschnitte. Der belüftete Anteil kann auf
+ein Drittel normaler Größe schrumpfen; daraus stammt das Bild der Babylunge, deren geringe Compliance nicht steife, sondern kleine Lunge
+bedeutet. In der **proliferativen Phase** werden Ödem und Membranen abgebaut, Typ-II-Pneumozyten regenerieren das Epithel. Bei einem Teil
+der Patienten folgt eine **fibrotische Phase** mit Umbau, anhaltend niedriger Compliance und erhöhter Totraumventilation.
+
+<Pruefung>
+Ein Lungenödem mit erhöhtem Wedge-Druck schließt ein ARDS nicht aus: Die Definition verlangt nur, dass die Verschattungen nicht
+**allein** kardial erklärt sind. Ein Pulmonalarterienkatheter ist für die Diagnose nicht erforderlich. Der Horovitz-Quotient ist von der
+FiO₂ und vom PEEP abhängig und gilt deshalb nur unter einem PEEP von mindestens 5 cmH₂O.
+</Pruefung>
+
+<Klinik>
+Die Hypoxämie beim ARDS beruht überwiegend auf Shunt. Eine höhere FiO₂ verbessert sie deshalb nur wenig, eine Rekrutierung mit PEEP oder
+eine Bauchlagerung dagegen deutlich. Die Totraumventilation steigt parallel; ein erhöhter Totraumanteil (über 0,6) ist ein unabhängiger
+Prädiktor der Letalität.
+</Klinik>
+
+</Lang>
+
+## ARDS: Therapie
+
+<Kurz>
+- Basis: lungenprotektive Beatmung, Behandlung der Ursache, restriktive Flüssigkeitsbilanz nach der Schockphase.
+- PEEP nach Schweregrad: höherer PEEP bei moderatem und schwerem ARDS; Steuerung nach FiO₂-PEEP-Tabelle, Compliance oder Bildgebung.
+- Bauchlage bei paO₂/FiO₂ unter 150 mmHg, frühzeitig und für mindestens 16 Stunden täglich (PROSEVA: Letalität 16 statt 33 Prozent).
+- Bei therapierefraktärer Hypoxämie oder Hyperkapnie: Relaxierung im Einzelfall, vv-ECMO in einem erfahrenen Zentrum.
+- Nicht empfohlen: Hochfrequenzoszillation, routinemäßige lange Rekrutierungsmanöver, routinemäßige Kortikosteroide außer bei bestimmten
+  Ursachen.
+</Kurz>
+
+<IcuLadder
+  nr="20.5"
+  title="Eskalation der ARDS-Therapie"
+  legend="Die Maßnahmen bauen aufeinander auf. Die Grenzwerte sind Orientierungswerte aus den großen Studien; maßgeblich ist der Verlauf unter der vorherigen Stufe."
+  source="Zwißler, Kap. 135 und 136; ESICM-Leitlinie ARDS 2023"
+  axis="zunehmender Schweregrad"
+  steps={[
+    { t: 'Basis', d: 'VT 6 ml/kg, Pplat ≤ 30, ΔP ≤ 15, Ursache behandeln', at: 'jedes ARDS' },
+    { t: 'PEEP höher', d: 'nach Tabelle aus FiO₂ und PEEP oder nach Compliance', at: 'P/F ≤ 200' },
+    { t: 'Bauchlage', d: 'mindestens 16 h täglich', at: 'P/F unter 150' },
+    { t: 'Relaxierung', d: 'im Einzelfall, kurzzeitig', at: 'Asynchronie, P/F unter 150' },
+    { t: 'vv-ECMO', d: 'Zentrum, nach Ausschöpfen', at: 'P/F unter 80 oder pH unter 7,25 mit Hyperkapnie' },
+  ]}
+/>
+
+<Lang>
+
+### PEEP und Rekrutierung
+
+PEEP hält rekrutierte Alveolen am Ende der Exspiration offen, vermindert den Shunt und das Atelektrauma. Zu hoher PEEP überdehnt die
+ventralen, bereits belüfteten Abschnitte, erhöht den Totraum und senkt über den intrathorakalen Druck den venösen Rückstrom. Wie viel
+Lunge rekrutierbar ist, unterscheidet sich zwischen Patienten erheblich. Gebräuchlich sind die FiO₂-PEEP-Tabellen des ARDS Network
+(niedrige oder hohe Variante), eine Titration auf die beste Compliance, die elektrische Impedanztomographie oder der Ösophagusdruck. Lange
+und hohe Rekrutierungsmanöver haben in der ART-Studie die Letalität erhöht und werden nicht routinemäßig empfohlen.
+
+### Bauchlage
+
+Die Bauchlage verteilt Ventilation und Perfusion gleichmäßiger, weil der dorsale, gut perfundierte Lungenanteil wieder belüftet wird und
+das Herz nicht mehr auf die Lunge drückt. Gleichzeitig wird die Belastung homogener verteilt und das VILI vermindert. Entscheidend für
+den Überlebensvorteil war in der PROSEVA-Studie die frühe Anwendung, innerhalb von 36 Stunden, für im Mittel 17 Stunden täglich, bei
+paO₂/FiO₂ unter 150 mmHg. Typische Komplikationen sind Druckläsionen im Gesicht, Tubusdislokation und Probleme mit Zugängen.
+
+### Weitere Maßnahmen
+
+- **Flüssigkeitsmanagement:** Nach Stabilisierung des Kreislaufs verkürzt eine restriktive Bilanz die Beatmungsdauer (FACTT-Studie).
+- **Muskelrelaxierung:** Eine 48-stündige Relaxierung mit Cisatracurium senkte in ACURASYS die Letalität, in ROSE nicht mehr; sie bleibt
+  bei schwerer Asynchronie oder sehr hohem Atemantrieb im Einzelfall eine Option.
+- **Kortikosteroide:** Bei ARDS durch schwere ambulant erworbene Pneumonie und bei COVID-19 senken sie die Letalität; für das ARDS
+  allgemein ist die Evidenz uneinheitlich.
+- **Inhalative Vasodilatatoren** (NO, Prostazyklin) verbessern vorübergehend die Oxygenierung, aber nicht das Überleben.
+- **vv-ECMO** übernimmt Oxygenierung und CO₂-Elimination und erlaubt eine ultraprotektive Beatmung. Die EOLIA-Studie und Metaanalysen
+  zeigen einen Vorteil bei schwerem ARDS (etwa paO₂/FiO₂ unter 50 mmHg über 3 Stunden oder unter 80 über 6 Stunden, pH unter 7,25 mit
+  paCO₂ über 7,9 kPa) in erfahrenen Zentren.
+
+<Merke>
+Überlebensvorteil belegt: **kleines Tidalvolumen, Plateaubegrenzung, Bauchlage bei P/F unter 150.** Nur Oxygenierung verbessert, ohne
+Überlebensvorteil: inhalatives NO, Rekrutierungsmanöver. Schädlich: Hochfrequenzoszillation (OSCILLATE), lange Rekrutierungsmanöver (ART).
+</Merke>
+
+<Klinik>
+Bei vv-ECMO wird die Beatmung auf eine Ruheeinstellung zurückgenommen, etwa Plateau unter 25 cmH₂O, Frequenz 10/min und PEEP um
+10 cmH₂O. Die Oxygenierung hängt dann vom Verhältnis aus ECMO-Blutfluss und Herzzeitvolumen ab, die CO₂-Elimination vom Sweep-Gasfluss.
+</Klinik>
+
+</Lang>
+
+## Nichtinvasive Verfahren und Entwöhnung
+
+<Kurz>
+- High-Flow-Sauerstoff (HFNO): bis 60 l/min, angefeuchtet; erzeugt geringen PEEP, wäscht Totraum aus, gut toleriert; bevorzugt beim
+  hypoxämischen Versagen.
+- NIV: erste Wahl bei hyperkapnischer COPD-Exazerbation (pH 7,25 bis 7,35) und beim kardialen Lungenödem; Erfolg innerhalb von 1 bis
+  2 Stunden prüfen, Intubation nicht verzögern.
+- Entwöhnung: täglich prüfen, ob ein Spontanatmungsversuch möglich ist; Versuch 30 bis 120 Minuten mit niedriger Druckunterstützung oder
+  T-Stück.
+- Nach Extubation senken HFNO oder NIV bei Risikopatienten die Reintubationsrate.
+</Kurz>
+
+<IcuFlow
+  nr="20.6"
+  title="Entwöhnung von der Beatmung"
+  legend="Strukturierter Ablauf mit täglicher Prüfung der Bereitschaft und Spontanatmungsversuch. Ein Abbruchkriterium führt zurück zur Ruhebeatmung, nicht zu einer schrittweisen Reduktion über Tage."
+  source="Zwißler, Kap. 136 Maschinelle Beatmung und Weaning, S. 1975–2006"
+  steps={[
+    { t: 'Bereitschaft prüfen (täglich)', d: 'Ursache gebessert, FiO₂ ≤ 0,4 bis 0,5, PEEP ≤ 8, Kreislauf ohne hohe Katecholamine, wach oder erweckbar, Hustenstoß', side: 'nicht erfüllt: Ruhebeatmung, Sedierungspause, nächster Tag', sideTone: 'neutral' },
+    { t: 'Spontanatmungsversuch 30 bis 120 min', d: 'Druckunterstützung 5 bis 8 cmH₂O mit PEEP 5 oder T-Stück', side: 'Abbruch: AF über 35, SpO₂ unter 90 Prozent, HF ↑ über 20 Prozent, Agitation, Schwitzen', sideTone: 'art' },
+    { t: 'Extubation', d: 'Atemwegsschutz und Sekretmanagement beurteilen, Cuff-Leak-Test bei Risiko für Larynxödem', side: 'Risikopatient: prophylaktisch HFNO oder NIV', sideTone: 'ven' },
+    { t: 'Überwachung 48 h', d: 'Reintubation innerhalb von 48 h gilt als Entwöhnungsversagen', tone: 'ven' },
+  ]}
+/>
+
+<Lang>
+
+### High-Flow und NIV
+
+**High-Flow-Sauerstoff** über die Nase liefert erwärmtes und angefeuchtetes Gas mit bis zu 60 l/min. Weil der Fluss den inspiratorischen
+Spitzenfluss des Patienten übersteigt, entspricht die eingestellte FiO₂ annähernd der tatsächlich eingeatmeten. Zusätzlich wird der
+Totraum im Nasen-Rachen-Raum ausgewaschen und ein geringer, flussabhängiger PEEP von etwa 1 cmH₂O je 10 l/min bei geschlossenem Mund
+erzeugt. Beim hypoxämischen Versagen ist HFNO der konventionellen Sauerstoffgabe und in vielen Situationen der NIV gleichwertig oder
+überlegen.
+
+Die **nichtinvasive Beatmung** über Maske oder Helm unterstützt die Atempumpe. Am besten belegt ist sie bei der hyperkapnischen
+COPD-Exazerbation, wo sie die Intubationsrate und die Letalität senkt, und beim kardialen Lungenödem, wo CPAP über die Senkung von Vor-
+und Nachlast wirkt. Beim hypoxämischen Versagen ist der Nutzen weniger klar. Ein hoher Atemantrieb mit großen Tidalvolumina unter NIV kann
+die Lunge selbst schädigen (patient self-inflicted lung injury). Bessert sich der Zustand innerhalb von 1 bis 2 Stunden nicht, wird
+intubiert; eine verzögerte Intubation ist mit erhöhter Letalität verbunden.
+
+| Kontraindikationen der NIV | |
+| --- | --- |
+| absolut | Atemstillstand, fehlende Schutzreflexe, Verlegung der oberen Atemwege, gastrointestinale Blutung oder Ileus |
+| relativ | Bewusstseinsstörung, Agitation, hämodynamische Instabilität, frische Operation im oberen Gastrointestinaltrakt, Gesichtsverletzung |
+
+### Entwöhnung
+
+Die Entwöhnung (weaning) beansprucht bis zur Hälfte der gesamten Beatmungszeit. Am wirksamsten sind die tägliche Unterbrechung der
+Sedierung in Verbindung mit einem Spontanatmungsversuch und ein strukturiertes Protokoll. Nach der Einteilung der internationalen
+Konsensuskonferenz gilt die Entwöhnung als einfach, wenn der erste Versuch gelingt, als schwierig bei bis zu drei Versuchen oder sieben
+Tagen und als prolongiert darüber hinaus. Häufige Gründe für das Scheitern sind eine Belastung des Herzens (Anstieg der Vorlast beim
+Übergang zur Spontanatmung), Muskelschwäche, Delir, Überwässerung und eine unzureichend behandelte Grunderkrankung.
+
+<Pruefung>
+Der rapid shallow breathing index (Atemfrequenz geteilt durch Tidalvolumen in Litern) über 105/min/l spricht gegen einen erfolgreichen
+Entwöhnungsversuch. Ein T-Stück-Versuch ist die strengere Prüfung; ein Versuch mit niedriger Druckunterstützung ist kürzer und führt
+häufiger zur Extubation, ohne dass die Reintubationsrate steigt.
+</Pruefung>
+
+<Klinik>
+Ein beim Übergang zur Spontanatmung entstehendes Lungenödem (weaning-induced pulmonary oedema) entsteht, weil der negative
+intrathorakale Druck den venösen Rückstrom und die linksventrikuläre Nachlast erhöht. Hinweise sind ein Anstieg des BNP und eine
+Hämokonzentration während des Versuchs; Diuretika und Nachlastsenkung verbessern die Chance auf eine erfolgreiche Extubation.
+</Klinik>
+
+</Lang>

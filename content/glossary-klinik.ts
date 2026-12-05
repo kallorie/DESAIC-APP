@@ -1,4 +1,5 @@
 import type { GlossaryEntry } from './glossary.ts'
+import { INTENSIV_GLOSSARY } from './glossary-intensiv/index.ts'
 
 /**
  * Fachbegriffe der klinischen Kapitel (Paper B).
@@ -8,4 +9,7 @@ import type { GlossaryEntry } from './glossary.ts'
  * Hier werden sie nur eingesammelt, damit parallel entstehende Kapitel nicht
  * dieselbe große Datei ändern.
  */
-export const GLOSSARY_KLINIK: GlossaryEntry[] = []
+export const GLOSSARY_KLINIK: GlossaryEntry[] = [
+  // Intensiv-, Notfall- und Schmerzmedizin (eigener Ordner)
+  ...INTENSIV_GLOSSARY,
+]
