@@ -24,6 +24,8 @@ const O2 = 'atmung-sauerstofftransport'
 const CVS = 'kreislauf-herzfunktion'
 const NMJ = 'neuro-erregung-endplatte'
 
+import { GLOSSARY_KLINIK } from './glossary-klinik.ts'
+
 export const GLOSSARY: GlossaryEntry[] = [
   {
     term: 'Sauerstoffkaskade',
@@ -401,4 +403,5 @@ export const GLOSSARY: GlossaryEntry[] = [
     section: 'neuromuskuläres-monitoring',
     short: 'TOF-Ratio unter 0,9 mit gestörten Schutzreflexen und abgeschwächter hypoxischer Atemantwort.',
   },
+  ...GLOSSARY_KLINIK,
 ]

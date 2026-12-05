@@ -22,6 +22,7 @@ import Endplate from '../widgets/Endplate'
 import TofMonitor from '../widgets/TofMonitor'
 import MembranePotential from '../widgets/MembranePotential'
 import SaltatoryConduction from '../widgets/SaltatoryConduction'
+import { klinikWidgets } from '../widgets/klinik'
 
 export const ChapterContext = createContext<string>('')
 
@@ -126,4 +127,5 @@ export const mdxComponents = {
   TofMonitor,
   MembranePotential,
   SaltatoryConduction,
+  ...klinikWidgets,
 }
