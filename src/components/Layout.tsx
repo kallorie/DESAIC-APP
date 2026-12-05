@@ -21,7 +21,17 @@ export default function Layout() {
   const {
     needRefresh: [needRefresh],
     updateServiceWorker,
-  } = useRegisterSW()
+  } = useRegisterSW({
+    // Stündlich nach einer neuen Fassung sehen, auch wenn die App offen bleibt.
+    onRegisteredSW(_url, registration) {
+      if (registration) setInterval(() => void registration.update(), 60 * 60 * 1000)
+    },
+  })
+
+  // Neue Fassung sofort übernehmen; der Hinweis erscheint nur für den Moment des Neuladens.
+  useEffect(() => {
+    if (needRefresh) void updateServiceWorker(true)
+  }, [needRefresh, updateServiceWorker])
 
   useEffect(() => {
     if (!pathname.startsWith('/kapitel')) window.scrollTo(0, 0)
@@ -53,9 +63,9 @@ export default function Layout() {
 
       {needRefresh && (
         <div className="update-banner" role="status">
-          <span>Neue Inhalte verfügbar.</span>
+          <span>Neue Fassung wird geladen …</span>
           <button className="btn small" onClick={() => updateServiceWorker(true)}>
-            Aktualisieren
+            Jetzt neu laden
           </button>
         </div>
       )}
