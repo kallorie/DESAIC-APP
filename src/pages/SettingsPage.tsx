@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { db } from '../db/db'
 import { exportBackup, importBackup, type Backup } from '../db/progress'
+import { readTheme, storeTheme, type Theme } from '../theme'
 
 export default function SettingsPage() {
   const [msg, setMsg] = useState('')
+  const [theme, setTheme] = useState<Theme>(() => readTheme())
   const [persisted, setPersisted] = useState<boolean | null>(null)
 
   useEffect(() => {
@@ -39,6 +41,37 @@ export default function SettingsPage() {
   return (
     <div className="page">
       <h1>Einstellungen</h1>
+
+      <section className="card">
+        <h2>Darstellung</h2>
+        <p className="muted">
+          Standardmäßig folgt die App dem Erscheinungsbild des Geräts. Hier lässt sich hell oder dunkel fest einstellen, unabhängig vom
+          Gerät.
+        </p>
+        <fieldset className="segmented">
+          <legend className="sr-only">Farbschema</legend>
+          {(
+            [
+              ['system', 'Wie das Gerät'],
+              ['light', 'Hell'],
+              ['dark', 'Dunkel'],
+            ] as [Theme, string][]
+          ).map(([value, label]) => (
+            <label key={value} className={theme === value ? 'on' : ''}>
+              <input
+                type="radio"
+                name="theme"
+                checked={theme === value}
+                onChange={() => {
+                  setTheme(value)
+                  storeTheme(value)
+                }}
+              />
+              {label}
+            </label>
+          ))}
+        </fieldset>
+      </section>
 
       <section className="card">
         <h2>Lernstand sichern</h2>

@@ -1,7 +1,11 @@
-import { NavLink, Outlet, useLocation } from 'react-router'
 import { useEffect } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router'
 import { useRegisterSW } from 'virtual:pwa-register/react'
+import { chapters } from '../content/registry'
+import { chapterProgress, useReadSections } from '../hooks'
 import { IconBook, IconCards, IconHome, IconQuiz, IconSearch, IconSettings } from './Icons'
+import ProgressBar from './ProgressBar'
+import TermPopover from './TermPopover'
 
 const NAV = [
   { to: '/', label: 'Start', icon: IconHome, end: true },
@@ -13,6 +17,7 @@ const NAV = [
 
 export default function Layout() {
   const { pathname } = useLocation()
+  const read = useReadSections()
   const {
     needRefresh: [needRefresh],
     updateServiceWorker,
@@ -25,13 +30,18 @@ export default function Layout() {
   return (
     <div className="shell">
       <header className="topbar">
-        <NavLink to="/" className="brand">
-          <img src="./favicon.svg" alt="" width={28} height={28} />
-          <span>EDAIC</span>
+        <NavLink to="/" className="brand" aria-label="Startseite">
+          <span className="brand-mark" aria-hidden>
+            ED
+          </span>
+          <span className="brand-text">
+            <strong>EDAIC</strong>
+            <span>Anästhesie &amp; Intensivmedizin</span>
+          </span>
         </NavLink>
-        <nav className="topnav" aria-label="Hauptnavigation">
-          {NAV.map(({ to, label, end }) => (
-            <NavLink key={to} to={to} end={end}>
+        <nav className="topnav" aria-label="Hauptbereiche">
+          {NAV.slice(1).map(({ to, label }) => (
+            <NavLink key={to} to={to}>
               {label}
             </NavLink>
           ))}
@@ -43,18 +53,45 @@ export default function Layout() {
 
       {needRefresh && (
         <div className="update-banner" role="status">
-          Neue Inhalte verfügbar.
+          <span>Neue Inhalte verfügbar.</span>
           <button className="btn small" onClick={() => updateServiceWorker(true)}>
             Aktualisieren
           </button>
         </div>
       )}
 
-      <main className="main">
-        <Outlet />
-      </main>
+      <div className="body">
+        <aside className="sidebar" aria-label="Navigation">
+          <nav className="side-nav">
+            {NAV.map(({ to, label, icon: Icon, end }) => (
+              <NavLink key={to} to={to} end={end}>
+                <Icon />
+                {label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="side-section">
+            <h2>Kapitel</h2>
+            <ul>
+              {chapters.map((c) => (
+                <li key={c.id}>
+                  <NavLink to={`/kapitel/${c.id}`}>{c.title}</NavLink>
+                  <ProgressBar value={chapterProgress(read, c.id)} />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <NavLink to="/begriffe" className="side-link">
+            Fachbegriffe
+          </NavLink>
+        </aside>
 
-      <nav className="tabbar" aria-label="Hauptnavigation">
+        <main className="main">
+          <Outlet />
+        </main>
+      </div>
+
+      <nav className="tabbar" aria-label="Hauptbereiche">
         {NAV.map(({ to, label, icon: Icon, end }) => (
           <NavLink key={to} to={to} end={end}>
             <Icon />
@@ -62,6 +99,8 @@ export default function Layout() {
           </NavLink>
         ))}
       </nav>
+
+      <TermPopover />
     </div>
   )
 }

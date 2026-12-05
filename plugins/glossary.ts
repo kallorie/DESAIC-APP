@@ -63,8 +63,8 @@ function linkNode(entry: GlossaryEntry, surface: string): Element {
     properties: {
       href: hrefFor(entry),
       className: ['term-link'],
-      title: `${entry.term}: ${entry.short}`,
       'data-term': entry.term,
+      'data-short': entry.short,
     },
     children: [{ type: 'text', value: surface }],
   }

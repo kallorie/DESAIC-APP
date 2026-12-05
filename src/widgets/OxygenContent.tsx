@@ -1,3 +1,4 @@
+import Figure, { type FigureProps } from '../components/Figure'
 import { useState } from 'react'
 import Slider from './Slider'
 import { oxygenContent, oxygenDelivery } from './physiology'
@@ -5,7 +6,7 @@ import { oxygenContent, oxygenDelivery } from './physiology'
 const de = (v: number, d = 1) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d })
 
 /** O2 content and delivery: shows how little the dissolved fraction contributes. */
-export default function OxygenContent() {
+export default function OxygenContent(props: FigureProps) {
   const [hb, setHb] = useState(15)
   const [sao2, setSao2] = useState(0.98)
   const [pao2, setPao2] = useState(13.3)
@@ -16,8 +17,7 @@ export default function OxygenContent() {
   const boundPct = (c.bound / c.total) * 100
 
   return (
-    <figure className="widget">
-      <figcaption className="widget-title">Rechner: Sauerstoffgehalt und -angebot</figcaption>
+    <Figure title="Sauerstoffgehalt und Sauerstoffangebot" interactive {...props}>
       <div className="controls">
         <Slider label="Hämoglobin" value={hb} min={4} max={20} step={0.1} unit="g/dl" format={(v) => de(v)} onChange={setHb} />
         <Slider label="SaO₂" value={sao2} min={0.5} max={1} step={0.01} unit="%" format={(v) => de(v * 100, 0)} onChange={setSao2} />
@@ -41,6 +41,6 @@ export default function OxygenContent() {
         </div>
       </div>
       <p className="muted small">CaO₂ = 1,34 · Hb · SaO₂ + 0,0225 · PaO₂ (kPa); DO₂ = HZV · CaO₂ · 10.</p>
-    </figure>
+    </Figure>
   )
 }

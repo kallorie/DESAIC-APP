@@ -1,3 +1,4 @@
+import Figure, { type FigureProps } from '../components/Figure'
 import { useState } from 'react'
 import Slider from './Slider'
 import { alveolarPO2, MMHG_PER_KPA } from './physiology'
@@ -12,7 +13,7 @@ const ALTITUDES = [
 ]
 
 /** Alveolar gas equation, A-a gradient and Horovitz index. */
-export default function AlveolarGas() {
+export default function AlveolarGas(props: FigureProps) {
   const [fio2, setFio2] = useState(0.21)
   const [pb, setPb] = useState(101.3)
   const [paco2, setPaco2] = useState(5.3)
@@ -24,8 +25,7 @@ export default function AlveolarGas() {
   const horovitz = (pao2 * MMHG_PER_KPA) / fio2
 
   return (
-    <figure className="widget">
-      <figcaption className="widget-title">Rechner: alveoläre Gasgleichung</figcaption>
+    <Figure title="Alveoläre Gasgleichung" interactive {...props}>
       <div className="controls">
         <Slider label="FiO₂" value={fio2} min={0.1} max={1} step={0.01} format={(v) => de(v, 2)} onChange={setFio2} />
         <Slider label="Luftdruck PB" value={pb} min={30} max={105} step={0.1} unit="kPa" format={(v) => de(v)} onChange={setPb} />
@@ -58,6 +58,6 @@ export default function AlveolarGas() {
         </div>
       </div>
       <p className="muted small">PAO₂ = FiO₂ · (PB − PH₂O) − PaCO₂ / RQ, mit PH₂O = 6,3 kPa bei 37 °C.</p>
-    </figure>
+    </Figure>
   )
 }
