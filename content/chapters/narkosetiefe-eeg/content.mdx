@@ -1,0 +1,457 @@
+Das frontale EEG bildet die Wirkung der Hypnotika auf die Großhirnrinde unmittelbar ab. Jede Substanzklasse erzeugt eine eigene,
+im Roh-EEG und im Spektrogramm erkennbare Signatur; prozessierte Indizes fassen diese Information in einer Zahl zusammen und verlieren
+dabei die Substanzspezifität. Das Kapitel beschreibt die Entstehung des Signals, die Signaturen der gebräuchlichen Anästhetika, die
+Grenzen der Indizes und die Konsequenzen für eine EEG-gestützte Narkoseführung.
+
+<Englisch>
+electroencephalogram · frontal montage · power spectrum · spectrogram · density spectral array (DSA) · spectral edge frequency (SEF95) ·
+median frequency · slow-delta oscillations · frontal alpha · anteriorization · paradoxical excitation · spindles · beta-gamma
+oscillations · burst suppression · burst suppression ratio · isoelectric EEG · bispectral index · patient state index · state and
+response entropy · alpha dropout · cerebral oxygen delivery · postoperative delirium · intraoperative awareness
+</Englisch>
+
+## Entstehung und Ableitung des frontalen EEG
+
+<Kurz>
+- Das EEG misst Summenpotenziale der Pyramidenzellen der Hirnrinde, vor allem postsynaptische Potenziale, nicht einzelne
+  Aktionspotenziale; die Amplitude liegt bei 10–100 µV.
+- Narkosemonitore leiten frontal ab (ungefähr Fp1, Fp2, F7, F8), Referenz nahe Fpz, Impedanz unter 5 kΩ.
+- Frequenzbänder: Slow < 1 Hz, Delta 1–4, Theta 5–8, Alpha 9–12, Beta 13–25, Gamma > 25 Hz.
+- Wach dominiert frontal niederamplitudige Beta- und Gamma-Aktivität; das bekannte Alpha bei geschlossenen Augen liegt okzipital.
+- Das frontale EEG erfasst Anästhetikawirkung und globale Hirnfunktionsstörungen, aber keine fokalen Läsionen außerhalb des
+  Stirnhirns.
+</Kurz>
+
+<EegBands
+  nr="23.1"
+  legend="Die Elektroden der Narkose-EEG-Monitore liegen auf der Stirn. Rechts die Frequenzbänder mit je einer typischen Schwingung über eine Sekunde; der Wechsel des Alpha-Rhythmus von okzipital nach frontal unter Propofol wird als Anteriorisierung bezeichnet."
+  source="Purdon et al., Anesthesiology 2015, Abb. 1 und Tab. 1"
+/>
+
+<Lang>
+
+Das Oberflächen-EEG entsteht aus den extrazellulären Strömen der kortikalen **Pyramidenzellen**. Ihre apikalen Dendriten verlaufen
+parallel zueinander und senkrecht zur Oberfläche; synchron eintreffende synaptische Potenziale addieren sich so zu Dipolen, die
+durch Liquor, Schädel und Kopfhaut hindurch messbar bleiben. Einzelne Aktionspotenziale tragen wegen ihrer kurzen Dauer kaum bei.
+Subkortikale Strukturen wie Thalamus und Hirnstamm erzeugen selbst nur kleine Signale an der Oberfläche, weil das elektrische Feld mit
+dem Quadrat des Abstands abnimmt. Über die dichte thalamokortikale Verschaltung prägen sie aber die Rhythmen der Rinde und werden so
+indirekt sichtbar.
+
+| Band | Frequenz | Bedeutung in der Anästhesie |
+| --- | --- | --- |
+| Slow | < 1 Hz | Wechsel kortikaler Up- und Down-States, Bewusstlosigkeit |
+| Delta | 1–4 Hz | mit Slow zusammen als Slow-Delta, Hypnose, Schlaf |
+| Theta | 5–8 Hz | Inhalationsanästhetika ab etwa 1 MAC |
+| Alpha | 9–12 Hz | frontales, kohärentes Alpha unter Propofol und Sevofluran |
+| Beta | 13–25 Hz | Wachheit, paradoxe Erregung, Benzodiazepine, Ketamin |
+| Gamma | > 25 Hz | Wachheit, Ketamin, Lachgas; überlappt mit Muskelaktivität (EMG) |
+
+Die Monitore arbeiten mit vier bis sechs Klebeelektroden über Stirn und Schläfe. Der Abstand zur Muskulatur (M. frontalis,
+M. temporalis) ist klein, sodass elektromyografische Aktivität oberhalb von etwa 30 Hz das Signal überlagert. Eine Impedanz unter 5 kΩ,
+entfettete Haut und eine symmetrische Lage sind Voraussetzungen für eine verwertbare Ableitung.
+
+<Merke>
+Das Narkose-EEG ist ein **frontales Zwei- bis Vierkanal-EEG**. Es zeigt globale Zustandsänderungen der Hirnrinde zuverlässig,
+ersetzt aber kein diagnostisches Vollableitungs-EEG: Fokale Ischämien, Krampfaktivität fern der Stirn und Seitendifferenzen entgehen
+ihm.
+</Merke>
+
+<Vertiefung title="Warum Anästhetika Oszillationen erzeugen">
+Neuronenverbände schwingen, wenn erregende und hemmende Zellen in Rückkopplungsschleifen verschaltet sind. Die Frequenz hängt von den
+Zeitkonstanten der beteiligten Synapsen ab. GABAerge Anästhetika verlängern die hemmenden postsynaptischen Ströme und verlangsamen so
+die Schleifen zwischen Thalamus und Rinde; NMDA-Antagonisten nehmen bevorzugt den hemmenden Interneuronen den Antrieb und beschleunigen
+die Aktivität. Daraus erklärt sich, warum das EEG nicht nur „tiefer“ oder „flacher“ wird, sondern je nach Wirkort ein eigenes Muster
+annimmt.
+</Vertiefung>
+
+</Lang>
+
+## Roh-EEG, Spektrum und Spektrogramm
+
+<Kurz>
+- Das Roh-EEG ist die Spannung über der Zeit (Zeitbereich); das Leistungsspektrum zerlegt einen Abschnitt in seine Frequenzanteile
+  (Frequenzbereich).
+- Die Leistung wird in Dezibel angegeben: 10 · log₁₀ der quadrierten Amplitude.
+- Das Spektrogramm oder Dichtespektralarray (DSA) reiht fortlaufende Spektren aneinander: x-Achse Zeit, y-Achse Frequenz, Farbe
+  Leistung.
+- Medianfrequenz: 50 % der Leistung liegen darunter; spektrale Eckfrequenz (SEF95): 95 %.
+- Mit zunehmender Propofol-Dosis folgt das Roh-EEG der Reihe wach, paradoxe Erregung, Sedierung, Slow-Delta mit Alpha, Slow-Delta,
+  Burst Suppression, Nulllinie.
+</Kurz>
+
+<EegSpectrumDemo
+  nr="23.2"
+  legend="Ein Signal aus langsamer Schwingung, Alpha und Beta im Zeit- und im Frequenzbereich. Die Regler verändern die Anteile; Medianfrequenz und SEF95 verschieben sich entsprechend."
+  source="Purdon et al., Anesthesiology 2015, Abb. 3"
+/>
+
+<Lang>
+
+Im Operationssaal ist das Ablesen von Frequenzen aus dem laufenden Roh-EEG schwierig, wenn mehrere Rhythmen überlagert sind. Die
+**Spektralanalyse** löst dieses Problem: Eine Fourier-Transformation über ein Zeitfenster von wenigen Sekunden liefert die Leistung
+jeder Frequenz. Weil sich die Leistungen der Bänder um Größenordnungen unterscheiden, wird sie logarithmisch in Dezibel aufgetragen.
+
+Das **Spektrogramm** stellt viele solcher Spektren nebeneinander und kodiert die Leistung farbig. Es zeigt auf einen Blick, in welchen
+Bändern die Energie über Minuten liegt, und macht Trends sichtbar, die im laufenden Roh-EEG verborgen bleiben: das Einsetzen des
+Alpha-Bandes bei Bewusstseinsverlust, eine schleichende Verlangsamung, senkrechte Streifen bei Burst Suppression oder das
+„Reißverschlussmuster“ bei der Ausleitung, wenn sich Slow-Delta und Alpha von oben und unten zurückziehen.
+
+Zwei Kennzahlen fassen das Spektrum zusammen: die **Medianfrequenz (MF)** und die **spektrale Eckfrequenz (SEF95)**. Beide fallen,
+wenn sich Leistung zu niedrigen Frequenzen verlagert. Ihre Bedeutung hängt jedoch von der Substanz ab: Eine SEF95 von 20 Hz ist unter
+Ketamin mit Bewusstlosigkeit vereinbar, unter Propofol nicht.
+
+<EegRawStates
+  nr="23.3"
+  legend="Schematische Roh-EEG-Abschnitte bei zunehmender Propofol-Dosis im gleichen Amplitudenmaßstab. Mit Ausnahme der Nulllinie sind alle Narkosemuster höher in der Amplitude als das Wach-EEG."
+  source="Purdon et al., Anesthesiology 2015, Abb. 2"
+/>
+
+<Klinik>
+Ein Spektrogramm, das nur aus Farbflächen ohne Struktur besteht, ist häufig falsch skaliert. Die Amplitudenskala des Roh-EEG wird so
+klein gewählt, wie es ohne Abschneiden der Spitzen möglich ist; die Farbskala so, dass Alpha- und Slow-Delta-Band voneinander abgrenzbar
+sind. Häufige Artefakte sind EMG (breitbandige Leistung oberhalb von 25 Hz), Elektrokauter (sprunghafte Leistung über alle Frequenzen),
+Augenbewegungen (sehr langsame, große Wellen) und Bewegung.
+</Klinik>
+
+<Vertiefung title="Fensterlänge und Schätzverfahren">
+Kurze Analysefenster folgen schnellen Änderungen, liefern aber eine geringe Frequenzauflösung; lange Fenster glätten. Kommerzielle
+Monitore rechnen typischerweise mit Fenstern von 2 bis 4 Sekunden und mitteln über weitere Sekunden; daraus entsteht eine Verzögerung
+der Anzeige von 15 bis 30 Sekunden. Multitaper-Schätzer, wie sie in der Forschung verwendet werden, reduzieren die Varianz des
+Spektrums und lassen die Bänder klarer hervortreten.
+</Vertiefung>
+
+</Lang>
+
+## Propofol und Inhalationsanästhetika
+
+<Kurz>
+- Propofol und Sevofluran wirken überwiegend über GABA-A-Rezeptoren und erzeugen in chirurgischer Tiefe die Signatur **Slow-Delta
+  plus frontales Alpha** (etwa 10 Hz).
+- Beim Übergang in die Bewusstlosigkeit wandert die Alpha-Leistung von okzipital nach frontal (Anteriorisierung).
+- Unter leichter Sedierung tritt zunächst vermehrte Beta-Aktivität auf (paradoxe Erregung).
+- Mit weiterer Vertiefung schwächt sich das Alpha ab, Slow-Delta dominiert, schließlich folgen Burst Suppression und Nulllinie.
+- Sevofluran, Isofluran und Desfluran zeigen ab etwa 1 MAC zusätzlich Theta-Leistung, die die Lücke zwischen Delta und Alpha füllt.
+</Kurz>
+
+<EegDsaSimulator
+  nr="23.4"
+  legend="Simuliertes Spektrogramm einer 60-minütigen Narkose mit Einleitung, Erhaltung und Ausleitung, darunter das zugehörige Roh-EEG. Substanz, Erhaltungstiefe und Alter sind wählbar; der Propofol-Bolus zur Einleitung führt beim älteren Menschen kurzzeitig in die Burst Suppression."
+  source="Purdon et al., Anesthesiology 2015, Abb. 6, 9, 11 und 12"
+/>
+
+<Lang>
+
+### Propofol
+
+Propofol verstärkt die GABA-A-vermittelte Hemmung in Rinde, Thalamus und Hirnstamm. Im Verlauf einer Einleitung lassen sich vier
+Stadien unterscheiden:
+
+1. **Sedierung mit paradoxer Erregung:** In niedriger Dosis nimmt die Beta-Leistung zu; klinisch können Enthemmung und Bewegungen
+   auftreten. Mit steigender Dosis wandert dieser Gipfel im Spektrogramm von Beta in Richtung Alpha.
+2. **Bewusstseinsverlust:** Es erscheinen große, langsame Wellen unter 1 Hz und ein kohärentes frontales Alpha um 10 Hz. Die langsamen
+   Wellen spiegeln den Wechsel der Rindenneurone zwischen kurzen aktiven Phasen (Up-States) und stillen Phasen (Down-States) wider; weil
+   diese Phasen in benachbarten Arealen nicht synchron sind, ist die Kommunikation innerhalb der Rinde zerfallen. Das Alpha entsteht in
+   thalamokortikalen Schleifen, die durch die verlängerte Hemmung in einen engen Rhythmus gezwungen werden.
+3. **Tiefe Narkose:** Das Alpha verliert an Leistung, die Slow-Delta-Aktivität dominiert.
+4. **Burst Suppression und Nulllinie:** Phasen hoher Aktivität wechseln mit Phasen elektrischer Stille, bei weiterer Dosissteigerung
+   bleibt die Stille bestehen.
+
+Die Verlagerung des Alpha-Rhythmus von okzipital, wo er im entspannten Wachzustand bei geschlossenen Augen liegt, nach frontal heißt
+**Anteriorisierung**. Sie ist ein verlässliches Zeichen der Propofol-induzierten Bewusstlosigkeit. Bei der Ausleitung kehrt sich der
+Ablauf um: Slow-Delta und Alpha klingen ab, Beta- und Gamma-Aktivität kehren zurück, und mit dem Wiedererlangen des Bewusstseins
+erscheint das okzipitale Alpha erneut.
+
+### Sevofluran, Isofluran und Desfluran
+
+Die Ätheranästhetika erzeugen unterhalb von 1 MAC ein Bild, das dem des Propofols weitgehend entspricht. Ab etwa 1 MAC tritt eine
+kohärente **Theta-Schwingung** hinzu, sodass die Leistung im Spektrogramm ohne Lücke von 1 bis 12 Hz reicht. Bei der Ausleitung
+verschwindet das Theta zuerst, danach lösen sich Alpha und Slow-Delta auf. Die zusätzliche Theta-Komponente gilt als Ausdruck der
+nicht-GABAergen Wirkorte der Inhalationsanästhetika.
+
+<Merke>
+**Slow-Delta plus frontales Alpha** ist die Leitsignatur einer ausreichenden Hypnose unter Propofol und Inhalationsanästhetika beim
+nicht betagten Erwachsenen. Fehlt das Alpha, ist die Narkose entweder sehr tief, die Antinozizeption unzureichend oder die Person
+alt; ein Beta-Gipfel ohne Slow-Delta spricht für Sedierung, nicht für Bewusstlosigkeit.
+</Merke>
+
+<Pruefung>
+Die paradoxe Erregung bei niedriger Propofol-Dosis erhöht prozessierte Indizes, obwohl die Dosis steigt. Ein vorübergehender Anstieg
+des Index unmittelbar nach Beginn einer Sedierung ist deshalb kein Zeichen nachlassender Wirkung.
+</Pruefung>
+
+</Lang>
+
+## Ketamin, Dexmedetomidin, Lachgas und Opioide
+
+<Kurz>
+- **Ketamin** (NMDA-Antagonist) enthemmt die Rinde: Beta-Gamma-Oszillationen um 25–32 Hz, unregelmäßiges Slow-Delta, kaum Alpha;
+  Indizes steigen trotz tiefer Wirkung.
+- **Dexmedetomidin** (α₂-Agonist) erzeugt ein schlafähnliches Bild: Slow-Delta mit Spindeln von 9–15 Hz in Salven von 1–2 s;
+  niedrige Indexwerte, aber erweckbare Sedierung.
+- **Lachgas** verstärkt Beta- und Gamma-Aktivität und senkt Indizes kaum; beim Umstellen von Sevofluran auf hochdosiertes Lachgas
+  treten für einige Minuten große Slow-Delta-Wellen auf.
+- **Opioide** in hoher Dosis verlangsamen das EEG zu Delta ohne Alpha; in analgetischer Dosis ändern sie das Spektrum wenig, dämpfen
+  aber Arousal-Reaktionen auf Stimulation.
+</Kurz>
+
+<EegSignatures
+  nr="23.5"
+  legend="Modellhafte Leistungsspektren der wichtigsten Substanzen gegenüber dem Wachzustand. Ketamin und Lachgas verschieben Leistung in schnelle Frequenzen und erhöhen dadurch prozessierte Indizes; Dexmedetomidin und Opioide senken sie."
+  source="Purdon et al., Anesthesiology 2015, Abb. 9, 11 und 13"
+/>
+
+<Lang>
+
+### Ketamin
+
+Ketamin blockiert offene NMDA-Kanäle. Weil die Kanäle der hemmenden Interneurone in niedriger und mittlerer Dosis häufiger offen sind,
+fällt deren Hemmung zuerst weg; die nachgeschalteten Pyramidenzellen werden enthemmt. Daraus folgen ein Anstieg von zerebralem
+Stoffwechsel und Blutfluss, die psychotropen Wirkungen und im EEG **Beta-Gamma-Oszillationen** um 25 bis 32 Hz. Die langsamen Wellen
+sind unregelmäßiger als unter Propofol. In höherer Dosis wechseln Gamma-Salven mit langsamen Wellen. Wird Ketamin einer
+Propofol-Narkose zugesetzt, nimmt das frontale Alpha ab und Gamma-Aktivität tritt hinzu; prozessierte Indizes steigen dann, ohne dass
+die Narkose flacher geworden ist.
+
+### Dexmedetomidin
+
+Dexmedetomidin hemmt über präsynaptische α₂-Rezeptoren den Locus coeruleus. Damit fällt dessen Hemmung auf den präoptischen Bereich des
+Hypothalamus weg, der seinerseits die aufsteigenden Wecksysteme dämpft; der Zustand gleicht dem NREM-Schlaf. In niedriger Dosis zeigt
+das EEG **Spindeln**: spindelförmige Salven von 9 bis 15 Hz und 1 bis 2 Sekunden Dauer, im Spektrogramm als Streifen im oberen Alpha-
+und unteren Beta-Band, mit deutlich geringerer Leistung als das Propofol-Alpha. In höherer Dosis überwiegt Slow-Delta. Die Patientin
+oder der Patient bleibt durch Ansprache oder Berührung erweckbar, obwohl die Indizes Werte wie in tiefer Narkose anzeigen.
+
+### Lachgas
+
+Lachgas wirkt ebenfalls vorwiegend NMDA-antagonistisch und erhöht die Beta- und Gamma-Leistung bei eher verminderter Slow-Delta-
+Leistung; als alleiniges Anästhetikum reicht seine Potenz nicht aus. Eine Besonderheit ist der Wechsel von einem Ätheranästhetikum auf
+hochdosiertes Lachgas mit hohem Frischgasfluss gegen Ende des Eingriffs: Für einige Minuten treten große Slow-Delta-Wellen auf, die
+anschließend wieder verschwinden.
+
+### Opioide und Benzodiazepine
+
+Opioide in analgetischer Dosis verändern das Spektrum kaum. Hohe Dosen von Remifentanil oder Fentanyl erzeugen dosisabhängig
+Delta-Wellen ohne Alpha. Ihr Beitrag zum Narkose-EEG liegt vor allem darin, dass sie die Reaktion der Rinde auf nozizeptive Reize
+dämpfen: Unter ausreichender Analgesie bleibt die Signatur des Hypnotikums auch bei chirurgischer Stimulation stabil. Benzodiazepine
+erhöhen in sedierender Dosis die Beta-Leistung und verlangsamen in hoher Dosis ähnlich wie Propofol.
+
+<Merke>
+Ketamin und Lachgas **erhöhen**, Dexmedetomidin und hochdosierte Opioide **senken** prozessierte Indizes, jeweils ohne dass sich die
+Bewusstseinslage in die angezeigte Richtung verändert. Die Signatur im Spektrogramm ist in diesen Fällen aussagekräftiger als die Zahl.
+</Merke>
+
+<Klinik>
+Unter einer kombinierten Propofol-Remifentanil-Narkose mit Ketamin-Zusatz ist ein BIS-Wert von 60 bis 65 häufig. Bleiben Slow-Delta und
+Gamma-Aktivität im Spektrogramm stabil und fehlen Zeichen des Arousals, rechtfertigt der Index allein keine Dosissteigerung des
+Propofols.
+</Klinik>
+
+</Lang>
+
+## Alter und individuelle Empfindlichkeit
+
+<Kurz>
+- Die frontale Alpha-Leistung nimmt mit dem Alter ab; beim hochbetagten Menschen kann das Alpha unter Propofol kaum erkennbar sein.
+- Auch die Gesamtleistung des EEG sinkt mit dem Alter, sodass gleiche Dosen niedrigere Amplituden ergeben.
+- Ältere Menschen erreichen Burst Suppression bei niedrigeren Dosen, insbesondere nach einem Einleitungsbolus.
+- Ein schwaches Alpha ist mit Gebrechlichkeit, präoperativer kognitiver Einschränkung und postoperativem Delir assoziiert.
+- Bei Säuglingen unter etwa 4 Monaten fehlt das kohärente Alpha unter Sevofluran; Indizes sind dort nicht validiert.
+</Kurz>
+
+<EegAgeAlpha
+  nr="23.6"
+  legend="Spektrum unter gleicher Propofol-Wirkung bei unterschiedlichem Alter gegenüber einer 25-jährigen Referenz (gestrichelt). Der Einschub zeigt den modellhaften Verlauf der relativen frontalen Alpha-Leistung über die Lebensspanne."
+  source="Purdon et al., Anesthesiology 2015, Abb. 8; Guay et al., Anesthesiology 2025"
+/>
+
+<Lang>
+
+Die Alpha-Leistung des EEG steigt im Kindesalter an, erreicht ihren Höhepunkt im Schulalter und nimmt danach kontinuierlich ab. Unter
+Propofol und Sevofluran bleibt die Signatur aus Slow-Delta und Alpha zwar erhalten, beim älteren Menschen ist das Alpha aber oft um
+10 bis 15 dB schwächer. Die Ursache liegt in der alternden thalamokortikalen Verschaltung, die dieselben Schleifen bildet, auf denen
+auch kognitive Leistungen beruhen. Das erklärt die Beobachtung, dass ein ungewöhnlich schwaches intraoperatives Alpha mit
+präoperativer kognitiver Einschränkung, Gebrechlichkeit und postoperativem Delir zusammenhängt.
+
+Daraus ergeben sich zwei Konsequenzen. Erstens ist ein fehlendes Alpha beim älteren Menschen kein Hinweis auf eine zu flache Narkose,
+sondern eher ein Altersbefund; die Dosis wird dann am Slow-Delta-Muster und am Ausbleiben von Burst Suppression ausgerichtet.
+Zweitens sinkt der Anästhetikabedarf mit dem Alter: Die MAC nimmt je Lebensjahrzehnt um etwa 6 % ab, und ein für Jüngere bemessener
+Einleitungsbolus führt im höheren Alter häufig binnen Sekunden in die Burst Suppression.
+
+| Altersgruppe | Typisches Bild unter Propofol oder Sevofluran |
+| --- | --- |
+| Säuglinge < 4 Monate | Slow-Delta ohne kohärentes Alpha |
+| Klein- und Schulkinder | hohe Gesamtleistung, kräftiges Alpha, Indizes oft höher |
+| Junge Erwachsene | ausgeprägtes Slow-Delta plus Alpha |
+| Hochbetagte | niedrige Amplitude, schwaches Alpha, frühe Burst Suppression |
+
+<Klinik>
+Bei älteren und gebrechlichen Menschen wird das Hypnotikum nach Signatur titriert: Slow-Delta-Aktivität vorhanden, keine Burst
+Suppression. Ein BIS-Wert von 45 bei schwachem Alpha und intermittierender Suppression spricht für eine relative Überdosierung, nicht für
+eine ausreichende Narkosetiefe.
+</Klinik>
+
+</Lang>
+
+## Prozessierte Indizes
+
+<Kurz>
+- Indizes verdichten das EEG zu einer Zahl von 0 bis 100; die Algorithmen sind überwiegend firmeneigen.
+- Zielbereiche für die Allgemeinanästhesie: BIS 40–60, PSI 25–50, Narcotrend Stadium D bis frühes E, Spektrale Entropie 40–60.
+- Gemeinsame Annahme: Gleicher Index bedeutet gleiche Narkosetiefe, unabhängig von der Substanz. Das trifft für Ketamin, Lachgas und
+  Dexmedetomidin nicht zu.
+- Weitere Fehlerquellen: EMG, Artefakte, Alter, Kinder, Hypothermie, Ischämie und eine Anzeigeverzögerung von 15–30 s.
+- Ein Index allein verhindert intraoperative Wachheit nicht zuverlässig; er ergänzt die klinische Beurteilung und die endtidale
+  Konzentrationsmessung.
+</Kurz>
+
+<EegIndexScale
+  nr="23.7"
+  legend="Skalen der gebräuchlichen Indizes mit dem Zielbereich der Allgemeinanästhesie (rot umrandet) und typischen Ursachen falsch hoher oder falsch niedriger Werte."
+  source="Zwißler, Kap. 28, S. 531–532"
+/>
+
+<Lang>
+
+| Verfahren | Grundlage | Skala und Zielbereich |
+| --- | --- | --- |
+| Bispektralindex (BIS) | Beta-Verhältnis, bispektrale Synchronisation schneller und langsamer Wellen, Burst-Suppression-Anteil | 0–100; Allgemeinanästhesie 40–60, unter 40 tiefe Hypnose |
+| Narcotrend | relative Bandleistungen, Einteilung nach Schlafstadien (Kugler) | A (wach) bis F (sehr tief), Index 100–0; Ziel D bis frühes E |
+| Patient State Index (PSI) | vierkanalige Analyse, Frontal-Okzipital-Gradienten | 0–100; Ziel 25–50 |
+| Spektrale Entropie | Unordnung des Spektrums: State Entropy (bis 32 Hz) und Response Entropy (bis 47 Hz, inkl. EMG) | 0–91 bzw. 0–100; Ziel 40–60 |
+| SEF95, Medianfrequenz | Spektrum | substanzabhängig, Trendparameter |
+
+Alle Indizes beruhen auf der Beobachtung, dass das EEG unter höheren Dosen der meisten Anästhetika langsamer wird. Für GABAerge
+Substanzen ist diese Annahme brauchbar, für Substanzen mit anderem Wirkort nicht. Hinzu kommen technische Grenzen: Die Algorithmen
+wurden an Erwachsenen entwickelt und sind bei Kindern, insbesondere unter einem Jahr, weniger verlässlich; sie mitteln über bis zu
+30 Sekunden und reagieren deshalb verzögert; und hochfrequente EMG-Aktivität, die oberhalb von 30 Hz mit Gamma überlappt, wird als
+Wachheit gewertet. Umgekehrt senkt eine vollständige Relaxierung den BIS-Wert auch bei einer wachen Person, weil die EMG-Komponente
+wegfällt.
+
+Die Differenz zwischen Response Entropy und State Entropy beschreibt den EMG-Anteil; ein plötzliches Auseinanderweichen unter
+Stimulation gilt als Hinweis auf Nozizeption oder nachlassende Relaxierung.
+
+<Pruefung>
+EEG-Indizes sind Monitoring der **Hypnose**, nicht der **Analgesie** und nicht der Bewegungsantwort. Bewegung auf Hautschnitt ist
+überwiegend spinal vermittelt und lässt sich durch einen niedrigen Index nicht verhindern; ein Index im Zielbereich schließt eine
+unzureichende Antinozizeption nicht aus.
+</Pruefung>
+
+<Klinik>
+Die DGAI empfiehlt die Anwendung des EEG-Monitorings verbunden mit einer strukturierten Fortbildung zur Interpretation des Roh-EEG.
+Ein prozessiertes EEG ist besonders bei total intravenöser Anästhesie mit Muskelrelaxierung angezeigt, weil hier die endtidale
+Konzentrationsmessung als zweite Kontrolle fehlt, außerdem bei hohem Awareness-Risiko und bei älteren Menschen zur Vermeidung einer
+zu tiefen Narkose.
+</Klinik>
+
+<Vertiefung title="Studienlage zu Awareness und Indexsteuerung">
+In einer Hochrisikopopulation senkte die BIS-gesteuerte Narkose die Rate expliziter Erinnerung gegenüber Standardvorgehen ohne
+Zielwert. Gegenüber einem Protokoll mit Alarm bei endtidalen Konzentrationen unter etwa 0,7 MAC war sie in großen randomisierten Studien
+nicht überlegen. Für die TIVA, bei der eine solche Konzentrationsüberwachung fehlt, ist der Nutzen deshalb plausibler; die britische
+Erhebung zu Awareness (NAP5) fand eine Häufung bei TIVA mit Relaxierung, Sectio und Herzchirurgie.
+</Vertiefung>
+
+</Lang>
+
+## Burst Suppression, Delir und zerebrale Minderversorgung
+
+<Kurz>
+- Burst Suppression: Salven höherer Aktivität im Wechsel mit Suppressionsphasen unter etwa 5 µV (in neueren Arbeiten < 10 µV).
+- Die Burst-Suppression-Ratio (BSR) gibt den Zeitanteil in Suppression an, meist über die letzten 60 s.
+- Ursachen: Anästhetikaüberdosierung, Hypothermie, Hypoxämie, zerebrale Minderperfusion, Hypoglykämie, Hirnschädigung; gezielt bei
+  Hirnprotektion und Status epilepticus.
+- Unbeabsichtigte intraoperative Burst Suppression ist mit postoperativem Delir assoziiert; dass ihre Vermeidung Delir oder Letalität
+  senkt, ist nicht gesichert.
+- Verlangsamung, breitbandiger Leistungsverlust und Burst Suppression sehen bei tiefer Narkose und bei Mangelversorgung des Gehirns
+  gleich aus: Vor einer Dosisreduktion wird das O₂-Angebot ans Gehirn geprüft.
+</Kurz>
+
+<EegBurstSuppression
+  nr="23.8"
+  legend="Roh-EEG über 20 Sekunden bei hoher Propofol-Tiefe. Grau hinterlegt sind die Suppressionsphasen; aus ihrem Zeitanteil ergibt sich die Burst-Suppression-Ratio. Die Schwelle zur Burst Suppression sinkt mit dem Alter."
+  source="Purdon et al., Anesthesiology 2015, Abb. 6; Guay et al., Anesthesiology 2025, Abb. 2"
+/>
+
+<Lang>
+
+Burst Suppression ist der Zustand der tiefsten noch messbaren Hirnaktivität vor der Nulllinie. Die Suppressionsphasen entsprechen
+einem fast vollständigen Erliegen kortikaler Aktionspotenziale. Ein Erklärungsmodell verbindet sie mit dem Energiehaushalt: Sinkt der
+zerebrale Stoffwechsel, öffnen ATP-abhängige Kaliumkanäle, die Neurone hyperpolarisieren und schweigen, bis sich die Energiereserven
+erholt haben und die nächste Salve folgt. Mit zunehmender Tiefe werden die Suppressionsphasen länger und die Salven kleiner.
+
+| Normales O₂-Angebot ans Gehirn | Vermindertes O₂-Angebot ans Gehirn |
+| --- | --- |
+| Anästhetikawirkung | Schock, niedriger Perfusionsdruck |
+| Hypothermie | intrakranielle Drucksteigerung |
+| Hypoglykämie | venöse Stauung |
+| Hyperkapnie in hohem Ausmaß | Hypoxämie, Anämie |
+| postiktale Suppression | Hypokapnie mit Vasokonstriktion |
+| | Schlaganfall, Embolie, primäre Hirnschädigung |
+
+Die Analogie zum EKG ist hilfreich: So wie die Myokardischämie ST-Strecken-Veränderungen hervorruft, zeigt die Hirnrinde bei
+Mangelversorgung zunächst eine Verlagerung der Leistung zu niedrigen Frequenzen, dann einen Leistungsverlust über alle Frequenzen und
+schließlich Burst Suppression bis zur anhaltenden Suppression. In experimentellen Untersuchungen trat Burst Suppression bei mittleren
+arteriellen Drücken um 30 mmHg auf. Gerade in der Herzchirurgie kann ein peripher gemessener Druck die
+zentrale Perfusion überschätzen; plötzlich einsetzende Burst Suppression ohne Dosisänderung ist dann ein Warnsignal.
+
+<Klinik>
+Bei Eingriffen im tiefen hypothermen Kreislaufstillstand und bei Barbituratgabe zur Hirnprotektion ist die Burst Suppression oder
+Nulllinie das gewünschte Therapieziel, weil der zerebrale O₂-Verbrauch damit maximal gesenkt ist. Eine weitere Dosissteigerung über
+dieses Ziel hinaus senkt den Verbrauch nicht weiter, verstärkt aber Kreislaufdepression und Nebenwirkungen.
+</Klinik>
+
+<Pruefung>
+Assoziation ist nicht Kausalität: Patientinnen und Patienten, die schon bei üblichen Dosen in die Burst Suppression geraten, sind älter,
+gebrechlicher und kognitiv vulnerabler. In der ENGAGES-Studie reduzierte eine EEG-gesteuerte Narkose die Suppressionsdauer, nicht aber
+die Delirinzidenz; in der Balanced-Studie unterschied sich die Letalität bei BIS-Zielen von 35 und 50 nicht. Ältere Studien zeigten
+dagegen weniger Delir unter EEG-gesteuerter Narkose. Die europäische Leitlinie zum postoperativen Delir empfiehlt das EEG-Monitoring
+bei älteren Menschen dennoch, um eine unnötig tiefe Narkose zu vermeiden.
+</Pruefung>
+
+</Lang>
+
+## EEG-gestützte Narkoseführung
+
+<Kurz>
+- Vorgehen: erwartete Signatur für Substanz, Dosis und Alter festlegen und mit dem Beobachteten vergleichen.
+- Unerwartete Beta- oder Gamma-Aktivität, Alpha-Verlust bei Stimulation: Arousal oder Nozizeption; Analgesie ergänzen, Hypnose
+  vertiefen, EMG-Artefakte ausschließen.
+- Unerwartete Verlangsamung, Leistungsverlust oder Burst Suppression: zuerst O₂-Angebot ans Gehirn prüfen (Druck, Hb, SpO₂, PaCO₂,
+  ICP), dann Temperatur und Glukose, erst danach Anästhetika reduzieren.
+- Der Index ist ein Trendparameter; Entscheidungen beruhen auf Roh-EEG und Spektrogramm im klinischen Zusammenhang.
+</Kurz>
+
+<EegManagement
+  nr="23.9"
+  legend="Entscheidungspfad: Die beobachtete Signatur wird mit der erwarteten verglichen. Unerwartet schnelle Aktivität führt zur Prüfung von Arousal und Nozizeption, unerwartet langsame oder fehlende Aktivität zuerst zur Prüfung des O₂-Angebots ans Gehirn."
+  source="Guay et al., Anesthesiology 2025, Abb. 3 und 4"
+/>
+
+<Lang>
+
+Die aktive Steuerung nach dem EEG folgt einer festen Reihenfolge. Vor Beginn wird festgelegt, welche Signatur bei der geplanten
+Kombination und dem Alter zu erwarten ist. Während des Eingriffs wird das Beobachtete laufend damit verglichen; Abweichungen werden
+nach Richtung eingeordnet.
+
+**Zeichen der Aktivierung.** Zunehmende Beta- und Gamma-Leistung, ein Verlust des frontalen Alpha unter chirurgischer Stimulation
+(**Alpha-Dropout**) oder steigende Indexwerte bei gleicher Dosis sprechen für ein Arousal durch nozizeptive Reize. Unter Relaxierung ist
+das EEG dann oft das einzige Zeichen. Die erste Maßnahme ist die Verstärkung der Antinozizeption, etwa durch einen Opioidbolus oder die
+Optimierung eines Regionalverfahrens; erst danach wird das Hypnotikum erhöht. EMG-Aktivität und eine gelöste Elektrode werden
+ausgeschlossen.
+
+**Zeichen verminderter Hirnaktivität.** Eine Verlagerung zu niedrigen Frequenzen, ein breitbandiger Leistungsverlust oder Burst
+Suppression ohne Dosisänderung erfordern zuerst die Prüfung des zerebralen O₂-Angebots: Perfusionsdruck, Hämoglobin, Oxygenierung,
+Kohlendioxid und gegebenenfalls Hirndruck. Erst wenn diese Faktoren und Temperatur sowie Glukose geprüft sind, wird die
+Anästhetikazufuhr schrittweise reduziert, bis die erwartete Signatur zurückkehrt.
+
+<Klinik>
+Bei der Ausleitung unter Propofol oder Sevofluran zeigt das Spektrogramm, ob die Person dem Erwachen nahe ist: Zunächst verschwinden
+Theta und Alpha, dann das Slow-Delta, und Beta-Gamma-Aktivität kehrt zurück. Ein Erwachen unmittelbar aus dem Slow-Delta-Muster ohne diesen
+Übergang wird mit Agitation in der Aufwachphase in Verbindung gebracht.
+</Klinik>
+
+<Vertiefung title="Nozizeptionsmonitoring als Ergänzung">
+Zur gezielten Beurteilung der Antinozizeption stehen Verfahren zur Verfügung, die vegetative Reaktionen auswerten: die
+Herzfrequenzvariabilität (Analgesia Nociception Index), die Pulsplethysmografie (Surgical Pleth Index), ein Mehrparameterindex
+(Nociception Level) und die Pupillometrie mit Reflexdilatation auf einen standardisierten Reiz. Sie ergänzen das EEG, das primär die
+hypnotische Komponente abbildet; ihr Nutzen für harte Endpunkte ist bislang nicht belegt.
+</Vertiefung>
+
+</Lang>
