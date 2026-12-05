@@ -1,0 +1,76 @@
+import { useEffect, useState } from 'react'
+import { db } from '../db/db'
+import { exportBackup, importBackup, type Backup } from '../db/progress'
+
+export default function SettingsPage() {
+  const [msg, setMsg] = useState('')
+  const [persisted, setPersisted] = useState<boolean | null>(null)
+
+  useEffect(() => {
+    navigator.storage?.persisted?.().then(setPersisted)
+  }, [])
+
+  async function doExport() {
+    const data = await exportBackup()
+    const blob = new Blob([JSON.stringify(data)], { type: 'application/json' })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = `edaic-lernstand-${new Date().toISOString().slice(0, 10)}.json`
+    a.click()
+    URL.revokeObjectURL(a.href)
+    setMsg('Lernstand exportiert.')
+  }
+
+  async function doImport(file: File) {
+    try {
+      const n = await importBackup(JSON.parse(await file.text()) as Backup)
+      setMsg(`${n} Einträge übernommen (neuere Stände gewinnen).`)
+    } catch (e) {
+      setMsg(`Import fehlgeschlagen: ${(e as Error).message}`)
+    }
+  }
+
+  async function reset() {
+    if (!window.confirm('Wirklich den gesamten Lernstand auf diesem Gerät löschen?')) return
+    await Promise.all(db.tables.map((t) => t.clear()))
+    setMsg('Lernstand gelöscht.')
+  }
+
+  return (
+    <div className="page">
+      <h1>Einstellungen</h1>
+
+      <section className="card">
+        <h2>Lernstand sichern</h2>
+        <p className="muted">
+          Der Lernstand liegt derzeit nur auf diesem Gerät. Bis die Synchronisation kommt, kannst du ihn als Datei exportieren und auf einem anderen
+          Gerät importieren. Beim Import werden die Stände zusammengeführt, pro Eintrag gewinnt der neuere.
+        </p>
+        <div className="row">
+          <button className="btn" onClick={doExport}>Exportieren</button>
+          <label className="btn secondary">
+            Importieren
+            <input type="file" accept="application/json" hidden onChange={(e) => e.target.files?.[0] && doImport(e.target.files[0])} />
+          </label>
+        </div>
+        {msg && <p role="status">{msg}</p>}
+        <p className="muted small">
+          Dauerhafter Speicher: {persisted === null ? 'unbekannt' : persisted ? 'aktiv' : 'nicht bestätigt (Tipp: App zum Home-Bildschirm hinzufügen)'}
+        </p>
+      </section>
+
+      <section className="card">
+        <h2>Installation</h2>
+        <p className="muted">
+          iPhone und iPad: in Safari auf „Teilen“ und dann „Zum Home-Bildschirm“. Mac: in Safari „Ablage“ → „Zum Dock hinzufügen“, in Chrome über das
+          Installieren-Symbol in der Adressleiste. Danach funktioniert die App auch offline.
+        </p>
+      </section>
+
+      <section className="card danger-zone">
+        <h2>Zurücksetzen</h2>
+        <button className="btn danger" onClick={reset}>Lernstand auf diesem Gerät löschen</button>
+      </section>
+    </div>
+  )
+}
