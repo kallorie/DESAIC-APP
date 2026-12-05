@@ -25,8 +25,10 @@
   -webkit-text-size-adjust: 100%;
 }
 
+/* Dunkles Schema: entweder weil das Gerät es verlangt und nichts anderes gewählt wurde, oder weil
+   es in den Einstellungen fest gewählt ist (data-theme am <html>-Element). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #11151b;
     --surface: #1a2029;
     --text: #e6e9ee;
@@ -42,7 +44,31 @@
     --warn-soft: #3a2f12;
     --violet: #b9a3ef;
     --violet-soft: #2a2340;
+    color-scheme: dark;
   }
+}
+
+:root[data-theme='dark'] {
+    --bg: #11151b;
+    --surface: #1a2029;
+    --text: #e6e9ee;
+    --muted: #9aa4b2;
+    --border: #2c3541;
+    --accent: #7fb2e5;
+    --accent-soft: #1d3147;
+    --ok: #5cc48c;
+    --ok-soft: #173326;
+    --bad: #f28b82;
+    --bad-soft: #3b1d1b;
+    --warn: #e2b54a;
+    --warn-soft: #3a2f12;
+    --violet: #b9a3ef;
+    --violet-soft: #2a2340;
+    color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -110,7 +136,10 @@ button { font: inherit; color: inherit; }
   background: var(--accent); color: #fff; border: 0; border-radius: 10px;
   padding: 0.65rem 1.1rem; font-weight: 600; cursor: pointer; text-decoration: none; min-height: 44px;
 }
-@media (prefers-color-scheme: dark) { .btn { color: #0d1620; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .btn { color: #0d1620; }
+}
+:root[data-theme='dark'] .btn { color: #0d1620; }
 .btn.secondary { background: var(--accent-soft); color: var(--accent); }
 .btn.danger { background: var(--bad); }
 .btn.small { padding: 0.3rem 0.7rem; min-height: 32px; font-size: 0.85rem; }
@@ -287,3 +316,14 @@ select, .search-input { font: inherit; padding: 0.6rem 0.7rem; border: 1px solid
 .chart .edpvr { stroke: var(--violet); stroke-width: 1.5; fill: none; }
 .chart .loop { fill: color-mix(in srgb, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 2.5; }
 .chart .loop-ref { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
