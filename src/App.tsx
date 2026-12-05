@@ -2,6 +2,7 @@ import { createHashRouter, RouterProvider } from 'react-router'
 import Layout from './components/Layout'
 import CardsPage from './pages/CardsPage'
 import ChapterPage from './pages/ChapterPage'
+import GlossaryPage from './pages/GlossaryPage'
 import HomePage from './pages/HomePage'
 import QuizPage from './pages/QuizPage'
 import SearchPage from './pages/SearchPage'
@@ -16,6 +17,7 @@ const router = createHashRouter([
       { index: true, element: <HomePage /> },
       { path: 'inhalt', element: <TocPage /> },
       { path: 'kapitel/:id', element: <ChapterPage /> },
+      { path: 'begriffe', element: <GlossaryPage /> },
       { path: 'fragen', element: <QuizPage /> },
       { path: 'karten', element: <CardsPage /> },
       { path: 'suche', element: <SearchPage /> },

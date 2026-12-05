@@ -18,6 +18,15 @@ zum Home-Bildschirm bzw. ins Dock legen und funktioniert nach dem ersten Laden o
 - **Lernstand**: gelesene Abschnitte, Fragenstatistik, Kartenfälligkeit, „Weiterlesen“ auf der Startseite
 - **Volltextsuche** über Kapiteltexte, Fragen und Karten, mit Umlautfaltung (Lungenödem = Lungenoedem)
 - **Inhaltsverzeichnis** entlang des EDAIC-Syllabus, getrennt nach Paper A (Grundlagen) und Paper B (Klinik)
+- **Verlinkte Fachbegriffe**: Begriffe aus `content/glossary.ts` werden beim Build im Kapiteltext
+  automatisch zu dem Abschnitt verlinkt, der sie erklärt, dazu ein Verzeichnis unter „Fachbegriffe“
+
+## Veröffentlichen
+
+Das Repository ist für **Netlify** vorbereitet (`netlify.toml`): Build `npm run build`, Ausgabe
+`dist`, SPA-Fallback, `noindex`-Header und `robots.txt`, damit die Inhalte nicht über Suchmaschinen
+auffindbar sind. Eine Schritt-für-Schritt-Anleitung steht in
+[ANLEITUNG-VEROEFFENTLICHEN.md](ANLEITUNG-VEROEFFENTLICHEN.md).
 
 ## Entwicklung
 
@@ -34,6 +43,7 @@ npm run preview  # Produktionsbuild lokal ansehen
 ```
 content/
   syllabus.ts                  Gliederung nach EDAIC-Syllabus (stabile Ids)
+  glossary.ts                  Fachbegriffe und der Abschnitt, der sie erklärt
   sources.ts                   Quellbücher
   chapters/<kapitel-id>/
     meta.ts                    Titel, Zusammenfassung, Syllabus-Zuordnung, Quellen
@@ -41,6 +51,7 @@ content/
     questions.ts               Prüfungsfragen (MTF und SBA)
     cards.ts                   Karteikarten
 plugins/content.ts             Baut Abschnittsindex und Suchdokumente beim Build
+plugins/glossary.ts            Verlinkt Fachbegriffe im Kapiteltext beim Build
 src/
   content/                     Datenmodell und Registry
   db/                          IndexedDB (Dexie) und FSRS-Planung
