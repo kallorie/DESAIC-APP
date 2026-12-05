@@ -9,10 +9,11 @@ export default function TocPage() {
     <div className="page">
       <h1>Inhalt</h1>
       <p className="muted">
-        Gegliedert nach dem EDAIC Part I: Paper A (Grundlagen) und Paper B (Klinik). Einzelne Begriffe findest du im{' '}
-        <Link to="/begriffe">Verzeichnis der Fachbegriffe</Link>.
+        Gegliedert nach dem EDAIC Part I: Paper A (Grundlagen) und Paper B (Klinik). Einzelne Fachbegriffe sind im{' '}
+        <Link to="/begriffe">Verzeichnis der Fachbegriffe</Link> aufgeführt.
       </p>
-      {SYLLABUS.map((area) => {
+      <div className="toc-grid">
+        {SYLLABUS.map((area) => {
         const areaChapters = chaptersForSyllabus(area.id)
         const areaProgress = areaChapters.length
           ? areaChapters.reduce((s, c) => s + chapterProgress(read, c.id), 0) / areaChapters.length
@@ -51,8 +52,9 @@ export default function TocPage() {
               })}
             </ul>
           </details>
-        )
-      })}
+          )
+        })}
+      </div>
     </div>
   )
 }

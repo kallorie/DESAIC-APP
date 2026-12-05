@@ -64,12 +64,16 @@ export default function ChapterPage() {
       <nav className="crumbs">
         <Link to="/inhalt">Inhalt</Link> / <span>{chapter.title}</span>
       </nav>
-      <h1>{chapter.title}</h1>
-      <p className="muted">
-        {chapter.summary} · ca. {chapter.minutes} min
-      </p>
-      <ProgressBar value={progress} />
+      <header className="chapter-head">
+        <h1>{chapter.title}</h1>
+        <p className="muted">
+          {chapter.summary} · ca. {chapter.minutes} min
+        </p>
+        <ProgressBar value={progress} />
+      </header>
 
+      <div className="chapter-grid">
+      <div>
       <details className="mini-toc">
         <summary>Abschnitte ({chapter.sections.filter((s) => readSet.has(s.id)).length}/{chapter.sections.length} gelesen)</summary>
         <ol>
@@ -90,6 +94,28 @@ export default function ChapterPage() {
           {Content ? <Content components={mdxComponents} /> : !error && <p className="muted">Lade …</p>}
         </ChapterContext.Provider>
       </article>
+
+      </div>
+
+      <aside className="chapter-aside">
+        <h2>Abschnitte</h2>
+        <ol>
+          {chapter.sections.map((s) => (
+            <li key={s.id} className={readSet.has(s.id) ? 'is-read' : ''}>
+              <a
+                href={`#/kapitel/${id}?s=${s.id}`}
+                onClick={(e) => {
+                  e.preventDefault()
+                  document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' })
+                }}
+              >
+                {s.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </aside>
+      </div>
 
       <section className="chapter-footer card">
         <h2>Gelerntes festigen</h2>

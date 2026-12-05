@@ -27,16 +27,18 @@ export default function HomePage() {
 
   return (
     <div className="page">
-      <h1>Guten Tag</h1>
-      <p className="muted">Anästhesie und Intensivmedizin auf EDAIC-Niveau.</p>
+      <section className="hero">
+        <h1>Anästhesiologie und Intensivmedizin</h1>
+        <p>Systematische Vorbereitung auf das EDAIC Part I, gegliedert nach dem Lernzielkatalog der ESAIC.</p>
 
-      {last && (
-        <Link className="card card-link continue" to={`/kapitel/${last.id}${lastVisit?.lastSectionId ? `?s=${lastVisit.lastSectionId}` : ''}`}>
-          <span className="eyebrow">Weiterlesen</span>
-          <strong>{last.title}</strong>
-          <ProgressBar value={chapterProgress(read, last.id)} />
-        </Link>
-      )}
+        {last && (
+          <Link className="continue" to={`/kapitel/${last.id}${lastVisit?.lastSectionId ? `?s=${lastVisit.lastSectionId}` : ''}`}>
+            <span className="eyebrow">Weiterlesen</span>
+            <strong>{last.title}</strong>
+            <ProgressBar value={chapterProgress(read, last.id)} />
+          </Link>
+        )}
+      </section>
 
       <div className="stats">
         <Link to="/karten" className="card card-link stat">
