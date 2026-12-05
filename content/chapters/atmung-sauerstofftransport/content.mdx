@@ -1,0 +1,276 @@
+Sauerstoffmangel ist das, was einen Patienten am schnellsten gefährdet. Von der Präoxygenierung bis zur Transfusionsentscheidung ist
+fast alles, was wir in der Anästhesie tun, angewandte Physiologie des Sauerstofftransports. Dieses Kapitel verfolgt den Sauerstoff von
+der Umgebungsluft bis ins Mitochondrium und erklärt an jeder Station, was schiefgehen kann.
+
+<Englisch>
+oxygen cascade · alveolar gas equation · A–a gradient · venous admixture · shunt · V/Q mismatch · oxygen–haemoglobin dissociation curve ·
+P50 · Bohr effect · Haldane effect · oxygen content (CaO₂) · oxygen delivery (DO₂) · oxygen consumption (VO₂) · extraction ratio ·
+mixed venous saturation (SvO₂) · functional residual capacity · closing capacity
+</Englisch>
+
+## Die Sauerstoffkaskade
+
+Sauerstoff wandert immer entlang eines Partialdruckgefälles, vom hohen Druck in der Luft zum niedrigen Druck in der Zelle. Jede Stufe
+dieser Kaskade senkt den PO₂:
+
+| Station | PO₂ (kPa) | PO₂ (mmHg) | Warum der Abfall? |
+| --- | --- | --- | --- |
+| Trockene Umgebungsluft | 21,2 | 159 | 21 % von 101,3 kPa |
+| Angefeuchtete Inspirationsluft | 19,9 | 150 | Wasserdampf (6,3 kPa) verdrängt Gas |
+| Alveole (PAO₂) | 13,3–14 | 100–105 | Mischung mit CO₂-haltigem Alveolargas |
+| Arterielles Blut (PaO₂) | 12–13 | 90–98 | physiologischer Shunt, V/Q-Streuung |
+| Gemischtvenöses Blut (PvO₂) | ca. 5,3 | ca. 40 | O₂-Abgabe an das Gewebe |
+| Mitochondrium | 0,1–0,7 | 1–5 | Verbrauch in der Atmungskette |
+
+Die Kaskade lässt sich als Kette von Fragen lesen, die man bei jeder Hypoxämie systematisch durchgeht: Kommt genug O₂ in die Alveole?
+Gelangt er ins Blut? Wird er gebunden und transportiert? Kommt er im Gewebe an und wird er dort verwertet?
+
+<Merke>
+Das Gefälle zwischen Alveole und Mitochondrium ist groß. Dieser Sicherheitsabstand erklärt, warum es weniger auf den PaO₂ allein ankommt
+als auf **O₂-Gehalt und O₂-Angebot**: Ein Patient mit normalem PaO₂ kann bei schwerer Anämie oder niedrigem Herzzeitvolumen trotzdem
+gewebehypoxisch sein.
+</Merke>
+
+## Alveoläre Gasgleichung
+
+Den alveolären O₂-Partialdruck kann man nicht direkt messen, aber gut berechnen. Die Idee: Vom inspiratorischen PO₂ (nach Anfeuchtung)
+wird der Anteil abgezogen, den der O₂-Verbrauch wegnimmt. Dieser Verbrauch zeigt sich indirekt am CO₂, das im Gegenzug in der Alveole
+erscheint, korrigiert um den respiratorischen Quotienten (RQ = CO₂-Produktion / O₂-Verbrauch, bei gemischter Kost etwa 0,8).
+
+$$
+P_AO_2 = F_iO_2 \cdot (P_B - P_{H_2O}) - \frac{P_aCO_2}{RQ}
+$$
+
+Für Raumluft auf Meereshöhe: 0,21 · (101,3 − 6,3) − 5,3 / 0,8 ≈ **13,3 kPa** (100 mmHg).
+
+Drei Stellschrauben bestimmen den PAO₂: die **FiO₂** (der stärkste Hebel, den wir klinisch haben), der **Barometerdruck** (in der Höhe
+sinkt er, während die FiO₂ unverändert 0,21 bleibt) und der **PaCO₂** (Hypoventilation lässt ihn steigen und verdrängt Sauerstoff aus
+der Alveole).
+
+<AlveolarGas />
+
+Probiere es aus: Stelle die FiO₂ auf 0,21 und erhöhe den PaCO₂ auf 10 kPa. Der PAO₂ fällt in den hypoxämischen Bereich. Erhöhe dann die
+FiO₂ auf 0,3, und schon wenig zusätzlicher Sauerstoff gleicht die Hypoventilationshypoxämie aus.
+
+<Klinik>
+Ein Patient mit Opioidüberhang im Aufwachraum hypoventiliert. Unter Sauerstoffgabe ist die SpO₂ unauffällig, während der PaCO₂ deutlich
+steigt. Sauerstoff verdeckt die Hypoventilation: Die Pulsoxymetrie ist unter O₂-Gabe kein Monitor der Ventilation. Das ist ein starkes
+Argument für Kapnographie bei Sedierungen.
+</Klinik>
+
+<Pruefung>
+Der Wasserdampfdruck hängt nur von der Temperatur ab, nicht vom Umgebungsdruck: Er beträgt bei 37 °C immer 6,3 kPa (47 mmHg), auch in
+großer Höhe. Sein relativer Anteil am Gesamtdruck wird dort also immer bedeutender.
+</Pruefung>
+
+## A-a-Gradient und Mechanismen der Hypoxämie
+
+Der arterielle PaO₂ liegt immer etwas unter dem alveolären PAO₂. Diese Differenz, der **alveolo-arterielle Gradient (AaDO₂)**, beträgt
+beim jungen Lungengesunden unter Raumluft weniger als etwa 2 kPa (15 mmHg) und nimmt mit dem Alter auf 3–4 kPa (20–30 mmHg) zu. Ursache
+des normalen Gradienten sind ein kleiner anatomischer Shunt (Bronchialvenen, Thebesius-Venen des Herzens, zusammen unter 5 % des
+Herzzeitvolumens) und die physiologische Streuung der Ventilations-Perfusions-Verhältnisse.
+
+Faustregel für den erwarteten PaO₂ unter Raumluft, in mmHg: etwa **102 − Alter/3**.
+
+| Mechanismus | A-a-Gradient | Besserung durch O₂-Gabe | Beispiel |
+| --- | --- | --- | --- |
+| Niedriger inspiratorischer PO₂ | normal | ja | große Höhe, hypoxisches Gasgemisch |
+| Hypoventilation | normal | ja, gut | Opioide, Relaxansüberhang |
+| Diffusionsstörung | erhöht | ja | Lungenfibrose, Belastung in der Höhe |
+| V/Q-Missverhältnis | erhöht | ja | COPD, Pneumonie, Lagerung |
+| Rechts-Links-Shunt | erhöht | kaum | Atelektase, ARDS, intrakardialer Shunt |
+
+Ein niedriger gemischtvenöser PO₂ (niedriges Herzzeitvolumen, Anämie, hoher Verbrauch) verstärkt zusätzlich die Wirkung jedes
+vorhandenen Shunts, weil das Shuntblut dann noch weniger Sauerstoff mitbringt.
+
+**Warum hilft Sauerstoff beim Shunt kaum?** Shuntblut kommt mit keiner ventilierten Alveole in Kontakt, ein höherer PAO₂ erreicht es
+also nie. Das Blut aus den gesunden Arealen ist schon unter Raumluft nahezu vollständig gesättigt und kann wegen des flachen Plateaus der
+Bindungskurve kaum noch zusätzlichen Sauerstoff aufnehmen, nur gelösten. Ein Low-V/Q-Areal ist dagegen schlecht, aber eben doch
+ventiliert: Dort steigt der alveoläre PO₂ unter O₂-Gabe deutlich.
+
+<Merke>
+Hypoxämie mit **normalem** A-a-Gradienten heißt: Die Lunge ist gesund, das Problem liegt bei Ventilation oder Inspirationsgas. Mit
+**erhöhtem** Gradienten liegt das Problem in der Lunge. Spricht sie dann kaum auf Sauerstoff an, ist es ein Shunt.
+</Merke>
+
+### Diffusion
+
+Die Blut-Gas-Schranke ist nur 0,2–0,5 µm dick und hat eine große Fläche. Ein Erythrozyt braucht in Ruhe etwa 0,75 s für die Passage der
+Lungenkapillare, ist aber bereits nach etwa 0,25 s mit dem Alveolargas im Gleichgewicht. Diese Reserve wird erst knapp, wenn die
+Transitzeit sinkt (Belastung, hohes Herzzeitvolumen), der Partialdruckgradient klein ist (Höhe) oder die Membran verdickt ist. In Ruhe
+ist die O₂-Aufnahme deshalb **perfusionslimitiert**, nicht diffusionslimitiert. CO₂ diffundiert etwa 20-mal schneller als O₂ und ist
+praktisch nie diffusionslimitiert.
+
+<Klinik title="Diffusionshypoxie">
+Nach Abstellen von Lachgas strömt N₂O in großen Mengen aus dem Blut in die Alveolen und verdünnt dort Sauerstoff und CO₂ (Fink-Effekt).
+Atmet der Patient in dieser Phase Raumluft, kann der PAO₂ kritisch fallen. Prophylaxe: in den ersten Minuten nach Ausleitung erhöhte
+FiO₂.
+</Klinik>
+
+## FRC und Closing Capacity
+
+Die **funktionelle Residualkapazität (FRC)** ist das Volumen, das am Ende einer normalen Ausatmung in der Lunge bleibt, beim Erwachsenen
+etwa 30 ml/kg, also rund 2–3 l. Sie ist der Sauerstoffspeicher des Körpers und bestimmt, wie lange eine Apnoe toleriert wird. Bei einer
+FRC von 3 l und einer FiO₂ von 1,0 stehen rund 3000 ml Sauerstoff zur Verfügung, bei Raumluft nur etwa 450 ml. Genau das ist der Sinn
+der Präoxygenierung.
+
+Die **Closing Capacity (CC)** ist das Lungenvolumen, bei dem die kleinen, knorpelfreien Atemwege in den abhängigen Lungenpartien zu
+kollabieren beginnen. Alveolen hinter verschlossenen Atemwegen werden weiter perfundiert, aber nicht mehr ventiliert: Es entsteht ein
+Shunt.
+
+| Faktor | FRC | Closing Capacity |
+| --- | --- | --- |
+| Zunehmendes Alter | unverändert | steigt deutlich |
+| Rückenlage | fällt (ca. 0,5–1 l) | unverändert |
+| Allgemeinanästhesie und Relaxierung | fällt um etwa 15–20 % | unverändert |
+| Adipositas | fällt deutlich | steigt leicht |
+| Schwangerschaft, Aszites, Laparoskopie | fällt | unverändert |
+| Aufrechte Position, PEEP, CPAP | steigt | unverändert |
+
+<FrcClosing />
+
+Beim Gesunden liegt die CC deutlich unter der FRC. Im Liegen entspricht sie der FRC etwa ab dem 45. Lebensjahr, im Sitzen etwa ab dem
+65. Lebensjahr. Das erklärt den altersabhängigen physiologischen Abfall des PaO₂ und warum alte, adipöse Patienten in Rückenlage und
+Narkose besonders schnell Atelektasen und Hypoxämie entwickeln.
+
+<Klinik>
+Praktische Konsequenzen: Präoxygenierung mit dicht sitzender Maske, Oberkörperhochlagerung bei Adipositas und in der Schwangerschaft,
+PEEP von Beginn an, Rekrutierungsmanöver nach Atelektasenbildung und möglichst niedrige FiO₂ in der Erhaltungsphase, um
+Resorptionsatelektasen zu vermeiden.
+</Klinik>
+
+## Hämoglobin und Sauerstoffbindungskurve
+
+Gelöst transportiert Blut nur wenig Sauerstoff: 0,0225 ml pro dl Blut und kPa (0,003 ml/dl/mmHg), bei normalem PaO₂ also etwa 0,3 ml/dl.
+Das deckt den Bedarf nicht annähernd. Den Transport übernimmt **Hämoglobin**.
+
+**Aufbau:** Adultes Hämoglobin (HbA) besteht aus vier Untereinheiten (2 α, 2 β), jede mit einer Häm-Gruppe. Nur zweiwertiges Eisen
+(Fe²⁺) bindet Sauerstoff reversibel. Ein Gramm Hb bindet theoretisch 1,39 ml O₂; klinisch rechnet man mit der **Hüfner-Zahl von
+1,34 ml/g**.
+
+**Kooperativität:** Die Bindung des ersten O₂-Moleküls verändert die Konformation des Tetramers vom gespannten (T) in den entspannten
+(R) Zustand und erleichtert die Bindung der folgenden. Daraus entsteht die **sigmoide** Form der Kurve, und die ist physiologisch
+hochfunktional:
+
+- **Flaches Plateau oben**, über etwa 8 kPa: Die Beladung in der Lunge bleibt auch bei deutlich fallendem PAO₂ nahezu vollständig.
+- **Steiler mittlerer Abschnitt**, 2–7 kPa: Im Gewebe genügt ein kleiner Abfall des PO₂, um viel Sauerstoff freizusetzen.
+
+| PO₂ (kPa) | PO₂ (mmHg) | SO₂ | Bedeutung |
+| --- | --- | --- | --- |
+| 3,5 | 27 | 50 % | P50 |
+| 5,3 | 40 | 75 % | gemischtvenös |
+| 8 | 60 | 90 % | Knickpunkt: darunter fällt die Sättigung steil |
+| 13,3 | 100 | 97–98 % | arteriell |
+
+Der **P50** ist der PO₂, bei dem Hb zur Hälfte gesättigt ist, beim Erwachsenen etwa **3,5 kPa (26,6 mmHg)**. Ein höherer P50 bedeutet
+geringere Affinität (Rechtsverschiebung), ein niedrigerer P50 höhere Affinität (Linksverschiebung).
+
+<O2Curve />
+
+## Verschiebungen der Bindungskurve
+
+<Merke title="Rechtsverschiebung: P50 steigt, Affinität sinkt, O₂-Abgabe erleichtert">
+**H⁺ ↑ (Azidose), CO₂ ↑, Temperatur ↑, 2,3-DPG ↑.** Eselsbrücke: Alles, was ein arbeitender Muskel produziert, verschafft ihm mehr
+Sauerstoff.
+</Merke>
+
+**Linksverschiebung** (P50 sinkt, O₂-Abgabe erschwert): Alkalose, Hypokapnie, Hypothermie, erniedrigtes 2,3-DPG, fetales Hb, CO-Hb,
+Met-Hb.
+
+### Bohr-Effekt
+
+H⁺ und CO₂ senken die O₂-Affinität des Hb. Im sauren, CO₂-reichen Gewebe wird Sauerstoff so leichter abgegeben, in der Lunge nach
+Abatmung des CO₂ wieder leichter aufgenommen. Weil die Kurve im mittleren Abschnitt steil und oben flach ist, wirkt der Bohr-Effekt vor
+allem auf der venösen Seite und beeinträchtigt die arterielle Beladung kaum.
+
+### Haldane-Effekt
+
+Die Kehrseite: **Desoxygeniertes** Hb bindet mehr CO₂ als Carbamino-Hb und puffert mehr H⁺ als oxygeniertes Hb. Im Gewebe fördert die
+O₂-Abgabe damit die CO₂-Aufnahme, in der Lunge treibt die O₂-Bindung das CO₂ aus dem Blut.
+
+<Pruefung>
+Bohr-Effekt: CO₂ und H⁺ beeinflussen die **O₂**-Bindung. Haldane-Effekt: O₂ beeinflusst die **CO₂**-Bindung. Beide werden gern
+verwechselt.
+
+Klinische Folge des Haldane-Effekts: Bei chronischer Hyperkapnie kann eine hohe FiO₂ den PaCO₂ weiter steigen lassen. Beteiligt sind der
+Haldane-Effekt, die Aufhebung der hypoxischen pulmonalen Vasokonstriktion mit vermehrtem V/Q-Missverhältnis und, in geringerem Maß, ein
+verminderter Atemantrieb.
+</Pruefung>
+
+### 2,3-Diphosphoglycerat
+
+2,3-DPG entsteht in der Glykolyse des Erythrozyten (Rapoport-Luebering-Weg) und bindet bevorzugt an desoxygeniertes HbA. Es steigt bei
+chronischer Hypoxie, Anämie und Höhenaufenthalt und verschiebt die Kurve nach rechts. In gelagerten Erythrozytenkonzentraten ist es nach
+etwa zwei Wochen weitgehend verbraucht und regeneriert sich nach Transfusion innerhalb von Stunden bis wenigen Tagen. Transfundiertes
+Blut gibt Sauerstoff deshalb zunächst schlechter ab.
+
+### Fetales Hämoglobin
+
+HbF (2 α, 2 γ) bindet 2,3-DPG schlechter und hat dadurch einen niedrigeren P50 von etwa 2,5 kPa (19 mmHg). Das erleichtert den
+O₂-Übertritt von der Mutter zum Fetus. Dazu kommt der doppelte Bohr-Effekt in der Plazenta: Der Fetus gibt CO₂ an das mütterliche Blut
+ab, was dessen Kurve nach rechts und die fetale nach links verschiebt.
+
+### Kohlenmonoxid und Methämoglobin
+
+**Kohlenmonoxid** bindet etwa 200- bis 250-mal fester an Hb als Sauerstoff. CO-Hb fällt für den Transport aus und verschiebt zusätzlich
+die Kurve der verbleibenden Bindungsstellen nach links. Der PaO₂ bleibt normal, weil er nur den gelösten Sauerstoff abbildet, und die
+konventionelle Pulsoxymetrie zeigt eine **falsch normale SpO₂**, weil sie COHb wie oxygeniertes Hb misst. Nachweis per CO-Oxymetrie
+(Mehrwellenlängen-Blutgasanalyse). Die Halbwertszeit von COHb beträgt unter Raumluft etwa 4–5 h, unter 100 % Sauerstoff etwa 1 h und
+unter hyperbarem Sauerstoff etwa 20–30 min.
+
+**Methämoglobin** enthält dreiwertiges Eisen (Fe³⁺), das keinen Sauerstoff bindet, und verschiebt die Kurve der übrigen Untereinheiten
+nach links. Auslöser mit Anästhesiebezug: **Prilocain** über den Metaboliten o-Toluidin, Benzocain, Nitrate, Stickstoffmonoxid, Dapson.
+Die Pulsoxymetrie nähert sich bei höheren MetHb-Anteilen unabhängig von der wahren Sättigung etwa **85 %**. Therapie der Wahl ist
+**Methylenblau**; bei Glucose-6-Phosphat-Dehydrogenase-Mangel ist es kontraindiziert, dann kommen Ascorbinsäure und notfalls eine
+Austauschtransfusion in Betracht.
+
+<Pruefung>
+Partielle (funktionelle) Sättigung = O₂Hb / (O₂Hb + DesoxyHb). Fraktionelle Sättigung = O₂Hb / Gesamt-Hb. Nur die fraktionelle Sättigung
+erfasst COHb und MetHb korrekt und gehört in die Gleichung für den O₂-Gehalt.
+</Pruefung>
+
+## Sauerstoffgehalt, Angebot und Verbrauch
+
+Der **O₂-Gehalt** des Blutes ist die Summe aus gebundenem und gelöstem Sauerstoff:
+
+$$
+C_aO_2 = 1{,}34 \cdot Hb \cdot S_aO_2 + 0{,}0225 \cdot P_aO_2
+$$
+
+Hb in g/dl, SaO₂ als Bruch, PaO₂ in kPa, Ergebnis in ml O₂ pro dl Blut. Mit PaO₂ in mmHg lautet der Faktor 0,003. Bei Hb 15 g/dl
+ergeben sich arteriell etwa **20 ml/dl** und gemischtvenös (SvO₂ 75 %) etwa **15 ml/dl**, die arteriovenöse Differenz also etwa
+5 ml/dl.
+
+Das **O₂-Angebot** ist der pro Minute zum Gewebe transportierte Sauerstoff:
+
+$$
+DO_2 = HZV \cdot C_aO_2 \cdot 10
+$$
+
+Bei 5 l/min Herzzeitvolumen: 5 · 20 · 10 = **1000 ml/min**. Der **O₂-Verbrauch** liegt in Ruhe bei etwa 250 ml/min, also rund 3,5
+ml/kg/min. Die **Extraktionsrate** beträgt damit normalerweise etwa **25 %**, was zur gemischtvenösen Sättigung von etwa 75 % passt.
+
+<OxygenContent />
+
+Der Rechner macht zwei Dinge sichtbar. Erstens trägt der gelöste Sauerstoff selbst bei hohem PaO₂ nur einen kleinen Bruchteil zum
+Gesamtgehalt bei. Zweitens halbiert eine Halbierung des Hämoglobins den Sauerstoffgehalt, während eine SaO₂ von 90 statt 98 Prozent ihn
+nur um etwa 8 Prozent senkt. Reduziere das Hb auf 7 g/dl und beobachte, wie stark das Herzzeitvolumen steigen muss, um das DO₂ zu
+halten.
+
+<Merke>
+Die Fick-Gleichung verbindet alles: VO₂ = HZV · (CaO₂ − CvO₂) · 10. Umgestellt zeigt sie, warum die **gemischtvenöse Sättigung** ein
+guter Globalparameter ist: Sie fällt, wenn das Angebot sinkt (Hypoxämie, Anämie, niedriges HZV) oder der Verbrauch steigt (Fieber,
+Schmerz, Shivering, maligne Hyperthermie).
+</Merke>
+
+<Klinik title="Wenn SvO₂ hoch ist und der Patient trotzdem krank">
+Eine hohe SvO₂ ist nicht immer gut. Bei Sepsis und bei Zyanidintoxikation kann das Gewebe den angebotenen Sauerstoff nicht verwerten
+(zytopathische Hypoxie), die Extraktion sinkt und die SvO₂ steigt, während das Laktat steigt. Weitere Ursachen sind ein Links-Rechts-Shunt
+und Hypothermie.
+</Klinik>
+
+<Pruefung>
+Vier Hypoxieformen, die gern abgefragt werden: **hypoxische** Hypoxie (niedriger PaO₂), **anämische** Hypoxie (wenig Hb oder CO-Hb,
+normaler PaO₂), **zirkulatorische** Hypoxie (niedriges HZV oder regionale Ischämie) und **zytotoxische** Hypoxie (gestörte Verwertung,
+etwa Zyanid). Bei allen außer der hypoxischen Form ist der PaO₂ normal, und bei allen außer der zytotoxischen ist die SvO₂ erniedrigt.
+</Pruefung>

@@ -1,0 +1,69 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { splitSections, stripMdx } from '../../plugins/content'
+
+const CHAPTERS = path.resolve(import.meta.dirname, '../../content/chapters')
+const ids = fs.readdirSync(CHAPTERS).filter((d) => fs.existsSync(path.join(CHAPTERS, d, 'content.mdx')))
+
+describe('Inhaltsindex', () => {
+  it('findet Kapitel', () => {
+    expect(ids.length).toBeGreaterThan(0)
+  })
+
+  it.each(ids)('%s: Abschnitte haben eindeutige, nicht leere Ids', (id) => {
+    const src = fs.readFileSync(path.join(CHAPTERS, id, 'content.mdx'), 'utf8')
+    const { sections, docs } = splitSections(id, src)
+    expect(sections.length).toBeGreaterThan(0)
+    expect(new Set(sections.map((s) => s.id)).size).toBe(sections.length)
+    for (const s of sections) expect(s.id).toMatch(/^[a-z0-9]/)
+    for (const d of docs) expect(d.text.length).toBeGreaterThan(20)
+  })
+
+  it('entfernt JSX, Imports und Formelsyntax aus dem Suchtext', () => {
+    const out = stripMdx('import x from "y"\n\n<O2Curve />\n\n<Merke>Wichtig</Merke>\n\n$$a = b$$\n\n**fett**')
+    expect(out).not.toMatch(/import|O2Curve|Merke|\$\$|\*\*/)
+    expect(out).toContain('Wichtig')
+  })
+})
+
+describe('Kapitel-Metadaten', () => {
+  it.each(ids)('%s: meta, questions und cards sind konsistent', async (id) => {
+    const meta = (await import(/* @vite-ignore */ path.join(CHAPTERS, id, 'meta.ts'))).default
+    expect(meta.id).toBe(id)
+    expect(meta.title).toBeTruthy()
+    expect(meta.syllabus.length).toBeGreaterThan(0)
+    expect(meta.sources.length).toBeGreaterThan(0)
+
+    const questions = (await import(/* @vite-ignore */ path.join(CHAPTERS, id, 'questions.ts'))).default
+    expect(new Set(questions.map((q: { id: string }) => q.id)).size).toBe(questions.length)
+    for (const q of questions) {
+      if (q.type === 'mtf') {
+        expect(q.items.length).toBeGreaterThanOrEqual(3)
+        for (const it of q.items) expect(it.explanation.length).toBeGreaterThan(10)
+      } else {
+        expect(q.options.length).toBeGreaterThanOrEqual(4)
+        expect(q.answer).toBeGreaterThanOrEqual(0)
+        expect(q.answer).toBeLessThan(q.options.length)
+        expect(q.explanation.length).toBeGreaterThan(10)
+      }
+    }
+
+    const cards = (await import(/* @vite-ignore */ path.join(CHAPTERS, id, 'cards.ts'))).default
+    expect(new Set(cards.map((c: { id: string }) => c.id)).size).toBe(cards.length)
+    for (const c of cards) expect(c.back.length).toBeGreaterThan(10)
+  })
+})
+
+describe('Syllabus', () => {
+  it('verweist nur auf existierende Syllabus-Knoten', async () => {
+    const { SYLLABUS } = await import('../../content/syllabus')
+    const flat = (nodes: { id: string; children?: unknown[] }[]): string[] =>
+      nodes.flatMap((n) => [n.id, ...flat((n.children ?? []) as { id: string }[])])
+    const known = new Set(flat(SYLLABUS))
+    for (const id of ids) {
+      const meta = (await import(/* @vite-ignore */ path.join(CHAPTERS, id, 'meta.ts'))).default
+      for (const s of meta.syllabus) expect(known).toContain(s)
+    }
+  })
+})
