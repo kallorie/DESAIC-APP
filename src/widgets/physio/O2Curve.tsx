@@ -1,7 +1,7 @@
-import Figure, { type FigureProps } from '../components/Figure'
+import Figure, { type FigureProps } from '../../components/Figure'
 import { useMemo, useState } from 'react'
-import Slider from './Slider'
-import { MMHG_PER_KPA, NORMAL, p50, saturation, type Conditions } from './physiology'
+import Slider from '../Slider'
+import { MMHG_PER_KPA, NORMAL, p50, saturation, type Conditions } from './models/physiology'
 
 const W = 560
 const H = 340

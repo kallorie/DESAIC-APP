@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { conductionVelocity, goldman, IONS, nernst, REST_PERM, tofCount, tofRatio, trainOfFour, twitchHeight } from '../widgets/neuro'
+import { conductionVelocity, goldman, IONS, nernst, REST_PERM, tofCount, tofRatio, trainOfFour, twitchHeight } from '../widgets/physio/models/neuro'
 
 describe('Gleichgewichtspotenziale', () => {
   it('Kalium liegt bei etwa −90 mV', () => {

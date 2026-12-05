@@ -1,4 +1,4 @@
-import Figure, { type FigureProps } from '../components/Figure'
+import Figure, { type FigureProps } from '../../components/Figure'
 
 /**
  * Herzzyklus als Zeitdiagramm (Wiggers): Drücke in Aorta, linkem Ventrikel und

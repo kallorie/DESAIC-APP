@@ -1,4 +1,4 @@
-import Figure, { type FigureProps } from '../components/Figure'
+import Figure, { type FigureProps } from '../../components/Figure'
 
 /**
  * Schematischer Frontalschnitt des Herzens mit Reizbildungs- und

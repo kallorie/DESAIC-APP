@@ -1,4 +1,4 @@
-import Figure, { type FigureProps } from '../components/Figure'
+import Figure, { type FigureProps } from '../../components/Figure'
 
 /**
  * Zeitlicher Verlauf der Koronardurchblutung über einen Herzzyklus, getrennt

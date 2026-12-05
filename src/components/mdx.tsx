@@ -4,24 +4,9 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { setSectionRead } from '../db/progress'
 import { IconCheck } from './Icons'
-import AlveolarGas from '../widgets/AlveolarGas'
-import O2Curve from '../widgets/O2Curve'
-import OxygenContent from '../widgets/OxygenContent'
-import CoronaryBalance from '../widgets/CoronaryBalance'
-import FrcClosing from '../widgets/FrcClosing'
-import PvLoop from '../widgets/PvLoop'
-import OxygenCascade from '../widgets/OxygenCascade'
-import Spirogram from '../widgets/Spirogram'
-import HypoxiaMechanisms from '../widgets/HypoxiaMechanisms'
-import WiggersDiagram from '../widgets/WiggersDiagram'
-import ConductionSystem from '../widgets/ConductionSystem'
-import FrankStarling from '../widgets/FrankStarling'
-import CoronaryFlow from '../widgets/CoronaryFlow'
-import ActionPotential from '../widgets/ActionPotential'
-import Endplate from '../widgets/Endplate'
-import TofMonitor from '../widgets/TofMonitor'
-import MembranePotential from '../widgets/MembranePotential'
-import SaltatoryConduction from '../widgets/SaltatoryConduction'
+import { physioWidgets } from '../widgets/physio'
+import { klinikWidgets } from '../widgets/klinik'
+import { pharmWidgets } from '../widgets/pharm'
 
 export const ChapterContext = createContext<string>('')
 
@@ -108,22 +93,7 @@ export const mdxComponents = {
   Kurz,
   Lang,
   Vertiefung,
-  O2Curve,
-  AlveolarGas,
-  OxygenContent,
-  FrcClosing,
-  PvLoop,
-  CoronaryBalance,
-  OxygenCascade,
-  Spirogram,
-  HypoxiaMechanisms,
-  WiggersDiagram,
-  ConductionSystem,
-  FrankStarling,
-  CoronaryFlow,
-  ActionPotential,
-  Endplate,
-  TofMonitor,
-  MembranePotential,
-  SaltatoryConduction,
+  ...physioWidgets,
+  ...klinikWidgets,
+  ...pharmWidgets,
 }

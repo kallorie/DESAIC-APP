@@ -1,7 +1,7 @@
-import Figure, { type FigureProps } from '../components/Figure'
+import Figure, { type FigureProps } from '../../components/Figure'
 import { useState } from 'react'
-import Slider from './Slider'
-import { coronaryPerfusionPressure, diastolicFraction, diastolicTime } from './cardio'
+import Slider from '../Slider'
+import { coronaryPerfusionPressure, diastolicFraction, diastolicTime } from './models/cardio'
 
 const de = (v: number, d = 0) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d })
 

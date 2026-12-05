@@ -9,15 +9,17 @@ bleibt. Ergänzend gilt `content/STIL.md` für Sprache und Darstellung; bei Wide
 Damit sich parallele Threads nicht in die Quere kommen, ist der Lehrplan aufgeteilt. Die Aufteilung richtet sich nach den
 Oberknoten in `content/syllabus.ts`:
 
-| Bereich | Syllabus-Knoten |
-| --- | --- |
-| Physiologie, Physik/Messtechnik/Statistik, App-Infrastruktur | `physio.*`, `physics.*` |
-| Pharmakologie | `pharm.*` |
-| Klinische Anästhesie | `anaes.*` |
-| Intensiv-, Notfall- und Schmerzmedizin | `icu.*`, `emerg.*`, `pain.*` |
+| Bereich | Syllabus-Knoten | Abbildungen | Glossar |
+| --- | --- | --- | --- |
+| Physiologie, Physik/Messtechnik/Statistik, App-Infrastruktur | `physio.*`, `physics.*` | `src/widgets/physio/` | `content/glossary-physio/` |
+| Pharmakologie | `pharm.*` | `src/widgets/pharm/` | `content/glossary-pharm/` |
+| Klinische Anästhesie | `anaes.*` | `src/widgets/klinik/` | `content/glossary-klinik.ts` |
+| Intensiv-, Notfall- und Schmerzmedizin | `icu.*`, `emerg.*`, `pain.*` | `src/widgets/klinik/` | `content/glossary-klinik.ts` |
 
-Nur der Bereich der App-Infrastruktur ändert Dateien unter `src/` außerhalb von `src/widgets/`, also Layout, Routing,
-Datenbank, Service Worker, CSS. Wer eine Änderung dort braucht, meldet sie an, statt sie selbst vorzunehmen.
+Jeder Bereich arbeitet nur in seinen eigenen Ordnern. Dadurch ändert kein Kapitel eine Datei, die ein anderer Bereich
+auch anfasst. Nur der Bereich der App-Infrastruktur ändert Dateien unter `src/` außerhalb der Abbildungsordner, also
+Layout, Routing, Datenbank, Service Worker, CSS. Wer eine Änderung dort braucht, meldet sie an, statt sie selbst
+vorzunehmen.
 
 ## 2. Verzeichnis eines Kapitels
 
@@ -89,7 +91,7 @@ Fortlaufender Text, Tabellen, Formeln, dazu die Kästen.
 Die Abbildung steht **außerhalb** von `<Lang>`, damit sie in jeder Lerntiefe sichtbar bleibt. Um `<Lang>` herum stehen
 Leerzeilen, sonst erkennt MDX den Markdown-Inhalt nicht.
 
-Verfügbare Bausteine (alle registriert in `src/components/mdx.tsx`):
+Verfügbare Bausteine:
 
 | Baustein | Zweck | Sichtbar in Stufe |
 | --- | --- | --- |
@@ -116,9 +118,14 @@ Maßgeblich ist `content/STIL.md`. Die wichtigsten Punkte:
 ## 5. Abbildungen
 
 Jeder Abschnitt soll mindestens eine Abbildung haben. Abbildungen sind **eigene Zeichnungen** als React-Komponenten mit
-SVG unter `src/widgets/`, gestaltet nach den Regeln in `content/STIL.md` (Farbcode, Linienstärken, Beschriftung,
-Legende). Vorlage ist der Striebel-Stil; Abbildungen werden nicht nachgezeichnet, sondern nach denselben Konventionen neu
-entworfen.
+SVG im Abbildungsordner des eigenen Bereichs, gestaltet nach den Regeln in `content/STIL.md` (Farbcode, Linienstärken,
+Beschriftung, Legende). Vorlage ist der Striebel-Stil; Abbildungen werden nicht nachgezeichnet, sondern nach denselben
+Konventionen neu entworfen.
+
+**Registrierung geschieht automatisch.** Jede Datei `<Name>.tsx` mit Default-Export im Abbildungsordner des Bereichs ist
+im MDX sofort als `<Name … />` verfügbar; `src/components/mdx.tsx` wird dafür nicht angefasst. Der Komponentenname muss
+im ganzen Projekt eindeutig sein und mit einem Großbuchstaben beginnen; am einfachsten wird der Fachbegriff des
+Abschnitts verwendet.
 
 ```tsx
 import Figure, { type FigureProps } from '../components/Figure'
@@ -137,36 +144,51 @@ export default function MeineAbbildung(props: FigureProps) {
   `toLocaleString('de-DE')` formatieren.
 - Farben nur über die Variablen `--fig-art`, `--fig-ven`, `--fig-cond`, `--fig-tissue`, `--fig-muscle`, `--fig-line`,
   `--fig-fill`; keine festen Farbwerte, sonst bricht der Dunkelmodus.
-- Rechenlogik gehört nicht in die Komponente, sondern in ein reines Modul unter `src/widgets/` (zum Beispiel
-  `renal.ts`) **mit Tests** unter `src/__tests__/`. Jede Formel bekommt mindestens einen Test mit einem klinisch
-  sinnvollen Wertepaar.
+- Rechenlogik gehört nicht in die Komponente, sondern in ein reines Modul unter `models/` im eigenen Abbildungsordner
+  (zum Beispiel `src/widgets/physio/models/renal.ts`) **mit Tests** unter `src/__tests__/`. Jede Formel bekommt
+  mindestens einen Test mit einem klinisch sinnvollen Wertepaar. Dateien in `models/` werden nicht als Abbildung
+  registriert.
 - Nummerierung je Kapitel: `nr="4.1"`, `nr="4.2"` und so weiter, in der Reihenfolge des Textes. Die Kapitelnummer ist die
   Position des Kapitels im Lehrplan; bei Unsicherheit wird die eigene Bereichsnummer verwendet und im Pull Request
   genannt.
 - `source` nennt Buch und Kapitel zum Nachschlagen; die Bildunterschrift ergänzt automatisch „Eigene Darstellung nach …“.
-- Jede neue Abbildung wird in `src/components/mdx.tsx` registriert (Import und Eintrag im Objekt `mdxComponents`).
+- Gemeinsam genutzt wird nur `src/widgets/Slider.tsx`; Änderungen daran gehören zur App-Infrastruktur.
 
 ## 6. Gemeinsame Dateien ohne Konflikte
 
-Drei Dateien werden von allen Bereichen bearbeitet. Damit es nicht zu Konflikten kommt, gelten feste Regeln.
+Der Aufbau ist so angelegt, dass ein neues Kapitel **keine** von mehreren Bereichen genutzte Datei ändern muss.
 
-**`content/glossary.ts`** — Begriffe werden im Kapiteltext automatisch verlinkt. Jeder Bereich hält seine Einträge in
-einem eigenen, zusammenhängenden Block, eingeleitet durch einen Kommentar, und **fügt nur am Ende seines Blocks an**:
+**Glossar.** `content/glossary.ts` enthält nur noch den Typ und die Zusammenführung der Bereiche und wird nicht mehr
+bearbeitet. Jedes Kapitel legt seine Begriffe in einer eigenen Datei im Glossarordner seines Bereichs ab, zum Beispiel
+`content/glossary-physio/niere-wasser-elektrolyte.ts`:
 
 ```ts
-// --- Physiologie ---
-{ term: '…', chapter: NIERE, section: 'körperflüssigkeitsräume-und-osmolalität', short: 'Ein Satz.' },
-// --- Pharmakologie ---
+import type { GlossaryEntry } from '../glossary.ts'
+
+const CHAPTER = 'niere-wasser-elektrolyte'
+
+export const entries: GlossaryEntry[] = [
+  {
+    term: 'Fraktionelle Natriumexkretion',
+    aliases: ['FENa'],
+    chapter: CHAPTER,
+    section: 'akute-nierenschädigung-und-perioperativer-nierenschutz',
+    short: 'Anteil des filtrierten Natriums, der ausgeschieden wird; unter 1 % spricht für eine prärenale Ursache.',
+  },
+]
 ```
 
-Die Kapitel-Id wird oben als Konstante angelegt (`const NIERE = 'niere-wasser-elektrolyte'`). `section` ist die Id der
-erklärenden `##`-Überschrift, erzeugt mit demselben Verfahren wie im Build (Kleinschreibung, Leerzeichen zu
-Bindestrichen, Umlaute bleiben). Nie einen Begriff eines anderen Bereichs ändern oder verschieben.
+Die Datei wird einmal in der `index.ts` des eigenen Glossarordners angehängt (eine Zeile `import` und ein Eintrag in der
+Liste). Nur der eigene Bereich berührt diese `index.ts`. Begriffe anderer Bereiche werden nie geändert oder verschoben.
+`section` ist die Id der erklärenden `##`-Überschrift: Kleinschreibung, Leerzeichen zu Bindestrichen, Umlaute bleiben.
+
+**Abbildungen.** Siehe Abschnitt 5: Dateien im eigenen Ordner werden automatisch registriert, `src/components/mdx.tsx`
+bleibt unberührt.
 
 **`content/syllabus.ts`** — Ids sind stabil und werden nie umbenannt. Neue Blätter nur innerhalb des eigenen Oberknotens
 anfügen.
 
-**`content/sources.ts`** — neue Quellen alphabetisch am Ende des Objekts anfügen, nie bestehende Einträge umformulieren.
+**`content/sources.ts`** — neue Quellen am Ende des Objekts anfügen, nie bestehende Einträge umformulieren.
 
 Ein Inhaltsverzeichnis muss niemand pflegen: `src/content/registry.ts` liest alle Kapitelordner selbst ein, und
 `plugins/content.ts` erzeugt Abschnittsliste und Suchindex beim Build.

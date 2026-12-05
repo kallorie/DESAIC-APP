@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import Figure, { type FigureProps } from '../components/Figure'
-import Slider from './Slider'
-import { tofCount, tofRatio, trainOfFour, twitchHeight } from './neuro'
+import Figure, { type FigureProps } from '../../components/Figure'
+import Slider from '../Slider'
+import { tofCount, tofRatio, trainOfFour, twitchHeight } from './models/neuro'
 
 /**
  * Train-of-four am Monitor: Rezeptorbesetzung bestimmt Zuckungshöhe, Fade und
