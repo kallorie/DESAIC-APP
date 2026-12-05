@@ -2,8 +2,11 @@ import { useEffect, useState } from 'react'
 import { db } from '../db/db'
 import { exportBackup, importBackup, type Backup } from '../db/progress'
 import { readTheme, storeTheme, type Theme } from '../theme'
+import DepthControl from '../components/DepthControl'
+import { setDefaultDepth, useDefaultDepth } from '../depth'
 
 export default function SettingsPage() {
+  const defaultDepth = useDefaultDepth()
   const [msg, setMsg] = useState('')
   const [theme, setTheme] = useState<Theme>(() => readTheme())
   const [persisted, setPersisted] = useState<boolean | null>(null)
@@ -41,6 +44,15 @@ export default function SettingsPage() {
   return (
     <div className="page">
       <h1>Einstellungen</h1>
+
+      <section className="card">
+        <h2>Lerntiefe</h2>
+        <p className="muted">
+          Voreinstellung für alle Kapitel. In jedem Kapitel lässt sich die Stufe abweichend einstellen; diese Wahl bleibt dort
+          gespeichert.
+        </p>
+        <DepthControl value={defaultDepth} onChange={(d) => void setDefaultDepth(d)} label="Voreinstellung" />
+      </section>
 
       <section className="card">
         <h2>Darstellung</h2>

@@ -3,6 +3,8 @@ import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { IconCheck } from '../components/Icons'
 import { ChapterContext, mdxComponents } from '../components/mdx'
+import DepthControl from '../components/DepthControl'
+import { DepthContext, setChapterDepth, useChapterDepth } from '../depth'
 import ProgressBar from '../components/ProgressBar'
 import { chapterById, loadChapterContent } from '../content/registry'
 import { db } from '../db/db'
@@ -17,6 +19,7 @@ export default function ChapterPage() {
   const [error, setError] = useState<string>()
   const articleRef = useRef<HTMLElement>(null)
 
+  const { depth, own } = useChapterDepth(id)
   const readRows = useLiveQuery(() => db.sections.where('chapterId').equals(id).toArray(), [id])
   const readSet = new Set(readRows?.filter((r) => r.read).map((r) => r.sectionId))
 
@@ -70,6 +73,12 @@ export default function ChapterPage() {
           {chapter.summary} · ca. {chapter.minutes} min
         </p>
         <ProgressBar value={progress} />
+        <DepthControl
+          value={depth}
+          own={own}
+          onChange={(d) => void setChapterDepth(id, d)}
+          onReset={() => void setChapterDepth(id, undefined)}
+        />
       </header>
 
       <div className="chapter-grid">
@@ -90,8 +99,10 @@ export default function ChapterPage() {
 
       <article ref={articleRef} className="prose">
         <ChapterContext.Provider value={id}>
+          <DepthContext.Provider value={depth}>
           {error && <p>Fehler beim Laden: {error}</p>}
           {Content ? <Content components={mdxComponents} /> : !error && <p className="muted">Lade …</p>}
+          </DepthContext.Provider>
         </ChapterContext.Provider>
       </article>
 

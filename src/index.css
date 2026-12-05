@@ -931,6 +931,14 @@ button {
 .box-pruefung .box-title {
   color: var(--warn);
 }
+.box-vertiefung {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+.box-vertiefung .box-title {
+  color: var(--muted);
+}
+
 .box-englisch {
   background: var(--violet-soft);
   border-color: var(--violet);
@@ -1371,6 +1379,72 @@ select,
   position: absolute;
   opacity: 0;
   pointer-events: none;
+}
+
+/* Button-Variante des Umschalters, für die Lerntiefe */
+.segmented button {
+  font: inherit;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.32rem 0.85rem;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--text);
+}
+.segmented button.is-active {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.depth {
+  margin: 0.9rem 0 0;
+}
+.depth-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-bottom: 0.35rem;
+}
+.depth-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--muted);
+}
+.depth-reset {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.depth-hint {
+  margin: 0.35rem 0 0;
+}
+
+.kurzfassung {
+  border-left: 3px solid var(--brand);
+  background: var(--brand-soft);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0 1.2rem;
+}
+.kurzfassung > :first-child {
+  margin-top: 0;
+}
+.kurzfassung > :last-child {
+  margin-bottom: 0;
+}
+.kurzfassung ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.1rem;
 }
 
 .quiz-head {

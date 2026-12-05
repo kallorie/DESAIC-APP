@@ -11,6 +11,21 @@ systemic vascular resistance (SVR) · coronary perfusion pressure · rate–pres
 
 ## Der Herzzyklus
 
+<Kurz>
+- Vier Phasen: Füllung, isovolumetrische Kontraktion, Austreibung, isovolumetrische Relaxation.
+- Normalwerte: EDV etwa 120 ml, ESV etwa 50 ml, Schlagvolumen etwa 70 ml, Auswurffraktion über 55 Prozent.
+- Herzzeitvolumen = Schlagvolumen × Herzfrequenz, etwa 5 l/min; Herzindex 2,5 bis 4,2 l/min/m².
+- Die Relaxation ist energieabhängig, weshalb die diastolische Funktion bei Ischämie früher leidet als die systolische.
+</Kurz>
+
+<WiggersDiagram
+  nr="2.1"
+  legend="Drücke in Aorta, linkem Ventrikel und linkem Vorhof, Ventrikelvolumen und EKG über einen Zyklus von 0,8 s (75/min). Der 1. Herzton fällt mit dem Mitralklappenschluss zusammen, der 2. mit dem Aortenklappenschluss; die Inzisur der Aortenkurve markiert den Klappenschluss."
+  source="Striebel, Die Anästhesie, Kap. 2 und Kap. 42"
+/>
+
+<Lang>
+
 Ein Herzschlag besteht aus vier Phasen, die sich in der Druck-Volumen-Schleife als vier Seiten wiederfinden:
 
 1. **Füllung (Diastole):** Die Mitralklappe ist offen. Der Ventrikel füllt sich zunächst schnell und passiv, am Ende trägt die
@@ -21,12 +36,6 @@ Ein Herzschlag besteht aus vier Phasen, die sich in der Druck-Volumen-Schleife a
    **endsystolische Volumen (ESV)**, normal etwa 50 ml. Die Differenz ist das **Schlagvolumen**, etwa 70 ml.
 4. **Isovolumetrische Relaxation:** Die Aortenklappe schließt, der Druck fällt bei gleichbleibendem Volumen, bis die Mitralklappe öffnet.
 
-<WiggersDiagram
-  nr="2.1"
-  legend="Drücke in Aorta, linkem Ventrikel und linkem Vorhof, Ventrikelvolumen und EKG über einen Zyklus von 0,8 s (75/min). Der 1. Herzton fällt mit dem Mitralklappenschluss zusammen, der 2. mit dem Aortenklappenschluss; die Inzisur der Aortenkurve markiert den Klappenschluss."
-  source="Striebel, Die Anästhesie, Kap. 2 und Kap. 42"
-/>
-
 Die Diastole ist kein rein passiver Vorgang: Die Relaxation ist energieabhängig, da Calcium aktiv in das sarkoplasmatische Retikulum
 zurücktransportiert wird. Bei Ischämie ist die diastolische Funktion deshalb häufig früher beeinträchtigt als die systolische.
 
@@ -35,7 +44,23 @@ Herzzeitvolumen = Schlagvolumen × Herzfrequenz, normal etwa 70 ml × 70/min ≈
 **Herzindex** von 2,5 bis 4,2 l/min/m². Die Auswurffraktion (EF = SV / EDV) liegt normal über 55 Prozent.
 </Merke>
 
+</Lang>
+
 ## Druck-Volumen-Schleife
+
+<Kurz>
+- Die Schleife bildet die vier Phasen ab; ihre Fläche entspricht der Schlagarbeit, ihre Breite dem Schlagvolumen.
+- Die ESPVR mit der Steigung Ees ist das lastunabhängige Maß der Kontraktilität, die EDPVR beschreibt die diastolische Steifigkeit.
+- Mehr Vorlast verbreitert die Schleife nach rechts, mehr Nachlast macht sie höher und schmaler.
+- Die Auswurffraktion ist lastabhängig und deshalb kein Maß der Kontraktilität.
+</Kurz>
+
+<PvLoop
+  nr="2.2"
+  legend="Die vier Phasen des Zyklus als geschlossene Schleife. Die Fläche entspricht der Schlagarbeit, die Breite dem Schlagvolumen. ESPVR und EDPVR begrenzen die Schleife nach links oben und unten."
+/>
+
+<Lang>
 
 Die Schleife verbindet alle wichtigen Größen in einem Bild. Zwei Kurven begrenzen sie:
 
@@ -46,11 +71,6 @@ Die Schleife verbindet alle wichtigen Größen in einem Bild. Zwei Kurven begren
 
 Der endsystolische Arbeitspunkt liegt stets im Schnittpunkt von ESPVR und Nachlast; daraus ergeben sich Schlagvolumen, endsystolisches
 Volumen und endsystolischer Druck.
-
-<PvLoop
-  nr="2.2"
-  legend="Die vier Phasen des Zyklus als geschlossene Schleife. Die Fläche entspricht der Schlagarbeit, die Breite dem Schlagvolumen. ESPVR und EDPVR begrenzen die Schleife nach links oben und unten."
-/>
 
 Die isolierte Variation der drei Determinanten zeigt:
 
@@ -67,7 +87,35 @@ Nachlast; Gleiches gilt für dp/dt max. Lastunabhängig ist allein die Steigung 
 Mitralinsuffizienz ist die Auswurffraktion entsprechend falsch hoch, da ein Teil des Auswurfs in den Niederdruckvorhof erfolgt.
 </Pruefung>
 
+<Vertiefung title="Ventrikuloarterielle Kopplung">
+Die arterielle Elastance Ea beschreibt das Gefäßsystem als Widerstand gegen den Auswurf und lässt sich aus der Schleife als Steigung
+von (EDV, 0) zum endsystolischen Punkt ablesen, näherungsweise Ea = ESP / SV. Das Verhältnis Ea / Ees beschreibt, wie gut Ventrikel und
+Kreislauf aufeinander abgestimmt sind.
+
+Bei einem Verhältnis um 0,6 bis 1,0 arbeitet der Ventrikel nahe dem Maximum des Wirkungsgrades. Steigt Ea bei unverändertem Ees, etwa
+bei Vasokonstriktion oder Aortenstenose, fällt das Schlagvolumen und der Sauerstoffverbrauch je ausgeworfenem Milliliter steigt. Fällt
+Ees bei Herzinsuffizienz, kostet derselbe Nachlastanstieg einen deutlich größeren Anteil des Schlagvolumens. Genau darauf beruht die
+Wirksamkeit der Nachlastsenkung bei systolischer Herzinsuffizienz.
+</Vertiefung>
+
+</Lang>
+
 ## Vorlast, Nachlast, Kontraktilität
+
+<Kurz>
+- Vorlast ist das enddiastolische Volumen; Füllungsdrücke bilden es nur bei bekannter Compliance ab.
+- Der Frank-Starling-Mechanismus passt das Schlagvolumen Schlag für Schlag an den venösen Rückstrom an.
+- Nachlast ist die Wandspannung nach Laplace, T = P · r / 2 h, also mehr als der Blutdruck allein.
+- Die Kontraktilität sinkt bei Azidose, Hypoxie, Hypothermie, Hypokalzämie und unter den meisten Anästhetika.
+</Kurz>
+
+<FrankStarling
+  nr="2.3"
+  legend="Schlagvolumen in Abhängigkeit vom enddiastolischen Volumen. Eine gesteigerte Kontraktilität hebt die Kurve nach links oben, eine eingeschränkte senkt und verflacht sie; die Punkte markieren typische Arbeitspunkte in Ruhe."
+  source="Striebel, Die Anästhesie, Abb. 42.1"
+/>
+
+<Lang>
 
 **Vorlast** ist streng genommen die Faserlänge am Ende der Diastole, praktisch also das enddiastolische Volumen. Gemessen wird in der
 Klinik meist ein Druck (ZVD, Wedgedruck), und zwischen Druck und Volumen steht die Compliance des Ventrikels. Bei steifem Ventrikel
@@ -79,12 +127,6 @@ Der **Frank-Starling-Mechanismus** erklärt, warum die Vorlast wirkt: Eine grö�
 Überlappung der Filamente und erhöht zugleich die Calciumempfindlichkeit der Myofilamente. Das Herz passt so Schlag für Schlag sein
 Auswurfvolumen an den venösen Rückstrom an, ohne dass ein Nerv beteiligt ist. Beide Ventrikel sind in Serie geschaltet, und genau
 dieser Mechanismus hält ihre Auswurfleistung auf Dauer gleich.
-
-<FrankStarling
-  nr="2.3"
-  legend="Schlagvolumen in Abhängigkeit vom enddiastolischen Volumen. Eine gesteigerte Kontraktilität hebt die Kurve nach links oben, eine eingeschränkte senkt und verflacht sie; die Punkte markieren typische Arbeitspunkte in Ruhe."
-  source="Striebel, Die Anästhesie, Abb. 42.1"
-/>
 
 **Nachlast** ist die Wandspannung, gegen die der Ventrikel auswirft. Sie ist mehr als der Blutdruck. Nach dem **Laplace-Gesetz** gilt
 für den Ventrikel näherungsweise:
@@ -110,7 +152,18 @@ Lokalanästhetika. Störung von **Frequenz oder Rhythmus**: Bradykardie, Tachyka
 transösophageale Echokardiographie erlaubt die Zuordnung innerhalb weniger Minuten.
 </Klinik>
 
+</Lang>
+
 ## Herzzeitvolumen und Gefäßwiderstand
+
+<Kurz>
+- HZV = SV × HF; bei steigender Frequenz verkürzt sich die Diastole überproportional und die Füllung begrenzt das Schlagvolumen.
+- SVR = (MAP − ZVD) · 80 / HZV, normal 800 bis 1200 dyn·s·cm⁻⁵.
+- Nach Hagen-Poiseuille geht der Gefäßradius in der vierten Potenz ein: Halbierung des Radius bedeutet sechzehnfachen Widerstand.
+- MAP = diastolischer Druck + ein Drittel der Blutdruckamplitude; der Mitteldruck bestimmt die Organperfusion.
+</Kurz>
+
+<Lang>
 
 Der mittlere arterielle Druck ist das Produkt aus Fluss und Widerstand:
 
@@ -147,7 +200,24 @@ des rechtsatrialen Drucks vermindert ihn: Überdruckbeatmung, hoher PEEP, Pneumo
 Dies erklärt den hämodynamischen Einbruch hypovolämer Patienten bei Einleitung und Beginn der Beatmung.
 </Pruefung>
 
+</Lang>
+
 ## Erregungsbildung, Rhythmus und Reflexe
+
+<Kurz>
+- Eigenfrequenzen: Sinusknoten 60 bis 100/min, AV-Knoten 40 bis 60/min, Ventrikel 20 bis 40/min.
+- Der AV-Knoten ist die einzige elektrische Verbindung zu den Kammern und verzögert die Überleitung um etwa 0,04 s.
+- Der Parasympathikus wirkt über M₂ fast nur auf Sinus- und AV-Knoten, der Sympathikus über β₁ auf das gesamte Herz.
+- Prüfungsrelevante Reflexe: Barorezeptorenreflex, Bainbridge, Bezold-Jarisch, okulokardialer Reflex, Cushing-Reflex.
+</Kurz>
+
+<ConductionSystem
+  nr="2.4"
+  legend="Schematischer Frontalschnitt. Die Erregung läuft vom Sinusknoten über die Vorhöfe zum AV-Knoten, der sie um etwa 0,04 s verzögert, und von dort über His-Bündel, Tawara-Schenkel und Purkinje-Fasern zum Arbeitsmyokard. Die angegebenen Frequenzen sind die Eigenfrequenzen der jeweiligen Ersatzzentren."
+  source="Striebel, Die Anästhesie, Abb. 2.5, S. 31"
+/>
+
+<Lang>
 
 Der **Sinusknoten** gibt den Takt vor, mit einer intrinsischen Frequenz von etwa 90 bis 100/min beim jungen Erwachsenen, in Ruhe durch
 den Vagus auf etwa 70/min gebremst. Ersatzrhythmen sind langsamer: AV-Knoten etwa 40 bis 60/min, Ventrikel 20 bis 40/min.
@@ -155,12 +225,6 @@ den Vagus auf etwa 70/min gebremst. Ersatzrhythmen sind langsamer: AV-Knoten etw
 Die Erregung läuft vom Sinusknoten über die Vorhöfe zum **AV-Knoten**, der als einzige elektrische Verbindung zu den Kammern die
 Überleitung verzögert, dann über His-Bündel, Tawara-Schenkel und Purkinje-Fasern zum Arbeitsmyokard. Die lange Refraktärzeit des
 Arbeitsmyokards verhindert eine Tetanie und bremst kreisende Erregungen.
-
-<ConductionSystem
-  nr="2.4"
-  legend="Schematischer Frontalschnitt. Die Erregung läuft vom Sinusknoten über die Vorhöfe zum AV-Knoten, der sie um etwa 0,04 s verzögert, und von dort über His-Bündel, Tawara-Schenkel und Purkinje-Fasern zum Arbeitsmyokard. Die angegebenen Frequenzen sind die Eigenfrequenzen der jeweiligen Ersatzzentren."
-  source="Striebel, Die Anästhesie, Abb. 2.5, S. 31"
-/>
 
 Vegetative Steuerung: Der **Parasympathikus** wirkt über M₂-Rezeptoren fast nur auf Sinus- und AV-Knoten, also negativ chronotrop und
 dromotrop, und zwar sehr schnell. Der **Sympathikus** wirkt über β₁-Rezeptoren positiv chron-, dromo-, ino- und lusitrop (bessere
@@ -182,7 +246,24 @@ Prozent des Schlagvolumens, beim hypertrophierten oder diastolisch gestörten Ve
 Entsprechend häufig dekompensieren diese Patienten bei neu aufgetretenem Vorhofflimmern unter Anästhesie.
 </Klinik>
 
+</Lang>
+
 ## Koronardurchblutung und Sauerstoffbilanz
+
+<Kurz>
+- Der linke Ventrikel wird fast ausschließlich in der Diastole perfundiert, der rechte in beiden Phasen.
+- Koronarperfusionsdruck = diastolischer Aortendruck − LVEDP; gefährdet ist vor allem das Subendokard.
+- Das Myokard schöpft bereits in Ruhe etwa 70 Prozent des angebotenen Sauerstoffs aus; Mehrbedarf ist nur über die Durchblutung zu decken.
+- Ischämieprophylaxe: diastolischen Druck halten, LVEDP senken, Tachykardie vermeiden.
+</Kurz>
+
+<CoronaryFlow
+  nr="2.5"
+  legend="Der Fluss in der linken Koronararterie bricht während der isovolumetrischen Kontraktion fast vollständig ein und erreicht sein Maximum früh in der Diastole. Die rechte Koronararterie wird wegen des niedrigeren intramuralen Drucks in beiden Phasen durchblutet."
+  source="Striebel, Die Anästhesie, Kap. 42 und Kap. 76"
+/>
+
+<Lang>
 
 Die Koronarien sind funktionelle Endarterien. Die linke Koronararterie teilt sich in RIVA (LAD, Vorderwand und zwei Drittel des Septums)
 und RCX (Lateralwand). Die rechte Koronararterie versorgt rechten Vorhof und Ventrikel, das hintere Septumdrittel und bei etwa 85
@@ -193,12 +274,6 @@ Die Koronardurchblutung verläuft **phasisch**. In der Systole komprimiert die m
 linken Ventrikels nahezu vollständig, sodass dieser fast ausschließlich **in der Diastole** perfundiert wird. Der rechte Ventrikel wird
 aufgrund des niedrigeren intramuralen Drucks in Systole und Diastole durchblutet. Am stärksten gefährdet ist das **subendokardiale**
 Myokard, da dort der intramurale Druck am höchsten ist.
-
-<CoronaryFlow
-  nr="2.5"
-  legend="Der Fluss in der linken Koronararterie bricht während der isovolumetrischen Kontraktion fast vollständig ein und erreicht sein Maximum früh in der Diastole. Die rechte Koronararterie wird wegen des niedrigeren intramuralen Drucks in beiden Phasen durchblutet."
-  source="Striebel, Die Anästhesie, Kap. 42 und Kap. 76"
-/>
 
 $$
 CPP = P_{\text{Aorta, diastolisch}} - LVEDP
@@ -238,3 +313,15 @@ Ebenso geprüft wird die Gefährdung bei Aortenstenose durch Tachykardie und Vas
 Sauerstoffverbrauch und ist auf Vorlast und diastolischen Perfusionsdruck angewiesen. Tachykardie verkürzt Füllungs- und Perfusionszeit,
 Vasodilatation senkt den Perfusionsdruck, und das Schlagvolumen ist durch die fixe Obstruktion nicht steigerbar.
 </Pruefung>
+
+<Vertiefung title="Diastolendauer und Druck-Frequenz-Produkt">
+Die Diastolendauer ist der begrenzende Faktor des Angebots. Bei 60/min dauert ein Zyklus 1,0 s, die Systole etwa 0,32 s, die Diastole
+also rund 0,68 s. Bei 120/min dauert der Zyklus 0,5 s, die Systole verkürzt sich nur wenig auf etwa 0,25 s, sodass der Diastole nur
+noch 0,25 s bleiben. Die Herzfrequenz hat sich verdoppelt, die Diastolendauer je Minute ist aber von rund 41 auf 30 Sekunden gefallen.
+
+Als Maß des Verbrauchs dient das Druck-Frequenz-Produkt aus systolischem Druck und Herzfrequenz, das ab etwa 12.000 mmHg/min bei
+koronarer Herzkrankheit mit Ischämie einhergeht. Angebot und Verbrauch laufen bei Tachykardie also gegenläufig, was die Tachykardie zur
+wichtigsten vermeidbaren Ursache perioperativer Myokardischämie macht.
+</Vertiefung>
+
+</Lang>

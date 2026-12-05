@@ -20,6 +20,19 @@ describe('Inhaltsindex', () => {
     for (const d of docs) expect(d.text.length).toBeGreaterThan(20)
   })
 
+  it.each(ids)('%s: jeder Abschnitt hat eine Kurzfassung und einen Langtext', (id) => {
+    const src = fs.readFileSync(path.join(CHAPTERS, id, 'content.mdx'), 'utf8')
+    // Abschnittsweise aufteilen und je Abschnitt beide Blöcke verlangen
+    const parts = src.split(/^## /m).slice(1)
+    expect(parts.length).toBeGreaterThan(0)
+    for (const part of parts) {
+      const title = part.split('\n')[0]
+      expect(`${title}: <Kurz>`, title).toContain(part.includes('<Kurz>') ? '<Kurz>' : 'fehlt')
+      expect(part, title).toMatch(/<Kurz>[\s\S]*<\/Kurz>/)
+      expect(part, title).toMatch(/<Lang>[\s\S]*<\/Lang>/)
+    }
+  })
+
   it('entfernt JSX, Imports und Formelsyntax aus dem Suchtext', () => {
     const out = stripMdx('import x from "y"\n\n<O2Curve />\n\n<Merke>Wichtig</Merke>\n\n$$a = b$$\n\n**fett**')
     expect(out).not.toMatch(/import|O2Curve|Merke|\$\$|\*\*/)
