@@ -1,0 +1,111 @@
+import type { GlossaryEntry } from '../glossary.ts'
+
+const CHAPTER = 'icu-schock-haemodynamik'
+
+export const entries: GlossaryEntry[] = [
+  {
+    term: 'Schock',
+    aliases: ['Kreislaufschock', 'circulatory shock'],
+    chapter: CHAPTER,
+    section: 'schock-definition-und-einteilung',
+    short: 'Akutes Kreislaufversagen mit unzureichender Sauerstoffversorgung der Gewebe.',
+  },
+  {
+    term: 'Kritisches Sauerstoffangebot',
+    aliases: ['kritisches DO₂', 'kritischen Sauerstoffangebots', 'critical DO₂'],
+    chapter: CHAPTER,
+    section: 'sauerstoffangebot-mikrozirkulation-und-laktat',
+    short: 'Angebot von etwa 300 ml/min/m², unterhalb dessen der Verbrauch angebotsabhängig wird.',
+  },
+  {
+    term: 'Laktat',
+    aliases: ['Laktatspiegel', 'Hyperlaktatämie', 'lactate'],
+    chapter: CHAPTER,
+    section: 'sauerstoffangebot-mikrozirkulation-und-laktat',
+    short: 'Produkt der Glykolyse; über 2 mmol/l Zeichen gestörter Perfusion oder Stoffwechsellage.',
+  },
+  {
+    term: 'Zentralvenöse Sättigung',
+    aliases: ['ScvO₂', 'zentralvenösen Sättigung'],
+    chapter: CHAPTER,
+    section: 'sauerstoffangebot-mikrozirkulation-und-laktat',
+    short: 'O₂-Sättigung in der oberen Hohlvene; unter 70 Prozent spricht für ein unzureichendes Angebot.',
+  },
+  {
+    term: 'Rekapillarisierungszeit',
+    aliases: ['capillary refill time', 'Rekapillarisierung'],
+    chapter: CHAPTER,
+    section: 'schock-definition-und-einteilung',
+    short: 'Zeit bis zur Wiederfärbung nach Druck auf das Nagelbett; über 3 s Zeichen der Minderperfusion.',
+  },
+  {
+    term: 'Zentraler Venendruck',
+    aliases: ['ZVD', 'central venous pressure', 'zentralen Venendrucks'],
+    chapter: CHAPTER,
+    section: 'hämodynamisches-monitoring',
+    short: 'Druck in der oberen Hohlvene; als Zielgröße der Volumentherapie ungeeignet.',
+  },
+  {
+    term: 'Transpulmonale Thermodilution',
+    aliases: ['transpulmonalen Thermodilution', 'PiCCO', 'GEDV', 'EVLW', 'extravasales Lungenwasser'],
+    chapter: CHAPTER,
+    section: 'hämodynamisches-monitoring',
+    short: 'HZV-Messung mit Kältebolus zentralvenös und Thermistor arteriell; liefert GEDV und Lungenwasser.',
+  },
+  {
+    term: 'Pulmonalarterienkatheter',
+    aliases: ['PAK', 'Swan-Ganz-Katheter', 'Wedge-Druck', 'PAOP'],
+    chapter: CHAPTER,
+    section: 'hämodynamisches-monitoring',
+    short: 'Katheter in der Pulmonalarterie zur Messung von PAP, PAOP, SvO₂ und Herzzeitvolumen.',
+  },
+  {
+    term: 'Volumenreagibilität',
+    aliases: ['volumenreagibel', 'fluid responsiveness'],
+    chapter: CHAPTER,
+    section: 'volumenreagibilität-und-flüssigkeitstherapie',
+    short: 'Anstieg des Schlagvolumens um mindestens 10 bis 15 Prozent nach Volumengabe.',
+  },
+  {
+    term: 'Pulsdruckvariation',
+    aliases: ['PPV', 'pulse pressure variation', 'Schlagvolumenvariation', 'SVV'],
+    chapter: CHAPTER,
+    section: 'volumenreagibilität-und-flüssigkeitstherapie',
+    short: 'Atemabhängige Schwankung des Pulsdrucks; über 12 bis 13 Prozent spricht für Volumenreagibilität.',
+  },
+  {
+    term: 'Passives Beinanheben',
+    aliases: ['passive leg raising', 'PLR'],
+    chapter: CHAPTER,
+    section: 'volumenreagibilität-und-flüssigkeitstherapie',
+    short: 'Reversibler Volumentest mit etwa 300 ml Autotransfusion aus den Beinen.',
+  },
+  {
+    term: 'Noradrenalin',
+    aliases: ['Norepinephrin', 'norepinephrine'],
+    chapter: CHAPTER,
+    section: 'vasopressoren-und-inotropika',
+    short: 'α₁-betonter Vasopressor der ersten Wahl im Schock.',
+  },
+  {
+    term: 'Vasopressin',
+    aliases: ['Argipressin'],
+    chapter: CHAPTER,
+    section: 'vasopressoren-und-inotropika',
+    short: 'V₁-vermittelter Vasopressor, zweite Wahl im septischen Schock zur Einsparung von Noradrenalin.',
+  },
+  {
+    term: 'Kardiogener Schock',
+    aliases: ['kardiogenen Schock', 'cardiogenic shock'],
+    chapter: CHAPTER,
+    section: 'kardiogener-obstruktiver-und-anaphylaktischer-schock',
+    short: 'Hypoperfusion durch primäres Pumpversagen, meist nach Myokardinfarkt.',
+  },
+  {
+    term: 'Anaphylaxie',
+    aliases: ['anaphylaktischer Schock', 'anaphylaktische Reaktion', 'anaphylaxis'],
+    chapter: CHAPTER,
+    section: 'kardiogener-obstruktiver-und-anaphylaktischer-schock',
+    short: 'Systemische Überempfindlichkeitsreaktion mit Mastzellmediatoren; Therapie der Wahl ist Adrenalin.',
+  },
+]
