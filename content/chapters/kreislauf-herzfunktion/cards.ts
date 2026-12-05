@@ -1,0 +1,96 @@
+import type { Flashcard } from '../../../src/content/types'
+
+const cards: Flashcard[] = [
+  {
+    id: 'hzv-normwerte',
+    front: 'Herzzeitvolumen, Herzindex, Schlagvolumen, EF: Normwerte?',
+    back: 'HZV = SV · HF ≈ 70 ml · 70/min ≈ 5 l/min\nHerzindex 2,5–4,2 l/min/m²\nEDV ≈ 120 ml, ESV ≈ 50 ml, SV ≈ 70 ml\nEF = SV/EDV, normal über 55 %',
+  },
+  {
+    id: 'phasen',
+    front: 'Vier Phasen des Herzzyklus?',
+    back: 'Füllung (Mitralklappe offen), isovolumetrische Kontraktion (beide Klappen zu, dp/dt max), Austreibung (Aortenklappe offen), isovolumetrische Relaxation.\nIn der PV-Schleife sind das die vier Seiten.',
+  },
+  {
+    id: 'espvr',
+    front: 'Welches Maß der Kontraktilität ist lastunabhängig?',
+    back: 'Die Steigung der endsystolischen Druck-Volumen-Beziehung (ESPVR), also Ees bzw. die maximale Elastance.\nEF und dp/dt max hängen beide von Vor- und Nachlast ab.',
+  },
+  {
+    id: 'frank-starling',
+    front: 'Frank-Starling-Mechanismus: Prinzip und Besonderheit?',
+    back: 'Mehr enddiastolische Füllung dehnt die Sarkomere Richtung optimaler Filamentüberlappung und erhöht die Calciumempfindlichkeit, das Schlagvolumen steigt.\nRein intrinsisch: funktioniert auch am denervierten, transplantierten Herzen, und hält die Auswurfleistung beider Ventrikel gleich.',
+  },
+  {
+    id: 'laplace',
+    front: 'Laplace-Gesetz am Ventrikel und seine Folgen?',
+    back: 'T = P · r / (2 · h)\nDilatation erhöht die Wandspannung und den O₂-Verbrauch; konzentrische Hypertrophie senkt sie über größeres h.\nDeshalb entlastet jede Senkung von Druck und Radius das Myokard doppelt.',
+  },
+  {
+    id: 'svr',
+    front: 'Formel und Normwerte für den systemischen Gefäßwiderstand?',
+    back: 'SVR = (MAP − ZVD) · 80 / HZV, normal 800–1200 dyn·s·cm⁻⁵\nPVR = (MPAP − PCWP) · 80 / HZV, normal 50–150\nMAP ≈ diastolisch + 1/3 der Amplitude',
+  },
+  {
+    id: 'poiseuille',
+    front: 'Warum sitzt der Widerstand in den Arteriolen?',
+    back: 'Hagen-Poiseuille: Widerstand ist proportional zu Länge und Viskosität und umgekehrt proportional zur 4. Potenz des Radius.\nHalbierter Radius bedeutet 16-fachen Widerstand.\nGleiche Logik beim Zugang: kurz und dick schlägt lang und dünn.',
+  },
+  {
+    id: 'windkessel',
+    front: 'Windkesselfunktion und ihr Verlust im Alter?',
+    back: 'Die elastische Aorta puffert den pulsatilen Auswurf zu kontinuierlichem Fluss.\nVersteift sie, steigt der systolische Druck, fällt der diastolische, die Amplitude wächst: isolierte systolische Hypertonie, zugleich schlechtere Koronarperfusion.',
+  },
+  {
+    id: 'venoeser-rueckstrom',
+    front: 'Was bestimmt den venösen Rückstrom?',
+    back: 'Der Gradient zwischen mittlerem systemischem Füllungsdruck und rechtsatrialem Druck.\nEtwa 70 % des Blutvolumens liegen venös. Rückstrom bremsen: Überdruckbeatmung, PEEP, Pneumoperitoneum, Spannungspneumothorax, Tamponade.',
+  },
+  {
+    id: 'cpp',
+    front: 'Koronarperfusionsdruck des linken Ventrikels?',
+    back: 'CPP = diastolischer Aortendruck − LVEDP\nDer linke Ventrikel wird fast nur in der Diastole perfundiert, der rechte in Systole und Diastole.\nAm gefährdetsten ist das Subendokard.',
+  },
+  {
+    id: 'o2-bilanz-herz',
+    front: 'Determinanten der myokardialen Sauerstoffbilanz?',
+    back: 'Angebot: diastolischer Druck, Diastolendauer (Frequenz), LVEDP, Koronaranatomie, O₂-Gehalt.\nVerbrauch: Frequenz, Wandspannung (Vor- und Nachlast, Wanddicke), Kontraktilität.\nDie Frequenz steht auf beiden Seiten und ist die wichtigste Stellgröße.',
+  },
+  {
+    id: 'koronarreserve',
+    front: 'Sauerstoffextraktion und Reserve des Koronarkreislaufs?',
+    back: 'Extraktion schon in Ruhe etwa 70 %, kaum steigerbar.\nMehrbedarf wird fast nur über Vasodilatation und mehr Fluss gedeckt; Koronarreserve etwa das 5- bis 6-fache.\nRuhedurchblutung etwa 5 % des HZV, unter Belastung bis 20 %.',
+  },
+  {
+    id: 'koronaranatomie',
+    front: 'Koronarversorgung: welches Gefäß versorgt was?',
+    back: 'RIVA/LAD: Vorderwand und zwei Drittel des Septums.\nRCX: Lateralwand.\nRCA: rechter Vorhof und Ventrikel, hinteres Septumdrittel, bei etwa 85 % (Rechtsversorgungstyp) auch die Hinterwand.\nSinusknoten meist RCA, AV-Knoten in 85–90 % RCA.',
+  },
+  {
+    id: 'reflexe',
+    front: 'Kardiale Reflexe im OP?',
+    back: 'Barorezeptoren: Gegenregulation von Frequenz und Tonus, in Narkose gedämpft.\nBainbridge: Vorhofdehnung erhöht die Frequenz.\nBezold-Jarisch: leerer Ventrikel führt zu Bradykardie und Vasodilatation (Spinalanästhesie).\nOkulokardial: Augenmuskelzug macht Bradykardie.\nCushing: hoher ICP macht Hypertonie und Bradykardie.',
+  },
+  {
+    id: 'schrittmacher',
+    front: 'Eigenfrequenzen der Schrittmacherzentren?',
+    back: 'Sinusknoten intrinsisch 90–100/min, durch Vagustonus in Ruhe etwa 70/min.\nAV-Knoten 40–60/min.\nVentrikel 20–40/min.',
+  },
+  {
+    id: 'vorhofflimmern',
+    front: 'Warum ist Vorhofflimmern beim steifen Ventrikel so schlecht?',
+    back: 'Der Vorhofbeitrag zur Füllung von normal 20–30 % ist bei Hypertrophie oder diastolischer Dysfunktion deutlich größer.\nZusammen mit der kurzen Diastole bei hoher Frequenz bricht das Schlagvolumen ein, etwa bei Aortenstenose.',
+  },
+  {
+    id: 'hypotonie-raster',
+    front: 'Raster bei Blutdruckabfall in Narkose?',
+    back: 'Vorlast (Blutung, PEEP, Lagerung, Tamponade, Embolie), Nachlast (Anaphylaxie, Sepsis, Regionalanästhesie, Anästhetika), Kontraktilität (Ischämie, Kardiomyopathie, LA-Intoxikation), Frequenz und Rhythmus.\nDie Echokardiographie beantwortet alle vier Fragen.',
+  },
+  {
+    id: 'kontraktilitaet-modulatoren',
+    front: 'Was steigert, was senkt die Kontraktilität?',
+    back: 'Steigert: Sympathikus und Katecholamine (β₁, mehr intrazelluläres Ca²⁺), höhere Frequenz (Bowditch), Calcium.\nSenkt: Azidose, Hypoxie, Hypothermie, Hypokalzämie, die meisten Anästhetika, Betablocker, Ischämie.',
+  },
+]
+
+export default cards

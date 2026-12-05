@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import {
+  coronaryPerfusionPressure,
+  diastolicFraction,
+  diastolicTime,
+  map,
+  pvLoop,
+  svr,
+  wallTension,
+} from '../widgets/cardio'
+import {
   alveolarPO2,
   closingCapacity,
   frc,
@@ -92,5 +101,67 @@ describe('Lungenvolumina', () => {
 
   it('berechnet die Gesamtcompliance als Reihenschaltung', () => {
     expect(totalCompliance(200, 200)).toBeCloseTo(100, 5)
+  })
+})
+
+describe('Herz-Kreislauf', () => {
+  const normal = { edv: 120, ees: 2.5, ea: 1.6, hr: 70 }
+
+  it('ergibt bei Normalwerten plausibles Schlagvolumen, EF und HZV', () => {
+    const r = pvLoop(normal)
+    expect(r.sv).toBeGreaterThan(55)
+    expect(r.sv).toBeLessThan(85)
+    expect(r.ef).toBeGreaterThan(0.5)
+    expect(r.co).toBeGreaterThan(4)
+    expect(r.co).toBeLessThan(6)
+    expect(r.ped).toBeGreaterThan(3)
+    expect(r.ped).toBeLessThan(15)
+    expect(r.pes).toBeGreaterThan(90)
+    expect(r.pes).toBeLessThan(140)
+  })
+
+  it('steigert das Schlagvolumen mit der Vorlast (Frank-Starling)', () => {
+    expect(pvLoop({ ...normal, edv: 150 }).sv).toBeGreaterThan(pvLoop(normal).sv)
+  })
+
+  it('senkt das Schlagvolumen bei höherer Nachlast und erhöht das endsystolische Volumen', () => {
+    const higher = pvLoop({ ...normal, ea: 3.2 })
+    expect(higher.sv).toBeLessThan(pvLoop(normal).sv)
+    expect(higher.esv).toBeGreaterThan(pvLoop(normal).esv)
+  })
+
+  it('trifft der Nachlastanstieg das insuffiziente Herz anteilig stärker', () => {
+    const healthy = pvLoop(normal)
+    const sick = pvLoop({ ...normal, ees: 0.8 })
+    const healthyLoss = (healthy.sv - pvLoop({ ...normal, ea: 3.2 }).sv) / healthy.sv
+    const sickLoss = (sick.sv - pvLoop({ ...normal, ees: 0.8, ea: 3.2 }).sv) / sick.sv
+    expect(sickLoss).toBeGreaterThan(healthyLoss)
+    // Und der insuffiziente Ventrikel startet ohnehin mit kleinerem Schlagvolumen.
+    expect(sick.sv).toBeLessThan(healthy.sv)
+  })
+
+  it('erhöht die Auswurffraktion mit der Kontraktilität', () => {
+    expect(pvLoop({ ...normal, ees: 4 }).ef).toBeGreaterThan(pvLoop({ ...normal, ees: 1.2 }).ef)
+  })
+
+  it('berechnet MAP und SVR wie in der Klinik', () => {
+    expect(map(120, 60)).toBeCloseTo(80, 5)
+    expect(svr(80, 5, 8)).toBeCloseTo(750, 5)
+    expect(svr(90, 5, 5)).toBeGreaterThan(1200)
+  })
+
+  it('verkürzt die Diastole bei Tachykardie überproportional', () => {
+    expect(diastolicFraction(70)).toBeGreaterThan(diastolicFraction(140))
+    expect(diastolicTime(140)).toBeLessThan(diastolicTime(70) / 2)
+  })
+
+  it('senkt einen hohen LVEDP den Koronarperfusionsdruck', () => {
+    expect(coronaryPerfusionPressure(80, 10)).toBe(70)
+    expect(coronaryPerfusionPressure(50, 25)).toBe(25)
+  })
+
+  it('erhöht Dilatation die Wandspannung, Hypertrophie senkt sie', () => {
+    expect(wallTension(120, 3, 1)).toBeGreaterThan(wallTension(120, 2, 1))
+    expect(wallTension(120, 3, 1.5)).toBeLessThan(wallTension(120, 3, 1))
   })
 })

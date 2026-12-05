@@ -6,7 +6,9 @@ import { IconCheck } from './Icons'
 import AlveolarGas from '../widgets/AlveolarGas'
 import O2Curve from '../widgets/O2Curve'
 import OxygenContent from '../widgets/OxygenContent'
+import CoronaryBalance from '../widgets/CoronaryBalance'
 import FrcClosing from '../widgets/FrcClosing'
+import PvLoop from '../widgets/PvLoop'
 
 export const ChapterContext = createContext<string>('')
 
@@ -75,4 +77,6 @@ export const mdxComponents = {
   AlveolarGas,
   OxygenContent,
   FrcClosing,
+  PvLoop,
+  CoronaryBalance,
 }

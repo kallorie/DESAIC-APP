@@ -282,3 +282,8 @@ select, .search-input { font: inherit; padding: 0.6rem 0.7rem; border: 1px solid
 .glossary li { padding: 0.5rem 0; border-top: 1px solid var(--border); }
 .glossary li a { font-weight: 600; }
 .glossary-src { display: block; }
+
+.chart .espvr { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+.chart .edpvr { stroke: var(--violet); stroke-width: 1.5; fill: none; }
+.chart .loop { fill: color-mix(in srgb, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 2.5; }
+.chart .loop-ref { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
