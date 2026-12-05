@@ -1,3 +1,5 @@
+import { PHARM_GLOSSARY } from './glossary-pharm/index.ts'
+
 /**
  * Glossar: Fachbegriffe und der Abschnitt, der sie erklärt.
  *
@@ -404,4 +406,5 @@ export const GLOSSARY: GlossaryEntry[] = [
     short: 'TOF-Ratio unter 0,9 mit gestörten Schutzreflexen und abgeschwächter hypoxischer Atemantwort.',
   },
   ...GLOSSARY_KLINIK,
+  ...PHARM_GLOSSARY,
 ]
