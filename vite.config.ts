@@ -4,12 +4,28 @@ import rehypeKatex from 'rehype-katex'
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
+import { execSync } from 'node:child_process'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { contentPlugin } from './plugins/content.ts'
 import rehypeGlossary from './plugins/glossary.ts'
 
+/** Kurzer Commit-Hash des Builds; auf Netlify aus der Umgebungsvariablen, lokal aus git. */
+function buildCommit() {
+  const fromEnv = process.env.COMMIT_REF ?? process.env.GITHUB_SHA
+  if (fromEnv) return fromEnv.slice(0, 7)
+  try {
+    return execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim()
+  } catch {
+    return 'lokal'
+  }
+}
+
 export default defineConfig({
+  define: {
+    __BUILD_COMMIT__: JSON.stringify(buildCommit()),
+    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+  },
   // Relative base: the build runs from any sub-path (e.g. GitHub Pages) without changes.
   base: './',
   plugins: [

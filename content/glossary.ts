@@ -24,7 +24,13 @@ const O2 = 'atmung-sauerstofftransport'
 const CVS = 'kreislauf-herzfunktion'
 const NMJ = 'neuro-erregung-endplatte'
 
+/*
+ * Die Einträge sind nach Bereichen gruppiert. Jeder Bereich fügt nur am Ende
+ * seines eigenen Blocks an und lässt die anderen Blöcke unberührt; so bleiben
+ * parallel entstehende Kapitel konfliktfrei. Siehe CONTRIBUTING-Kapitel.md.
+ */
 export const GLOSSARY: GlossaryEntry[] = [
+  // --- Physiologie, Physik und Messtechnik ---
   {
     term: 'Sauerstoffkaskade',
     aliases: ['O₂-Kaskade', 'oxygen cascade'],
@@ -401,4 +407,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     section: 'neuromuskuläres-monitoring',
     short: 'TOF-Ratio unter 0,9 mit gestörten Schutzreflexen und abgeschwächter hypoxischer Atemantwort.',
   },
+  // --- Pharmakologie ---
+  // --- Klinische Anästhesie ---
+  // --- Intensiv-, Notfall- und Schmerzmedizin ---
 ]
