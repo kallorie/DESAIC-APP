@@ -17,6 +17,7 @@ import WiggersDiagram from '../widgets/WiggersDiagram'
 import ConductionSystem from '../widgets/ConductionSystem'
 import FrankStarling from '../widgets/FrankStarling'
 import CoronaryFlow from '../widgets/CoronaryFlow'
+import { SonZyklus, SonStarling, SonCompliance, SonNachlast, SonPvSchleife, SonKoronarFluss, SonDiastole, SonBilanz } from '../widgets/sonnet/HerzAbbildungen'
 
 export const ChapterContext = createContext<string>('')
 
@@ -116,4 +117,12 @@ export const mdxComponents = {
   ConductionSystem,
   FrankStarling,
   CoronaryFlow,
+  SonZyklus,
+  SonStarling,
+  SonCompliance,
+  SonNachlast,
+  SonPvSchleife,
+  SonKoronarFluss,
+  SonDiastole,
+  SonBilanz,
 }

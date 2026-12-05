@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { GLOSSARY } from '../../content/glossary'
+import { GLOSSARY_SONNET } from '../../content/glossary-sonnet'
 import { splitSections } from '../../plugins/content'
 import { buildMatcher, hrefFor } from '../../plugins/glossary'
 
@@ -33,6 +34,21 @@ describe('Glossar', () => {
 
   it('baut Links auf die Kapitelseite mit Abschnitt', () => {
     expect(hrefFor(GLOSSARY[0])).toMatch(/^#\/kapitel\/[\w-]+\?s=.+/)
+  })
+})
+
+describe('Glossar der Vergleichsversion', () => {
+  it('verweist nur auf vorhandene Abschnitte und vergibt jede Schreibweise einmal', () => {
+    const seen = new Set<string>()
+    for (const entry of GLOSSARY_SONNET) {
+      const file = path.join(CHAPTERS, entry.chapter, 'content.mdx')
+      const { sections } = splitSections(entry.chapter, fs.readFileSync(file, 'utf8'))
+      expect(sections.map((s) => s.id), `Abschnitt ${entry.section} fehlt`).toContain(entry.section)
+      for (const surface of [entry.term, ...(entry.aliases ?? [])]) {
+        expect(seen.has(surface.toLowerCase()), `"${surface}" doppelt`).toBe(false)
+        seen.add(surface.toLowerCase())
+      }
+    }
   })
 })
 

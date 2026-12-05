@@ -1,6 +1,10 @@
 import path from 'node:path'
 import type { Element, Parent, Root, RootContent, Text } from 'hast'
 import { GLOSSARY, type GlossaryEntry } from '../content/glossary.ts'
+import { GLOSSARY_SONNET } from '../content/glossary-sonnet.ts'
+
+/** Vergleichsversion eines Kapitels: eigenes Verzeichnis, damit Links in der Version bleiben. */
+const SONNET_CHAPTER = 'kreislauf-herzfunktion-sonnet'
 
 /**
  * Verlinkt Fachbegriffe im Kapiteltext automatisch auf den Abschnitt, der sie erklärt.
@@ -72,10 +76,12 @@ function linkNode(entry: GlossaryEntry, surface: string): Element {
 
 export default function rehypeGlossary() {
   const matcher = buildMatcher()
+  const sonnetMatcher = buildMatcher(GLOSSARY_SONNET)
 
   return (tree: Root, file: { path?: string; history?: string[] }) => {
     const filePath = file.path ?? file.history?.[0] ?? ''
     const chapterId = path.basename(path.dirname(filePath))
+    const matcher_ = chapterId === SONNET_CHAPTER ? sonnetMatcher : matcher
     let section = ''
     /** Schon verlinkte Begriffe im aktuellen Abschnitt. */
     let linked = new Set<string>()
@@ -104,7 +110,7 @@ export default function rehypeGlossary() {
 
         if (child.type !== 'text') continue
         const text = (child as Text).value
-        const hits = matcher.find(text).filter(({ match }) => {
+        const hits = matcher_.find(text).filter(({ match }) => {
           if (linked.has(match.entry.term)) return false
           if (match.entry.chapter === chapterId && match.entry.section === section) return false
           return true
