@@ -50,9 +50,31 @@ Sobald neue Inhalte in GitHub auf `main` landen, baut Netlify die Seite automati
 nichts tun. Beim nächsten Öffnen der App erscheint oben ein kleiner Hinweis **„Neue Inhalte
 verfügbar“** mit einem Knopf zum Aktualisieren.
 
-Zu jedem Pull Request erstellt Netlify zusätzlich eine eigene Vorschau-Adresse. Damit kannst du neue
-Kapitel ansehen und ausprobieren, **bevor** sie in der richtigen App landen. Den Link findest du im
-Pull Request bei den Prüfungen unter **„Deploy Preview“**.
+## Netlify-Credits schonen
+
+Netlify rechnet im kostenlosen Tarif mit **300 Credits pro Monat**, und zwar nach diesen Sätzen:
+
+| Was | Kosten |
+| --- | --- |
+| Erfolgreicher Production-Deploy, also jeder Merge nach `main` | 15 Credits |
+| Deploy-Preview und Branch-Deploy | 0 Credits |
+| Bandbreite | 20 Credits je GB |
+| Web-Requests | 2 Credits je 10 000 |
+
+Damit sind die Merges nach `main` der teuerste Posten: 300 Credits reichen für etwa **20 Production-
+Deploys im Monat**, wenn sonst nichts verbraucht wird. Vorschauen zu Pull Requests sind dagegen
+kostenlos und bleiben eingeschaltet. Sind die Credits aufgebraucht, pausiert Netlify alle Projekte
+des Kontos bis zum nächsten Abrechnungszeitraum; nachkaufen ist im kostenlosen Tarif nicht möglich.
+
+Deshalb gilt für dieses Projekt:
+
+- Alle Änderungen werden auf einem Sammel-Branch gebündelt und **höchstens zwei bis drei Mal pro
+  Woche** mit einem einzigen Pull Request nach `main` gebracht. Es gibt nicht mehr einen Pull
+  Request pro Kapitel.
+- Zwischenstände schaust du dir in der kostenlosen Vorschau des Pull Requests an, Link im Pull
+  Request unter **„Deploy Preview“**.
+- Die App ist eine PWA mit Service Worker, lädt also nach dem ersten Besuch fast alles aus dem
+  Cache. Bandbreite und Requests fallen bei einem einzigen Nutzer kaum ins Gewicht.
 
 ## Dein Lernstand
 
