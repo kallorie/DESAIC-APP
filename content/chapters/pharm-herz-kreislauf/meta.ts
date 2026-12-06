@@ -1,0 +1,17 @@
+import type { ChapterMeta } from '../../../src/content/types'
+
+const meta: ChapterMeta = {
+  id: 'pharm-herz-kreislauf',
+  title: 'Herz-Kreislauf-Medikamente',
+  summary:
+    'Adrenozeptoren und Signalwege, Katecholamine und ihre Dosisabhängigkeit, Vasopressoren, Inotropika und Inodilatatoren, Betablocker, Antiarrhythmika und Vasodilatatoren',
+  syllabus: ['pharm.cvs'],
+  sources: [
+    { book: 'zwissler', chapter: 'Kap. 24 Kardiovaskulär wirksame Medikamente' },
+    { book: 'morgan', chapter: 'Kap. 15 Adrenergic Agonists and Antagonists' },
+  ],
+  minutes: 60,
+  version: 1,
+}
+
+export default meta
