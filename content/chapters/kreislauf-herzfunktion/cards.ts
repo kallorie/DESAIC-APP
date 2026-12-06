@@ -91,6 +91,21 @@ const cards: Flashcard[] = [
     front: 'Was steigert, was senkt die Kontraktilität?',
     back: 'Steigert: Sympathikus und Katecholamine (β₁, mehr intrazelluläres Ca²⁺), höhere Frequenz (Bowditch), Calcium.\nSenkt: Azidose, Hypoxie, Hypothermie, Hypokalzämie, die meisten Anästhetika, Betablocker, Ischämie.',
   },
+  {
+    id: 'pmsf',
+    front: 'Mittlerer systemischer Füllungsdruck?',
+    back: 'Druck im Gefäßsystem ohne Fluss, beim Menschen etwa 8–12 mmHg (unter Noradrenalin 14–15).\nEntsteht nur aus dem gespannten Volumen: etwa 15 % des Blutvolumens; 85 % sind ungespannt.\nVenöser Rückstrom = (P_msf − RAP) / R_venös.',
+  },
+  {
+    id: 'arbeitspunkt',
+    front: 'Wie verschieben sich Fluss und rechtsatrialer Druck?',
+    back: 'Volumen oder Venokonstriktion: beides steigt.\nInotropikum: Fluss steigt, RAP fällt.\nKontraktilitätsverlust: Fluss fällt, RAP steigt.\nÜberdruckbeatmung: Fluss fällt, RAP steigt.\nVenodilatation: beides fällt.',
+  },
+  {
+    id: 'vasopressor-reservoir',
+    front: 'Warum wirkt ein Vasopressor auf den venösen Rückstrom?',
+    back: 'Venokonstriktion verschiebt ungespanntes in gespanntes Volumen und hebt den mittleren systemischen Füllungsdruck.\nDas wirkt wie eine Volumengabe aus dem eigenen Reservoir — zusätzlich zur Erhöhung des arteriellen Widerstands.',
+  },
 ]
 
 export default cards

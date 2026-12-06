@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import {
+  cardiacFunction,
   coronaryPerfusionPressure,
   diastolicFraction,
   diastolicTime,
   map,
   pvLoop,
+  operatingPoint,
   svr,
+  VENOUS_RESISTANCE,
+  venousReturn,
   wallTension,
 } from '../widgets/physio/models/cardio'
 import {
@@ -261,5 +265,61 @@ describe('CO₂-Transport', () => {
     expect(s.total).toBeCloseTo(1.69, 2)
     expect(s.share.bicarbonate).toBeCloseTo(0.85, 2)
     expect(s.share.dissolved + s.share.bicarbonate + s.share.carbamate).toBeCloseTo(1, 6)
+  })
+})
+
+describe('Venöser Rückstrom und Herzfunktion', () => {
+  it('ergibt bei Normalwerten einen Arbeitspunkt von etwa 2 mmHg und 5 l/min', () => {
+    const op = operatingPoint()
+    expect(op.rap).toBeCloseTo(2, 1)
+    expect(op.flow).toBeCloseTo(5, 1)
+  })
+
+  it('liefert bei normaler Kontraktilität und 2 mmHg etwa 5 l/min', () => {
+    expect(cardiacFunction(2)).toBeCloseTo(5, 1)
+  })
+
+  it('verschiebt sich unter erhöhtem Pleuradruck nach rechts', () => {
+    expect(cardiacFunction(2, 1, 4)).toBeLessThan(cardiacFunction(2, 1, 0))
+    expect(cardiacFunction(6, 1, 4)).toBeCloseTo(cardiacFunction(2, 1, 0), 6)
+  })
+
+  it('lässt den venösen Rückstrom versiegen, wenn der rechtsatriale Druck den Füllungsdruck erreicht', () => {
+    expect(venousReturn(8, 8)).toBe(0)
+  })
+
+  it('begrenzt den Rückstrom unterhalb des Kollapsdrucks', () => {
+    expect(venousReturn(-5, 8)).toBeCloseTo(venousReturn(0, 8), 6)
+  })
+
+  it('hebt bei Volumengabe Fluss und rechtsatrialen Druck zugleich', () => {
+    const vorher = operatingPoint(8)
+    const nachher = operatingPoint(12)
+    expect(nachher.flow).toBeGreaterThan(vorher.flow)
+    expect(nachher.rap).toBeGreaterThan(vorher.rap)
+  })
+
+  it('hebt bei gesteigerter Kontraktilität den Fluss und senkt den rechtsatrialen Druck', () => {
+    const vorher = operatingPoint(8, VENOUS_RESISTANCE, 1)
+    const nachher = operatingPoint(8, VENOUS_RESISTANCE, 1.6)
+    expect(nachher.flow).toBeGreaterThan(vorher.flow)
+    expect(nachher.rap).toBeLessThan(vorher.rap)
+  })
+
+  it('senkt bei höherem venösem Widerstand den Fluss', () => {
+    expect(operatingPoint(8, 2).flow).toBeLessThan(operatingPoint(8, 1.2).flow)
+  })
+
+  it('senkt unter Überdruckbeatmung den Fluss und hebt den gemessenen Druck', () => {
+    const spontan = operatingPoint(8, VENOUS_RESISTANCE, 1, 0)
+    const beatmet = operatingPoint(8, VENOUS_RESISTANCE, 1, 4)
+    expect(beatmet.flow).toBeLessThan(spontan.flow)
+    expect(beatmet.rap).toBeGreaterThan(spontan.rap)
+  })
+
+  it('fängt den Einbruch unter Beatmung durch Volumengabe wieder auf', () => {
+    const beatmet = operatingPoint(8, VENOUS_RESISTANCE, 1, 4)
+    const beatmetVoll = operatingPoint(13, VENOUS_RESISTANCE, 1, 4)
+    expect(beatmetVoll.flow).toBeGreaterThan(beatmet.flow)
   })
 })

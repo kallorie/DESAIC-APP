@@ -95,4 +95,32 @@ export const entries: GlossaryEntry[] = [
     section: 'koronardurchblutung-und-sauerstoffbilanz',
     short: 'Systolischer Druck mal Herzfrequenz, grobes Maß des myokardialen O₂-Verbrauchs.',
   },
+  {
+    term: 'Mittlerer systemischer Füllungsdruck',
+    aliases: ['mittleren systemischen Füllungsdruck', 'P_msf', 'mean systemic filling pressure', 'MSFP'],
+    chapter: CHAPTER,
+    section: 'der-arbeitspunkt-herzfunktion-und-venöser-rückstrom',
+    short: 'Druck im Gefäßsystem ohne Fluss, beim Menschen etwa 8 bis 12 mmHg; Nullpunkt der Rückstromkurve und Antrieb des venösen Rückstroms.',
+  },
+  {
+    term: 'Gespanntes Volumen',
+    aliases: ['gespannte Volumen', 'ungespanntes Volumen', 'ungespannte Volumen', 'stressed volume', 'unstressed volume'],
+    chapter: CHAPTER,
+    section: 'der-arbeitspunkt-herzfunktion-und-venöser-rückstrom',
+    short: 'Etwa 15 % des Blutvolumens dehnen die Gefäßwand und erzeugen den Füllungsdruck; die übrigen 85 % sind ungespannt. Venokonstriktion verschiebt zwischen beiden.',
+  },
+  {
+    term: 'Venöser Rückstrom',
+    aliases: ['venösen Rückstrom', 'venöse Rückstrom', 'Rückstromkurve', 'venous return'],
+    chapter: CHAPTER,
+    section: 'der-arbeitspunkt-herzfunktion-und-venöser-rückstrom',
+    short: '(P_msf − rechtsatrialer Druck) / venöser Widerstand; flacht unter 0 mmHg ab, weil die großen Venen kollabieren.',
+  },
+  {
+    term: 'Arbeitspunkt des Kreislaufs',
+    aliases: ['Arbeitspunkt', 'Guyton-Diagramm', 'Herzfunktionskurve'],
+    chapter: CHAPTER,
+    section: 'der-arbeitspunkt-herzfunktion-und-venöser-rückstrom',
+    short: 'Schnittpunkt von Herzfunktions- und Rückstromkurve; nur dort sind Auswurf und Rückstrom gleich groß.',
+  },
 ]
