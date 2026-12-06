@@ -109,4 +109,19 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'CMAJ 2022',
     url: 'https://www.cmaj.ca/content/194/37/E1288',
   },
+  esaic_bleeding: {
+    title: 'Kietaibl et al.: Management of severe peri-operative bleeding: Guidelines from the European Society of Anaesthesiology and Intensive Care. Second update 2022. Eur J Anaesthesiol 2023;40:226-304',
+    short: 'ESAIC-Blutungsleitlinie 2023',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/36855941/',
+  },
+  baek_haemotherapie: {
+    title: 'Bundesärztekammer: Querschnitts-Leitlinien zur Therapie mit Blutkomponenten und Plasmaderivaten, Gesamtnovelle 2020',
+    short: 'Querschnitts-Leitlinien 2020',
+    url: 'https://www.bundesaerztekammer.de/fileadmin/user_upload/_old-files/downloads/pdf-Ordner/MuE/Querschnitts-Leitlinien_BAEK_zur_Therapie_mit_Blutkomponenten_und_Plasmaderivaten-Gesamtnovelle_2020.pdf',
+  },
+  eaaci_anaphylaxis: {
+    title: 'Muraro et al.: EAACI guidelines: Anaphylaxis (2021 update). Allergy 2022;77:357-377',
+    short: 'EAACI 2021',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/34343358/',
+  },
 }
