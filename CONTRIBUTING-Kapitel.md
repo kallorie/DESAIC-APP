@@ -222,11 +222,10 @@ Playwright, und dabei auf Überlappungen von Beschriftungen und auf den Dunkelmo
 
 ## 9. Branches und Pull Requests
 
-- Ein Sammel-Branch je Tag, Name `claude/sammel-<jjjj-mm-tt>`. Darauf landet pro Kapitel ein eigener Commit
-  mit deutscher Commit-Nachricht, damit die Arbeit einzeln nachvollziehbar bleibt.
-- Höchstens zwei bis drei Pull Requests pro Woche nach `main`, deutscher Titel, Beschreibung mit einem Abschnitt
-  je Kapitel (Abschnitte, Abbildungen, Fragen, Karten). Grund: Jeder Merge nach `main` löst einen
-  Production-Deploy aus und kostet 15 der 300 monatlichen Netlify-Credits. Deploy-Previews sind kostenlos.
+- Ein Branch je Arbeitspaket, Name `claude/<thema>`, darauf ein Commit je Kapitel mit deutscher Commit-Nachricht.
+- Ein Pull Request je Arbeitspaket, deutscher Titel, Beschreibung mit einem Abschnitt je Kapitel (Abschnitte,
+  Abbildungen, Fragen, Karten). Seit dem Umzug auf GitHub Pages kostet ein Merge nach `main` nichts, deshalb wird
+  nicht mehr gebündelt.
 - Nie auf `main` direkt arbeiten und nie einen Branch eines anderen Bereichs mit Gewalt überschreiben.
 - Bei einem Konflikt in einer gemeinsamen Datei: `git fetch origin main && git merge origin/main`, Konflikt so auflösen,
   dass **beide** Blöcke erhalten bleiben, nichts löschen.

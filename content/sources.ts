@@ -24,4 +24,14 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     title: 'Clinical Electroencephalography for Anesthesiologists and Intensivists, Part 2: Physiologic Signatures and Active Management. Anesthesiology 2025;143:1595–1618',
     short: 'EEG Teil 2, 2025',
   },
+  nap5: {
+    title: 'Pandit, Cook et al.: 5th National Audit Project (NAP5) on accidental awareness during general anaesthesia. Royal College of Anaesthetists und Association of Anaesthetists, 2014',
+    short: 'NAP5',
+    url: 'https://rcoa.ac.uk/research/research-projects/national-audit-projects-naps/nap5-accidental-awareness-during-general',
+  },
+  nice_doa: {
+    title: 'National Institute for Health and Care Excellence: Depth of anaesthesia monitors. BIS, E-Entropy und Narcotrend-Compact M (HTG292)',
+    short: 'NICE HTG292',
+    url: 'https://www.nice.org.uk/guidance/HTG292',
+  },
 }
