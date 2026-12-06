@@ -25,13 +25,6 @@ const entries: GlossaryEntry[] = [
     short: 'Vielfaches des Ruheumsatzes; 4 MET entsprechen etwa zwei Stockwerken Treppensteigen.',
   },
   {
-    term: 'Frailty',
-    aliases: ['Gebrechlichkeit', 'Clinical Frailty Scale'],
-    chapter: C,
-    section: 'körperliche-belastbarkeit-und-frailty',
-    short: 'Altersassoziierte Verminderung der physiologischen Reserven; stärkster Prädiktor von Komplikationen im Alter.',
-  },
-  {
     term: 'Revised Cardiac Risk Index',
     aliases: ['RCRI', 'Lee-Index'],
     chapter: C,
