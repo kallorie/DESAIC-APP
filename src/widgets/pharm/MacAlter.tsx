@@ -76,7 +76,7 @@ export default function MacAlter(props: FigureProps) {
           return (
             <g key={l.label}>
               <path d={kurve(l.faktor)} fill="none" stroke={l.farbe} strokeWidth={l.faktor === 1 ? 2.8 : 2} strokeDasharray={l.faktor === 1 ? undefined : '6 4'} />
-              <text x={W - PAD.r + 8} y={y(v) + 4} className="fig-note" fill={l.farbe}>
+              <text x={W - PAD.r + 8} y={y(v) + 4} className="fig-note" style={{ fill: l.farbe }}>
                 {l.label}
               </text>
               <text x={W - PAD.r + 8} y={y(v) + 18} className="fig-value">

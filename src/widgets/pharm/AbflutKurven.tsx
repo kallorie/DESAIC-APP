@@ -92,7 +92,7 @@ export default function AbflutKurven(props: FigureProps) {
           <g key={a.key}>
             <path d={pfad(a.blutGas)} fill="none" stroke={COLORS[a.key]} strokeWidth={a.key === 'hal' ? 1.8 : 2.6} />
             <line x1={W - PAD.r} x2={W - PAD.r + 5} y1={y(end)} y2={ly - 4} stroke={COLORS[a.key]} strokeWidth="1" />
-            <text x={W - PAD.r + 8} y={ly} className="fig-label" fill={COLORS[a.key]}>
+            <text x={W - PAD.r + 8} y={ly} className="fig-label" style={{ fill: COLORS[a.key] }}>
               {a.name}
             </text>
             <text x={W - PAD.r + 8} y={ly + 14} className="fig-note">

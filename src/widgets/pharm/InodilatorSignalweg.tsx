@@ -52,7 +52,7 @@ export default function InodilatorSignalweg(props: FigureProps) {
         {/* PDE-3-Hemmer: blockiert den Abbau von cAMP */}
         <g>
           <line x1="40" y1="170" x2={x - 94} y2="170" stroke="var(--fig-art)" strokeWidth="2" markerEnd="url(#ino-arrow)" />
-          <text x="0" y="158" className="fig-label" fill="var(--fig-art)">
+          <text x="0" y="158" className="fig-label" style={{ fill: 'var(--fig-art)' }}>
             PDE-3-Hemmer
           </text>
           <text x="0" y="186" className="fig-note">
@@ -66,7 +66,7 @@ export default function InodilatorSignalweg(props: FigureProps) {
         {/* Levosimendan: am Troponin C und am K-ATP-Kanal */}
         <g>
           <line x1="40" y1="296" x2={x - 94} y2="290" stroke="var(--violet)" strokeWidth="2" markerEnd="url(#ino-arrow)" />
-          <text x="0" y="284" className="fig-label" fill="var(--violet)">
+          <text x="0" y="284" className="fig-label" style={{ fill: 'var(--violet)' }}>
             Levosimendan
           </text>
           <text x="0" y="312" className="fig-note">
@@ -80,7 +80,7 @@ export default function InodilatorSignalweg(props: FigureProps) {
         {/* Vasodilatation als gemeinsame Folge */}
         <g>
           <rect x={W - 240} y="214" width="224" height="104" rx="8" fill="var(--fig-fill)" stroke="var(--fig-ven)" strokeWidth="1.4" />
-          <text x={W - 228} y="238" className="fig-label" fill="var(--fig-ven)">
+          <text x={W - 228} y="238" className="fig-label" style={{ fill: 'var(--fig-ven)' }}>
             Gefäßmuskulatur
           </text>
           <text x={W - 228} y="258" className="fig-note">

@@ -59,13 +59,13 @@ export default function VolatileZns(props: FigureProps) {
 
         <path d={pfad(cbf)} className="fig-art" />
         <path d={pfad(cmro2)} className="fig-ven" />
-        <text x={W - PAD.r + 8} y={y(cbf(MAC_MAX)) + 4} className="fig-label" fill="var(--fig-art)">
+        <text x={W - PAD.r + 8} y={y(cbf(MAC_MAX)) + 4} className="fig-label" style={{ fill: 'var(--fig-art)' }}>
           Hirndurchblutung
         </text>
         <text x={W - PAD.r + 8} y={y(cbf(MAC_MAX)) + 18} className="fig-note">
           Vasodilatation, ICP-Anstieg
         </text>
-        <text x={W - PAD.r + 8} y={y(cmro2(MAC_MAX)) + 4} className="fig-label" fill="var(--fig-ven)">
+        <text x={W - PAD.r + 8} y={y(cmro2(MAC_MAX)) + 4} className="fig-label" style={{ fill: 'var(--fig-ven)' }}>
           O₂-Verbrauch
         </text>
         <text x={W - PAD.r + 8} y={y(cmro2(MAC_MAX)) + 18} className="fig-note">

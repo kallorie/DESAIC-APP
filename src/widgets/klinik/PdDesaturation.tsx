@@ -66,7 +66,7 @@ export default function PdDesaturation(props: FigureProps) {
         {GROUPS.map((g, i) => (
           <g key={`leg-${g.key}`}>
             <line x1={x(5.4)} x2={x(5.9)} y1={y(54 - i * 7)} y2={y(54 - i * 7)} stroke={g.color} strokeWidth="2.4" />
-            <text x={x(6.05)} y={y(54 - i * 7) + 4} className="fig-label" fill={g.color}>
+            <text x={x(6.05)} y={y(54 - i * 7) + 4} className="fig-label" style={{ fill: g.color }}>
               {g.label}
             </text>
           </g>

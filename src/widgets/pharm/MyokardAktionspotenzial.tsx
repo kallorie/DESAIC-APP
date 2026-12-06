@@ -93,7 +93,7 @@ export default function MyokardAktionspotenzial(props: FigureProps) {
           <text x={W - PAD.r + 12} y={PAD.t + 76} className="fig-note">
             QT
           </text>
-          <text x={W - PAD.r + 12} y={PAD.t + 92} className="fig-value" fill={shaped.qt > QT_LIMIT ? 'var(--fig-art)' : 'var(--fig-line)'}>
+          <text x={W - PAD.r + 12} y={PAD.t + 92} className="fig-value" style={{ fill: shaped.qt > QT_LIMIT ? 'var(--fig-art)' : 'var(--fig-line)' }}>
             {de(shaped.qt)} ms
           </text>
           <text x={W - PAD.r + 12} y={PAD.t + 116} className="fig-note">
