@@ -117,6 +117,130 @@ const questions: Question[] = [
     explanation:
       'CaO₂ beträgt etwa 20 ml/dl, DO₂ also 5 · 20 · 10 = 1000 ml/min. Bei einem VO₂ von etwa 250 ml/min ergibt sich eine Extraktion von 25 Prozent. Der gelöste Anteil macht nur etwa 1,5 Prozent aus. Bei halbiertem Hb steigt die Extraktion, die avDO₂ bleibt zunächst erhalten.',
   },
+  {
+    id: 'mtf-west-zonen',
+    type: 'mtf',
+    stem: 'Zu den West-Zonen der Lunge:',
+    items: [
+      {
+        text: 'In Zone 1 übersteigt der Alveolardruck den pulmonalarteriellen Druck.',
+        correct: true,
+        explanation: 'PA > Pa > Pv. Die Kapillare wird zusammengedrückt, die Alveole wird ventiliert, aber nicht perfundiert, und wirkt als alveolärer Totraum.',
+      },
+      {
+        text: 'Beim stehenden Gesunden macht Zone 1 etwa ein Drittel der Lunge aus.',
+        correct: false,
+        explanation: 'Beim Gesunden gibt es keine Zone 1. Bei rund 20 cmH₂O systolischem Pulmonalarteriendruck in Herzhöhe und etwa 15 cm Abstand zur Spitze bleibt dort genug Druck, um die Kapillare offen zu halten.',
+      },
+      {
+        text: 'Hoher PEEP und Hypovolämie können Zone-1-Verhältnisse erzeugen.',
+        correct: true,
+        explanation: 'Beides verschiebt das Verhältnis zugunsten des Alveolardrucks, von der einen oder der anderen Seite. Folge ist eine Zunahme des alveolären Totraums.',
+      },
+      {
+        text: 'Das Ventilations-Perfusions-Verhältnis ist an der Lungenbasis höher als an der Spitze.',
+        correct: false,
+        explanation: 'Umgekehrt. Beide Größen nehmen zur Basis hin zu, die Perfusion aber stärker; das V̇/Q̇-Verhältnis fällt von etwa 3 apikal auf etwa 0,6 basal, im Mittel 0,8.',
+      },
+      {
+        text: 'Die Zonen sind anatomisch fest abgegrenzt.',
+        correct: false,
+        explanation: 'Sie sind physiologisch klar unterschieden, anatomisch aber unscharf: Sie wandern mit jedem Herzschlag und mit jedem Atemzug, und auch in Zone 1 fließt messbar Blut.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-totraum',
+    type: 'mtf',
+    stem: 'Zum Totraum:',
+    items: [
+      {
+        text: 'Der anatomische Totraum beträgt beim Erwachsenen etwa 2 ml je kg Idealgewicht.',
+        correct: true,
+        explanation: 'Rund 150 ml beim 70 kg schweren Erwachsenen. Beim Säugling liegt er bezogen auf das Gewicht höher, bei etwa 3 ml je kg.',
+      },
+      {
+        text: 'Die Intubation vergrößert den anatomischen Totraum.',
+        correct: false,
+        explanation: 'Sie verkleinert ihn, weil der obere Atemweg umgangen wird, um bis zur Hälfte. Vergrößert wird der Gerätetotraum durch Masken, Filter und Verlängerungen distal des Y-Stücks.',
+      },
+      {
+        text: 'Bei gleichem Atemminutenvolumen ventilieren kleine Atemzüge alveolär schlechter.',
+        correct: true,
+        explanation: 'Die alveoläre Ventilation ist f · (V_T − V_D). 600 ml bei 10/min ergeben 4,5 l/min, 300 ml bei 20/min nur 3,0 l/min — bei identischem Minutenvolumen von 6 l.',
+      },
+      {
+        text: 'In die Enghoff-Modifikation der Bohr-Gleichung geht der endexspiratorische CO₂-Wert ein.',
+        correct: false,
+        explanation: 'Sie ersetzt den alveolären durch den arteriellen PaCO₂; der Vergleichswert ist der gemischt-exspiratorische, nicht der endexspiratorische Partialdruck. Beide unterscheiden sich erheblich.',
+      },
+      {
+        text: 'Eine Lungenembolie vergrößert den alveolären Totraum.',
+        correct: true,
+        explanation: 'Verschlossene Gefäße machen aus perfundierten Einheiten Totraum. Klinisch zeigt sich das als plötzlich wachsende Differenz zwischen PaCO₂ und endexspiratorischem CO₂.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-co2-transport',
+    type: 'mtf',
+    stem: 'Zum Transport des Kohlendioxids im Blut:',
+    items: [
+      {
+        text: 'Der größte Teil des CO₂ liegt im Blut als Bikarbonat vor.',
+        correct: true,
+        explanation: 'Rund 90 % des Gesamtgehalts, arteriell wie venös. Carbamat und physikalisch gelöstes CO₂ machen zusammen etwa ein Zehntel aus.',
+      },
+      {
+        text: 'Die Kohlensäureanhydrase befindet sich überwiegend im Plasma.',
+        correct: false,
+        explanation: 'Sie sitzt im Erythrozyten; deshalb läuft die Hydratation des CO₂ praktisch nur dort ab. Sie beschleunigt die Reaktion etwa 25 000-fach.',
+      },
+      {
+        text: 'Beim Hamburger-Effekt wandert Chlorid in den Erythrozyten, während Bikarbonat ihn verlässt.',
+        correct: true,
+        explanation: 'Die Chloridverschiebung erhält die Elektroneutralität. Venöses Plasma enthält deshalb etwas weniger Chlorid als arterielles.',
+      },
+      {
+        text: 'CO₂ bindet an das Häm-Eisen des Hämoglobins.',
+        correct: false,
+        explanation: 'Es bindet als Carbamat an die endständigen Aminogruppen der Globinketten. Das Häm-Eisen ist dem Sauerstoff vorbehalten.',
+      },
+      {
+        text: 'Die CO₂-Bindungskurve verläuft im physiologischen Bereich steiler und gerader als die O₂-Kurve.',
+        correct: true,
+        explanation: 'Deshalb lässt sich eine CO₂-Störung durch Mehrventilation gut ausgleichen, eine Oxygenierungsstörung dagegen nicht: Gut ventilierte Areale sind bereits gesättigt.',
+      },
+    ],
+  },
+  {
+    id: 'sba-etco2-differenz',
+    type: 'sba',
+    stem: 'Bei einer laparoskopischen Operation steigt die Differenz zwischen PaCO₂ und endexspiratorischem CO₂ innerhalb weniger Minuten von 0,5 auf 2,0 kPa, bei unverändertem Beatmungsmuster. Was ist die wahrscheinlichste Ursache?',
+    options: [
+      'Zunahme des anatomischen Totraums durch den Tubus',
+      'Zunahme des alveolären Totraums bei gestörter Lungenperfusion',
+      'Resorption von CO₂ aus dem Pneumoperitoneum',
+      'Verschlechterung der Diffusionskapazität',
+    ],
+    answer: 1,
+    explanation:
+      'Die Differenz zwischen arteriellem und endexspiratorischem CO₂ ist das Bettseitenmaß des alveolären Totraums. Eine rasche Zunahme spricht für eine gestörte Lungenperfusion: Gasembolie, Lungenembolie, Hypovolämie oder Abfall des Herzzeitvolumens. Eine CO₂-Resorption aus dem Pneumoperitoneum hebt beide Werte gleichsinnig an und vergrößert die Differenz nicht; der anatomische Totraum ändert sich intraoperativ nicht plötzlich.',
+  },
+  {
+    id: 'sba-alveolaere-ventilation',
+    type: 'sba',
+    stem: 'Ein Patient von 70 kg wird mit 350 ml bei 16/min beatmet, der Totraum beträgt 150 ml. Die Beatmung wird auf 500 ml bei 11/min umgestellt, das Minutenvolumen bleibt damit nahezu gleich. Welche Folge ist zu erwarten?',
+    options: [
+      'Der PaCO₂ bleibt unverändert, weil das Minutenvolumen gleich bleibt',
+      'Der PaCO₂ fällt, weil die alveoläre Ventilation steigt',
+      'Der PaCO₂ steigt, weil die Atemfrequenz sinkt',
+      'Der PaCO₂ fällt, weil der Totraum durch den größeren Hub kleiner wird',
+    ],
+    answer: 1,
+    explanation:
+      'Die alveoläre Ventilation steigt von 16 · 200 = 3200 ml/min auf 11 · 350 = 3850 ml/min, also um ein Fünftel, und der PaCO₂ ist ihr umgekehrt proportional. Das Minutenvolumen allein sagt nichts über den Gasaustausch, weil der Totraum je Atemzug anfällt und bei kleinen Hüben einen größeren Anteil ausmacht. Der Totraum selbst ändert sich dabei nicht wesentlich.',
+  },
 ]
 
 export default questions
