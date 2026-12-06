@@ -141,6 +141,26 @@ const cards: Flashcard[] = [
     front: 'Hill-Gleichung und Bedeutung des Koeffizienten?',
     back: 'E = Emax · C^γ / (C^γ + EC50^γ)\nγ beschreibt die Steilheit; bei Anästhetika 1,5 bis 5.\nSteile Kurve heißt: kleiner Abstand zwischen keiner und voller Wirkung, also titrieren.',
   },
+  {
+    id: 'michaelis-menten',
+    front: 'Was gilt bei sättigbarer Elimination oberhalb von km?',
+    back: 'Rate ≈ vmax, also konstante Menge je Zeit (nullter Ordnung).\nScheinbare Clearance = vmax/(km + C), fällt mit steigender Konzentration.\nHalbwertszeit wächst mit dem Spiegel, ist keine Substanzeigenschaft mehr.\nC_ss = km · R/(vmax − R): bei R gleich vmax kein Fließgleichgewicht.',
+  },
+  {
+    id: 'nullter-ordnung-substanzen',
+    front: 'Welche Substanzen zeigen in klinischer Dosierung eine Kinetik nullter Ordnung?',
+    back: 'Ethanol (etwa 0,1 bis 0,2 Promille je Stunde)\nPhenytoin (Sättigung mitten im therapeutischen Bereich)\nAcetylsalicylsäure in hoher Dosis\nThiopental nach längerer Zufuhr',
+  },
+  {
+    id: 'gewichtsmasse',
+    front: 'Die vier Gewichtsmaße für die Dosierung?',
+    back: 'TBW: gemessenes Gewicht\nIBW (Devine): 50 bzw. 45,5 kg + 0,9 · (Höhe in cm − 152,4)\nLBW (Janmahasatian): Gewicht minus Fettmasse, über den BMI berechnet\nABW: Idealgewicht + 40 % des Übergewichts',
+  },
+  {
+    id: 'dosierung-adipositas',
+    front: 'Welches Gewicht für welche Substanz bei Adipositas?',
+    back: 'Tatsächliches Gewicht: Succinylcholin, Propofol zur Erhaltung\nFettfreie Masse: Propofol zur Einleitung, Remifentanil, Fentanyl\nIdealgewicht: Rocuronium, Vecuronium, Paracetamol, Atemzugvolumen\nMerksatz: aufsättigen nach Verteilungsvolumen, erhalten nach Clearance.',
+  },
 ]
 
 export default cards

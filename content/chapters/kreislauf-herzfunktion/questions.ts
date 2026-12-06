@@ -144,6 +144,52 @@ const questions: Question[] = [
     explanation:
       'Die Frequenz wirkt auf beide Seiten der Bilanz: Sie verkürzt die Diastole, also das Angebot, und steigert den Verbrauch. Zusammen mit einem Vasopressor, der den diastolischen Aortendruck und damit den Koronarperfusionsdruck anhebt, ist das der direkteste Weg. Dobutamin verschlechtert die Bilanz, Nitroglycerin senkt zwar den LVEDP, aber auch den Perfusionsdruck, und eine tiefere Narkose verstärkt die Hypotonie.',
   },
+  {
+    id: 'mtf-venoeser-rueckstrom',
+    type: 'mtf',
+    stem: 'Zum venösen Rückstrom und zum Arbeitspunkt des Kreislaufs:',
+    items: [
+      {
+        text: 'Der mittlere systemische Füllungsdruck ist der Druck, der sich ohne Fluss im Gefäßsystem einstellen würde.',
+        correct: true,
+        explanation: 'Beim Menschen etwa 8 bis 12 mmHg, unter Noradrenalin 14 bis 15. Er bildet den Nullpunkt der Rückstromkurve, weil bei gleichem rechtsatrialem Druck kein Gradient mehr besteht.',
+      },
+      {
+        text: 'Etwa 85 % des Blutvolumens sind gespanntes Volumen und erzeugen diesen Druck.',
+        correct: false,
+        explanation: 'Umgekehrt: Nur etwa 15 % sind gespanntes Volumen. Die übrigen 85 % füllen die Venen, ohne nennenswerten Wanddruck zu erzeugen. Venokonstriktion verschiebt Volumen vom ungespannten in das gespannte Reservoir.',
+      },
+      {
+        text: 'Ein Inotropikum hebt das Herzzeitvolumen und senkt dabei den rechtsatrialen Druck.',
+        correct: true,
+        explanation: 'Die Herzfunktionskurve wandert nach oben, der Arbeitspunkt verschiebt sich entlang der unveränderten Rückstromkurve nach links oben. Volumengabe dagegen hebt beides zugleich.',
+      },
+      {
+        text: 'Unterhalb eines rechtsatrialen Drucks von etwa 0 mmHg steigt der venöse Rückstrom weiter an.',
+        correct: false,
+        explanation: 'Die Kurve flacht ab, weil die großen Venen am Thoraxeingang kollabieren, statt sich aufzusaugen. Ein weiter sinkender Druck bringt deshalb keinen zusätzlichen Fluss.',
+      },
+      {
+        text: 'Überdruckbeatmung verschiebt die Herzfunktionskurve nach rechts.',
+        correct: true,
+        explanation: 'Für die Füllung zählt der transmurale Druck. Der gemessene rechtsatriale Druck steigt, während der Fluss fällt — der häufigste Grund dafür, dass ein hoher ZVD keine gute Füllung anzeigt.',
+      },
+    ],
+  },
+  {
+    id: 'sba-zvd-deutung',
+    type: 'sba',
+    stem: 'Bei einem beatmeten Patienten steigt der ZVD nach Erhöhung des PEEP von 5 auf 12 mbar von 8 auf 14 mmHg, das Herzzeitvolumen fällt von 5,2 auf 4,0 l/min. Wie ist das zu deuten?',
+    options: [
+      'Der Patient ist jetzt ausreichend gefüllt, da der ZVD gestiegen ist',
+      'Der erhöhte intrathorakale Druck senkt den transmuralen Füllungsdruck; der hohe ZVD zeigt keine bessere Füllung an',
+      'Es liegt eine akute Rechtsherzinsuffizienz vor, da ZVD und Fluss gegenläufig sind',
+      'Der venöse Widerstand ist gestiegen, da der ZVD steigt',
+    ],
+    answer: 1,
+    explanation:
+      'Der PEEP hebt den Druck um das Herz herum und verschiebt damit die Herzfunktionskurve nach rechts: Bei gleichem gemessenem Druck steht weniger transmuraler Füllungsdruck zur Verfügung. Der Arbeitspunkt wandert auf der Rückstromkurve nach rechts unten, der Fluss fällt. Dieselbe Richtung zeigt auch die Kontraktilitätsstörung, weshalb der ZVD allein nicht unterscheidet; hier macht der zeitliche Zusammenhang mit der PEEP-Erhöhung die Deutung.',
+  },
 ]
 
 export default questions

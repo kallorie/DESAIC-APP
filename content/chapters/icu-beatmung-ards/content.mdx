@@ -149,6 +149,84 @@ Barotrauma, Hypotonie durch verminderten venösen Rückstrom und eine erhöhte T
 
 </Lang>
 
+## Beatmungskurven und Asynchronien
+
+<Kurz>
+- Druck-, Fluss- und Volumenkurve zeigen die Interaktion zwischen Patient und Gerät; die Form der Kurve nennt die Ursache.
+- Flow-Hunger dellt die Druckkurve ein, Doppeltriggerung stapelt zwei Hübe, frustrane Triggerung erzeugt eine Delle ohne Hub,
+  Autotriggerung einen Hub ohne Anstrengung.
+- Der häufigste Treiber frustraner Triggerung ist der intrinsische PEEP, den der Patient erst überwinden muss.
+- Ein Asynchronieindex über 10 % fand sich bei etwa einem Viertel der beatmeten Patienten und ging mit deutlich längerer
+  Beatmungsdauer einher.
+</Kurz>
+
+<VentSync
+  nr="20.3"
+  legend="Patienten-Ventilator-Asynchronien im volumenkontrollierten Modus. Für jede Form sind Druck-, Fluss- und Volumenkurve dargestellt, gestrichelt der Muskeldruck des Patienten."
+  source="Deranged Physiology, Patient-ventilator dyssynchrony"
+/>
+
+<Lang>
+
+Die vorangegangenen Abschnitte haben das Gerät betrachtet, als atme der Patient nicht mit. Sobald er es tut, entsteht eine zweite
+Druckquelle: der Muskeldruck $P_{mus}$. Der Alveolardruck ist dann die Summe aus dem, was das Gerät aufbringt, und dem, was das
+Zwerchfell beiträgt. Weil das Gerät nur den Atemwegsdruck misst, erscheint die Anstrengung des Patienten dort als **Abzug**. Genau
+daraus entstehen die typischen Kurvenformen.
+
+**Triggerung** ist der Beginn jeder unterstützten Beatmung. Der Patient senkt den Druck oder erzeugt einen kleinen Fluss, das Gerät
+erkennt das und liefert einen Hub. Flusstrigger sind empfindlicher als Drucktrigger und mittlerweile Standard; eine gebräuchliche
+Einstellung liegt bei 2 l/min, empfindlich ist etwa 0,8 l/min. Zwischen zu empfindlich und zu unempfindlich liegen die beiden
+häufigsten Triggerfehler:
+
+| Form | Kurvenbild | Ursache | Abhilfe |
+| --- | --- | --- | --- |
+| Frustrane Triggerung | Delle im Druck und Knick im exspiratorischen Fluss, kein Hub | intrinsischer PEEP, zu unempfindlicher Trigger, Muskelschwäche | Trigger empfindlicher, externen PEEP anheben, Exspiration verlängern |
+| Autotriggerung | Hub ohne vorangehende Anstrengung | zu empfindlicher Trigger, Leck, Kondenswasser, Sekret, kardiale Oszillationen | Trigger unempfindlicher, Leck und Kondensat beseitigen |
+| Flow-Hunger | eingedellte, ausgehöhlte Druckrampe | Inspirationsfluss kleiner als die Nachfrage | Fluss erhöhen, Rampe steiler, druckkontrolliert beatmen |
+| Doppeltriggerung | zwei Hübe ohne vollständige Exspiration dazwischen | Hub endet vor dem Ende der Anstrengung, oft bei niedriger Compliance | Inspirationszeit verlängern, Abschaltkriterium senken, Sedierung prüfen |
+
+<Merke>
+Die frustrane Triggerung ist meistens kein Triggerproblem, sondern ein Auto-PEEP-Problem. Wer nur den Trigger empfindlicher
+stellt, erzeugt Autotriggerung, ohne die Ursache zu beheben. Der wirksame Schritt ist, den externen PEEP auf etwa 80 % des
+intrinsischen anzuheben: Damit beginnt der Patient seine Anstrengung bereits nahe an der Schwelle.
+</Merke>
+
+Besonders beachtenswert ist die **Doppeltriggerung**, weil sie der lungenprotektiven Beatmung direkt zuwiderläuft. Wird der zweite
+Hub geliefert, bevor der erste ausgeatmet ist, addieren sich die Volumina. Aus zweimal 6 ml/kg wird ein einzelner Atemzug von
+12 ml/kg, mit dem entsprechenden Plateaudruck. Die Einstellung am Gerät sieht dabei unverändert protektiv aus; nur die
+Volumenkurve verrät es.
+
+<Klinik>
+In einer prospektiven Untersuchung an 62 beatmeten Patienten hatte etwa ein Viertel einen Asynchronieindex über 10 %, also mehr
+als jeden zehnten Atemzug asynchron. Diese Gruppe wurde im Median 25,5 statt 7,5 Tage beatmet. Der Zusammenhang ist assoziativ,
+die Richtung also nicht bewiesen: Asynchronie kann die Beatmung verlängern, eine schwierige Beatmung aber ebenso Asynchronie
+erzeugen. Praktisch bedeutsam bleibt, dass die Kurven am Gerät diese Information kostenlos anbieten und beim Monitoring oft
+übersehen werden.
+</Klinik>
+
+<Pruefung>
+Gefragt wird typischerweise nach der Zuordnung eines Kurvenbildes zu einer Asynchronieform und nach der Ursache der frustranen
+Triggerung. Die sichere Antwort auf Letzteres lautet: intrinsischer PEEP. Ein zweiter Klassiker ist die Autotriggerung als
+Fehlerquelle bei der Apnoetestung im Rahmen der Hirntoddiagnostik.
+</Pruefung>
+
+<Vertiefung title="Warum die Druckkurve im druckkontrollierten Modus weniger verrät">
+
+Im volumenkontrollierten Modus hält das Gerät den Fluss konstant; die Anstrengung des Patienten kann sich deshalb nur im Druck
+auswirken, und die Druckkurve wird zum Messinstrument für den Muskeldruck. Im druckkontrollierten Modus ist es umgekehrt: Der
+Druck ist die geregelte Größe und bleibt rechteckig, während der Fluss variiert. Dieselbe Anstrengung erscheint dort als
+vergrößerter inspiratorischer Fluss und als größeres Tidalvolumen, nicht als Delle. Wer Asynchronien sucht, muss deshalb wissen,
+welche Größe gerade geregelt ist, und die jeweils andere betrachten.
+
+Für die Beurteilung der Mechanik gilt dasselbe. Plateaudruck und Driving Pressure setzen voraus, dass der Patient während der
+Messung nicht atmet; bei erhaltener Spontanatmung messen sie die Summe aus Gerät und Patient und unterschätzen die Belastung der
+Lunge. Zuverlässig wird die Messung erst in der endinspiratorischen Pause bei vollständig passivem Patienten, und genau das ist
+ein Grund, warum die Zielwerte der lungenprotektiven Beatmung für kontrollierte Beatmung formuliert sind.
+
+</Vertiefung>
+
+</Lang>
+
 ## Lungenprotektive Beatmung
 
 <Kurz>
@@ -159,7 +237,7 @@ Barotrauma, Hypotonie durch verminderten venösen Rückstrom und eine erhöhte T
 </Kurz>
 
 <VentCurves
-  nr="20.3"
+  nr="20.4"
   legend="Druck- und Flusskurve über zwei Atemzyklen. Aus der Differenz von Spitzen- und Plateaudruck ergibt sich die Resistance, aus Plateau minus PEEP der Driving Pressure. Mit steigender Frequenz und Resistance reicht die Exspirationszeit nicht mehr aus, der Fluss erreicht vor dem nächsten Atemzug nicht null, und ein intrinsischer PEEP baut sich auf."
   source="Zwißler, Kap. 136, S. 1975–2006; Morgan & Mikhail, Kap. 58"
 />
@@ -223,7 +301,7 @@ etwa 17 J/min sind mit erhöhter Letalität assoziiert; der Wert macht sichtbar,
 </Kurz>
 
 <IcuScale
-  nr="20.4"
+  nr="20.5"
   title="Schweregrade des ARDS nach Horovitz-Quotient"
   legend="Einteilung des ARDS bei intubierten Patienten unter einem PEEP von mindestens 5 cmH₂O. Der Quotient aus paO₂ in mmHg und FiO₂ als Dezimalzahl hängt vom PEEP und der Beatmungseinstellung ab und ist deshalb nur unter definierten Bedingungen vergleichbar."
   source="Zwißler, Kap. 135, S. 1961–1974; Berlin-Definition 2012 und globale Definition 2024"
@@ -294,7 +372,7 @@ Prädiktor der Letalität.
 </Kurz>
 
 <IcuLadder
-  nr="20.5"
+  nr="20.6"
   title="Eskalation der ARDS-Therapie"
   legend="Die Maßnahmen bauen aufeinander auf. Die Grenzwerte sind Orientierungswerte aus den großen Studien; maßgeblich ist der Verlauf unter der vorherigen Stufe."
   source="Zwißler, Kap. 135 und 136; ESICM-Leitlinie ARDS 2023"
@@ -362,7 +440,7 @@ Bei vv-ECMO wird die Beatmung auf eine Ruheeinstellung zurückgenommen, etwa Pla
 </Kurz>
 
 <IcuFlow
-  nr="20.6"
+  nr="20.7"
   title="Entwöhnung von der Beatmung"
   legend="Strukturierter Ablauf mit täglicher Prüfung der Bereitschaft und Spontanatmungsversuch. Ein Abbruchkriterium führt zurück zur Ruhebeatmung, nicht zu einer schrittweisen Reduktion über Tage."
   source="Zwißler, Kap. 136 Maschinelle Beatmung und Weaning, S. 1975–2006"

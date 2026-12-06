@@ -196,3 +196,74 @@ export function isobole(aNorm: number, alpha: number) {
 
 /** Therapeutischer Index LD50 / ED50. */
 export const therapeuticIndex = (ld50: number, ed50: number) => ld50 / ed50
+
+/**
+ * Michaelis-Menten-Elimination: Eliminationsrate in Abhängigkeit von der Konzentration.
+ * vmax in mg/h, km und c in mg/l. Unterhalb von km verhält sich die Rate annähernd
+ * proportional zur Konzentration (erster Ordnung), oberhalb nähert sie sich vmax
+ * (nullter Ordnung).
+ */
+export const mmRate = (c: number, vmax: number, km: number) => (c <= 0 ? 0 : (vmax * c) / (km + c))
+
+/**
+ * Scheinbare Clearance bei sättigbarer Elimination: Rate geteilt durch Konzentration.
+ * Sie fällt mit steigender Konzentration, die Halbwertszeit wächst entsprechend.
+ */
+export const mmClearance = (c: number, vmax: number, km: number) => vmax / (km + c)
+
+/**
+ * Konzentration im Fließgleichgewicht bei sättigbarer Elimination. Aus
+ * Dosisrate = vmax·C/(km+C) folgt C = km·R/(vmax − R). Erreicht die Dosisrate vmax,
+ * gibt es kein Fließgleichgewicht mehr: die Konzentration steigt unbegrenzt.
+ */
+export function mmSteadyState(rate: number, vmax: number, km: number) {
+  if (rate <= 0) return 0
+  if (rate >= vmax) return Infinity
+  return (km * rate) / (vmax - rate)
+}
+
+/**
+ * Konzentrationsverlauf bei sättigbarer Elimination, numerisch integriert.
+ * Liefert Wertepaare [Stunde, Konzentration].
+ */
+export function mmDecay(c0: number, vmax: number, km: number, volume: number, hours: number, dt = 0.02) {
+  const pts: [number, number][] = []
+  let c = c0
+  for (let t = 0; t <= hours + 1e-9; t += dt) {
+    pts.push([t, c])
+    c = Math.max(0, c - (mmRate(c, vmax, km) / volume) * dt)
+  }
+  return pts
+}
+
+/** Body-Mass-Index aus Gewicht in kg und Körperhöhe in cm. */
+export const bodyMassIndex = (weightKg: number, heightCm: number) => weightKg / (heightCm / 100) ** 2
+
+/** Körpergewicht in kg, Körperhöhe in cm. */
+export type Sex = 'm' | 'w'
+
+/** Idealgewicht nach Devine: 50 bzw. 45,5 kg plus 0,9 kg je cm über 152,4 cm. */
+export function idealBodyWeight(heightCm: number, sex: Sex) {
+  const base = sex === 'm' ? 50 : 45.5
+  return Math.max(0, base + 0.9 * (heightCm - 152.4))
+}
+
+/**
+ * Fettfreie Masse nach Janmahasatian. Die Gleichung verwendet den Body-Mass-Index
+ * und bleibt auch bei hohem Gewicht plausibel, anders als die älteren Formeln,
+ * die bei schwerer Adipositas sinkende oder negative Werte liefern.
+ */
+export function leanBodyWeight(weightKg: number, heightCm: number, sex: Sex) {
+  const bmi = bodyMassIndex(weightKg, heightCm)
+  return sex === 'm' ? (9270 * weightKg) / (6680 + 216 * bmi) : (9270 * weightKg) / (8780 + 244 * bmi)
+}
+
+/** Angepasstes Körpergewicht: Idealgewicht plus ein Anteil des Übergewichts, meist 0,4. */
+export function adjustedBodyWeight(weightKg: number, heightCm: number, sex: Sex, factor = 0.4) {
+  const ibw = idealBodyWeight(heightCm, sex)
+  return ibw + factor * Math.max(0, weightKg - ibw)
+}
+
+
+/** Körperoberfläche nach Mosteller in m². */
+export const bodySurfaceArea = (weightKg: number, heightCm: number) => Math.sqrt((heightCm * weightKg) / 3600)

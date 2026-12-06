@@ -21,7 +21,7 @@ vasopressor · inotrope · inodilator · mechanical circulatory support · anaph
 </Kurz>
 
 <ShockProfiles
-  nr="20.7"
+  nr="20.8"
   legend="Pfeile für Herzzeitvolumen, systemischen Gefäßwiderstand, rechts- und linksventrikuläre Füllungsdrücke und gemischtvenöse Sättigung. Die Muster gelten für die unbehandelte Reinform und dienen der Orientierung, nicht der Diagnose im Einzelfall."
   source="Zwißler, Kap. 137 Kreislaufinsuffizienz: Ursachen und Kompensation, S. 2007–2008; Morgan & Mikhail, Kap. 57"
 />
@@ -70,7 +70,7 @@ Minuten, das Laktat erst über Stunden.
 </Kurz>
 
 <SupplyDependency
-  nr="20.8"
+  nr="20.9"
   legend="Oberhalb des kritischen Sauerstoffangebots deckt eine steigende Extraktion den gleichbleibenden Verbrauch. Unterhalb ist die Extraktionsreserve erschöpft, der Verbrauch folgt dem Angebot, und das Laktat steigt. Schematische Darstellung mit einem Verbrauch von 130 ml/min/m² und einer maximalen Extraktion von 40 Prozent."
   source="Zwißler, Kap. 137, S. 2007–2008; Morgan & Mikhail, Kap. 57"
 />
@@ -114,6 +114,101 @@ O₂-Gehaltsdifferenz über 1,4 deutet auf anaeroben Stoffwechsel hin.
 
 </Lang>
 
+## Perfusionsmarker jenseits des Blutdrucks
+
+<Kurz>
+- Aus dem Fick-Prinzip folgt: Die venöse Sättigung fällt, wenn das Herzzeitvolumen, das Hämoglobin oder die arterielle Sättigung
+  sinken oder der Verbrauch steigt. Sie ist damit ein Maß für das Verhältnis von Angebot und Verbrauch, nicht für den Fluss allein.
+- Eine venoarterielle CO₂-Differenz über 6 mmHg spricht für ein zu niedriges Herzzeitvolumen, auch wenn die venöse Sättigung
+  normal oder hoch ist.
+- Die Kombination aus hoher venöser Sättigung und hohem Laktat ist typisch für die Sepsis: Der Sauerstoff kommt an, wird aber
+  nicht verwertet.
+- Kapillarfüllungszeit und Marmorierung sind kostenlose Bettseitenmarker; sie bilden die periphere Perfusion oft früher ab als
+  der Blutdruck.
+</Kurz>
+
+<Perfusion
+  nr="20.10"
+  legend="Venöse Sättigung und venoarterielle CO₂-Differenz in Abhängigkeit vom Herzzeitvolumen, für fünf typische Konstellationen. Die Schwellenlinien markieren eine SvO₂ von 65 % und eine CO₂-Differenz von 6 mmHg."
+  source="Deranged Physiology, Practical use of central and mixed venous blood gases"
+/>
+
+<Lang>
+
+Der arterielle Mitteldruck ist leicht zu messen und sagt wenig über die Perfusion aus, weil er das Produkt aus Fluss und
+Widerstand ist: Ein mit Noradrenalin angehobener Druck kann einen unverändert niedrigen Fluss verdecken. Deshalb lohnt der Blick
+auf Größen, die den Fluss selbst oder seine Folgen abbilden.
+
+**Die venöse Sättigung** folgt direkt aus dem Fick-Prinzip. Löst man die Gleichung des Herzzeitvolumens nach der venösen
+Sättigung auf und vernachlässigt den gelösten Anteil, ergibt sich
+
+$$
+S_{v}O_2 \approx S_aO_2 - \frac{\dot{V}O_2}{HZV \cdot 1{,}34 \cdot Hb \cdot 10}
+$$
+
+Vier Größen bestimmen den Wert, und jede davon kann ihn senken: ein niedriges Herzzeitvolumen, eine Anämie, eine niedrige
+arterielle Sättigung und ein gesteigerter Verbrauch durch Fieber, Unruhe, Schmerz oder Atemarbeit. Eine niedrige venöse
+Sättigung ist deshalb ein Alarm, aber keine Diagnose. Umgekehrt schließt ein normaler oder hoher Wert eine Gewebehypoxie nicht
+aus: Bei der Sepsis sind Extraktion und mitochondriale Verwertung gestört, und die Sättigung steigt, während das Laktat hoch
+bleibt.
+
+<Merke>
+Die zentralvenöse Sättigung (ScvO₂, aus dem zentralen Venenkatheter) ist nicht dasselbe wie die gemischtvenöse (SvO₂, aus der
+Pulmonalarterie). Im Schock liegt die ScvO₂ meist etwa 5 Prozentpunkte höher, weil ihr das stark desaturierte Blut des Sinus
+coronarius fehlt. Die Differenz ist im Einzelfall nicht vorhersagbar und kann 8 bis 10 Prozentpunkte betragen.
+</Merke>
+
+**Die venoarterielle CO₂-Differenz** ergänzt die Sättigung an genau der Stelle, an der diese versagt. Für CO₂ gilt das
+Fick-Prinzip ebenso, und weil der CO₂-Gehalt über den klinischen Bereich annähernd linear mit dem Partialdruck zusammenhängt,
+verhält sich die Differenz umgekehrt proportional zum Herzzeitvolumen:
+
+$$
+\Delta P CO_2 = P_{v}CO_2 - P_aCO_2 \approx k \cdot \frac{\dot{V}CO_2}{HZV}
+$$
+
+Entscheidend ist, dass diese Größe nicht von der Verwertung abhängt. Sie misst, ob der Fluss ausreicht, das produzierte CO₂
+abzutransportieren. Eine Differenz über 6 mmHg (0,8 kPa) gilt als Hinweis auf ein zu niedriges Herzzeitvolumen; in einer
+Metaanalyse septischer Patienten war eine Differenz über diesem Wert mit höherer Sterblichkeit verbunden.
+
+| Konstellation | SvO₂ | ΔPCO₂ | Laktat | Deutung |
+| --- | --- | --- | --- | --- |
+| Niedriges Herzzeitvolumen | niedrig | hoch | hoch | Fluss anheben: Volumen, Inotropie |
+| Anämie | niedrig | normal | oft erhöht | Transfusion erwägen, Fluss ist nicht das Problem |
+| Erhöhter Verbrauch | niedrig | normal bis hoch | normal bis erhöht | Fieber, Unruhe, Atemarbeit senken |
+| Sepsis mit gestörter Verwertung | hoch | normal bis hoch | hoch | Fluss meist ausreichend, Mikrozirkulation und Mitochondrien betroffen |
+
+<Klinik>
+Die einfachsten Marker kosten nichts. Die **Kapillarfüllungszeit** wird am Fingerendglied mit festem Druck für zehn Sekunden
+geprüft; sie reagiert schnell auf eine Veränderung der Perfusion. In der ANDROMEDA-SHOCK-Studie wurde eine an der
+Kapillarfüllungszeit ausgerichtete Therapie des septischen Schocks mit einer am Laktat ausgerichteten verglichen. Die
+Sterblichkeit nach 28 Tagen unterschied sich nicht signifikant (34,9 gegenüber 43,4 %, p = 0,06), die Organdysfunktion nach
+72 Stunden war in der Perfusionsgruppe jedoch geringer. Die Marmorierung der Knie wird mit dem Mottling-Score erfasst und
+verhält sich ähnlich. Beide Zeichen sind kein Ersatz für die Messung, aber sie sind sofort verfügbar und am Bett wiederholbar.
+</Klinik>
+
+<Pruefung>
+Die häufigste Frage zielt auf die Konstellation „hohe venöse Sättigung bei hohem Laktat“ und erwartet als Antwort die gestörte
+Sauerstoffverwertung bei Sepsis, differenzialdiagnostisch die Zyanidintoxikation. Die zweite Frage betrifft die vier Größen,
+die die venöse Sättigung bestimmen. Wer sie aus dem Fick-Prinzip herleitet, braucht sie nicht auswendig zu lernen.
+</Pruefung>
+
+<Vertiefung title="Warum das Laktat nicht nur ein Perfusionsmarker ist">
+
+Das Laktat wird als Hypoxiemarker gelehrt, obwohl die Mehrzahl der Erhöhungen im Schock nicht allein aus der anaeroben
+Glykolyse stammt. Adrenerger Antrieb, endogen wie exogen, steigert über β₂-Rezeptoren die Glykolyse und die Na-K-ATPase-Aktivität
+im Skelettmuskel und erzeugt Laktat bei vollständig ausreichendem Sauerstoffangebot. Hinzu kommt die verminderte hepatische
+Clearance: Die Leber nimmt normalerweise den größten Teil des Laktats auf, und ihre Perfusion ist im Schock früh betroffen.
+Ein steigendes Laktat kann deshalb eine verminderte Elimination statt einer gesteigerten Produktion anzeigen.
+
+Für die Praxis folgt daraus nicht, das Laktat zu ignorieren, sondern seine Veränderung über die Zeit stärker zu gewichten als
+den Einzelwert, und es nicht als alleinigen Endpunkt der Volumentherapie zu verwenden. Genau das ist der Gedanke hinter
+ANDROMEDA-SHOCK: Ein Marker, der schnell und ohne Umwege auf die Perfusion reagiert, verhindert, dass weiter Volumen gegeben
+wird, nur weil ein träger Laborwert noch nicht gefallen ist.
+
+</Vertiefung>
+
+</Lang>
+
 ## Hämodynamisches Monitoring
 
 <Kurz>
@@ -126,7 +221,7 @@ O₂-Gehaltsdifferenz über 1,4 deutet auf anaeroben Stoffwechsel hin.
 </Kurz>
 
 <IcuLadder
-  nr="20.9"
+  nr="20.11"
   title="Stufen des hämodynamischen Monitorings"
   legend="Die Invasivität steigt von links nach rechts. Die Wahl richtet sich nach der Frage, die beantwortet werden soll; die Echokardiographie ergänzt jede Stufe."
   source="Zwißler, Kap. 27 Kardiozirkulatorisches und respiratorisches Monitoring, S. 489–520; Morgan & Mikhail, Kap. 5"
@@ -189,7 +284,7 @@ Rechtsherzversagen, pulmonaler Hypertonie, nach Herzoperationen und im kardiogen
 </Kurz>
 
 <PreloadResponse
-  nr="20.10"
+  nr="20.12"
   legend="Die Beatmung lässt die Vorlast mit jedem Atemzug schwanken. Im steilen Teil der Frank-Starling-Kurve übersetzt sich diese Schwankung in eine große Schwankung des Schlagvolumens und des Pulsdrucks; der Patient ist volumenreagibel. Im flachen Teil bleibt das Schlagvolumen nahezu gleich, und eine Volumengabe erhöht nur die Füllungsdrücke."
   source="Zwißler, Kap. 67 Intraoperatives Flüssigkeitsmanagement, S. 995–1008; Morgan & Mikhail, Kap. 51"
 />
@@ -239,7 +334,7 @@ von Herz- zu Atemfrequenz unter 3,6.
 </Kurz>
 
 <IcuColumns
-  nr="20.11"
+  nr="20.13"
   title="Kreislaufwirksame Substanzen im Schock"
   legend="Einteilung nach dem überwiegenden Wirkort. Die Dosisbereiche sind übliche Größenordnungen auf der Intensivstation und keine Handlungsanweisung."
   source="Zwißler, Kap. 24 Herz-Kreislauf-wirksame Medikamente, S. 417–442; Morgan & Mikhail, Kap. 14"
@@ -294,7 +389,7 @@ septischen Schock indiziert.
 </Kurz>
 
 <IcuFlow
-  nr="20.12"
+  nr="20.14"
   title="Behandlung der perioperativen Anaphylaxie"
   legend="Ablauf bei schwerer Anaphylaxie (Grad III bis IV). Adrenalin ist das einzige Medikament, das alle Wirkungen der Mastzellmediatoren gleichzeitig antagonisiert; alle anderen Maßnahmen sind ergänzend."
   source="Zwißler, Kap. 140 Anaphylaktische Kreislaufinsuffizienz, S. 2021–2024; Morgan & Mikhail, Kap. 54"

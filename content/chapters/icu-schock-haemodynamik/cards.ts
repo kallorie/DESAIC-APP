@@ -22,6 +22,16 @@ const cards: Flashcard[] = [
   { id: 'anaphylaxie', front: 'Perioperative Anaphylaxie: Therapie?', back: 'Auslöser stoppen, Adrenalin 50 µg i. v. titriert (0,5 mg i. m.), FiO₂ 1,0, Volumen 20 ml/kg.\nNachrangig: H₁/H₂-Blocker, Steroid. Tryptase nach 1 h und 24 h.' },
   { id: 'glucagon', front: 'Adrenalinrefraktäre Anaphylaxie unter β-Blockade?', back: 'Glucagon 1–5 mg i. v.: steigert cAMP über eigene Rezeptoren, β-unabhängig.' },
   { id: 'kardiogen-studien', front: 'Kardiogener Schock: Studienlage?', back: 'IABP-SHOCK II: IABP ohne Vorteil\nCULPRIT-SHOCK: nur Infarktgefäß\nECLS-SHOCK: VA-ECMO ohne Vorteil\nDanGer-Shock: Mikroaxialpumpe bei STEMI vorteilhaft, mehr Komplikationen' },
+  {
+    id: 'svo2-fick',
+    front: 'Welche vier Größen bestimmen die venöse Sättigung?',
+    back: 'SvO₂ ≈ SaO₂ − VO₂/(HZV · 1,34 · Hb · 10)\nHerzzeitvolumen, Hämoglobin, arterielle Sättigung, Sauerstoffverbrauch.\nJede Senkung der ersten drei und jede Steigerung der vierten senkt die SvO₂.',
+  },
+  {
+    id: 'co2-gap',
+    front: 'Venoarterielle CO₂-Differenz: Bedeutung und Schwelle?',
+    back: 'ΔPCO₂ ≈ k · VCO₂/HZV, also umgekehrt proportional zum Fluss.\nÜber 6 mmHg (0,8 kPa): Hinweis auf zu niedriges Herzzeitvolumen.\nUnabhängig von der Verwertung, deshalb aussagekräftig auch bei hoher SvO₂.',
+  },
 ]
 
 export default cards

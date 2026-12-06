@@ -293,6 +293,183 @@ vorhersagt.
 
 </Lang>
 
+## Nichtlineare Kinetik: wenn die Enzyme sättigen
+
+<Kurz>
+- Alle enzymatischen Eliminationswege sind sättigbar. Die Rate folgt der Michaelis-Menten-Beziehung mit vmax und km.
+- Weit unterhalb von km ist die Elimination praktisch erster Ordnung, weit oberhalb praktisch nullter Ordnung.
+- Im Sättigungsbereich fällt die scheinbare Clearance und die Halbwertszeit wächst mit der Konzentration; es gibt keine
+  substanzeigene Halbwertszeit mehr.
+- Nähert sich die Dosisrate dem vmax, steigt die Gleichgewichtskonzentration überproportional. Phenytoin, Ethanol,
+  Acetylsalicylsäure und Thiopental in hoher Dosis zeigen das klinisch.
+</Kurz>
+
+<PkNonlinear
+  nr="11.6"
+  legend="Sättigbare Elimination. Die erste Ansicht zeigt die Eliminationsrate über der Konzentration mit vmax und km, die zweite den Konzentrationsverlauf, der oberhalb von km fast gerade und erst unterhalb exponentiell abfällt."
+  source="Deranged Physiology, First order, zero order and non-linear elimination kinetics"
+/>
+
+<Lang>
+
+Die bisherigen Abschnitte sind von einer **linearen Kinetik** ausgegangen: Clearance und Verteilungsvolumen sind Konstanten,
+und deshalb ist die Halbwertszeit eine Substanzeigenschaft. Diese Annahme hält nur, solange die abbauenden Enzyme und die
+Transporter weit unterhalb ihrer Kapazität arbeiten. Die Rate selbst folgt der Beziehung von Michaelis und Menten:
+
+$$
+\text{Eliminationsrate} = \frac{v_{\max} \cdot C}{k_m + C}
+$$
+
+Dabei ist $v_{\max}$ die maximal mögliche Umsatzrate bei vollständig besetzten Enzymen und $k_m$ jene Konzentration, bei der die
+halbe Maximalrate erreicht ist. Aus der Gleichung folgen beide Grenzfälle:
+
+| | $C \ll k_m$ | $C \gg k_m$ |
+| --- | --- | --- |
+| Rate | ≈ (vmax/km) · C, also proportional zur Konzentration | ≈ vmax, also konstant |
+| Ordnung | erster Ordnung | nullter Ordnung |
+| Clearance | konstant | fällt mit 1/C |
+| Halbwertszeit | konstant | wächst mit der Konzentration |
+| Kurvenform | exponentiell | nahezu gerade |
+
+Eine wirklich nullter Ordnung verlaufende Elimination gibt es demnach nicht; sie ist immer nur der gesättigte Ast derselben
+Kurve. Die scheinbare Clearance ergibt sich als Rate je Konzentration und fällt mit steigender Konzentration:
+
+$$
+\text{Cl}_{\text{scheinbar}} = \frac{v_{\max}}{k_m + C}
+$$
+
+Praktisch bedeutsam ist die Umkehrung für das Fließgleichgewicht. Setzt man Dosisrate und Eliminationsrate gleich, ergibt sich
+
+$$
+C_{ss} = \frac{k_m \cdot R}{v_{\max} - R}
+$$
+
+Diese Beziehung hat eine Polstelle: Erreicht die Dosisrate $R$ den Wert $v_{\max}$, existiert kein Fließgleichgewicht mehr und
+die Konzentration steigt, solange weiter zugeführt wird. Schon darunter wird die Beziehung steil. Eine Dosissteigerung um
+wenige Prozent kann die Konzentration verdoppeln, und das ist der Grund, weshalb Phenytoin in kleinen Schritten und unter
+Spiegelkontrolle gesteigert wird: die Sättigung liegt mitten im therapeutischen Bereich.
+
+<Merke>
+Im Sättigungsbereich ist die Halbwertszeit keine Eigenschaft der Substanz mehr, sondern eine Eigenschaft des aktuellen
+Spiegels. Die Rechnung mit vier bis fünf Halbwertszeiten versagt dort, und auch die Faustregel vom Fließgleichgewicht nach
+derselben Zeit gilt nicht.
+</Merke>
+
+<Klinik>
+Thiopental wird in der Einleitungsdosis durch Umverteilung beendet und verhält sich dabei kurz wirksam. Unter wiederholten
+Gaben oder einer Dauerinfusion, etwa zur Hirndrucktherapie, sättigt der hepatische Abbau; die Elimination wird nullter
+Ordnung und die Aufwachzeit verlängert sich von Minuten auf viele Stunden bis Tage. Dasselbe Muster erklärt, warum bei einer
+Alkoholintoxikation die Rechnung nicht mit Halbwertszeiten, sondern mit einer festen Abbaurate von etwa 0,1 bis 0,2 Promille
+je Stunde geführt wird.
+</Klinik>
+
+<Pruefung>
+Beliebt ist die Frage, welche Substanzen in klinischer Dosierung eine Kinetik nullter Ordnung zeigen. Die sichere Antwort ist
+die Reihe Ethanol, Phenytoin, Acetylsalicylsäure in hoher Dosis und Thiopental nach längerer Zufuhr. Ebenso beliebt ist die
+Folgerung, dass sich bei sättigbarer Elimination die Halbwertszeit mit dem Spiegel ändert.
+</Pruefung>
+
+<Vertiefung title="Warum die Sättigung bei Propofol keine Rolle spielt">
+
+Ob eine Sättigung klinisch wirksam wird, hängt vom Abstand zwischen therapeutischer Konzentration und km ab. Propofol wird mit
+hoher Extraktionsrate und zusätzlich extrahepatisch abgebaut; die therapeutischen Konzentrationen liegen weit unterhalb der
+Sättigung, und die Kinetik bleibt über den gesamten klinischen Bereich linear. Die Verlängerung der Wirkung bei langer
+Infusion kommt deshalb nicht aus einer Sättigung, sondern aus der Rückverteilung aus den peripheren Kompartimenten, also aus
+dem Mechanismus der kontextsensitiven Halbwertszeit. Umgekehrt ist Phenytoin nicht deshalb problematisch, weil es langsam
+abgebaut würde, sondern weil sein km mitten im Zielbereich liegt. Die Unterscheidung lohnt sich, weil beide Phänomene eine
+verlängerte Wirkung erzeugen, aber völlig verschiedene Konsequenzen für die Steuerung haben: Umverteilung lässt sich durch
+Dosisreduktion über die Zeit abfangen, Sättigung nicht.
+
+</Vertiefung>
+
+</Lang>
+
+## Dosierung bei Adipositas: welches Gewicht?
+
+<Kurz>
+- Fettgewebe vergrößert das Verteilungsvolumen lipophiler Substanzen, trägt aber nur wenig zur Perfusion und zur Clearance bei.
+- Deshalb wird nicht jede Substanz nach dem tatsächlichen Gewicht dosiert. Gebräuchlich sind Idealgewicht, fettfreie Masse und
+  angepasstes Gewicht.
+- Aufsättigung richtet sich nach dem Verteilungsvolumen, Erhaltung nach der Clearance; beide können unterschiedlichen
+  Gewichtsmaßen folgen, wie bei Propofol.
+- Succinylcholin folgt dem tatsächlichen Gewicht, Rocuronium dem Idealgewicht, das Atemzugvolumen immer dem Idealgewicht.
+</Kurz>
+
+<PkBodyWeight
+  nr="11.7"
+  legend="Gewichtsmaße für die Dosierung in Abhängigkeit von Körperhöhe, Gewicht und Geschlecht, dazu das für die jeweilige Substanz gebräuchliche Maß und die daraus folgende Dosis."
+  source="Deranged Physiology, Ideal body weight and other measures of body composition"
+/>
+
+<Lang>
+
+Bei Adipositas wächst nicht alles im gleichen Maß. Das Fettgewebe nimmt stark zu, die fettfreie Masse steigt nur um etwa 20 bis
+40 % des Übergewichts, und Herzzeitvolumen, Leber- und Nierenfunktion wachsen näherungsweise mit der fettfreien Masse. Eine
+Dosierung je Kilogramm tatsächlichen Gewichts überschätzt deshalb regelmäßig den Bedarf. Gebräuchlich sind vier Maße:
+
+| Maß | Definition | Wofür |
+| --- | --- | --- |
+| Tatsächliches Gewicht (TBW) | gemessenes Gewicht | Substanzen, deren Verteilung und Clearance mit der Gesamtmasse wachsen |
+| Idealgewicht (IBW) | nach Devine aus der Körperhöhe | hydrophile Substanzen, Atemzugvolumen |
+| Fettfreie Masse (LBW) | Gewicht minus Fettmasse, nach Janmahasatian | Aufsättigung lipophiler Anästhetika |
+| Angepasstes Gewicht (ABW) | Idealgewicht plus 40 % des Übergewichts | Kompromiss, wenn sich das Verteilungsvolumen teilweise mitvergrößert |
+
+Das Idealgewicht nach **Devine** rechnet allein mit der Körperhöhe:
+
+$$
+\text{IBW} = 50 \text{ bzw. } 45{,}5 \text{ kg} + 0{,}9 \cdot (\text{Höhe in cm} - 152{,}4)
+$$
+
+Es ist damit unabhängig vom tatsächlichen Gewicht, was sein Vorteil und sein Nachteil ist: Zwei Patienten gleicher Höhe mit
+60 und mit 160 kg erhalten dasselbe Idealgewicht. Die **fettfreie Masse** nach Janmahasatian berücksichtigt den Body-Mass-Index
+und bleibt deshalb auch bei schwerer Adipositas plausibel, während die älteren Gleichungen vom Typ
+1,1 · Gewicht − 128 · (Gewicht/Höhe)² dort sinkende und bei extremem Gewicht sogar negative Werte liefern. Dieses Versagen
+der alten Formel ist ein beliebter Prüfungspunkt.
+
+<Merke>
+Aufsättigen nach dem Verteilungsvolumen, erhalten nach der Clearance. Bei Propofol heißt das: Einleitung nach fettfreier
+Masse, Erhaltung nach tatsächlichem Gewicht, weil die Clearance mit der Körpermasse steigt.
+</Merke>
+
+Für die wichtigsten Substanzen hat sich folgende Zuordnung eingebürgert:
+
+| Substanz | Gewicht | Begründung |
+| --- | --- | --- |
+| Propofol, Einleitung | fettfreie Masse | das initiale Verteilungsvolumen wächst kaum mit dem Fett |
+| Propofol, Erhaltung | tatsächliches Gewicht | hohe Extraktionsrate, Clearance steigt mit Herzzeitvolumen und Lebermasse |
+| Succinylcholin | tatsächliches Gewicht | Extrazellulärraum und Pseudocholinesteraseaktivität steigen mit |
+| Rocuronium, Vecuronium | Idealgewicht | hydrophil, Verteilungsvolumen praktisch unverändert |
+| Remifentanil | fettfreie Masse | Gabe nach tatsächlichem Gewicht führt zur Überdosierung |
+| Fentanyl, Sufentanil | fettfreie Masse oder angepasstes Gewicht | lipophil, aber der Bedarf am Wirkort folgt der fettfreien Masse |
+| Paracetamol | Idealgewicht, Tageshöchstdosis 4 g | Glucuronidierung steigt, die Toxizitätsschwelle nicht |
+| Atemzugvolumen | Idealgewicht | das Lungenvolumen wächst nicht mit dem Fett |
+
+<Klinik>
+Die praktisch gefährlichste Verwechslung betrifft die Opioide. Remifentanil nach tatsächlichem Gewicht bedeutet bei 160 kg
+etwa die doppelte Dosis des Nötigen, mit Thoraxrigidität bei der Einleitung und verzögerter Spontanatmung. Ebenso wichtig ist
+die Gegenrichtung bei Succinylcholin: Hier führt die Dosierung nach Idealgewicht zu unzureichender Relaxierung genau in der
+Situation, in der die Intubationsbedingungen am wenigsten verzeihen. Faustregel für die Prüfung und für den Saal: Beim
+Relaxans für die Blitzeinleitung nach tatsächlichem Gewicht, bei allem anderen eher nach unten.
+</Klinik>
+
+<Vertiefung title="Wie belastbar ist die Zuordnung der Gewichtsmaße?">
+
+Die Tabelle wirkt verlässlicher, als die Datenlage ist. Für Propofol empfehlen ältere Übersichten die Einleitung nach
+Idealgewicht, neuere nach fettfreier Masse; die Werte liegen etwa 20 % auseinander, und keine Studie hat beide Strategien
+hinsichtlich klinischer Endpunkte verglichen. Für Fentanyl finden sich in derselben Übersichtsarbeit sowohl das tatsächliche
+als auch das angepasste Gewicht. Für Cisatracurium und Atracurium ist die Datenlage bei schwerer Adipositas dünn. Die
+Gewichtsformeln selbst verlieren mit steigendem Body-Mass-Index an Genauigkeit, weil sie an Kollektiven mit deutlich
+niedrigerem Gewicht entwickelt wurden.
+
+Für die Praxis folgt daraus nicht Beliebigkeit, sondern eine andere Steuerung: Die Zuordnung liefert den Startwert, und
+titriert wird anschließend nach Wirkung, bei Hypnotika nach Narkosetiefemonitoring, bei Relaxanzien nach Relaxometrie. Für
+die Prüfung lohnt es sich dennoch, die oben genannte Zuordnung als die gängige Konvention zu kennen, weil die Fragen sie
+abbilden.
+
+</Vertiefung>
+
+</Lang>
+
 ## Biotransformation und Ausscheidung
 
 <Kurz>
@@ -304,7 +481,7 @@ vorhersagt.
 </Kurz>
 
 <PkBiotransformation
-  nr="11.6"
+  nr="11.8"
   legend="Wege der Biotransformation: hepatische Phase-I- und Phase-II-Reaktionen, extrahepatische Abbauwege und die renale wie biliäre Ausscheidung."
   source="Zwißler, Kap. 13"
 />
@@ -351,7 +528,7 @@ ist und niedriger dosiert wird.
 </Kurz>
 
 <PkInfusion
-  nr="11.7"
+  nr="11.9"
   legend="Simulation im Drei-Kompartiment-Modell: Bolus, Erhaltungsinfusion und Ausleitung mit Plasma- und Effektkompartimentkonzentration."
   source="Zwißler, Kap. 13"
 />
@@ -366,7 +543,7 @@ Die **kontextsensitive Halbwertszeit** beantwortet die Frage, die am Operationse
 Konzentration um die Hälfte gefallen ist, wenn die Infusion so lange lief, wie sie eben lief? Der Kontext ist die Infusionsdauer.
 
 <PkCsht
-  nr="11.8"
+  nr="11.10"
   legend="Kontextsensitive Halbwertszeit in Abhängigkeit von der Infusionsdauer für die gebräuchlichen Opioide und Propofol."
   source="Zwißler, Kap. 13, und Morgan & Mikhail, Kap. 7"
 />
@@ -410,7 +587,7 @@ werden soll.
 </Kurz>
 
 <PkEffectSite
-  nr="11.9"
+  nr="11.11"
   legend="Plasma- und Effektortkonzentration nach einem Bolus. Der Regler für t½ke0 zeigt, wie stark die Verzögerung den Wirkgipfel verschiebt."
   source="Zwißler, Kap. 13"
 />
@@ -456,7 +633,7 @@ pharmakokinetischen Modell gehört. Ein ke0 aus dem Marsh-Modell darf nicht in d
 </Kurz>
 
 <PdDoseResponse
-  nr="11.10"
+  nr="11.12"
   legend="Log-Konzentrations-Wirkungs-Kurven für vollen und partiellen Agonisten sowie die Wirkung eines kompetitiven und eines nichtkompetitiven Antagonisten."
   source="Morgan & Mikhail, Kap. 7"
 />
@@ -486,7 +663,7 @@ rechts, lässt das Maximum unverändert und kann durch mehr Agonist überwunden 
 Relaxanzien gehören dazu. Ein **nichtkompetitiver** oder irreversibler Antagonist senkt das Maximum und ist nicht überwindbar.
 
 <PdIsobologram
-  nr="11.11"
+  nr="11.13"
   legend="Isobologramm: Kombinationen zweier Substanzen, die denselben Effekt erzeugen. Die Regler zeigen Additivität, Synergie und Antagonismus."
   source="Morgan & Mikhail, Kap. 7"
 />

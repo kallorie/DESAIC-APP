@@ -225,6 +225,61 @@ const questions: Question[] = [
     explanation:
       'Morphin ist hydrophil und tritt nur langsam ins Zentralnervensystem über; t½ke0 liegt bei 20 bis 30 Minuten. Wer früher nachgibt, überdosiert, weil der Wirkgipfel der ersten Dosis noch bevorsteht. Die Plasmahalbwertszeit beträgt 2 bis 3 Stunden.',
   },
+  {
+    id: 'mtf-nichtlineare-kinetik',
+    type: 'mtf',
+    stem: 'Zur sättigbaren Elimination nach Michaelis-Menten:',
+    items: [
+      {
+        text: 'km ist jene Konzentration, bei der die halbe maximale Eliminationsrate erreicht wird.',
+        correct: true,
+        explanation: 'Definition der Michaelis-Konstante; sie trennt den annähernd linearen vom gesättigten Bereich.',
+      },
+      {
+        text: 'Weit oberhalb von km fällt die Konzentration exponentiell ab.',
+        correct: false,
+        explanation: 'Dort wird eine konstante Menge je Zeit eliminiert, der Verlauf ist nahezu gerade. Exponentiell wird er erst unterhalb von km.',
+      },
+      {
+        text: 'Im Sättigungsbereich wächst die Halbwertszeit mit steigender Konzentration.',
+        correct: true,
+        explanation: 'Die scheinbare Clearance ist vmax/(km + C) und fällt mit der Konzentration; die Halbwertszeit steigt entsprechend.',
+      },
+      {
+        text: 'Erreicht die Dosisrate den vmax, stellt sich ein sehr hohes, aber stabiles Fließgleichgewicht ein.',
+        correct: false,
+        explanation: 'Aus C_ss = km · R/(vmax − R) folgt: bei R gleich vmax existiert kein Fließgleichgewicht mehr, die Konzentration steigt unbegrenzt weiter.',
+      },
+      {
+        text: 'Thiopental zeigt nach längerer Zufuhr eine Kinetik nullter Ordnung.',
+        correct: true,
+        explanation: 'Der hepatische Abbau sättigt; aus der durch Umverteilung kurz wirksamen Substanz wird eine mit Aufwachzeiten von Stunden bis Tagen.',
+      },
+    ],
+  },
+  {
+    id: 'sba-adipositas-remifentanil',
+    type: 'sba',
+    stem: 'Ein Patient ist 172 cm groß und wiegt 140 kg. Nach welchem Gewicht wird Remifentanil dosiert?',
+    options: [
+      'Nach dem tatsächlichen Gewicht von 140 kg',
+      'Nach der fettfreien Masse von etwa 77 kg',
+      'Nach der Körperoberfläche',
+      'Nach dem angepassten Gewicht plus 20 %',
+    ],
+    answer: 1,
+    explanation:
+      'Remifentanil wird nach der fettfreien Masse dosiert, im deutschen Sprachraum oft gleichbedeutend nach dem Idealgewicht. Die Gabe nach tatsächlichem Gewicht bedeutet hier etwa die doppelte Dosis des Nötigen, mit Thoraxrigidität und verzögerter Spontanatmung. Die Körperoberfläche wird in der Anästhesie nicht zur Opioiddosierung verwendet.',
+  },
+  {
+    id: 'sba-adipositas-succinylcholin',
+    type: 'sba',
+    stem: 'Welche Substanz wird bei schwerer Adipositas nach dem tatsächlichen Körpergewicht dosiert?',
+    options: ['Rocuronium', 'Succinylcholin', 'Paracetamol', 'Propofol zur Einleitung'],
+    answer: 1,
+    explanation:
+      'Mit dem Gewicht steigen Extrazellulärraum und Pseudocholinesteraseaktivität, deshalb folgt Succinylcholin dem tatsächlichen Gewicht. Rocuronium ist hydrophil und folgt dem Idealgewicht, Paracetamol ebenfalls bei unveränderter Tageshöchstdosis, die Propofoleinleitung der fettfreien Masse.',
+  },
 ]
 
 export default questions
