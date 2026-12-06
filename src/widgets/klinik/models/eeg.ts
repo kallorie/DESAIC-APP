@@ -144,7 +144,7 @@ export const AGENT_STATES: EegState[] = [
   {
     id: 'dexmedetomidin',
     label: 'Dexmedetomidin',
-    bands: amp(50, 32, 8, 14, 6, 2),
+    bands: amp(50, 32, 8, 18, 5, 2),
     spindles: true,
     note: 'Slow-Delta mit intermittierenden Spindeln, wie im NREM-Schlafstadium II',
   },
@@ -256,6 +256,45 @@ export function spectralDensity(state: EegState, f: number): number {
     power += a * a * Math.exp(-(((f - mid) / width) ** 2))
   }
   return 10 * Math.log10(Math.max(power, 1e-3))
+}
+
+/**
+ * Gewicht des Anästhetikums im Verlauf des Beispielfalls über zwölf Minuten:
+ * wach, Einleitung, Erhaltung, Ausleitung.
+ */
+export function courseWeight(min: number): number {
+  if (min < 2) return 0
+  if (min < 3) return min - 2
+  if (min < 9.5) return 1
+  if (min < 11) return (11 - min) / 1.5
+  return 0
+}
+
+/* ------------------------------------------------------------------ */
+/* Farbskala des Spektrogramms                                         */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Farbskala der Dichtespektren, wie sie die Monitore verwenden: von Blau
+ * über Cyan und Grün nach Gelb und Rot. Entspricht der klassischen
+ * Jet-Skala. `t` läuft von 0 (wenig Leistung) bis 1 (viel Leistung).
+ */
+export function jetRgb(t: number): [number, number, number] {
+  const x = Math.min(Math.max(t, 0), 1)
+  const ramp = (c: number) => Math.round(255 * Math.min(Math.max(1.5 - Math.abs(4 * x - c), 0), 1))
+  return [ramp(3), ramp(2), ramp(1)]
+}
+
+/** Dieselbe Skala als CSS-Farbe. */
+export function jetColor(t: number): string {
+  const [r, g, b] = jetRgb(t)
+  return `rgb(${r} ${g} ${b})`
+}
+
+/** Normiert einen Dezibelwert auf 0 bis 1 für die Farbskala. */
+export function dbToUnit(db: number, low: number, high: number): number {
+  if (high <= low) return 0
+  return Math.min(Math.max((db - low) / (high - low), 0), 1)
 }
 
 /* ------------------------------------------------------------------ */
