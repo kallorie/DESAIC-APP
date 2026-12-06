@@ -17,6 +17,7 @@ export default function ChapterPage() {
   const chapter = chapterById.get(id)
   const [Content, setContent] = useState<ComponentType<{ components?: object }> | null>(null)
   const [error, setError] = useState<string>()
+  const [activeSection, setActiveSection] = useState<string>()
   const articleRef = useRef<HTMLElement>(null)
 
   const { depth, own } = useChapterDepth(id)
@@ -36,6 +37,44 @@ export default function ChapterPage() {
     if (target) document.getElementById(target)?.scrollIntoView({ block: 'start' })
     else window.scrollTo(0, 0)
   }, [Content, target])
+
+  // Mark the section currently in view in the outline. Die Überschrift gilt als
+  // erreicht, sobald sie den oberen Rand des Lesebereichs passiert hat; aktiv ist
+  // damit die letzte passierte Überschrift.
+  useEffect(() => {
+    if (!Content || !articleRef.current) return
+    const article = articleRef.current
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const headings = Array.from(article.querySelectorAll<HTMLElement>('h2[data-section]'))
+      if (!headings.length) return
+      const bar = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 0
+      const line = bar + 24
+      let current = headings[0].id
+      for (const h of headings) {
+        if (h.getBoundingClientRect().top <= line) current = h.id
+        else break
+      }
+      // Am Ende der Seite den letzten Abschnitt markieren, auch wenn seine
+      // Überschrift die Linie nicht mehr erreicht.
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+        current = headings[headings.length - 1].id
+      }
+      setActiveSection(current)
+    }
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [Content, depth])
 
   // Remember the section currently being read, to resume later.
   useEffect(() => {
@@ -87,8 +126,12 @@ export default function ChapterPage() {
         <summary>Abschnitte ({chapter.sections.filter((s) => readSet.has(s.id)).length}/{chapter.sections.length} gelesen)</summary>
         <ol>
           {chapter.sections.map((s) => (
-            <li key={s.id} className={readSet.has(s.id) ? 'is-read' : ''}>
-              <a href={`#/kapitel/${id}?s=${s.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' }) }}>
+            <li key={s.id} className={[readSet.has(s.id) ? 'is-read' : '', s.id === activeSection ? 'is-active' : ''].filter(Boolean).join(' ')}>
+              <a
+                href={`#/kapitel/${id}?s=${s.id}`}
+                aria-current={s.id === activeSection ? 'true' : undefined}
+                onClick={(e) => { e.preventDefault(); document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' }) }}
+              >
                 {s.title}
               </a>
               {readSet.has(s.id) && <IconCheck />}
@@ -112,9 +155,10 @@ export default function ChapterPage() {
         <h2>Abschnitte</h2>
         <ol>
           {chapter.sections.map((s) => (
-            <li key={s.id} className={readSet.has(s.id) ? 'is-read' : ''}>
+            <li key={s.id} className={[readSet.has(s.id) ? 'is-read' : '', s.id === activeSection ? 'is-active' : ''].filter(Boolean).join(' ')}>
               <a
                 href={`#/kapitel/${id}?s=${s.id}`}
+                aria-current={s.id === activeSection ? 'true' : undefined}
                 onClick={(e) => {
                   e.preventDefault()
                   document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' })

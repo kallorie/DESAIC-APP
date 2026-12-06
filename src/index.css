@@ -779,6 +779,17 @@ button {
 .chapter-aside li.is-read a {
   color: var(--text);
 }
+/* Der Abschnitt, in dem man sich gerade befindet. Steht nach .is-read, damit die
+   Markierung des aktuellen Abschnitts die des gelesenen überschreibt. */
+.chapter-aside li.is-active {
+  border-left-color: var(--brand);
+  background: var(--brand-soft);
+  border-radius: 0 4px 4px 0;
+}
+.chapter-aside li.is-active a {
+  color: var(--brand);
+  font-weight: 650;
+}
 
 .mini-toc {
   margin: 1rem 0 1.5rem;
@@ -805,6 +816,10 @@ button {
 }
 .mini-toc li.is-read a {
   color: var(--muted);
+}
+.mini-toc li.is-active a {
+  color: var(--brand);
+  font-weight: 650;
 }
 
 .prose {
