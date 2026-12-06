@@ -139,7 +139,14 @@ export default function ChapterPage() {
           {chapter.sources.map((s, i) => (
             <span key={i}>
               {i > 0 && '; '}
-              {SOURCES[s.book]?.short ?? s.book}, {s.chapter}
+              {SOURCES[s.book]?.short ?? s.book},{' '}
+              {s.url ? (
+                <a href={s.url} target="_blank" rel="noreferrer noopener">
+                  {s.chapter}
+                </a>
+              ) : (
+                s.chapter
+              )}
               {s.pages && `, S. ${s.pages}`}
             </span>
           ))}

@@ -92,10 +92,32 @@ Herleitungen, Formelvarianten, Zahlenbeispiele: nur in der Stufe „Ausführlich
 `<Kurz>` enthält keine neuen Aussagen, sondern verdichtet den Abschnitt; die Stichpunkte stehen für sich
 und sind ohne den Langtext verständlich. `<Pruefung>` und `<Klinik>` gehören in den Langtext.
 
+## Quellen
+
+Jedes Kapitel nennt in `meta.ts` die Quellen, aus denen es erarbeitet wurde. Leitquellen sind Zwißler
+und Morgan & Mikhail, dazu Leitlinien und Übersichtsarbeiten zum jeweiligen Thema.
+
+**Deranged Physiology** (`book: 'deranged'`) ist eine freie Lernsammlung von Alex Yartsev zum Lehrplan
+des australischen CICM. Sie ist eine Sekundärquelle und wird dort genutzt, wo sie ihre Stärken hat: in
+der **angewandten Physiologie** (Gasaustausch, Säure-Basen-Haushalt nach Stewart, Osmolalität und
+Volumenräume, kardiovaskuläre Kurven, Pharmakokinetik) und in der **Intensivmedizin** (Beatmung,
+Hämodynamik, Nierenersatz, Monitoring). Dafür gelten zusätzlich:
+
+- Sie ergänzt die Leitquellen und ersetzt sie nicht. Wo sie einer deutschen Leitlinie oder dem Zwißler
+  widerspricht, folgt der Text den hier gültigen Empfehlungen, und der Unterschied wird benannt.
+- Angaben, die auf australische Verhältnisse zugeschnitten sind (Prüfungsformate des CICM, Handelsnamen,
+  lokale Grenzwerte), werden nicht übernommen.
+- Zitiert wird mit dem Titel des Artikels und einem Link, nicht mit Seitenzahlen:
+  `{ book: 'deranged', chapter: 'Alveolar gas equation', url: 'https://…' }`. Der Link zeigt auf den
+  genau genutzten Artikel, damit er nachprüfbar bleibt.
+- Für Abbildungen gilt sie wie ein Buch: nichts wird übernommen, Zusammenhänge werden neu gezeichnet,
+  die Legende nennt „Eigene Darstellung nach Deranged Physiology, <Artikel>“.
+
 ## Inhaltliche Sorgfalt
 
 - Alle Aussagen werden aus den in `meta.ts` genannten Quellen erarbeitet und **in eigenen Worten**
-  formuliert. Keine wörtlichen Übernahmen, keine übersetzten Passagen.
+  formuliert. Keine wörtlichen Übernahmen, keine übersetzten Passagen. Das gilt für Webquellen genauso
+  wie für Bücher.
 - Normwerte und Formeln gehören in eine Tabelle oder eine `<Merke>`-Box, nicht verstreut in den Text.
 - Modelle in den interaktiven Grafiken sind Näherungen. Das wird unter der Grafik benannt, und die
   zugrunde liegenden Formeln stehen in `src/widgets/` und sind durch Tests gegen bekannte Normwerte
