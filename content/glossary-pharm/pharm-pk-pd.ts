@@ -139,7 +139,7 @@ export const entries: GlossaryEntry[] = [
   },
   {
     term: 'Partieller Agonist',
-    aliases: ['Partialagonist', 'partiellen Agonisten'],
+    aliases: ['partiellen Agonisten'],
     chapter: CHAPTER,
     section: 'pharmakodynamik-rezeptoren-und-dosis-wirkungs-beziehungen',
     short: 'Erreicht auch in hoher Dosis nur eine submaximale Wirkung und wirkt neben einem vollen Agonisten antagonistisch.',
