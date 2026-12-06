@@ -26,7 +26,7 @@ export default function Enterohepatic(props: FigureProps) {
             <path d="M0,0 L6,3 L0,6 Z" fill="var(--fig-cond)" />
           </marker>
           <marker id="ehLoss" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
-            <path d="M0,0 L6,3 L0,6 Z" fill="var(--fig-note)" />
+            <path d="M0,0 L6,3 L0,6 Z" fill="var(--muted)" />
           </marker>
         </defs>
 
@@ -65,7 +65,7 @@ export default function Enterohepatic(props: FigureProps) {
         </text>
 
         {/* Verlust im Stuhl */}
-        <line x1={610} y1={74} x2={660} y2={74} stroke="var(--fig-note)" strokeWidth={1.4} markerEnd="url(#ehLoss)" />
+        <line x1={610} y1={74} x2={660} y2={74} stroke="var(--muted)" strokeWidth={1.4} markerEnd="url(#ehLoss)" />
         <text x={636} y={64} textAnchor="middle" className="fig-note">
           {loss} % Stuhl
         </text>

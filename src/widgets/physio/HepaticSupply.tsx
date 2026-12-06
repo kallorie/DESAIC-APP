@@ -85,7 +85,7 @@ export default function HepaticSupply(props: FigureProps) {
             Arterie
           </text>
 
-          <text x={0} y={80} className="fig-label" style={{ fill: bufferActive ? 'var(--brand)' : 'var(--fig-note)' }}>
+          <text x={0} y={80} className="fig-label" style={{ fill: bufferActive ? 'var(--brand)' : 'var(--muted)' }}>
             {bufferActive ? 'Pufferantwort aktiv' : 'Ruhebedingung'}
           </text>
           <text x={0} y={100} className="fig-note">
