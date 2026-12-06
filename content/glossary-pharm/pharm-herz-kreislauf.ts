@@ -79,7 +79,7 @@ export const entries: GlossaryEntry[] = [
   },
   {
     term: 'Vasoplegie',
-    aliases: ['vasoplegisches Syndrom'],
+    aliases: ['vasoplegisches Syndrom', 'Vasoplegiesyndrom', 'vasoplegia'],
     chapter: CHAPTER,
     section: 'vasopressoren-jenseits-der-katecholamine',
     short: 'Schwerer Verlust des Gefäßtonus mit normalem oder hohem Herzzeitvolumen, oft nach kardiopulmonalem Bypass.',

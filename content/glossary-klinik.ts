@@ -3,6 +3,7 @@ import { INTENSIV_GLOSSARY } from './glossary-intensiv/index.ts'
 import praeop from './chapters/praeop-evaluation/glossary.ts'
 import regional from './chapters/regionalanaesthesie-rueckenmarknah/glossary.ts'
 import kinder from './chapters/kinderanaesthesie/glossary.ts'
+import herzgefaess from './chapters/herz-gefaesschirurgie/glossary.ts'
 
 /**
  * Fachbegriffe der klinischen Kapitel (Paper B).
@@ -18,4 +19,5 @@ export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   ...praeop,
   ...regional,
   ...kinder,
+  ...herzgefaess,
 ]
