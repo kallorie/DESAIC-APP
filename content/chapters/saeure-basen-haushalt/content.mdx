@@ -1,0 +1,394 @@
+Kaum ein Laborwert wird in der Anästhesie so oft betrachtet wie die Blutgasanalyse, und kaum einer wird so oft nur halb
+gelesen. Der Säure-Basen-Haushalt verbindet Atmung, Kreislauf, Niere und Stoffwechsel in einer einzigen Größe, dem pH, und
+jede Narkose greift über die Beatmung unmittelbar in ihn ein. Das Kapitel entwickelt die Grundlagen von den Puffern über die
+vier Primärstörungen und ihre Kompensation bis zur Anionenlücke, zum Stewart-Ansatz und zur systematischen Befundung am
+Patienten.
+
+<Englisch>
+buffer base · bicarbonate buffer · base excess · standard base excess · Henderson-Hasselbalch equation · respiratory and
+metabolic compensation · Winter's formula · anion gap · delta ratio · strong ion difference · strong ion gap ·
+hyperchloraemic acidosis · osmotic demyelination · blood gas analysis
+</Englisch>
+
+## Puffersysteme und Henderson-Hasselbalch
+
+<Kurz>
+- Der extrazelluläre pH wird eng zwischen 7,35 und 7,45 gehalten, entsprechend einer Protonenkonzentration von nur 35 bis
+  45 nmol/l.
+- Die Puffer des Blutes sind Bikarbonat (53 %), Hämoglobin (35 %), Plasmaproteine (7 %) und Phosphat (5 %).
+- Das Bikarbonatsystem ist trotz eines ungünstigen pK′ von 6,1 der wichtigste Puffer, weil es offen ist: CO₂ wird abgeatmet,
+  Bikarbonat renal geregelt.
+- Henderson-Hasselbalch: pH = 6,1 + log(HCO₃⁻ / (0,225 · PaCO₂ in kPa)).
+</Kurz>
+
+<BufferSystems
+  nr="5.1"
+  legend="Anteile der Puffersysteme an der Pufferkapazität des Blutes und das Prinzip des offenen Bikarbonatsystems."
+  source="Striebel, Kap. 9"
+/>
+
+<Lang>
+
+Enzyme, Ionenkanäle und die Bindung von Sauerstoff an Hämoglobin arbeiten nur in einem engen pH-Bereich zuverlässig. Deshalb
+hält der Körper den extrazellulären pH zwischen 7,35 und 7,45. In Konzentrationen ausgedrückt ist das eine erstaunlich kleine
+Größe: 40 nmol/l Protonen, rund eine Million Mal weniger als Natrium. Täglich fallen etwa 15 000 mmol CO₂ als flüchtige
+Säure an, die über die Lunge abgeatmet werden, dazu 50 bis 100 mmol nichtflüchtige Säuren aus dem Stoffwechsel
+schwefelhaltiger Aminosäuren und aus Phosphaten, die die Niere ausscheiden muss.
+
+Ein **Puffer** ist ein Gemisch aus einer schwachen Säure und ihrer korrespondierenden Base. Er wirkt am besten, wenn der pH
+nahe am pK′ liegt. Das Bikarbonatsystem verletzt diese Regel mit einem pK′ von 6,1 deutlich und ist trotzdem der wichtigste
+Puffer, weil es ein **offenes System** ist: Das bei der Pufferung entstehende CO₂ verlässt den Körper über die Lunge, und die
+Gegenseite, das Bikarbonat, wird von der Niere unabhängig davon eingestellt. Die Puffergleichung lautet:
+
+$$
+\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3 \rightleftharpoons \text{H}^+ + \text{HCO}_3^-
+$$
+
+Daraus folgt die **Henderson-Hasselbalch-Gleichung**:
+
+$$
+\text{pH} = 6{,}1 + \log \frac{[\text{HCO}_3^-]}{0{,}225 \cdot \text{PaCO}_2\,[\text{kPa}]}
+$$
+
+Der Faktor 0,225 ist der Löslichkeitskoeffizient von CO₂ in mmol/l je kPa; in mmHg gerechnet lautet er 0,03. Entscheidend ist
+nicht der Absolutwert einer der beiden Größen, sondern ihr **Verhältnis**, das beim Gesunden 20 zu 1 beträgt.
+
+| Puffer | Anteil | Ort | Besonderheit |
+| --- | --- | --- | --- |
+| Bikarbonat | 53 % | Plasma und Interstitium | offenes System, von Lunge und Niere getrennt regelbar |
+| Hämoglobin | 35 % | Erythrozyt | desoxygeniertes Hb puffert besser (Haldane-Effekt) |
+| Plasmaproteine | 7 % | Plasma | Imidazolgruppen des Histidins |
+| Phosphat | 5 % | intrazellulär, Knochen, Urin | wichtig für die renale Säureausscheidung |
+
+<Merke>
+Der pH hängt vom **Verhältnis** aus Bikarbonat und CO₂ ab, nicht von ihren Einzelwerten. Ein normaler pH bei stark
+verändertem CO₂ und Bikarbonat spricht nicht für Gesundheit, sondern für eine kompensierte oder kombinierte Störung.
+</Merke>
+
+<Klinik>
+Die **Basenabweichung** (base excess) gibt an, wie viel Säure oder Base einem Liter Blut zugeführt werden müsste, um bei
+einem PaCO₂ von 5,3 kPa und 37 °C einen pH von 7,4 zu erreichen. Sie ist damit der vom CO₂ bereinigte Blick auf die
+metabolische Komponente. Der Standard-Basenüberschuss rechnet zusätzlich auf eine Hämoglobinkonzentration von 5 g/dl um, weil
+die Pufferung im Gesamtkörper schwächer ist als in der Probe. Beide Werte sind berechnet, nicht gemessen.
+</Klinik>
+
+<Vertiefung title="Warum ein Puffer bei pH = pK′ am besten wirkt">
+Die Pufferkapazität ist die Änderung der zugeführten Säuremenge je pH-Einheit. Differenziert man die
+Henderson-Hasselbalch-Gleichung, ergibt sich ein Maximum, wenn Säure und Base in gleicher Konzentration vorliegen, also bei
+pH = pK′. Beim Bikarbonat liegt das Verhältnis dagegen bei 20 zu 1, der Puffer arbeitet also weit außerhalb seines Optimums.
+Der Nachteil wird dadurch mehr als ausgeglichen, dass die Konzentration beider Partner geregelt wird: Die Lunge kann das CO₂
+innerhalb von Minuten um ein Mehrfaches ändern, die Niere das Bikarbonat über Stunden bis Tage. Ein geschlossener Puffer wie
+Phosphat kann das nicht, er verbraucht sich.
+</Vertiefung>
+
+</Lang>
+
+## Respiratorische und renale Regulation
+
+<Kurz>
+- Die Lunge regelt das CO₂ innerhalb von Minuten; eine Verdopplung der alveolären Ventilation halbiert den PaCO₂.
+- Die Niere regelt in Stunden bis Tagen: Rückresorption des filtrierten Bikarbonats im proximalen Tubulus und
+  Neubildung über Ammoniak und titrierbare Säure.
+- Täglich werden 4500 mmol Bikarbonat filtriert und praktisch vollständig zurückgewonnen; die Netto-Säureausscheidung
+  beträgt 50 bis 100 mmol.
+- Kohlensäureanhydrase ist das Schlüsselenzym an beiden Orten; ihre Hemmung durch Acetazolamid erzeugt eine
+  hyperchlorämische Azidose.
+</Kurz>
+
+<Lang>
+
+Die **respiratorische Regulation** ist schnell und kräftig. Zentrale Chemorezeptoren in der Medulla oblongata messen den pH
+der Liquorflüssigkeit, der dem CO₂ folgt, weil CO₂ die Blut-Hirn-Schranke frei passiert, H⁺ und HCO₃⁻ dagegen kaum. Periphere
+Rezeptoren im Glomus caroticum reagieren zusätzlich auf Hypoxie und auf den arteriellen pH. Ein Anstieg des PaCO₂ um 1 kPa
+steigert die Ventilation um etwa 10 bis 15 l/min; unter Opioiden, Inhalationsanästhetika und Propofol ist diese Antwort
+gedämpft, bereits in subhypnotischen Konzentrationen.
+
+Die **renale Regulation** arbeitet langsamer, aber endgültig. Sie besteht aus drei Leistungen:
+
+1. **Rückresorption des filtrierten Bikarbonats.** Im proximalen Tubulus werden 85 bis 90 % zurückgeholt. Dabei wird kein
+   Bikarbonat direkt transportiert: Ein Proton wird über den Na⁺/H⁺-Austauscher sezerniert, reagiert im Lumen mit HCO₃⁻ zu
+   CO₂ und Wasser, das CO₂ diffundiert in die Zelle und wird dort unter Mitwirkung der Kohlensäureanhydrase wieder zu
+   Bikarbonat.
+2. **Titrierbare Säure.** Im Sammelrohr sezernieren die α-Schaltzellen Protonen über eine H⁺-ATPase; gepuffert werden sie
+   überwiegend von Phosphat. Das entspricht etwa einem Drittel der Netto-Säureausscheidung.
+3. **Ammoniumausscheidung.** Aus Glutamin entsteht Ammoniak, der Protonen bindet und als NH₄⁺ ausgeschieden wird. Dieser Weg
+   ist steigerungsfähig: Bei chronischer Azidose nimmt er auf das Mehrfache zu und trägt dann zwei Drittel bei.
+
+| Größe | Lunge | Niere |
+| --- | --- | --- |
+| Zeitkonstante | Minuten | Stunden bis Tage |
+| Regelgröße | PaCO₂ | Bikarbonat |
+| Kapazität | 15 000 mmol CO₂ am Tag | 50 bis 100 mmol H⁺ am Tag |
+| Grenze | Hypoxie und Atemarbeit | Nierenfunktion, Kalium, Chlorid |
+
+<Klinik>
+Bei chronisch hyperkapnischer COPD hat die Niere das Bikarbonat über Tage angehoben. Senkt man den PaCO₂ unter Beatmung
+rasch auf einen Normwert, bleibt das hohe Bikarbonat zunächst bestehen, und es entsteht eine ausgeprägte metabolische
+Alkalose mit Linksverschiebung der Sauerstoffbindungskurve, Hypokaliämie und Krampfneigung. Deshalb wird beim chronischen
+CO₂-Retainer auf den gewohnten PaCO₂ beatmet, nicht auf 5,3 kPa.
+</Klinik>
+
+<Pruefung>
+Acetazolamid hemmt die Kohlensäureanhydrase und verhindert die proximale Bikarbonatrückresorption. Folge ist eine
+hyperchlorämische metabolische Azidose mit alkalischem Urin, gelegentlich genutzt zur Behandlung einer metabolischen
+Alkalose beim beatmeten Patienten. Eine Hypokaliämie ist die typische Nebenwirkung, weil das nicht resorbierte Natrium im
+Sammelrohr gegen Kalium ausgetauscht wird.
+</Pruefung>
+
+</Lang>
+
+## Die vier Primärstörungen und ihre Kompensation
+
+<Kurz>
+- Vier Primärstörungen: metabolische und respiratorische Azidose, metabolische und respiratorische Alkalose.
+- Geht der PaCO₂ in dieselbe Richtung wie der pH, ist die Störung metabolisch; geht er gegen ihn, ist sie respiratorisch.
+- Kompensation nach Winter bei metabolischer Azidose: erwarteter PaCO₂ in mmHg = 1,5 · HCO₃⁻ + 8 ± 2.
+- Bei respiratorischen Störungen gilt je 10 mmHg PaCO₂-Abweichung: akut ± 1 bis 2, chronisch ± 4 bis 5 mmol/l Bikarbonat.
+- Die Kompensation normalisiert den pH nie vollständig; ein normaler pH bei abweichenden Werten spricht für zwei Störungen.
+</Kurz>
+
+<AcidBaseMap
+  nr="5.2"
+  legend="pH über dem CO₂-Partialdruck mit den Feldern der vier Primärstörungen. Die Regler zeigen, wie sich Bikarbonat, Basenabweichung und die erwartete Kompensation mitbewegen; der Schalter unterscheidet akute und chronische respiratorische Störungen."
+  source="Striebel, Kap. 9"
+/>
+
+<Lang>
+
+Die Einordnung folgt immer derselben Logik. Zuerst der pH: Azidose oder Alkalose. Dann die Frage, welche Größe die Störung
+erklärt. Bei einer **metabolischen** Störung bewegen sich pH und PaCO₂ in dieselbe Richtung, weil der PaCO₂ nur kompensiert.
+Bei einer **respiratorischen** Störung bewegen sie sich gegenläufig, weil der PaCO₂ die Ursache ist.
+
+| Störung | pH | Primär | Kompensation | Erwartung |
+| --- | --- | --- | --- | --- |
+| Metabolische Azidose | ↓ | HCO₃⁻ ↓ | Hyperventilation | PaCO₂ [mmHg] = 1,5 · HCO₃⁻ + 8 ± 2 |
+| Metabolische Alkalose | ↑ | HCO₃⁻ ↑ | Hypoventilation | PaCO₂ [mmHg] = 0,7 · HCO₃⁻ + 20 ± 5 |
+| Respiratorische Azidose | ↓ | PaCO₂ ↑ | HCO₃⁻ ↑ | + 1 (akut) bzw. + 4 (chronisch) je 10 mmHg |
+| Respiratorische Alkalose | ↑ | PaCO₂ ↓ | HCO₃⁻ ↓ | − 2 (akut) bzw. − 5 (chronisch) je 10 mmHg |
+
+Die **Ursachen** gehören zu den dankbarsten Prüfungsfragen, weil sie sich ordnen lassen:
+
+- **Metabolische Azidose mit vergrößerter Anionenlücke**: Laktat (Schock, Sepsis, Metformin), Ketone (Diabetes, Hunger,
+  Alkohol), Urämie, Intoxikationen (Methanol, Ethylenglykol, Salicylat).
+- **Metabolische Azidose mit normaler Anionenlücke**: Bikarbonatverlust über den Darm (Diarrhö, Ileostoma, Pankreasfistel),
+  renal tubuläre Azidose, Acetazolamid, große Mengen NaCl 0,9 %.
+- **Metabolische Alkalose**: Erbrechen und Magensonde, Diuretika, Hypokaliämie, Hyperaldosteronismus, Zufuhr von Citrat bei
+  Massivtransfusion.
+- **Respiratorische Azidose**: Hypoventilation jeder Ursache, von der Opioidwirkung über die Obstruktion bis zur
+  Zwerchfellschwäche, dazu die Rückatmung bei erschöpftem Atemkalk.
+- **Respiratorische Alkalose**: Schmerz, Angst, Fieber, Sepsis, Hypoxie, Höhe, Schwangerschaft, zu hohe Beatmungsminutenvolumina.
+
+<Merke>
+Eine Kompensation bringt den pH nie ganz in die Norm und **überkompensiert nie**. Liegt der pH bei abweichendem PaCO₂ und
+Bikarbonat genau bei 7,40, liegt fast immer eine kombinierte Störung vor.
+</Merke>
+
+<Klinik>
+Die Schwangerschaft zeigt eine physiologische, chronisch kompensierte respiratorische Alkalose: Der PaCO₂ fällt
+progesteronbedingt auf etwa 4,1 kPa, das Bikarbonat sinkt kompensatorisch auf 18 bis 22 mmol/l, der pH liegt leicht erhöht bei
+7,42 bis 7,44. Die verminderte Pufferreserve ist ein Grund, warum die Schwangere bei Apnoe rascher azidotisch wird.
+</Klinik>
+
+<Vertiefung title="Die Herkunft der Winter-Formel">
+Winter und Mitarbeiter maßen bei Patienten mit reiner metabolischer Azidose den tatsächlichen PaCO₂ und trugen ihn gegen das
+Bikarbonat auf. Die Regressionsgerade lautet PaCO₂ [mmHg] = 1,5 · HCO₃⁻ + 8 mit einem Streubereich von ± 2. Die Formel
+beschreibt also, was ein gesunder Atemantrieb tatsächlich leistet, nicht was theoretisch nötig wäre. Liegt der gemessene
+PaCO₂ darüber, besteht zusätzlich eine respiratorische Azidose, etwa durch Erschöpfung der Atemmuskulatur oder durch eine
+tiefe Sedierung; liegt er darunter, besteht zusätzlich eine respiratorische Alkalose, etwa bei Sepsis oder
+Salicylatintoxikation. Eine praktische Kurzform für den Alltag: Die letzten beiden Stellen des pH entsprechen bei reiner
+metabolischer Azidose ungefähr dem PaCO₂ in mmHg.
+</Vertiefung>
+
+</Lang>
+
+## Anionenlücke und Delta-Ratio
+
+<Kurz>
+- Anionenlücke = Na⁺ − (Cl⁻ + HCO₃⁻), normal 8 bis 16 mmol/l; sie bildet die nicht gemessenen Anionen ab, überwiegend Albumin.
+- Je 10 g/l Albumin unter 40 g/l muss die Lücke um 2,5 mmol/l nach oben korrigiert werden, sonst wird eine Additionsazidose
+  übersehen.
+- Vergrößerte Lücke: Laktat, Ketone, Urämie, Intoxikationen. Normale Lücke: Chloridzufuhr, Bikarbonatverlust, renal tubuläre
+  Azidose.
+- Delta-Ratio = Zunahme der Lücke / Abfall des Bikarbonats: unter 0,4 zusätzlich hyperchlorämisch, 1 bis 2 reine
+  Additionsazidose, über 2 zusätzlich metabolische Alkalose.
+</Kurz>
+
+<AnionGapTool
+  nr="5.3"
+  legend="Ladungsbilanz als Säulenbild: Was die gemessenen Anionen nicht erklären, ist die Anionenlücke. Die Regler zeigen die Albuminkorrektur und die Delta-Ratio."
+  source="Striebel, Kap. 9"
+/>
+
+<Lang>
+
+Plasma ist elektroneutral: Die Summe aller Kationen entspricht der Summe aller Anionen. Gemessen wird aber nur ein Teil
+davon. Die **Anionenlücke** macht sichtbar, wie groß der nicht gemessene Anteil ist:
+
+$$
+\text{AL} = [\text{Na}^+] - ([\text{Cl}^-] + [\text{HCO}_3^-])
+$$
+
+Beim Gesunden beträgt sie 8 bis 16 mmol/l und besteht überwiegend aus der negativen Ladung des Albumins, dazu aus Phosphat,
+Sulfat und organischen Säuren. Kalium wird in dieser Form weggelassen, weil es wenig beiträgt und die Referenzwerte sich sonst
+verschieben.
+
+Daraus folgt der wichtigste diagnostische Schritt bei jeder metabolischen Azidose: Ist die Lücke **vergrößert**, wurde eine
+Säure hinzugefügt, deren Anion nicht gemessen wird; das Bikarbonat sinkt, weil es die Protonen abgefangen hat. Ist die Lücke
+**normal**, wurde Bikarbonat verloren oder Chlorid zugeführt; Chlorid ersetzt dann die fehlende Ladung, deshalb heißt sie auch
+hyperchlorämische Azidose.
+
+Die **Albuminkorrektur** ist beim kritisch Kranken unerlässlich. Ein Patient mit einem Albumin von 20 g/l hat eine um etwa
+5 mmol/l verringerte Ausgangslücke; eine scheinbar normale Lücke von 14 mmol/l entspricht dann in Wirklichkeit 19 mmol/l und
+damit einer Additionsazidose.
+
+Die **Delta-Ratio** vergleicht, ob der Bikarbonatabfall allein durch die hinzugetretene Säure erklärt ist:
+
+$$
+\text{Delta-Ratio} = \frac{\text{AL} - 12}{24 - [\text{HCO}_3^-]}
+$$
+
+| Delta-Ratio | Bedeutung |
+| --- | --- |
+| unter 0,4 | reine hyperchlorämische Azidose |
+| 0,4 bis 0,8 | gemischt: Additionsazidose plus hyperchlorämische Komponente |
+| 1 bis 2 | reine Additionsazidose, etwa Ketoazidose oder Laktatazidose |
+| über 2 | zusätzlich metabolische Alkalose oder vorbestehende chronische Hyperkapnie |
+
+<Pruefung>
+Eine diabetische Ketoazidose unter Therapie wandert typischerweise von einer Delta-Ratio über 1 zu einer normalen
+Anionenlücke mit Hyperchlorämie: Die Ketone werden verstoffwechselt, während das zugeführte Kochsalz Chlorid zurücklässt. Der
+pH bessert sich dann langsamer, als man erwartet, ohne dass die Behandlung falsch wäre.
+</Pruefung>
+
+<Vertiefung title="Die osmolale Lücke als Ergänzung">
+Bei vergrößerter Anionenlücke ohne erklärendes Laktat und ohne Ketone gehört die Bestimmung der Osmolalität dazu. Eine
+osmolale Lücke über 10 mosmol/kg spricht für niedermolekulare Fremdstoffe. Methanol und Ethylenglykol erzeugen beides, eine
+große osmolale **und** eine große Anionenlücke, weil die Muttersubstanz osmotisch wirkt und die Metabolite (Ameisensäure
+beziehungsweise Oxalsäure und Glykolsäure) sauer sind. Im Frühstadium kann die Anionenlücke noch normal sein, im Spätstadium
+die osmolale Lücke bereits wieder geschlossen. Ethanol vergrößert nur die osmolale Lücke. Therapie ist Fomepizol oder Ethanol
+als Hemmstoff der Alkoholdehydrogenase, dazu die Hämodialyse.
+</Vertiefung>
+
+</Lang>
+
+## Der Stewart-Ansatz
+
+<Kurz>
+- Nach Stewart hängt der pH von drei unabhängigen Größen ab: der starken Ionendifferenz (SID), der Gesamtmenge schwacher
+  Säuren (Atot, vor allem Albumin und Phosphat) und dem PaCO₂.
+- Bikarbonat und pH sind in diesem Modell abhängige Größen, also Folge und nicht Ursache.
+- SID = (Na⁺ + K⁺ + Ca²⁺ + Mg²⁺) − (Cl⁻ + Laktat), normal 38 bis 42 mmol/l. Eine niedrige SID wirkt azidotisch.
+- Der Ansatz erklärt zwanglos die Dilutionsazidose nach NaCl 0,9 % und die Alkalose bei Hypalbuminämie.
+</Kurz>
+
+<StewartModel
+  nr="5.4"
+  legend="Starke Kationen, starke Anionen und die daraus folgende Ionendifferenz. Die Regler zeigen, wie Chloridzufuhr die SID senkt und wie Albumin als schwache Säure wirkt."
+  source="Stewart sowie Fencl und Leith"
+/>
+
+<Lang>
+
+Der klassische Ansatz beschreibt den Säure-Basen-Haushalt über Bikarbonat und Basenabweichung. Das genügt für die meisten
+Fälle, versagt aber dort, wo sich mehrere Störungen überlagern, etwa beim septischen Patienten mit Hypalbuminämie, Laktat
+und großen Infusionsmengen. Peter Stewart hat 1983 einen physikochemischen Zugang vorgeschlagen, der von der
+Elektroneutralität, der Massenerhaltung und den Dissoziationsgleichgewichten ausgeht. Danach gibt es genau drei
+**unabhängige** Größen:
+
+1. Die **starke Ionendifferenz** (strong ion difference, SID): der Überschuss der vollständig dissoziierten Kationen über die
+   vollständig dissoziierten Anionen. Vereinfacht (Na⁺ + K⁺ + Ca²⁺ + Mg²⁺) − (Cl⁻ + Laktat), normal 38 bis 42 mmol/l.
+2. Die **Gesamtmenge der schwachen Säuren** (Atot): im Wesentlichen Albumin und Phosphat.
+3. Der **PaCO₂**.
+
+Alles andere, auch Bikarbonat und pH, ergibt sich daraus. Die Betrachtung dreht damit die gewohnte Kausalität um: Nicht ein
+Bikarbonatverlust senkt den pH, sondern eine verminderte SID, die dem Wasser weniger Raum für Bikarbonat lässt.
+
+| Befund | SID | Atot | Klinisches Beispiel |
+| --- | --- | --- | --- |
+| Hyperchlorämische Azidose | ↓ | normal | große Mengen NaCl 0,9 % |
+| Laktatazidose | ↓ | normal | Schock, Sepsis |
+| Alkalose durch Hypalbuminämie | normal | ↓ | Leberzirrhose, Verbrennung, Sepsis |
+| Erbrechen, Magensonde | ↑ | normal | Chloridverlust |
+
+Der praktische Ertrag für die Anästhesie liegt vor allem in der **Infusionstherapie**. NaCl 0,9 % hat eine SID von null:
+154 mmol Natrium stehen 154 mmol Chlorid gegenüber. Jede größere Menge senkt deshalb die SID des Plasmas und wirkt azidotisch,
+unabhängig davon, dass die Lösung selbst einen neutralen pH hat. Balancierte Lösungen enthalten Acetat, Malat oder Laktat als
+metabolisierbare Anionen; nach deren Verstoffwechselung bleibt eine SID von etwa 24 bis 30 mmol/l übrig, die dem Plasma
+nahekommt.
+
+<Klinik>
+Die Chlorid-Azidose nach großen Kochsalzmengen ist kein Laborkuriosum: Studien an chirurgischen und intensivmedizinischen
+Kollektiven zeigten unter chloridreicher Infusion eine verminderte Nierendurchblutung, häufiger eine akute Nierenschädigung
+und einen höheren Bedarf an Nierenersatzverfahren. Für den Alltag heißt das: balancierte Vollelektrolytlösung als
+Standard, NaCl 0,9 % gezielt bei Hypochlorämie, metabolischer Alkalose oder Hyponatriämie mit Chloridmangel.
+</Klinik>
+
+<Vertiefung title="Strong ion gap gegen Anionenlücke">
+Die Lücke der starken Ionen (strong ion gap) vergleicht die aus den Elektrolyten berechnete scheinbare SID mit der
+effektiven SID, die sich aus Bikarbonat und der Ladung der schwachen Säuren ergibt. Beim Gesunden sind beide fast gleich, die
+Lücke liegt unter 2 mmol/l. Eine größere Lücke beweist unbekannte starke Anionen, etwa Ketone, Salicylat oder die
+unidentifizierten Anionen der Sepsis. Gegenüber der Anionenlücke hat sie den Vorteil, Albumin, Phosphat und Laktat bereits
+berücksichtigt zu haben, und den Nachteil, dass sie ohne Rechner kaum zu bestimmen ist. Für die Prüfung genügt die
+Einordnung: albuminkorrigierte Anionenlücke am Krankenbett, strong ion gap in der Forschung und bei komplexen Verläufen.
+</Vertiefung>
+
+</Lang>
+
+## Blutgasanalyse am Patienten
+
+<Kurz>
+- Immer in fester Reihenfolge befunden: Oxygenierung, pH, Primärstörung, Kompensation, Anionenlücke, Abgleich mit der Klinik.
+- Eine Blutgasanalyse ohne Albumin, Laktat, Elektrolyte und Verlauf ist nur halb verwertbar.
+- Natriumbikarbonat ist selten indiziert: bei pH unter 7,1 mit Kreislaufinstabilität, bei Hyperkaliämie mit Azidose, bei
+  Intoxikationen mit trizyklischen Antidepressiva und Salicylat.
+- Venöse Blutgase taugen zur Beurteilung von pH und Bikarbonat, nicht zur Beurteilung der Oxygenierung.
+</Kurz>
+
+<BgaAlgorithm
+  nr="5.5"
+  legend="Reihenfolge der Befundung. Wer mit der Anionenlücke beginnt, übersieht die kombinierte Störung."
+  source="Striebel, Kap. 9, und Morgan & Mikhail, Kap. 50"
+/>
+
+<Lang>
+
+Die systematische Befundung verhindert die beiden häufigsten Fehler: die Deutung eines einzelnen Werts und das Übersehen
+einer zweiten Störung.
+
+| Schritt | Frage | Typischer Fallstrick |
+| --- | --- | --- |
+| 1 | Oxygenierung ausreichend? | Normaler PaO₂ unter hohem FiO₂ ist keine normale Lunge; den Horovitz-Index bilden |
+| 2 | pH im Normbereich? | Normaler pH schließt eine kombinierte Störung nicht aus |
+| 3 | Respiratorisch oder metabolisch? | Richtung des PaCO₂ gegenüber dem pH prüfen |
+| 4 | Kompensation erwartungsgemäß? | Winter-Formel rechnen, nicht schätzen |
+| 5 | Anionenlücke, albuminkorrigiert? | Hypalbuminämie maskiert die Additionsazidose |
+| 6 | Passt das zur Klinik? | Laktat, Glukose, Kalium, Medikation, Beatmungseinstellung |
+
+Zur **Therapie** gilt der Grundsatz, dass die Ursache behandelt wird, nicht der Zahlenwert. Eine Laktatazidose im Schock
+braucht Volumen, Katecholamine und Herdsanierung, keine Pufferung. **Natriumbikarbonat** hat wenige belegte Indikationen: ein
+pH unter 7,1 mit eingeschränkter Katecholaminwirkung, die Hyperkaliämie mit metabolischer Azidose, die Intoxikation mit
+trizyklischen Antidepressiva (dort wegen der Natriumbeladung des Kanals) und die Salicylatvergiftung (Alkalisierung des Urins
+zur Elimination). Die Dosis lässt sich abschätzen:
+
+$$
+\text{Bedarf [mmol]} = 0{,}3 \cdot \text{Körpergewicht [kg]} \cdot \text{negative Basenabweichung}
+$$
+
+Davon wird üblicherweise die Hälfte gegeben und das Ergebnis kontrolliert. Nachteile sind die Natrium- und Osmolastbelastung,
+die paradoxe intrazelluläre Azidose durch das entstehende CO₂ bei unzureichender Ventilation, die Linksverschiebung der
+Sauerstoffbindungskurve und ein Abfall des ionisierten Calciums.
+
+<Klinik>
+Venöse Blutgase sind in der Notaufnahme oft die erste verfügbare Information. Der venöse pH liegt etwa 0,03 bis 0,05
+Einheiten unter dem arteriellen, das Bikarbonat etwa 1 bis 2 mmol/l darüber, der venöse PCO₂ etwa 0,5 bis 1 kPa höher. Für die
+Einordnung einer metabolischen Störung genügt das. Keine Aussage erlaubt die venöse Probe zur Oxygenierung; bei Schock
+weichen auch die übrigen Werte stärker ab, weil die periphere Auswaschung verzögert ist.
+</Klinik>
+
+<Pruefung>
+Beim Beatmeten beschreibt der arterielle PaCO₂ die alveoläre Ventilation, der endexspiratorische CO₂-Wert dagegen zusätzlich
+die Lungenperfusion. Eine plötzlich wachsende Differenz zwischen beiden spricht für eine Zunahme der Totraumventilation, etwa
+bei Lungenembolie, Hypovolämie oder Abfall des Herzzeitvolumens. Die Blutgasanalyse ist damit auch ein Kreislaufmonitor.
+</Pruefung>
+
+</Lang>

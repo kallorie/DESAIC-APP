@@ -178,6 +178,10 @@ export const entries: GlossaryEntry[] = [
 ]
 ```
 
+Jede Schreibweise darf im ganzen Projekt nur einmal vorkommen, Begriff und Alias zusammengerechnet; ein Test prüft das.
+Erklärt ein anderes Kapitel denselben Begriff in anderer Bedeutung, bekommt der neue Eintrag die fachlich engere
+Bezeichnung, etwa „Argipressin“ neben „Vasopressin“.
+
 Die Datei wird einmal in der `index.ts` des eigenen Glossarordners angehängt (eine Zeile `import` und ein Eintrag in der
 Liste). Nur der eigene Bereich berührt diese `index.ts`. Begriffe anderer Bereiche werden nie geändert oder verschoben.
 `section` ist die Id der erklärenden `##`-Überschrift: Kleinschreibung, Leerzeichen zu Bindestrichen, Umlaute bleiben.
