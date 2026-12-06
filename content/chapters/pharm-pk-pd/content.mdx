@@ -1,0 +1,514 @@
+Die Anästhesie ist angewandte Pharmakologie am offenen Kreislauf. Wer versteht, warum Propofol nach einem Bolus binnen Minuten
+nachlässt, warum Remifentanil auch nach acht Stunden Infusion in Minuten abklingt und warum ein Lokalanästhetikum im entzündeten
+Gewebe schlechter wirkt, braucht dafür kein Auswendiglernen, sondern wenige Grundgrößen. Dieses Kapitel entwickelt sie: von der
+Aufnahme über Verteilung, Clearance und Kompartimentmodelle bis zur Rezeptortheorie und den Interaktionen, die jede Narkose
+ausmachen.
+
+<Englisch>
+bioavailability · first-pass effect · ion trapping · volume of distribution · clearance · extraction ratio · hepatic blood flow ·
+first-order and zero-order kinetics · compartment model · context-sensitive half-time · effect-site concentration · ke0 ·
+hysteresis · efficacy and potency · partial agonist · competitive antagonism · isobologram · synergy
+</Englisch>
+
+## Aufnahme, Bioverfügbarkeit und Applikationswege
+
+<Kurz>
+- Bioverfügbarkeit ist der Anteil der Dosis, der unverändert den systemischen Kreislauf erreicht; intravenös ist sie definitionsgemäß 1.
+- Oral gegebene Substanzen passieren Darmwand und Leber, bevor sie wirken: der First-Pass-Effekt senkt die Bioverfügbarkeit, bei
+  Morphin auf 20 bis 40 %, bei Midazolam auf etwa 40 %.
+- Nach extravasaler Gabe beschreibt die Bateman-Funktion den Verlauf aus Aufnahme und Elimination; der Gipfel liegt dort, wo beide
+  gleich schnell sind.
+- Rektal, sublingual, nasal und transdermal umgehen die Pfortader ganz oder teilweise und damit den First-Pass-Effekt.
+</Kurz>
+
+<PkAbsorption
+  nr="11.1"
+  legend="Plasmakonzentration nach intravenöser und nach extravasaler Gabe derselben Dosis. Die Regler zeigen, wie Resorptionsgeschwindigkeit und Bioverfügbarkeit Gipfel und Fläche verändern."
+  source="Zwißler, Kap. 13"
+/>
+
+<Lang>
+
+Jede Gabe beginnt mit der Frage, wie viel der Substanz überhaupt ankommt. Die **Bioverfügbarkeit** F ist das Verhältnis der Fläche
+unter der Konzentrations-Zeit-Kurve nach extravasaler zu derjenigen nach intravenöser Gabe:
+
+$$
+F = \frac{\text{AUC}_{\text{extravasal}}}{\text{AUC}_{\text{i.v.}}} \cdot \frac{\text{Dosis}_{\text{i.v.}}}{\text{Dosis}_{\text{extravasal}}}
+$$
+
+Sie wird durch zwei Hürden begrenzt: die Resorption über die Schleimhaut und den **First-Pass-Effekt**, also die Verstoffwechselung
+in Darmwand und Leber vor dem Erreichen des großen Kreislaufs.
+
+| Weg | Bioverfügbarkeit | Besonderheit |
+| --- | --- | --- |
+| intravenös | 1,0 | sofort vollständig verfügbar, Dosis gleich Wirkdosis |
+| oral | 0,2 bis 0,9 | First-Pass-Effekt, variable Resorption, Magenentleerung |
+| rektal | 0,3 bis 0,7 | untere Rektumvenen umgehen die Pfortader teilweise |
+| sublingual und bukkal | hoch | umgeht den First-Pass-Effekt vollständig, etwa Buprenorphin |
+| nasal | 0,5 bis 0,9 | rascher Anstieg, bei Kindern und im Notfall praktisch |
+| transdermal | hoch, aber langsam | Depot in der Haut, Wirkbeginn nach Stunden, etwa Fentanylpflaster |
+| intramuskulär | 0,75 bis 1,0 | perfusionsabhängig, im Schock unzuverlässig |
+
+Nach extravasaler Gabe überlagern sich Aufnahme und Elimination. Die **Bateman-Funktion** beschreibt den Verlauf; der Gipfel liegt
+dort, wo die Aufnahmerate gerade der Eliminationsrate entspricht. Eine schnellere Resorption verschiebt den Gipfel nach vorn und
+macht ihn höher, ändert aber die Fläche nicht; eine kleinere Bioverfügbarkeit senkt die ganze Kurve.
+
+<Merke>
+Die **Geschwindigkeit** der Resorption bestimmt Höhe und Zeitpunkt des Gipfels, die **Bioverfügbarkeit** die Fläche. Für die
+Wirkstärke zählt der Gipfel, für die Gesamtexposition die Fläche.
+</Merke>
+
+<Klinik>
+Im Schock ist jede nicht intravenöse Gabe unzuverlässig: Die Muskel- und Hautdurchblutung fällt zuerst ab, Resorption wird
+unberechenbar, und bei Wiederherstellung des Kreislaufs können angesammelte Depots plötzlich freigesetzt werden. Das ist einer der
+Gründe für den intraossären Zugang bei nicht gelingender Venenpunktion: Er verhält sich pharmakokinetisch wie ein zentraler
+Venenzugang.
+</Klinik>
+
+</Lang>
+
+## Ionisation, Proteinbindung und Gewebegängigkeit
+
+<Kurz>
+- Nur der nichtionisierte, freie Anteil einer Substanz passiert Membranen und wirkt am Rezeptor.
+- Die Henderson-Hasselbalch-Gleichung beschreibt den Zusammenhang aus pKa und Umgebungs-pH: Bei pH gleich pKa liegen 50 % ionisiert vor.
+- Saure Substanzen binden an Albumin, basische an saures α₁-Glykoprotein; bei Hypalbuminämie steigt der freie Anteil.
+- Ion trapping erklärt die Anreicherung basischer Substanzen im sauren Kompartiment, etwa beim Feten unter Azidose.
+</Kurz>
+
+<PkIonisation
+  nr="11.2"
+  legend="Nichtionisierter Anteil in Abhängigkeit vom Umgebungs-pH für saure und basische Substanzen. Die Regler zeigen, warum ein entzündetes Gewebe die Wirkung von Lokalanästhetika schwächt."
+  source="Zwißler, Kap. 13"
+/>
+
+<Lang>
+
+Substanzen überwinden Membranen fast immer durch passive Diffusion der **nichtionisierten**, lipophilen Form. Wie groß dieser
+Anteil ist, bestimmen der pKa der Substanz und der pH der Umgebung:
+
+$$
+\text{saure Substanz:}\quad \log \frac{[\text{ionisiert}]}{[\text{nichtionisiert}]} = \text{pH} - \text{pK}_a
+$$
+
+$$
+\text{basische Substanz:}\quad \log \frac{[\text{nichtionisiert}]}{[\text{ionisiert}]} = \text{pH} - \text{pK}_a
+$$
+
+Daraus folgen zwei klinisch wichtige Konsequenzen. Erstens wirken **Lokalanästhetika** im entzündeten, sauren Gewebe schlechter:
+Als schwache Basen mit einem pKa um 8 liegen sie dort überwiegend ionisiert vor und erreichen den Natriumkanal nicht. Zweitens
+führt **Ion trapping** dazu, dass eine basische Substanz in ein saureres Kompartiment übertritt, dort protoniert wird und nicht
+mehr zurück kann. Beim azidotischen Feten reichern sich Lokalanästhetika und Opioide deshalb an.
+
+Der zweite begrenzende Faktor ist die **Proteinbindung**. Nur der freie Anteil ist pharmakologisch aktiv.
+
+| Bindungspartner | Bindet | Beispiele | Klinik |
+| --- | --- | --- | --- |
+| Albumin | saure Substanzen | Thiopental, Diazepam, Warfarin, nichtsteroidale Antiphlogistika | Hypalbuminämie erhöht den freien Anteil |
+| saures α₁-Glykoprotein | basische Substanzen | Lokalanästhetika, Opioide, Betablocker | Akutphaseprotein, steigt postoperativ und bei Entzündung |
+| Erythrozyten | verschiedene | Thiopental, Lidocain | relevant bei der Bestimmung von Vollblutkonzentrationen |
+
+<Pruefung>
+Die klassische Prüfungsfrage lautet, warum die Wirkung von Thiopental bei Hypalbuminämie verstärkt ist. Antwort: Bei
+Proteinbindungen über 80 % führt schon eine kleine Abnahme der Bindung zu einer erheblichen relativen Zunahme des freien Anteils.
+Bei 98 % Bindung verdoppelt eine Abnahme auf 96 % den freien Anteil von 2 auf 4 %.
+</Pruefung>
+
+<Vertiefung title="Warum eine Verdrängung aus der Proteinbindung selten klinisch relevant ist">
+Lehrbücher führen die Verdrängung aus der Proteinbindung gern als Interaktionsmechanismus an. In der Realität ist der Effekt
+meist flüchtig: Steigt der freie Anteil, steigt auch die Clearance des freien Anteils, sodass sich nach wenigen Halbwertszeiten
+dieselbe freie Konzentration wie zuvor einstellt. Klinisch bedeutsam wird die Verdrängung nur bei Substanzen mit hoher
+Proteinbindung, kleinem Verteilungsvolumen, enger therapeutischer Breite und einer Clearance, die ihrerseits von der
+Proteinbindung abhängt, also bei einer niedrigen Extraktionsrate. Beispiele sind Phenytoin und Warfarin. Bei der Mehrzahl der
+Anästhetika ist der Effekt vernachlässigbar, weil die Kinetik perfusionsabhängig ist.
+</Vertiefung>
+
+</Lang>
+
+## Verteilungsvolumen und Gewebegruppen
+
+<Kurz>
+- Das Verteilungsvolumen ist kein anatomischer Raum, sondern der rechnerische Faktor zwischen Dosis und Plasmakonzentration.
+- Lipophile Substanzen haben große Verteilungsvolumina, oft ein Vielfaches des Körpervolumens; hydrophile bleiben im
+  Extrazellulärraum.
+- Die Gewebe nehmen in der Reihenfolge ihrer Durchblutung je Masse auf: zuerst die gefäßreiche Gruppe, dann Muskel, dann Fett.
+- Die Umverteilung aus dem Gehirn in Muskel und Fett beendet die Wirkung eines Bolus, nicht die Elimination.
+</Kurz>
+
+<PkTissueGroups
+  nr="11.3"
+  legend="Gewebegruppen nach Anteil an Körpermasse und am Herzzeitvolumen. Die Perfusion je Masse erklärt die Reihenfolge von Anflutung und Umverteilung."
+  source="Zwißler, Kap. 13, und Morgan & Mikhail, Kap. 7"
+/>
+
+<Lang>
+
+Das **Verteilungsvolumen** verbindet die gegebene Dosis mit der gemessenen Konzentration:
+
+$$
+V_d = \frac{\text{Dosis}}{C_0}
+$$
+
+Es ist eine Rechengröße. Ein Verteilungsvolumen von 300 l bedeutet nicht, dass der Patient 300 l Wasser enthält, sondern dass die
+Substanz das Plasma weitgehend verlassen hat und sich im Gewebe angereichert hat. Daraus folgt unmittelbar die Logik der
+Aufsättigungsdosis: Sie richtet sich nach dem Verteilungsvolumen, die Erhaltungsdosis nach der Clearance.
+
+| Gewebegruppe | Anteil Körpermasse | Anteil Herzzeitvolumen | Durchblutung je 100 g | Rolle |
+| --- | --- | --- | --- | --- |
+| Gefäßreiche Gruppe (Gehirn, Herz, Leber, Nieren) | 10 % | 75 % | 75 ml/min | rasche Anflutung, Wirkbeginn |
+| Muskulatur | 50 % | 19 % | 3 ml/min | Ziel der Umverteilung, Wirkende eines Bolus |
+| Fettgewebe | 20 % | 6 % | 3 ml/min | langsame Aufnahme, Speicher bei langer Zufuhr |
+| Gefäßarme Gruppe (Knochen, Sehnen, Knorpel) | 20 % | unter 1 % | gering | praktisch ohne Einfluss |
+
+<Merke>
+Die Wirkung eines **Bolus** endet durch Umverteilung, nicht durch Elimination. Deshalb wacht der Patient nach einem einzelnen
+Thiopental- oder Propofolbolus auf, obwohl die Substanz noch Stunden im Körper ist.
+</Merke>
+
+<Klinik>
+Beim adipösen Patienten ist zu unterscheiden: Die **Aufsättigungsdosis** lipophiler Substanzen richtet sich eher nach dem
+Gesamtgewicht, weil das Verteilungsvolumen mitwächst, die **Erhaltungsdosis** eher nach dem fettfreien oder korrigierten Gewicht,
+weil die Clearance nicht im selben Maß zunimmt. Für Propofol zur Einleitung wird das fettfreie Gewicht empfohlen, für die
+Erhaltung das korrigierte Körpergewicht; Succinylcholin dagegen wird nach dem Gesamtgewicht dosiert, weil die
+Pseudocholinesterase und der Extrazellulärraum mitwachsen.
+</Klinik>
+
+</Lang>
+
+## Kompartimentmodelle
+
+<Kurz>
+- Das Drei-Kompartiment-Modell beschreibt Plasma (V1), schnell equilibrierendes Gewebe (V2) und langsames Gewebe (V3).
+- Die Konzentration fällt nach einem Bolus in drei Phasen: rasche Verteilung (α), langsame Verteilung (β) und terminale
+  Elimination (γ).
+- Mikrokonstanten k12, k21, k13, k31 beschreiben den Austausch zwischen den Kompartimenten, k10 die Elimination aus dem
+  zentralen Kompartiment.
+- Die terminale Halbwertszeit sagt wenig über die klinische Wirkdauer; dafür ist die kontextsensitive Halbwertszeit zuständig.
+</Kurz>
+
+<PkCompartments
+  nr="11.4"
+  legend="Drei-Kompartiment-Modell mit angeschlossenem Effektkompartiment und den Übergangskonstanten."
+  source="Zwißler, Kap. 13"
+/>
+
+<Lang>
+
+Ein Kompartiment ist kein Organ, sondern eine Gruppe von Geweben, die sich kinetisch gleich verhält. Das gebräuchliche
+**Drei-Kompartiment-Modell** besteht aus dem zentralen Kompartiment V1 (Blut und gefäßreiche Gewebe), einem schnell
+equilibrierenden Kompartiment V2 (Muskulatur) und einem langsam equilibrierenden Kompartiment V3 (Fett). Eliminiert wird
+ausschließlich aus dem zentralen Kompartiment, beschrieben durch die Konstante k10.
+
+Nach einem Bolus fällt die Plasmakonzentration dreiphasig ab:
+
+1. **α-Phase**: rasche Verteilung in V2, Halbwertszeit meist unter 5 Minuten. Sie beendet die Wirkung des Bolus.
+2. **β-Phase**: langsamere Verteilung in V3 und beginnende Elimination, Halbwertszeit 20 bis 60 Minuten.
+3. **γ-Phase**: terminale Elimination, Halbwertszeit von Stunden; der Rückfluss aus V3 hält die Konzentration auf niedrigem
+   Niveau.
+
+Die Summe aller Volumina im Steady State heißt **Vdss**. Sie ist größer als V1 und erklärt, warum eine Aufsättigung über den
+Bolus hinaus nötig sein kann.
+
+<Pruefung>
+Die terminale Halbwertszeit von Fentanyl beträgt 3 bis 6 Stunden, die klinische Wirkdauer nach einem einzelnen Bolus jedoch nur
+30 bis 45 Minuten. Der Grund ist die Umverteilung: Die terminale Halbwertszeit beschreibt den Abtransport aus dem Fettgewebe bei
+bereits niedriger Konzentration und sagt über die Wirkdauer nach einmaliger Gabe nichts aus.
+</Pruefung>
+
+<Vertiefung title="Wann ist ein Zwei-Kompartiment-Modell genug">
+Ob zwei oder drei Kompartimente angesetzt werden, ist eine Frage der Messdauer und der Messgenauigkeit, nicht der Physiologie. Wer
+nur zwei Stunden lang misst, sieht die dritte Phase nicht und beschreibt die Daten mit zwei Exponentialfunktionen ausreichend
+genau. Für die Praxis ist das folgenreich: Pharmakokinetische Parameter aus älteren Studien mit kurzer Beobachtungszeit
+unterschätzen die Akkumulation bei langer Infusion. Die heute in TCI-Pumpen hinterlegten Modelle, etwa Marsh und Schnider für
+Propofol oder Minto für Remifentanil, beruhen auf langen Messreihen mit drei Kompartimenten. Die Modelle unterscheiden sich
+deutlich: Schnider berücksichtigt Alter und fettfreie Körpermasse, Marsh nur das Gewicht, weshalb beide bei demselben Zielwert
+unterschiedliche Mengen fördern.
+</Vertiefung>
+
+</Lang>
+
+## Clearance und Elimination
+
+<Kurz>
+- Clearance ist das Plasmavolumen, das je Zeiteinheit vollständig von einer Substanz befreit wird; sie bestimmt die Erhaltungsdosis.
+- Hepatische Clearance = Leberblutfluss · Extraktionsrate. Bei hoher Extraktionsrate ist sie perfusionsabhängig, bei niedriger
+  enzym- und bindungsabhängig.
+- Erster Ordnung bedeutet: ein konstanter Anteil je Zeit; nullter Ordnung: eine konstante Menge je Zeit, etwa bei Ethanol und bei
+  Phenytoin in höherer Dosis.
+- Nach 4 bis 5 Halbwertszeiten sind etwa 94 bis 97 % eliminiert, und ebenso lange dauert das Erreichen eines Fließgleichgewichts.
+</Kurz>
+
+<PkHepaticClearance
+  nr="11.5"
+  legend="Hepatische Clearance in Abhängigkeit vom Leberblutfluss für Substanzen mit hoher und mit niedriger Extraktionsrate. Die Regler zeigen, warum ein Abfall des Herzzeitvolumens nur die eine Gruppe betrifft."
+  source="Morgan & Mikhail, Kap. 7"
+/>
+
+<Lang>
+
+**Clearance** ist die zentrale Größe der Elimination:
+
+$$
+\text{Cl} = \frac{\text{Eliminationsrate}}{C_{\text{Plasma}}} = \frac{\text{Dosisrate im Steady State}}{C_{\text{ss}}}
+$$
+
+Für die Leber gilt das Well-stirred-Modell:
+
+$$
+\text{Cl}_{\text{hep}} = Q_{\text{Leber}} \cdot E \quad \text{mit} \quad E = \frac{C_{\text{ein}} - C_{\text{aus}}}{C_{\text{ein}}}
+$$
+
+Daraus ergeben sich zwei Gruppen mit ganz unterschiedlichem Verhalten:
+
+| | Hohe Extraktionsrate (E über 0,7) | Niedrige Extraktionsrate (E unter 0,3) |
+| --- | --- | --- |
+| Begrenzt durch | Leberdurchblutung | Enzymaktivität und freien Anteil |
+| Beispiele | Propofol, Fentanyl, Lidocain, Morphin, Ketamin | Diazepam, Phenytoin, Thiopental, Rocuronium |
+| Abfall des Herzzeitvolumens | Clearance fällt stark | Clearance kaum betroffen |
+| Enzyminduktion | wenig Einfluss | starker Einfluss |
+| Hohe Proteinbindung | wenig Einfluss | starker Einfluss |
+
+Die **Halbwertszeit** ist keine unabhängige Größe, sondern folgt aus Verteilungsvolumen und Clearance:
+
+$$
+t_{1/2} = \frac{\ln 2 \cdot V_d}{\text{Cl}} \approx \frac{0{,}693 \cdot V_d}{\text{Cl}}
+$$
+
+Eine verlängerte Halbwertszeit kann also eine verminderte Clearance **oder** ein vergrößertes Verteilungsvolumen bedeuten; beim
+Adipösen trifft Letzteres zu.
+
+<Merke>
+**Aufsättigungsdosis = Zielkonzentration · Verteilungsvolumen.**
+**Erhaltungsdosis = Zielkonzentration · Clearance.**
+Nierenfunktion und Leberfunktion verändern die Clearance, nicht das Verteilungsvolumen; deshalb bleibt die Aufsättigung meist
+gleich und nur die Erhaltung wird angepasst.
+</Merke>
+
+<Klinik>
+Unter Sevofluran oder Propofol fällt das Herzzeitvolumen und mit ihm der Leberblutfluss. Für Substanzen mit hoher
+Extraktionsrate bedeutet das eine verminderte Clearance und eine verlängerte Wirkung: Propofol vermindert seine eigene
+Elimination. Das ist ein Grund, warum die Wirkung einer TIVA bei kreislaufinstabilen Patienten länger anhält, als das Modell
+vorhersagt.
+</Klinik>
+
+</Lang>
+
+## Biotransformation und Ausscheidung
+
+<Kurz>
+- Phase I schafft oder entblößt funktionelle Gruppen (Oxidation, Reduktion, Hydrolyse), meist über Cytochrom P450.
+- Phase II koppelt an Glucuronsäure, Sulfat, Glutathion oder Acetat und macht die Substanz wasserlöslich.
+- Extrahepatische Wege sind in der Anästhesie bedeutsam: Plasmaesterasen (Remifentanil), Pseudocholinesterase (Succinylcholin,
+  Mivacurium) und die Hofmann-Elimination (Atracurium, Cisatracurium).
+- Aktive Metabolite bestimmen das Verhalten bei Organversagen: Morphin-6-Glucuronid, Norpethidin, Desmethyldiazepam.
+</Kurz>
+
+<PkBiotransformation
+  nr="11.6"
+  legend="Wege der Biotransformation: hepatische Phase-I- und Phase-II-Reaktionen, extrahepatische Abbauwege und die renale wie biliäre Ausscheidung."
+  source="Zwißler, Kap. 13"
+/>
+
+<Lang>
+
+Ziel der Biotransformation ist die Umwandlung lipophiler Substanzen in wasserlösliche, ausscheidbare Verbindungen. Lipophile
+Substanzen würden sonst tubulär rückresorbiert und blieben unbegrenzt im Körper.
+
+In **Phase I** dominieren die Cytochrom-P450-Enzyme. Für die Anästhesie wichtig sind CYP3A4 (etwa Midazolam, Fentanyl, Lidocain),
+CYP2D6 (Codein, Tramadol, Metoprolol) und CYP2E1 (Sevofluran, Paracetamol). Bei CYP2D6 ist der genetische Polymorphismus
+unmittelbar klinisch relevant: Langsame Metabolisierer bilden aus Codein und Tramadol kaum Morphin und haben keine Analgesie,
+ultraschnelle Metabolisierer bilden zu viel und sind atemdepressionsgefährdet.
+
+In **Phase II** wird konjugiert, meist an Glucuronsäure. Diese Reaktion ist beim Neugeborenen unreif, was die verlängerte Wirkung
+von Morphin und die Bilirubinproblematik erklärt.
+
+| Weg | Substanzen | Besonderheit |
+| --- | --- | --- |
+| Unspezifische Plasmaesterasen | Remifentanil, Esmolol, Atracurium teilweise | organunabhängig, unverändert bei Leber- und Niereninsuffizienz |
+| Pseudocholinesterase | Succinylcholin, Mivacurium | atypische Variante verlängert die Wirkung auf Stunden |
+| Hofmann-Elimination | Atracurium, Cisatracurium | spontan bei Körpertemperatur und physiologischem pH |
+| Hepatisch, hohe Extraktion | Propofol, Fentanyl, Morphin | perfusionsabhängig |
+| Renal unverändert | Sugammadex, viele Antibiotika | Dosisanpassung nach Clearance |
+
+<Pruefung>
+Welche Muskelrelaxanzien sind bei kombinierter Leber- und Niereninsuffizienz Mittel der Wahl? Atracurium und Cisatracurium, weil
+die Hofmann-Elimination organunabhängig verläuft. Das Abbauprodukt Laudanosin ist im Tierversuch krampffördernd, erreicht beim
+Menschen in klinischen Dosen aber keine relevanten Spiegel; bei Cisatracurium entsteht es in geringerer Menge, weil es potenter
+ist und niedriger dosiert wird.
+</Pruefung>
+
+</Lang>
+
+## Bolus, Infusion und kontextsensitive Halbwertszeit
+
+<Kurz>
+- Eine Erhaltungsinfusion erreicht nach 4 bis 5 Halbwertszeiten das Fließgleichgewicht; ein Bolus verkürzt nur die Zeit bis zur
+  Zielkonzentration, nicht die Zeit bis zum Gleichgewicht.
+- Die kontextsensitive Halbwertszeit ist die Zeit, bis die Plasmakonzentration nach Ende einer Infusion um 50 % fällt; sie hängt
+  von der Infusionsdauer ab.
+- Remifentanil bleibt bei etwa 3 bis 4 Minuten, unabhängig von der Dauer. Fentanyl steigt nach vier Stunden auf über eine Stunde.
+- Propofol liegt nach achtstündiger Infusion bei etwa 40 Minuten und ist damit gut, aber nicht so gut steuerbar wie Remifentanil.
+</Kurz>
+
+<PkInfusion
+  nr="11.7"
+  legend="Simulation im Drei-Kompartiment-Modell: Bolus, Erhaltungsinfusion und Ausleitung mit Plasma- und Effektkompartimentkonzentration."
+  source="Zwißler, Kap. 13"
+/>
+
+<Lang>
+
+Die Zufuhr im Fließgleichgewicht folgt der Clearance: Erhaltungsdosis gleich Zielkonzentration mal Clearance. Weil sich die
+Gewebekompartimente erst allmählich füllen, braucht die reale Infusion eine abnehmende Rate, um eine konstante Konzentration zu
+halten. Genau das leisten TCI-Pumpen.
+
+Die **kontextsensitive Halbwertszeit** beantwortet die Frage, die am Operationsende wirklich zählt: Wie lange dauert es, bis die
+Konzentration um die Hälfte gefallen ist, wenn die Infusion so lange lief, wie sie eben lief? Der Kontext ist die Infusionsdauer.
+
+<PkCsht
+  nr="11.8"
+  legend="Kontextsensitive Halbwertszeit in Abhängigkeit von der Infusionsdauer für die gebräuchlichen Opioide und Propofol."
+  source="Zwißler, Kap. 13, und Morgan & Mikhail, Kap. 7"
+/>
+
+| Substanz | nach 1 h | nach 4 h | nach 8 h |
+| --- | --- | --- | --- |
+| Remifentanil | 3 bis 4 min | 3 bis 4 min | 3 bis 4 min |
+| Sufentanil | 20 min | 30 min | 35 min |
+| Propofol | 10 min | 25 min | 40 min |
+| Alfentanil | 35 min | 55 min | 60 min |
+| Fentanyl | 20 min | 70 min | 180 min |
+| Midazolam | 30 min | 60 min | 90 min |
+
+Bemerkenswert ist die Sonderstellung von **Sufentanil**: Trotz hoher Lipophilie bleibt die kontextsensitive Halbwertszeit lange
+niedrig, weil die Substanz sehr potent ist und in niedriger Konzentration eingesetzt wird; der Rückstrom aus dem Gewebe hält sie
+nicht über der Wirkschwelle.
+
+<Merke>
+Die **terminale Halbwertszeit** beschreibt die letzte Phase der Elimination, die **kontextsensitive Halbwertszeit** die klinisch
+relevante Erholung. Zwischen beiden können Stunden liegen.
+</Merke>
+
+<Klinik>
+Praktische Folgerung für die TIVA: Remifentanil wird bis zum Hautverschluss gefahren und endet mit der Operation, braucht aber
+zwingend eine rechtzeitig begonnene Anschlussanalgesie, weil die Wirkung binnen Minuten verschwindet und eine ausgeprägte
+Hyperalgesie folgen kann. Fentanyl hingegen wird bei langen Eingriffen nicht nachgegeben, wenn der Patient zeitnah extubiert
+werden soll.
+</Klinik>
+
+</Lang>
+
+## Effektkompartiment und Wirkungseintritt
+
+<Kurz>
+- Das Effektkompartiment ist ein rechnerisches Konstrukt ohne eigenes Volumen; es bildet die Verzögerung zwischen Plasmaspiegel
+  und Wirkung ab.
+- Die Gleichgewichtskonstante ke0 beschreibt diese Verzögerung; t½ke0 = ln2 / ke0.
+- Der Wirkgipfel nach Bolus liegt dort, wo Plasma- und Effektkompartimentkonzentration sich kreuzen.
+- Trägt man Wirkung gegen Plasmakonzentration auf, entsteht eine Hystereseschleife; gegen die Effektkonzentration aufgetragen
+  verschwindet sie.
+</Kurz>
+
+<PkEffectSite
+  nr="11.9"
+  legend="Plasma- und Effektortkonzentration nach einem Bolus. Der Regler für t½ke0 zeigt, wie stark die Verzögerung den Wirkgipfel verschiebt."
+  source="Zwißler, Kap. 13"
+/>
+
+<Lang>
+
+Die Wirkung folgt dem Plasmaspiegel mit Verzögerung, weil die Substanz erst an den Wirkort gelangen muss. Modelliert wird das
+durch ein **Effektkompartiment**, das so klein gedacht wird, dass es die Kinetik nicht beeinflusst, und nur über die Konstante
+**ke0** an das zentrale Kompartiment gekoppelt ist.
+
+| Substanz | t½ke0 | Zeit bis zum Wirkgipfel nach Bolus |
+| --- | --- | --- |
+| Remifentanil | 1,0 bis 1,5 min | 1,5 min |
+| Alfentanil | 0,9 min | 1,5 min |
+| Propofol | 2,5 min | 2 bis 3 min |
+| Sufentanil | 3 min | 5 min |
+| Fentanyl | 5 min | 4 bis 5 min |
+| Morphin | 20 bis 30 min | 20 bis 30 min |
+
+Für die Praxis folgt daraus die wichtigste Regel der Titration: **Warten, bevor nachgegeben wird.** Wer bei Propofol nach 30
+Sekunden nachinjiziert, weil der Patient noch reagiert, überdosiert zwangsläufig, weil der Wirkgipfel der ersten Dosis noch nicht
+erreicht ist. Bei Morphin beträgt diese Wartezeit 20 Minuten, was im Aufwachraum regelmäßig unterschätzt wird.
+
+<Vertiefung title="Hysterese und was sie über ein Modell verrät">
+Trägt man die gemessene Wirkung gegen die gleichzeitig gemessene Plasmakonzentration auf, ergibt sich keine Kurve, sondern eine
+Schleife: Beim Anfluten ist die Wirkung bei gleicher Plasmakonzentration geringer als beim Abfluten. Diese
+**Hystereseschleife** ist der sichtbare Ausdruck der Verzögerung. Das ke0 eines Modells wird genau so bestimmt: Es ist der Wert,
+der die Schleife am besten zu einer einzigen Kurve zusammenfallen lässt. Daraus folgt eine Einschränkung, die in der Prüfung gern
+übersehen wird: ke0 ist kein physiologischer Messwert, sondern ein Anpassungsparameter, der zum jeweiligen
+pharmakokinetischen Modell gehört. Ein ke0 aus dem Marsh-Modell darf nicht in das Schnider-Modell übernommen werden.
+</Vertiefung>
+
+</Lang>
+
+## Pharmakodynamik: Rezeptoren und Dosis-Wirkungs-Beziehungen
+
+<Kurz>
+- Potenz ist die nötige Konzentration (EC50), Wirksamkeit die erreichbare Maximalwirkung (Emax); beides ist unabhängig voneinander.
+- Ein partieller Agonist erreicht auch in hoher Dosis nur eine submaximale Wirkung und wirkt in Anwesenheit eines vollen Agonisten
+  antagonistisch, etwa Buprenorphin.
+- Ein kompetitiver Antagonist verschiebt die Kurve nach rechts, ein nichtkompetitiver senkt das Maximum.
+- Die therapeutische Breite ist das Verhältnis von TD50 zu ED50; bei Anästhetika ist sie klein, was die Titration erzwingt.
+</Kurz>
+
+<PdDoseResponse
+  nr="11.10"
+  legend="Log-Konzentrations-Wirkungs-Kurven für vollen und partiellen Agonisten sowie die Wirkung eines kompetitiven und eines nichtkompetitiven Antagonisten."
+  source="Morgan & Mikhail, Kap. 7"
+/>
+
+<Lang>
+
+Die Konzentrations-Wirkungs-Beziehung folgt in aller Regel einer Sättigungskurve, die sich mit der **Hill-Gleichung**
+beschreiben lässt:
+
+$$
+E = E_{\max} \cdot \frac{C^{\gamma}}{C^{\gamma} + \text{EC}_{50}^{\gamma}}
+$$
+
+Der Hill-Koeffizient γ beschreibt die Steilheit. Bei Anästhetika liegt er zwischen 1,5 und 5; eine steile Kurve bedeutet, dass der
+Abstand zwischen keiner und voller Wirkung klein ist, also sorgfältig titriert werden muss.
+
+| Begriff | Bedeutung | Maß |
+| --- | --- | --- |
+| Potenz | wie viel Substanz nötig ist | EC50, ED50, MAC |
+| Wirksamkeit | welche Maximalwirkung erreichbar ist | Emax |
+| Affinität | wie fest die Bindung ist | Kd |
+| Intrinsische Aktivität | wie stark der gebundene Rezeptor aktiviert | 0 bis 1 |
+| Therapeutische Breite | Abstand zwischen Wirkung und Toxizität | TD50 / ED50 |
+
+Antagonisten unterscheiden sich in ihrer Überwindbarkeit. Ein **kompetitiver** Antagonist verschiebt die Kurve parallel nach
+rechts, lässt das Maximum unverändert und kann durch mehr Agonist überwunden werden; Naloxon und die nichtdepolarisierenden
+Relaxanzien gehören dazu. Ein **nichtkompetitiver** oder irreversibler Antagonist senkt das Maximum und ist nicht überwindbar.
+
+<PdIsobologram
+  nr="11.11"
+  legend="Isobologramm: Kombinationen zweier Substanzen, die denselben Effekt erzeugen. Die Regler zeigen Additivität, Synergie und Antagonismus."
+  source="Morgan & Mikhail, Kap. 7"
+/>
+
+Die **Interaktion** zweier Substanzen lässt sich im Isobologramm darstellen. Trägt man alle Kombinationen ein, die denselben
+Effekt erzeugen, ergibt sich bei reiner Additivität eine Gerade zwischen den beiden EC50-Werten. Liegt die Kurve darunter, wirken
+die Substanzen **synergistisch**; liegt sie darüber, antagonistisch. Die Kombination aus Opioid und Hypnotikum ist das wichtigste
+Beispiel ausgeprägter Synergie: Remifentanil senkt die für Bewusstlosigkeit nötige Propofolkonzentration um mehr als die Hälfte,
+und umgekehrt.
+
+<Klinik>
+Die Synergie zwischen Opioid und Hypnotikum ist der Grund, warum eine TIVA als Kombination niedrigerer Dosen beider Substanzen
+geführt wird und nicht als hohe Dosis einer von beiden. Sie ist zugleich der Grund für die typische Kreislaufreaktion bei der
+Einleitung: Die blutdrucksenkende Wirkung addiert sich, die hypnotische potenziert sich. Beim alten Patienten ist die
+Konsequenz eine Dosisreduktion beider Komponenten, nicht nur einer.
+</Klinik>
+
+<Pruefung>
+Buprenorphin ist ein partieller Agonist am µ-Rezeptor mit hoher Affinität. Daraus folgen zwei Prüfungsantworten: Es hat einen
+Ceiling-Effekt für die Atemdepression, und es verdrängt volle Agonisten vom Rezeptor, wodurch eine zuvor wirksame Morphintherapie
+unwirksam werden und beim Abhängigen ein Entzug ausgelöst werden kann. Eine Antagonisierung mit Naloxon gelingt wegen der hohen
+Affinität nur mit sehr hohen Dosen.
+</Pruefung>
+
+</Lang>

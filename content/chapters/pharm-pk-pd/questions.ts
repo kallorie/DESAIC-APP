@@ -1,0 +1,230 @@
+import type { Question } from '../../../src/content/types'
+
+const questions: Question[] = [
+  {
+    id: 'mtf-bioverfuegbarkeit',
+    type: 'mtf',
+    stem: 'Zur Bioverfügbarkeit und zu den Applikationswegen:',
+    items: [
+      {
+        text: 'Nach intravenöser Gabe beträgt die Bioverfügbarkeit definitionsgemäß 1.',
+        correct: true,
+        explanation: 'Die gesamte Dosis erreicht unverändert den systemischen Kreislauf; sie ist der Bezugswert für alle anderen Wege.',
+      },
+      {
+        text: 'Der First-Pass-Effekt findet ausschließlich in der Leber statt.',
+        correct: false,
+        explanation: 'Auch die Darmwand metabolisiert, etwa über CYP3A4; bei Midazolam trägt sie erheblich zum First-Pass-Effekt bei.',
+      },
+      {
+        text: 'Die sublinguale Gabe umgeht den First-Pass-Effekt.',
+        correct: true,
+        explanation: 'Der venöse Abfluss der Mundschleimhaut führt an der Pfortader vorbei; deshalb ist Buprenorphin sublingual gut wirksam.',
+      },
+      {
+        text: 'Eine schnellere Resorption vergrößert die Fläche unter der Konzentrations-Zeit-Kurve.',
+        correct: false,
+        explanation: 'Sie verschiebt den Gipfel nach vorn und macht ihn höher. Die Fläche hängt von Dosis, Bioverfügbarkeit und Clearance ab, nicht von der Geschwindigkeit.',
+      },
+      {
+        text: 'Die intraossäre Gabe verhält sich kinetisch wie eine zentralvenöse.',
+        correct: true,
+        explanation: 'Der Markraum drainiert direkt in den venösen Kreislauf; deshalb ist sie im Notfall der gleichwertige Ersatz.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-ionisation',
+    type: 'mtf',
+    stem: 'Zu Ionisation und Proteinbindung:',
+    items: [
+      {
+        text: 'Nur der nichtionisierte Anteil durchdringt Membranen durch passive Diffusion.',
+        correct: true,
+        explanation: 'Die ionisierte Form ist hydrophil und membranimpermeabel; am Rezeptor wirkt je nach Substanz die eine oder andere Form.',
+      },
+      {
+        text: 'Liegt der Umgebungs-pH beim pKa, sind 50 % der Substanz ionisiert.',
+        correct: true,
+        explanation: 'Das folgt unmittelbar aus der Henderson-Hasselbalch-Gleichung, unabhängig davon, ob es sich um eine Säure oder eine Base handelt.',
+      },
+      {
+        text: 'Lokalanästhetika wirken im entzündeten Gewebe besser, weil die Durchblutung erhöht ist.',
+        correct: false,
+        explanation: 'Sie wirken schlechter: Im sauren Milieu liegt die schwache Base überwiegend ionisiert vor und erreicht den Natriumkanal nicht. Die gesteigerte Durchblutung verkürzt zusätzlich die Wirkdauer.',
+      },
+      {
+        text: 'Basische Substanzen binden überwiegend an saures α₁-Glykoprotein.',
+        correct: true,
+        explanation: 'Es ist ein Akutphaseprotein und steigt postoperativ und bei Entzündung, wodurch der freie Anteil basischer Substanzen sinkt.',
+      },
+      {
+        text: 'Ion trapping führt zur Anreicherung saurer Substanzen im azidotischen Feten.',
+        correct: false,
+        explanation: 'Betroffen sind basische Substanzen wie Lokalanästhetika und Opioide: Sie treten nichtionisiert über, werden im sauren Milieu protoniert und können nicht zurückdiffundieren.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-verteilung',
+    type: 'mtf',
+    stem: 'Zum Verteilungsvolumen und zur Umverteilung:',
+    items: [
+      {
+        text: 'Das Verteilungsvolumen kann größer sein als das Körpervolumen.',
+        correct: true,
+        explanation: 'Es ist eine Rechengröße. Werte von mehreren hundert Litern zeigen eine starke Gewebebindung an, etwa bei Fentanyl oder Amiodaron.',
+      },
+      {
+        text: 'Die Wirkung eines Thiopentalbolus endet durch die Elimination.',
+        correct: false,
+        explanation: 'Sie endet durch Umverteilung aus dem Gehirn in Muskel und Fett. Die Elimination dauert Stunden und erklärt den Überhang nach wiederholter Gabe.',
+      },
+      {
+        text: 'Die gefäßreiche Gruppe erhält etwa drei Viertel des Herzzeitvolumens bei rund 10 % der Körpermasse.',
+        correct: true,
+        explanation: 'Gehirn, Herz, Leber und Nieren; daraus folgt die rasche Anflutung und der schnelle Wirkbeginn intravenöser Anästhetika.',
+      },
+      {
+        text: 'Die Aufsättigungsdosis richtet sich nach der Clearance.',
+        correct: false,
+        explanation: 'Sie richtet sich nach dem Verteilungsvolumen. Nach der Clearance richtet sich die Erhaltungsdosis.',
+      },
+      {
+        text: 'Succinylcholin wird beim Adipösen nach dem Gesamtkörpergewicht dosiert.',
+        correct: true,
+        explanation: 'Extrazellulärraum und Pseudocholinesteraseaktivität nehmen mit dem Gewicht zu; Propofol wird dagegen zur Einleitung nach dem fettfreien Gewicht dosiert.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-clearance',
+    type: 'mtf',
+    stem: 'Zur Clearance:',
+    items: [
+      {
+        text: 'Die Clearance ist das Plasmavolumen, das je Zeiteinheit vollständig von einer Substanz befreit wird.',
+        correct: true,
+        explanation: 'Sie bestimmt im Fließgleichgewicht die Erhaltungsdosis: Dosisrate = Zielkonzentration · Clearance.',
+      },
+      {
+        text: 'Bei hoher hepatischer Extraktionsrate ist die Clearance von der Leberdurchblutung abhängig.',
+        correct: true,
+        explanation: 'Das Well-stirred-Modell: Cl = Q · E. Bei E über 0,7 ist die Enzymkapazität im Überschuss vorhanden, begrenzend ist das Angebot.',
+      },
+      {
+        text: 'Eine Enzyminduktion steigert vor allem die Clearance von Substanzen mit hoher Extraktionsrate.',
+        correct: false,
+        explanation: 'Umgekehrt: Bei hoher Extraktionsrate ist die Enzymkapazität nicht begrenzend. Enzyminduktion wirkt auf Substanzen mit niedriger Extraktionsrate, etwa Phenytoin oder Diazepam.',
+      },
+      {
+        text: 'Eine Kinetik nullter Ordnung bedeutet, dass je Zeiteinheit eine konstante Menge eliminiert wird.',
+        correct: true,
+        explanation: 'Typisch bei Sättigung der Enzyme, etwa Ethanol, Phenytoin in höherer Dosierung und Salicylat; die Halbwertszeit ist dann keine sinnvolle Größe mehr.',
+      },
+      {
+        text: 'Eine verlängerte Halbwertszeit beweist eine verminderte Clearance.',
+        correct: false,
+        explanation: 'Die Halbwertszeit folgt aus Verteilungsvolumen und Clearance. Beim Adipösen ist sie durch das größere Verteilungsvolumen verlängert, bei normaler Clearance.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-csht',
+    type: 'mtf',
+    stem: 'Zur kontextsensitiven Halbwertszeit:',
+    items: [
+      {
+        text: 'Sie beschreibt die Zeit bis zum Abfall der Plasmakonzentration um 50 % nach Ende einer Infusion.',
+        correct: true,
+        explanation: 'Der Kontext ist die Dauer der vorangegangenen Infusion, die eine konstante Konzentration gehalten hat.',
+      },
+      {
+        text: 'Bei Remifentanil steigt sie mit der Infusionsdauer deutlich an.',
+        correct: false,
+        explanation: 'Sie bleibt bei 3 bis 4 Minuten, weil der Abbau durch unspezifische Plasmaesterasen von der Gewebebeladung unabhängig ist.',
+      },
+      {
+        text: 'Bei Fentanyl liegt sie nach achtstündiger Infusion bei etwa drei Stunden.',
+        correct: true,
+        explanation: 'Der Rückstrom aus dem gesättigten Fettgewebe hält die Plasmakonzentration oben; deshalb eignet sich Fentanyl nicht für lange Infusionen vor geplanter Extubation.',
+      },
+      {
+        text: 'Die terminale Halbwertszeit ist das bessere Maß für die klinische Erholung.',
+        correct: false,
+        explanation: 'Sie beschreibt die letzte Eliminationsphase bei bereits niedriger Konzentration. Die klinische Erholung bildet die kontextsensitive Halbwertszeit ab.',
+      },
+      {
+        text: 'Sufentanil hat trotz hoher Lipophilie eine lange Zeit über niedrige Werte.',
+        correct: true,
+        explanation: 'Wegen seiner hohen Potenz wird es in niedriger Konzentration eingesetzt; der Rückstrom aus dem Gewebe hebt die Konzentration nicht über die Wirkschwelle.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-pharmakodynamik',
+    type: 'mtf',
+    stem: 'Zur Pharmakodynamik:',
+    items: [
+      {
+        text: 'Potenz und Wirksamkeit bezeichnen dasselbe.',
+        correct: false,
+        explanation: 'Potenz ist die nötige Konzentration (EC50), Wirksamkeit die erreichbare Maximalwirkung (Emax). Ein potenteres Medikament ist nicht automatisch wirksamer.',
+      },
+      {
+        text: 'Ein kompetitiver Antagonist verschiebt die Kurve nach rechts, ohne das Maximum zu senken.',
+        correct: true,
+        explanation: 'Er ist durch höhere Agonistkonzentration überwindbar; Naloxon und die nichtdepolarisierenden Relaxanzien wirken so.',
+      },
+      {
+        text: 'Ein partieller Agonist kann in Anwesenheit eines vollen Agonisten antagonistisch wirken.',
+        correct: true,
+        explanation: 'Er besetzt Rezeptoren mit geringerer intrinsischer Aktivität; Buprenorphin kann so eine Morphinwirkung abschwächen und beim Abhängigen einen Entzug auslösen.',
+      },
+      {
+        text: 'Ein Hill-Koeffizient von 4 bedeutet eine flache Konzentrations-Wirkungs-Kurve.',
+        correct: false,
+        explanation: 'Je größer der Koeffizient, desto steiler die Kurve. Steile Kurven, wie sie für Anästhetika typisch sind, erzwingen sorgfältige Titration.',
+      },
+      {
+        text: 'Liegt die Isobole unterhalb der Additivitätsgeraden, wirken die Substanzen synergistisch.',
+        correct: true,
+        explanation: 'Dann genügen kleinere Mengen beider Substanzen für denselben Effekt; die Kombination aus Opioid und Hypnotikum ist das wichtigste Beispiel.',
+      },
+    ],
+  },
+  {
+    id: 'sba-erhaltungsdosis',
+    type: 'sba',
+    stem: 'Eine Substanz hat eine Clearance von 2 l/min und ein Verteilungsvolumen von 200 l. Welche Erhaltungsdosis hält eine Zielkonzentration von 3 mg/l?',
+    options: ['0,6 mg/min', '6 mg/min', '60 mg/min', '600 mg/min'],
+    answer: 1,
+    explanation:
+      'Erhaltungsdosis = Zielkonzentration · Clearance = 3 mg/l · 2 l/min = 6 mg/min. Das Verteilungsvolumen geht nur in die Aufsättigungsdosis ein, die hier 3 mg/l · 200 l = 600 mg betragen würde.',
+  },
+  {
+    id: 'sba-extraktion',
+    type: 'sba',
+    stem: 'Bei einem Patienten fällt das Herzzeitvolumen im kardiogenen Schock um die Hälfte. Bei welcher Substanz ist mit dem stärksten Anstieg der Plasmakonzentration zu rechnen?',
+    options: ['Diazepam', 'Phenytoin', 'Propofol', 'Rocuronium'],
+    answer: 2,
+    explanation:
+      'Propofol hat eine hohe hepatische Extraktionsrate; seine Clearance ist damit perfusionsabhängig und fällt mit dem Leberblutfluss. Diazepam, Phenytoin und Rocuronium haben niedrige Extraktionsraten und sind eher enzym- als perfusionsabhängig.',
+  },
+  {
+    id: 'sba-ke0',
+    type: 'sba',
+    stem: 'Warum soll nach einem Morphinbolus im Aufwachraum mindestens 15 bis 20 Minuten bis zur nächsten Gabe gewartet werden?',
+    options: [
+      'Weil die Plasmahalbwertszeit 20 Minuten beträgt',
+      'Weil die Gleichgewichtshalbwertszeit zum Effektkompartiment 20 bis 30 Minuten beträgt',
+      'Weil die Glucuronidierung erst nach 20 Minuten beginnt',
+      'Weil die Proteinbindung erst nach 20 Minuten gesättigt ist',
+    ],
+    answer: 1,
+    explanation:
+      'Morphin ist hydrophil und tritt nur langsam ins Zentralnervensystem über; t½ke0 liegt bei 20 bis 30 Minuten. Wer früher nachgibt, überdosiert, weil der Wirkgipfel der ersten Dosis noch bevorsteht. Die Plasmahalbwertszeit beträgt 2 bis 3 Stunden.',
+  },
+]
+
+export default questions
