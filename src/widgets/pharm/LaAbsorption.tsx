@@ -54,7 +54,7 @@ export default function LaAbsorption(props: FigureProps) {
           )
         })}
         <line x1={P.l + scale(5)} x2={P.l + scale(5)} y1={P.t - 10} y2={P.t + INJECTION_SITES.length * ROW - 8} stroke="var(--fig-art)" strokeWidth={1.4} strokeDasharray="4 4" />
-        <text x={P.l + scale(5) + 6} y={P.t - 18} className="fig-note" fill="var(--fig-art)">
+        <text x={P.l + scale(5) + 6} y={P.t - 18} className="fig-note" style={{ fill: 'var(--fig-art)' }}>
           ab etwa 5 µg/ml Warnzeichen
         </text>
         {INJECTION_SITES.map((site, i) => {

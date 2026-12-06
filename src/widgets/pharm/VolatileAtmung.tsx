@@ -97,13 +97,13 @@ export default function VolatileAtmung(props: FigureProps) {
         <path d={kurve(4)} className="fig-ven" />
         <path d={kurve(1.6)} stroke="var(--fig-cond)" strokeWidth="2.4" fill="none" />
         <path d={kurve(0.6)} className="fig-art" />
-        <text x={xr(9.6)} y={yr(antwort(9.6, 4)) - 6} textAnchor="end" className="fig-note" fill="var(--fig-ven)">
+        <text x={xr(9.6)} y={yr(antwort(9.6, 4)) - 6} textAnchor="end" className="fig-note" style={{ fill: 'var(--fig-ven)' }}>
           wach
         </text>
-        <text x={xr(9.8)} y={yr(antwort(9.8, 1.6)) - 6} textAnchor="end" className="fig-note" fill="var(--fig-cond)">
+        <text x={xr(9.8)} y={yr(antwort(9.8, 1.6)) - 6} textAnchor="end" className="fig-note" style={{ fill: 'var(--fig-cond)' }}>
           1 MAC
         </text>
-        <text x={xr(9.8)} y={yr(antwort(9.8, 0.6)) - 6} textAnchor="end" className="fig-note" fill="var(--fig-art)">
+        <text x={xr(9.8)} y={yr(antwort(9.8, 0.6)) - 6} textAnchor="end" className="fig-note" style={{ fill: 'var(--fig-art)' }}>
           1,5 MAC
         </text>
 

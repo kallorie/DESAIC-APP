@@ -68,7 +68,7 @@ export default function VolatileKreislauf(props: FigureProps) {
         {GROESSEN.map((g) => (
           <g key={g.key}>
             <path d={pfad(g.key)} fill="none" stroke={g.farbe} strokeWidth={g.key === 'map' ? 2.8 : 2} />
-            <text x={W - PAD.r + 8} y={y(kreislauf(key, MAC_MAX)[g.key]) + 4} className="fig-note" fill={g.farbe}>
+            <text x={W - PAD.r + 8} y={y(kreislauf(key, MAC_MAX)[g.key]) + 4} className="fig-note" style={{ fill: g.farbe }}>
               {g.label}
             </text>
           </g>

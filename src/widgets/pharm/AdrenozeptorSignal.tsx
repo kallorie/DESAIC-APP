@@ -89,7 +89,7 @@ export default function AdrenozeptorSignal(props: FigureProps) {
             {/* Agonist und Rezeptor */}
             <circle cx={l.x} cy={memTop - 22} r="9" fill={l.color} />
             <rect x={l.x - 26} y={memTop - 4} width="52" height={memBottom - memTop + 8} rx="6" fill="var(--surface)" stroke={l.color} strokeWidth="2" />
-            <text x={l.x} y={memTop + 26} textAnchor="middle" className="fig-value" fill={l.color}>
+            <text x={l.x} y={memTop + 26} textAnchor="middle" className="fig-value" style={{ fill: l.color }}>
               {l.receptor}
             </text>
 
@@ -103,7 +103,7 @@ export default function AdrenozeptorSignal(props: FigureProps) {
               {l.enzyme}
             </text>
             <line x1={l.x} y1={memBottom + 116} x2={l.x} y2={memBottom + 140} stroke="var(--fig-line)" strokeWidth="1.6" markerEnd="url(#ars-arrow)" />
-            <text x={l.x} y={memBottom + 158} textAnchor="middle" className="fig-value" fill={l.color}>
+            <text x={l.x} y={memBottom + 158} textAnchor="middle" className="fig-value" style={{ fill: l.color }}>
               {l.messenger}
             </text>
             {l.effect.split('\n').map((line, i) => (

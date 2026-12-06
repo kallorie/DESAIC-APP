@@ -91,7 +91,7 @@ export default function BetablockerProfil(props: FigureProps) {
               {t}
             </text>
           ))}
-          <text x={W - PAD.r + 16} y={PAD.t + 146} className="fig-label" fill="var(--fig-art)">
+          <text x={W - PAD.r + 16} y={PAD.t + 146} className="fig-label" style={{ fill: 'var(--fig-art)' }}>
             unselektiv
           </text>
           <text x={W - PAD.r + 16} y={PAD.t + 164} className="fig-note">

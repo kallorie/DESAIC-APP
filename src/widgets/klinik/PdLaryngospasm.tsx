@@ -36,7 +36,7 @@ export default function PdLaryngospasm(props: FigureProps) {
             <g key={s.t}>
               <rect x={10} y={y} width={W - 20} height={BOX_H} rx={8} fill={severe ? 'var(--fig-muscle)' : 'var(--fig-fill)'} stroke={i === 0 ? 'var(--fig-cond)' : 'var(--fig-line)'} strokeWidth={i === 0 ? 2 : 1.2} />
               <circle cx={34} cy={y + BOX_H / 2} r={13} fill={severe ? 'var(--fig-art)' : 'var(--fig-ven)'} />
-              <text x={34} y={y + BOX_H / 2 + 4} textAnchor="middle" className="fig-label" fill="var(--surface)">
+              <text x={34} y={y + BOX_H / 2 + 4} textAnchor="middle" className="fig-label" style={{ fill: 'var(--surface)' }}>
                 {i + 1}
               </text>
               <text x={58} y={y + 19} className="fig-label">

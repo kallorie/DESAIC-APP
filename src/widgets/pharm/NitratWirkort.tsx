@@ -52,7 +52,7 @@ export default function NitratWirkort(props: FigureProps) {
         {/* NO-Donatoren */}
         <g>
           <line x1="196" y1="92" x2={x - 104} y2="104" stroke="var(--fig-art)" strokeWidth="2" markerEnd="url(#no-arrow)" />
-          <text x="0" y="92" className="fig-label" fill="var(--fig-art)">
+          <text x="0" y="92" className="fig-label" style={{ fill: 'var(--fig-art)' }}>
             NO-Donatoren
           </text>
           <text x="0" y="112" className="fig-note">
@@ -69,7 +69,7 @@ export default function NitratWirkort(props: FigureProps) {
         {/* Riociguat */}
         <g>
           <line x1="150" y1="178" x2={x - 104} y2="176" stroke="var(--violet)" strokeWidth="2" markerEnd="url(#no-arrow)" />
-          <text x="0" y="176" className="fig-label" fill="var(--violet)">
+          <text x="0" y="176" className="fig-label" style={{ fill: 'var(--violet)' }}>
             Riociguat
           </text>
           <text x="0" y="192" className="fig-note">
@@ -80,7 +80,7 @@ export default function NitratWirkort(props: FigureProps) {
         {/* PDE-5-Hemmer */}
         <g>
           <line x1="150" y1="240" x2={x - 104} y2="238" stroke="var(--fig-ven)" strokeWidth="2" markerEnd="url(#no-arrow)" />
-          <text x="0" y="238" className="fig-label" fill="var(--fig-ven)">
+          <text x="0" y="238" className="fig-label" style={{ fill: 'var(--fig-ven)' }}>
             PDE-5-Hemmer
           </text>
           <text x="0" y="254" className="fig-note">
@@ -91,7 +91,7 @@ export default function NitratWirkort(props: FigureProps) {
         {/* Methylenblau als Gegenspieler */}
         <g>
           <rect x={W - 230} y="276" width="222" height="64" rx="8" fill="var(--fig-fill)" stroke="var(--fig-cond)" strokeWidth="1.4" />
-          <text x={W - 218} y="298" className="fig-label" fill="var(--fig-cond)">
+          <text x={W - 218} y="298" className="fig-label" style={{ fill: 'var(--fig-cond)' }}>
             Methylenblau
           </text>
           <text x={W - 218} y="314" className="fig-note">

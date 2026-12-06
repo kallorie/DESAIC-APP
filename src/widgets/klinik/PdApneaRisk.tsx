@@ -50,7 +50,7 @@ export default function PdApneaRisk(props: FigureProps) {
           Apnoerisiko [%]
         </text>
         <polyline className="fig-ven" strokeDasharray="5 4" points={ws.map((w) => `${x(w)},${y(risk(w, 35, false))}`).join(' ')} />
-        <text x={x(52)} y={y(0.42)} className="fig-note" fill="var(--fig-ven)">
+        <text x={x(52)} y={y(0.42)} className="fig-note" style={{ fill: 'var(--fig-ven)' }}>
           GA 35 SSW (Referenz)
         </text>
         <polyline className="fig-art" points={ws.map((w) => `${x(w)},${y(risk(w, ga, anaemia))}`).join(' ')} />

@@ -42,7 +42,7 @@ export default function RezeptorprofilMatrix(props: FigureProps) {
     <Figure title="Rezeptorprofile der Vasopressoren und Inotropika" {...props}>
       <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Matrix der Rezeptorwirkstärken von Vasopressoren und Inotropika">
         {COLS.map((c, i) => (
-          <text key={c.label} x={left + i * colW} y={top - 14} textAnchor="middle" className="fig-label" fill={c.color}>
+          <text key={c.label} x={left + i * colW} y={top - 14} textAnchor="middle" className="fig-label" style={{ fill: c.color }}>
             {c.label}
           </text>
         ))}

@@ -129,7 +129,7 @@ export default function CsValveGoals(props: FigureProps) {
         <path d={oPath} className="fig-ven" />
         <path d={lvPath} className="fig-art" />
         <text x={x(0.22)} y={y(Math.max(...pts.map((p) => p.lv))) - 6} textAnchor="middle" className="fig-label">linker Ventrikel</text>
-        <text x={x(0.7)} y={y(pts[140].other) - 8} textAnchor="middle" className="fig-label" fill="var(--fig-ven)">{pts[0].otherName}</text>
+        <text x={x(0.7)} y={y(pts[140].other) - 8} textAnchor="middle" className="fig-label" style={{ fill: 'var(--fig-ven)' }}>{pts[0].otherName}</text>
         {area.length > 0 && (
           <text x={x(area[Math.floor(area.length / 2)].t)} y={y((area[Math.floor(area.length / 2)].lv + area[Math.floor(area.length / 2)].other) / 2) + 4} textAnchor="middle" className="fig-note">
             {areaLabel}
