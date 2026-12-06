@@ -135,3 +135,142 @@ export function correctedChloride(cl: number, na: number) {
 export function bicarbonateDeficit(weightKg: number, be: number) {
   return 0.3 * weightKg * Math.abs(Math.min(0, be))
 }
+
+/**
+ * Erwartete Kompensation nach dem Kopenhagener Weg über den
+ * Standard-Basenüberschuss (SBE) statt über das aktuelle Bikarbonat.
+ * Rückgabe: erwarteter PaCO₂ in kPa bei metabolischen Störungen,
+ * erwarteter SBE in mmol/l bei respiratorischen.
+ *
+ * Die beiden Wege werden nicht gemischt: Boston rechnet mit dem aktuellen
+ * Bikarbonat, Kopenhagen mit dem auf 5,3 kPa bezogenen SBE.
+ */
+export function expectedCompensationSbe(disorder: Disorder, sbe: number, paco2: number, chronic = false) {
+  const mmhg = paco2 / 0.1333
+  switch (disorder) {
+    // PaCO₂ [mmHg] = 40 + SBE
+    case 'metabolische Azidose':
+      return (40 + sbe) * 0.1333
+    // PaCO₂ [mmHg] = 40 + 0,6 · SBE
+    case 'metabolische Alkalose':
+      return (40 + 0.6 * sbe) * 0.1333
+    // akut bleibt der SBE unverändert, chronisch 0,4 · (PaCO₂ − 40)
+    case 'respiratorische Azidose':
+    case 'respiratorische Alkalose':
+      return chronic ? 0.4 * (mmhg - 40) : 0
+    default:
+      return Number.NaN
+  }
+}
+
+/** Urin-Anionenlücke: (Na⁺ + K⁺) − Cl⁻ im Urin, Näherung für das nicht gemessene Ammonium. */
+export function urinaryAnionGap(na: number, k: number, cl: number) {
+  return na + k - cl
+}
+
+/**
+ * Osmolale Lücke im Urin: gemessene Osmolalität minus der berechneten.
+ * Das geschätzte Ammonium entspricht etwa der Hälfte der Lücke, weil
+ * NH₄⁺ zusammen mit seinem Anion osmotisch wirkt.
+ */
+export function urinaryOsmolarGap(measured: number, na: number, k: number, urea: number, glucose = 0) {
+  return measured - (2 * (na + k) + urea + glucose)
+}
+
+/**
+ * Temperaturkorrektur der Blutgase nach Severinghaus. Das Analysegerät
+ * thermostatisiert die Probe auf 37 °C; die Werte beim gekühlten Patienten
+ * weichen davon systematisch ab.
+ */
+export const TEMP_COEFF = { ph: -0.0147, paco2: 0.019, pao2: 0.031 } as const
+
+/** pH bei der Temperatur des Patienten, aus dem bei 37 °C gemessenen Wert. */
+export function phAtTemp(ph37: number, tempC: number) {
+  return ph37 + TEMP_COEFF.ph * (tempC - 37)
+}
+
+/** PaCO₂ bei der Temperatur des Patienten; log₁₀ ändert sich um 0,019 je °C. */
+export function paco2AtTemp(paco237: number, tempC: number) {
+  return paco237 * 10 ** (TEMP_COEFF.paco2 * (tempC - 37))
+}
+
+/** PaO₂ bei der Temperatur des Patienten; log₁₀ ändert sich um etwa 0,031 je °C. */
+export function pao2AtTemp(pao237: number, tempC: number) {
+  return pao237 * 10 ** (TEMP_COEFF.pao2 * (tempC - 37))
+}
+
+/**
+ * pK′ der Imidazolgruppe des Histidins, dem Träger des Alpha-stat-Arguments:
+ * Er verschiebt sich mit der Temperatur um etwa −0,018 je °C und damit fast
+ * parallel zum pH des Blutes. Der Ladungszustand der Proteine bleibt deshalb
+ * erhalten, wenn man die Werte auf 37 °C bezieht.
+ */
+export function imidazolePk(tempC: number) {
+  return 6.8 - 0.018 * (tempC - 37)
+}
+
+/**
+ * Abstand pH − pK′(Imidazol) bei der Temperatur des Patienten. Er bleibt
+ * nahezu konstant, solange der auf 37 °C bezogene pH bei 7,4 liegt
+ * (Alpha-stat), und wandert, sobald man den pH am Patienten auf 7,4
+ * titriert (pH-stat).
+ */
+export function alphaOffset(ph37: number, tempC: number, strategy: 'alpha' | 'phstat' = 'alpha') {
+  const ph = strategy === 'alpha' ? phAtTemp(ph37, tempC) : 7.4
+  return ph - imidazolePk(tempC)
+}
+
+/**
+ * Laktatumsatz als Näherung. Grundumsatz etwa 20 mmol je kg und Tag, also
+ * rund 1300 mmol beim Erwachsenen; abgebaut wird überwiegend in Leber und
+ * Niere. Die Faktoren beschreiben Mehrproduktion und Clearance relativ zur
+ * Norm, die Konzentration folgt im Gleichgewicht aus beiden.
+ */
+export const LACTATE_BASE = { production: 1300, clearanceLiver: 0.6, clearanceKidney: 0.3, clearanceOther: 0.1 } as const
+
+export function lactateSteadyState(productionFactor: number, clearanceFactor: number, baseline = 1) {
+  if (clearanceFactor <= 0) return Number.POSITIVE_INFINITY
+  return (baseline * productionFactor) / clearanceFactor
+}
+
+export type LactateScenario = 'ruhe' | 'hypoperfusion' | 'sepsis' | 'beta2' | 'leberversagen'
+
+/**
+ * Typische Konstellationen der Hyperlaktatämie als Näherung, beschrieben
+ * über Mehrproduktion und Clearance relativ zur Norm. Die Einordnung folgt
+ * der Unterscheidung von Cohen und Woods in Typ A (Minderperfusion) und
+ * Typ B (bei erhaltener Perfusion).
+ */
+export const LACTATE_SCENARIOS: Record<LactateScenario, { production: number; clearance: number; typ: string; grund: string }> = {
+  ruhe: { production: 1, clearance: 1, typ: '—', grund: 'Grundumsatz etwa 20 mmol je kg und Tag, vollständig abgebaut' },
+  hypoperfusion: {
+    production: 3.5,
+    clearance: 0.8,
+    typ: 'Typ A',
+    grund: 'anaerobe Glykolyse bei Sauerstoffmangel, zusätzlich verminderte Clearance der minderperfundierten Leber',
+  },
+  sepsis: {
+    production: 2.5,
+    clearance: 0.9,
+    typ: 'Typ A und B1',
+    grund: 'gehemmte Pyruvatdehydrogenase und hohe glykolytische Flussrate, auch ohne nachweisbaren Sauerstoffmangel',
+  },
+  beta2: {
+    production: 1.8,
+    clearance: 1,
+    typ: 'Typ B2',
+    grund: 'β₂-Stimulation durch Adrenalin oder Salbutamol steigert Glykogenolyse und Na⁺/K⁺-ATPase-Aktivität',
+  },
+  leberversagen: {
+    production: 1,
+    clearance: 0.35,
+    typ: 'Typ B1',
+    grund: 'die Leber baut rund 60 % des Laktats ab; fällt sie aus, steigt der Spiegel ohne Mehrproduktion',
+  },
+}
+
+/** Geschätzter Laktatspiegel der Konstellation in mmol/l, ausgehend von 1,0 mmol/l in Ruhe. */
+export function lactateFor(scenario: LactateScenario, baseline = 1) {
+  const s = LACTATE_SCENARIOS[scenario]
+  return lactateSteadyState(s.production, s.clearance, baseline)
+}
