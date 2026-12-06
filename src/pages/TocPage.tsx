@@ -24,9 +24,7 @@ export default function TocPage() {
               <span className="toc-title">
                 {area.title} {area.paper && <span className="badge">Paper {area.paper}</span>}
               </span>
-              <span className="muted small">
-                {areaChapters.length} {areaChapters.length === 1 ? 'Kapitel' : 'Kapitel'}
-              </span>
+              <span className="muted small">{areaChapters.length} Kapitel</span>
               {areaChapters.length > 0 && <ProgressBar value={areaProgress} />}
             </summary>
             <ul className="toc-topics">
