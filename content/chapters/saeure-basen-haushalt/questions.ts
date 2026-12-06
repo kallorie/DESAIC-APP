@@ -217,6 +217,98 @@ const questions: Question[] = [
     explanation:
       'Bei Hyperkaliämie mit metabolischer Azidose verschiebt Bikarbonat Kalium nach intrazellulär und behandelt zugleich die Azidose. Bei Laktat- und Ketoazidose wird die Ursache behandelt; Bikarbonat verbessert dort die Prognose nicht und kann über entstehendes CO₂ eine intrazelluläre Azidose verstärken. Die hyperchlorämische Azidose wird durch Wahl der Infusionslösung behandelt.',
   },
+  {
+    id: 'mtf-laktat',
+    type: 'mtf',
+    stem: 'Zum Laktatstoffwechsel:',
+    items: [
+      {
+        text: 'Die Umwandlung von Pyruvat zu Laktat setzt ein Proton frei.',
+        correct: false,
+        explanation: 'Sie verbraucht ein Proton. Die Protonen der Azidose stammen aus der Hydrolyse von ATP zu ADP und anorganischem Phosphat, nicht aus der Laktatbildung.',
+      },
+      {
+        text: 'Die Leber baut den größten Teil des anfallenden Laktats ab.',
+        correct: true,
+        explanation: 'Etwa 60 %, überwiegend als Gluconeogenese im Cori-Zyklus; die Niere trägt rund 30 % bei, Herz- und Skelettmuskel verbrennen Laktat als Substrat.',
+      },
+      {
+        text: 'Ein Laktat von 3 mmol/l erklärt eine Basenabweichung von −10 mmol/l.',
+        correct: false,
+        explanation: 'Dafür ist der Beitrag zu klein. Bis in die Nähe von 10 mmol/l verschiebt Laktat die Basenabweichung kaum; eine deutliche Azidose bei mäßiger Hyperlaktatämie spricht für eine zweite Ursache.',
+      },
+      {
+        text: 'Salbutamol kann das Laktat ohne Minderperfusion ansteigen lassen.',
+        correct: true,
+        explanation: 'Die β₂-Stimulation steigert Glykogenolyse und Na⁺/K⁺-ATPase-Aktivität und damit den glykolytischen Fluss; der Anstieg liegt typischerweise bei 1 bis 3 mmol/l, der pH ändert sich wenig. Das entspricht Typ B2 nach Cohen und Woods.',
+      },
+      {
+        text: 'In der Sepsis kann das Laktat durch eine gehemmte Pyruvatdehydrogenase steigen.',
+        correct: true,
+        explanation: 'Zytokine und Endotoxin hemmen das Enzym, sodass Pyruvat trotz ausreichendem Sauerstoffangebot zu Laktat reduziert wird. Das Laktat ist deshalb ein Marker des gestörten Stoffwechsels und kein Beweis für Gewebehypoxie.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-alphastat',
+    type: 'mtf',
+    stem: 'Zur Temperaturabhängigkeit der Blutgase:',
+    items: [
+      {
+        text: 'Kühlt Blut ab, steigt der pH.',
+        correct: true,
+        explanation: 'Die Dissoziation ist endotherm; bei Abkühlung verschiebt sich das Gleichgewicht zur undissoziierten Säure. Je °C steigt der pH um etwa 0,015 Einheiten.',
+      },
+      {
+        text: 'Das Blutgasgerät misst die Probe bei der Temperatur des Patienten.',
+        correct: false,
+        explanation: 'Es thermostatisiert jede Probe auf 37 °C. Beim gekühlten Patienten weist es deshalb einen zu niedrigen pH und zu hohe Partialdrücke aus.',
+      },
+      {
+        text: 'Bei Alpha-stat wird der bei 37 °C gemessene Wert als Zielwert genommen.',
+        correct: true,
+        explanation: 'Ziel sind pH 7,40 und PaCO₂ 5,3 kPa im Gerätewert. Der pH beim gekühlten Patienten liegt dann höher, der Ladungszustand der Imidazolgruppen bleibt aber erhalten.',
+      },
+      {
+        text: 'pH-stat erfordert in der Hypothermie eine Zufuhr von CO₂ oder eine Hypoventilation.',
+        correct: true,
+        explanation: 'Weil der pH beim gekühlten Patienten von sich aus steigt, muss CO₂ zugeführt werden, um ihn auf 7,40 zu halten. Das erhöht die Hirndurchblutung, was bei Mikroembolien nachteilig ist.',
+      },
+      {
+        text: 'Der Sauerstoffgehalt des Blutes fällt in der Hypothermie in demselben Maß wie der PaO₂.',
+        correct: false,
+        explanation: 'Nein. Löslichkeit und Hämoglobinaffinität steigen in der Kälte erheblich, sodass der Gehalt nahezu gleich bleibt, obwohl der Partialdruck deutlich fällt. Die Sättigung ist dort der verlässlichere Orientierungswert.',
+      },
+    ],
+  },
+  {
+    id: 'sba-urin-anionenluecke',
+    type: 'sba',
+    stem: 'Eine Patientin hat eine metabolische Azidose mit normaler Anionenlücke. Im Urin: Natrium 55, Kalium 25, Chlorid 45 mmol/l, Urin-pH 6,0. Welche Deutung trifft zu?',
+    options: [
+      'Bikarbonatverlust über den Darm, da der Urin-pH nicht sauer ist',
+      'Distale renal tubuläre Azidose, da die Urin-Anionenlücke positiv ist',
+      'Hyperchlorämische Azidose nach Kochsalzinfusion',
+      'Additionsazidose durch Ketone, da der Urin-pH über 5,5 liegt',
+    ],
+    answer: 1,
+    explanation:
+      'Die Urin-Anionenlücke beträgt (55 + 25) − 45 = +35 mmol/l. Bei erhaltener renaler Säureausscheidung wäre sie negativ, weil viel Ammonium zusammen mit Chlorid ausgeschieden wird. Eine positive Lücke zeigt die fehlende Ammoniumausscheidung der distalen renal tubulären Azidose. Der Urin-pH allein trägt hier nicht, weil er auch bei intestinalem Verlust nahezu neutral sein kann.',
+  },
+  {
+    id: 'sba-kopenhagen',
+    type: 'sba',
+    stem: 'Warum sollen die Regeln der Boston-Schule nicht mit dem Standard-Basenüberschuss gerechnet werden?',
+    options: [
+      'Weil der Standard-Basenüberschuss nur bei respiratorischen Störungen gilt',
+      'Weil der Standard-Basenüberschuss schon auf einen PaCO₂ von 40 mmHg bezogen ist und die Korrektur sonst zweimal eingeht',
+      'Weil die Boston-Formeln aus theoretischen Ableitungen stammen und der Basenüberschuss aus Messungen',
+      'Weil der Standard-Basenüberschuss keine metabolische Komponente abbildet',
+    ],
+    answer: 1,
+    explanation:
+      'Boston rechnet mit dem aktuellen Bikarbonat, Kopenhagen mit dem auf 5,3 kPa bezogenen Standard-Basenüberschuss. Setzt man letzteren in eine Boston-Formel ein, wird die CO₂-Korrektur doppelt gerechnet, und der Fehler wächst mit der Abweichung des PaCO₂. Umgekehrt sind die Boston-Formeln die empirischen, aus Messreihen gewonnenen, die Kopenhagener die rechnerisch abgeleiteten.',
+  },
 ]
 
 export default questions

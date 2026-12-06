@@ -8,11 +8,19 @@ import {
   correctedChloride,
   deltaRatio,
   expectedCompensation,
+  expectedCompensationSbe,
+  imidazolePk,
+  lactateSteadyState,
+  paco2AtTemp,
+  pao2AtTemp,
   ph,
+  phAtTemp,
   primaryDisorder,
   sidApparent,
   sidEffective,
   strongIonGap,
+  urinaryAnionGap,
+  urinaryOsmolarGap,
 } from '../widgets/physio/models/acidbase'
 
 describe('Henderson-Hasselbalch', () => {
@@ -141,5 +149,92 @@ describe('Bikarbonatdefizit', () => {
 
   it('ist bei positivem Basenüberschuss null', () => {
     expect(bicarbonateDeficit(70, 5)).toBe(0)
+  })
+})
+
+describe('Kopenhagener Kompensationsregeln', () => {
+  it('erwartet bei metabolischer Azidose einen PaCO₂ von 40 + SBE in mmHg', () => {
+    // SBE −10 → 30 mmHg → 4,0 kPa
+    expect(expectedCompensationSbe('metabolische Azidose', -10, 4) / 0.1333).toBeCloseTo(30, 0)
+  })
+
+  it('erwartet bei metabolischer Alkalose 40 + 0,6 · SBE', () => {
+    expect(expectedCompensationSbe('metabolische Alkalose', 10, 6) / 0.1333).toBeCloseTo(46, 0)
+  })
+
+  it('lässt den SBE bei akuten respiratorischen Störungen unverändert', () => {
+    expect(expectedCompensationSbe('respiratorische Azidose', 0, 8)).toBe(0)
+    expect(expectedCompensationSbe('respiratorische Alkalose', 0, 3)).toBe(0)
+  })
+
+  it('erwartet chronisch 0,4 mmol/l SBE je mmHg PaCO₂-Abweichung', () => {
+    // 60 mmHg = 8,0 kPa → +8 mmol/l
+    expect(expectedCompensationSbe('respiratorische Azidose', 0, 60 * 0.1333, true)).toBeCloseTo(8, 1)
+  })
+
+  it('kommt bei reiner metabolischer Azidose auf dieselbe Richtung wie Winter', () => {
+    const boston = expectedCompensation('metabolische Azidose', 14, 4)
+    const kopenhagen = expectedCompensationSbe('metabolische Azidose', -10, 4)
+    expect(Math.abs(boston - kopenhagen)).toBeLessThan(0.5)
+  })
+})
+
+describe('Urin-Anionenlücke', () => {
+  it('ist bei erhaltener Ammoniumausscheidung negativ', () => {
+    // Diarrhö: viel NH₄⁺ und Cl⁻ im Urin
+    expect(urinaryAnionGap(30, 20, 80)).toBeLessThan(0)
+  })
+
+  it('ist bei distaler renal tubulärer Azidose positiv', () => {
+    expect(urinaryAnionGap(60, 25, 50)).toBeGreaterThan(0)
+  })
+
+  it('schätzt das Ammonium über die osmolale Lücke', () => {
+    // 600 − (2 · 60 + 300) = 180 mosmol/kg → etwa 90 mmol/l NH₄⁺
+    expect(urinaryOsmolarGap(600, 40, 20, 300)).toBeCloseTo(180, 0)
+  })
+
+  it('rechnet Glukose nur mit, wenn sie angegeben wird', () => {
+    expect(urinaryOsmolarGap(600, 40, 20, 300, 50)).toBeCloseTo(130, 0)
+  })
+})
+
+describe('Temperaturkorrektur der Blutgase', () => {
+  it('lässt den pH beim gekühlten Patienten steigen', () => {
+    // 10 °C Kühlung → etwa +0,15 pH-Einheiten
+    expect(phAtTemp(7.4, 27)).toBeCloseTo(7.547, 2)
+  })
+
+  it('lässt PaCO₂ und PaO₂ beim gekühlten Patienten fallen', () => {
+    expect(paco2AtTemp(5.3, 27)).toBeLessThan(5.3)
+    expect(pao2AtTemp(13.3, 27)).toBeLessThan(13.3)
+    // der Sauerstoffpartialdruck fällt stärker als der CO₂-Partialdruck
+    expect(pao2AtTemp(13.3, 27) / 13.3).toBeLessThan(paco2AtTemp(5.3, 27) / 5.3)
+  })
+
+  it('verändert bei 37 °C nichts', () => {
+    expect(phAtTemp(7.4, 37)).toBeCloseTo(7.4, 6)
+    expect(paco2AtTemp(5.3, 37)).toBeCloseTo(5.3, 6)
+    expect(pao2AtTemp(13.3, 37)).toBeCloseTo(13.3, 6)
+  })
+
+  it('verschiebt den pK′ des Imidazols fast parallel zum pH', () => {
+    const dPh = phAtTemp(7.4, 27) - 7.4
+    const dPk = imidazolePk(27) - imidazolePk(37)
+    expect(Math.abs(dPh - dPk)).toBeLessThan(0.05)
+  })
+})
+
+describe('Laktatumsatz', () => {
+  it('verdoppelt die Konzentration bei doppelter Produktion', () => {
+    expect(lactateSteadyState(2, 1, 1)).toBeCloseTo(2, 6)
+  })
+
+  it('verdoppelt die Konzentration bei halbierter Clearance', () => {
+    expect(lactateSteadyState(1, 0.5, 1)).toBeCloseTo(2, 6)
+  })
+
+  it('kennt bei fehlender Clearance kein Gleichgewicht', () => {
+    expect(lactateSteadyState(1, 0, 1)).toBe(Number.POSITIVE_INFINITY)
   })
 })

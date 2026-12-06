@@ -7,7 +7,8 @@ Patienten.
 <Englisch>
 buffer base · bicarbonate buffer · base excess · standard base excess · Henderson-Hasselbalch equation · respiratory and
 metabolic compensation · Winter's formula · anion gap · delta ratio · strong ion difference · strong ion gap ·
-hyperchloraemic acidosis · osmotic demyelination · blood gas analysis
+hyperchloraemic acidosis · urinary anion gap · urinary osmolar gap · Boston and Copenhagen approach ·
+lactate clearance · Cori cycle · alpha-stat · pH-stat · blood gas analysis
 </Englisch>
 
 ## Puffersysteme und Henderson-Hasselbalch
@@ -199,6 +200,29 @@ Salicylatintoxikation. Eine praktische Kurzform für den Alltag: Die letzten bei
 metabolischer Azidose ungefähr dem PaCO₂ in mmHg.
 </Vertiefung>
 
+<Vertiefung title="Boston und Kopenhagen: zwei Schulen, zwei Rechenwege">
+Die Kompensationsregeln stammen aus zwei Schulen, die im Streit um den richtigen Zugang zum Säure-Basen-Haushalt
+entstanden sind. Die **Boston-Schule** um Schwartz und Relman hat 1963 am Menschen gemessen, welchen PaCO₂ ein gesunder
+Atemantrieb bei gegebenem Bikarbonat tatsächlich einstellt, und Regressionsgeraden daraus abgeleitet. Alle hier genannten
+Formeln, auch die von Winter, gehören zu diesem empirischen Weg; Bezugsgrößen sind das **aktuelle Bikarbonat** von
+24 mmol/l und ein PaCO₂ von 40 mmHg. Die **Kopenhagener Schule** um Siggaard-Andersen hat statt dessen die metabolische
+Komponente rechnerisch vom CO₂ befreit und arbeitet mit dem **Standard-Basenüberschuss**:
+
+| Störung | Kopenhagen (SBE) |
+| --- | --- |
+| Metabolische Azidose | erwarteter PaCO₂ [mmHg] = 40 + SBE |
+| Metabolische Alkalose | erwarteter PaCO₂ [mmHg] = 40 + 0,6 · SBE |
+| Akute respiratorische Störung | SBE bleibt bei 0 |
+| Chronische respiratorische Störung | SBE = 0,4 · (PaCO₂ [mmHg] − 40) |
+
+Beide Wege führen bei reinen Störungen zur gleichen Aussage, und beide sind zulässig. Entscheidend ist, sie **nicht zu
+mischen**: Der Standard-Basenüberschuss ist schon auf einen PaCO₂ von 40 mmHg bezogen, das Standardbikarbonat ebenso. Setzt
+man einen dieser Werte in eine Boston-Formel ein, rechnet man die Korrektur zweimal, und der Fehler wächst mit der
+Abweichung des PaCO₂. Auch die Konstanten selbst sind nicht einheitlich überliefert: Für die chronische respiratorische
+Azidose finden sich 3,5 wie 4,0 mmol/l je 10 mmHg. Für die Prüfung genügen die hier genannten Werte, für das Verständnis
+der Hinweis, dass es Näherungen aus Messreihen sind und keine Naturkonstanten.
+</Vertiefung>
+
 </Lang>
 
 ## Anionenlücke und Delta-Ratio
@@ -269,6 +293,105 @@ die osmolale Lücke bereits wieder geschlossen. Ethanol vergrößert nur die osm
 als Hemmstoff der Alkoholdehydrogenase, dazu die Hämodialyse.
 </Vertiefung>
 
+<Vertiefung title="Die Urin-Anionenlücke bei normaler Anionenlücke">
+Steht eine Azidose mit normaler Anionenlücke fest, bleibt die Frage, ob Bikarbonat über den Darm verloren geht oder ob die
+Niere nicht genug Säure ausscheidet. Der Urin-pH hilft dabei wenig, weil er auch bei intestinalem Verlust nahezu neutral
+sein kann. Weiter führt die **Urin-Anionenlücke**, ein Ersatzmaß für das selten gemessene Ammonium:
+
+$$
+\text{UAL} = ([\text{Na}^+] + [\text{K}^+]) - [\text{Cl}^-] \quad \text{im Urin}
+$$
+
+Scheidet die Niere wie erwartet viel NH₄⁺ aus, wird dieses von Chlorid begleitet, und die Lücke wird **negativ** — der
+Befund bei Diarrhö oder Ileostoma. Bleibt die Ammoniumausscheidung aus, wie bei der distalen renal tubulären Azidose, ist
+die Lücke **positiv**. Unmessbare Anionen im Urin, etwa Ketone oder Hippurat, täuschen eine positive Lücke vor; dann hilft
+die osmolale Lücke im Urin: gemessene Osmolalität minus 2 · (Na⁺ + K⁺) + Harnstoff + Glukose, geteilt durch zwei ergibt
+näherungsweise das Ammonium. Werte um 80 bis 100 mmol/l sprechen für eine erhaltene, Werte unter 40 mmol/l für eine
+gestörte renale Säureausscheidung.
+</Vertiefung>
+
+</Lang>
+
+## Laktat: Herkunft, Schicksal und Einordnung
+
+<Kurz>
+- Täglich entstehen etwa 20 mmol Laktat je Kilogramm Körpergewicht, rund 1300 mmol beim Erwachsenen; der Spiegel bleibt
+  unter 2 mmol/l, weil Leber (60 %), Niere (30 %) und Herzmuskel es laufend abbauen.
+- Die Umwandlung von Pyruvat zu Laktat **verbraucht** ein Proton. Die Protonen der Azidose stammen aus der ATP-Hydrolyse,
+  nicht aus der Laktatbildung.
+- Hyperlaktatämie und Azidose sind deshalb zwei Befunde, nicht einer: Ein Laktat von 3 mmol/l senkt die Basenabweichung
+  kaum messbar.
+- Einteilung nach Cohen und Woods: Typ A bei Minderperfusion, Typ B bei erhaltener Perfusion, unterteilt in B1
+  (Krankheiten), B2 (Medikamente) und B3 (angeborene Stoffwechseldefekte).
+- Ein hohes Laktat kann auch bei normaler Perfusion entstehen: gehemmte Pyruvatdehydrogenase in der Sepsis,
+  β₂-Stimulation durch Adrenalin oder Salbutamol, verminderte Clearance bei Leberversagen.
+</Kurz>
+
+<LactateTurnover
+  nr="5.4"
+  legend="Weg von der Glukose über das Pyruvat zum Laktat, der Abbau in Leber, Niere und Herzmuskel und die Frage, woher die Protonen stammen. Die Schalter zeigen typische Konstellationen mit ihrer Einordnung nach Cohen und Woods."
+  source="Deranged Physiology, Metabolic origins and metabolic fate of lactate"
+/>
+
+<Lang>
+
+Das Laktat ist der am häufigsten fehlgedeutete Wert der Blutgasanalyse. Es gilt als Maß des Sauerstoffmangels, ist aber
+zunächst nur ein Maß des **glykolytischen Flusses**. Pyruvat steht am Knotenpunkt des Glukoseabbaus: Bei ausreichendem
+Sauerstoff führt die Pyruvatdehydrogenase es als Acetyl-CoA in den Zitratzyklus, ansonsten reduziert die
+Laktatdehydrogenase es zu Laktat und gewinnt dabei das NAD⁺ zurück, das die Glykolyse braucht. Laktat ist damit keine
+Schlacke, sondern ein Transportmetabolit: Über die Monocarboxylat-Transporter verlässt es die Zelle, und Leber und Niere
+bauen es wieder zu Glukose auf (Cori-Zyklus), Herzmuskel und Skelettmuskel verbrennen es als Substrat.
+
+Daraus folgt die wichtigste und am wenigsten geläufige Aussage dieses Abschnitts: **Die Laktatbildung erzeugt keine
+Protonen.** Die Glykolyse bis zum Laktat lautet in der Summe
+
+$$
+\text{Glukose} + 2\,\text{ADP} + 2\,\text{P}_\text{i} \rightarrow 2\,\text{Laktat}^- + 2\,\text{ATP} + 2\,\text{H}_2\text{O}
+$$
+
+und enthält auf der rechten Seite kein H⁺; der Schritt von Pyruvat zu Laktat verbraucht sogar eines. Die Protonen entstehen
+dort, wo das gewonnene ATP verbraucht wird: Jede Hydrolyse von ATP zu ADP und anorganischem Phosphat setzt ein Proton frei.
+Solange das Phosphat in der aeroben ATP-Synthese sofort wiederverwendet wird, puffert es dieses Proton mit; bei hohem Umsatz
+ohne Mitochondrienleistung bleibt es übrig und verlässt die Zelle über den Na⁺/H⁺-Austauscher. Im Modell nach Stewart lässt
+sich derselbe Befund anders formulieren: Laktat ist mit einem pK′ von etwa 3,9 ein vollständig dissoziiertes starkes Anion
+und senkt als solches die starke Ionendifferenz.
+
+| Konstellation | Mechanismus | Typ |
+| --- | --- | --- |
+| Schock, regionale Ischämie, schwere Anämie, CO-Intoxikation | anaerobe Glykolyse bei Sauerstoffmangel | A |
+| Sepsis, Malignom, Thiaminmangel, Leber- oder Nierenversagen | gehemmte Pyruvatdehydrogenase, hoher Umsatz, verminderte Clearance | B1 |
+| Adrenalin, Salbutamol, Metformin, Propofol (PRIS), Linezolid, Cyanid, Nitroprussid | gesteigerte Glykolyse oder mitochondriale Hemmung | B2 |
+| angeborene Defekte des Kohlenhydratstoffwechsels | fehlende Enzyme der Glukoseverwertung | B3 |
+
+<Merke>
+Ein erhöhtes Laktat ist ein Hinweis auf gestörten Stoffwechsel, kein Beweis für Sauerstoffmangel und kein Beweis für eine
+Azidose. Umgekehrt schließt ein normales Laktat eine regionale Minderperfusion nicht aus.
+</Merke>
+
+<Klinik>
+Zwei Beispiele aus dem Alltag, in denen das Laktat ohne Minderperfusion steigt: Unter einer Adrenalininfusion oder nach
+Salbutamol beim Status asthmaticus steigt es um 1 bis 3 mmol/l, ohne dass der pH wesentlich fällt; der β₂-Effekt steigert
+Glykogenolyse und Na⁺/K⁺-ATPase. Und bei einer Nierenersatztherapie mit laktatgepufferter Lösung steigt es, weil Laktat
+zugeführt wird. In beiden Fällen ist die Konsequenz nicht mehr Volumen, sondern die richtige Zuordnung.
+</Klinik>
+
+<Pruefung>
+Für die Einordnung im Verlauf zählt die **Laktatclearance** mehr als der Einzelwert: ein Abfall um mindestens 10 bis 20 %
+in zwei Stunden spricht für eine wirksame Therapie. Die Halbwertszeit des Laktats liegt bei erhaltener Leberfunktion bei
+etwa 20 Minuten bis einer Stunde; ein Wert, der nach Stabilisierung des Kreislaufs nicht fällt, lenkt den Blick auf eine
+Leberfunktionsstörung, eine fortbestehende regionale Ischämie oder eine Typ-B-Ursache.
+</Pruefung>
+
+<Vertiefung title="Warum das Laktat für sich allein den pH kaum verschiebt">
+In Modellversuchen bleibt die Basenabweichung nahezu unverändert, bis das Laktat sich der Marke von 10 mmol/l nähert. Die
+Erklärung liegt in der Pufferung: Die zugehörigen Protonen werden von Bikarbonat, Hämoglobin, Proteinen und Phosphat
+abgefangen, und solange die Lunge CO₂ abatmet, bleibt der pH nahezu gehalten. Deshalb ist die Kombination aus mäßiger
+Hyperlaktatämie und deutlicher Azidose immer ein Hinweis darauf, dass eine zweite Ursache mitwirkt, etwa eine
+Niereninsuffizienz, eine Ketoazidose oder eine Chloridbeladung. Umgekehrt kann bei vorbestehender metabolischer Alkalose
+ein Laktat von 6 mmol/l mit normalem pH einhergehen. Praktisch heißt das: Laktat, albuminkorrigierte Anionenlücke und
+Basenabweichung werden nebeneinander gelesen, und wenn das Laktat die Lücke nicht erklärt, wird weiter gesucht.
+</Vertiefung>
+
 </Lang>
 
 ## Der Stewart-Ansatz
@@ -282,7 +405,7 @@ als Hemmstoff der Alkoholdehydrogenase, dazu die Hämodialyse.
 </Kurz>
 
 <StewartModel
-  nr="5.4"
+  nr="5.5"
   legend="Starke Kationen, starke Anionen und die daraus folgende Ionendifferenz. Die Regler zeigen, wie Chloridzufuhr die SID senkt und wie Albumin als schwache Säure wirkt."
   source="Stewart sowie Fencl und Leith"
 />
@@ -345,7 +468,7 @@ Einordnung: albuminkorrigierte Anionenlücke am Krankenbett, strong ion gap in d
 </Kurz>
 
 <BgaAlgorithm
-  nr="5.5"
+  nr="5.6"
   legend="Reihenfolge der Befundung. Wer mit der Anionenlücke beginnt, übersieht die kombinierte Störung."
   source="Striebel, Kap. 9, und Morgan & Mikhail, Kap. 50"
 />
@@ -389,6 +512,76 @@ weichen auch die übrigen Werte stärker ab, weil die periphere Auswaschung verz
 Beim Beatmeten beschreibt der arterielle PaCO₂ die alveoläre Ventilation, der endexspiratorische CO₂-Wert dagegen zusätzlich
 die Lungenperfusion. Eine plötzlich wachsende Differenz zwischen beiden spricht für eine Zunahme der Totraumventilation, etwa
 bei Lungenembolie, Hypovolämie oder Abfall des Herzzeitvolumens. Die Blutgasanalyse ist damit auch ein Kreislaufmonitor.
+</Pruefung>
+
+</Lang>
+
+## Temperatur, Alpha-stat und pH-stat
+
+<Kurz>
+- Das Blutgasgerät thermostatisiert jede Probe auf 37 °C. Beim gekühlten Patienten liegen pH, PaCO₂ und PaO₂ in Wirklichkeit
+  anders: der pH höher, die Partialdrücke niedriger.
+- Näherung nach Severinghaus je °C Abkühlung: pH + 0,015, PaCO₂ − etwa 4 %, PaO₂ − etwa 7 %.
+- **Alpha-stat**: Beurteilung und Steuerung bei 37 °C, Ziel pH 7,40 und PaCO₂ 5,3 kPa. Der Ladungszustand der
+  Imidazolgruppen der Proteine bleibt erhalten, weil ihr pK′ sich mit der Temperatur fast parallel zum pH verschiebt.
+- **pH-stat**: Beurteilung bei der Temperatur des Patienten, Ziel pH 7,40 beim Patienten. Das verlangt CO₂-Zufuhr und
+  erhöht die Hirndurchblutung.
+- In der Erwachsenen-Herzchirurgie ist Alpha-stat die übliche Strategie; pH-stat wird bei Kindern mit tiefer Hypothermie
+  und Kreislaufstillstand diskutiert.
+</Kurz>
+
+<AlphaStat
+  nr="5.7"
+  legend="pH des Blutes und pK′ der Imidazolgruppe über der Temperatur. Der Schalter zeigt, was Alpha-stat und pH-stat aus demselben bei 37 °C gemessenen Wert machen; die Anzeige nennt die beim Patienten tatsächlich vorliegenden Partialdrücke."
+  source="Deranged Physiology, Alpha-stat and pH-stat models of blood gas interpretation"
+/>
+
+<Lang>
+
+Jede Dissoziation ist endotherm. Kühlt man Blut ab, verschiebt sich das Gleichgewicht zur undissoziierten Säure, die
+Aktivität der Protonen sinkt und der pH steigt — auch ohne dass sich an der Zusammensetzung etwas ändert. Gleichzeitig steigt
+nach dem Henry-Gesetz die Löslichkeit der Gase, sodass derselbe Gasgehalt einem kleineren Partialdruck entspricht. Das
+Analysegerät wärmt die Probe auf 37 °C und meldet daher systematisch zu hohe Partialdrücke und einen zu niedrigen pH,
+gemessen an dem, was beim Patienten vorliegt. Die Beträge sind nicht klein: Bei 28 °C liegt der wahre pH etwa 0,13
+Einheiten höher, der wahre PaO₂ etwa halbiert gegenüber dem ausgewiesenen Wert.
+
+Daraus entsteht die Frage, auf welche Werte man eigentlich beatmet. Beide Antworten sind in sich schlüssig:
+
+| | Alpha-stat | pH-stat |
+| --- | --- | --- |
+| Beurteilt wird | bei 37 °C | bei der Temperatur des Patienten |
+| Ziel | pH 7,40 und PaCO₂ 5,3 kPa im Gerätewert | pH 7,40 beim Patienten |
+| Folge für die Beatmung | unverändert | CO₂-Zufuhr, Hypoventilation |
+| Begründung | konstanter Ladungszustand der Proteine, Enzymfunktion | Ausgleich der Löslichkeits- und Affinitätsänderung |
+| Nachteil | beim Patienten besteht eine relative Alkalose | höhere Hirndurchblutung, mehr Mikroembolien, verminderte Autoregulation |
+
+Das Argument für Alpha-stat heißt **Alpha** und meint den Protonierungsgrad der Imidazolgruppe des Histidins, der in vielen
+Enzymen das aktive Zentrum mitbestimmt. Ihr pK′ verschiebt sich mit der Temperatur um etwa 0,018 Einheiten je °C und damit
+beinahe genauso stark wie der pH des Blutes. Hält man den bei 37 °C gemessenen pH konstant, bleibt der Abstand pH − pK′ und
+damit der Ladungszustand der Proteine erhalten — der Zustand, den wechselwarme Tiere über große Temperaturspannen zeigen.
+Titriert man dagegen den pH beim gekühlten Patienten auf 7,40, wandert dieser Abstand, und die Enzyme arbeiten in einem
+anderen Milieu als bei 37 °C.
+
+<Merke>
+Alpha-stat heißt nicht „Temperaturkorrektur ausschalten“, sondern: Der bei 37 °C gemessene Wert ist der Zielwert. Die
+Fachgesellschaften empfehlen, die Werte nicht routinemäßig auf die Patiententemperatur umzurechnen, sondern die Temperatur
+bei der Beurteilung mitzudenken.
+</Merke>
+
+<Klinik>
+Praktisch wichtig ist die Temperaturabhängigkeit vor allem dort, wo ein normal aussehender PaO₂ in die Irre führt: beim
+gekühlten Patienten nach Reanimation, in der Herzchirurgie und bei therapeutischer Hypothermie. Ein Gerätewert von 13 kPa
+entspricht bei 28 °C beim Patienten etwa 7 kPa. Umgekehrt führt die Linksverschiebung der Sauerstoffbindungskurve in der
+Kälte dazu, dass der Sauerstoffgehalt des Blutes trotz des niedrigeren Partialdrucks fast gleich bleibt; die Bindung an
+Hämoglobin nimmt mit der Abkühlung erheblich zu. Deshalb ist die Sättigung in der Hypothermie ein verlässlicherer
+Orientierungswert als der Partialdruck.
+</Klinik>
+
+<Pruefung>
+Eine Blutgasanalyse beim Patienten mit 32 °C zeigt pH 7,40, PaCO₂ 5,3 kPa und PaO₂ 13,3 kPa. Beim Patienten liegen in
+Wirklichkeit ein pH um 7,47, ein PaCO₂ um 4,3 kPa und ein PaO₂ um 9,3 kPa vor. Nach Alpha-stat ist die Beatmung richtig
+eingestellt; nach pH-stat müsste CO₂ zugeführt werden. Die Werte selbst sind nicht falsch, sie beantworten nur eine andere
+Frage.
 </Pruefung>
 
 </Lang>

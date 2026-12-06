@@ -131,6 +131,36 @@ const cards: Flashcard[] = [
     front: 'Blutgase in der Schwangerschaft?',
     back: 'Kompensierte respiratorische Alkalose: PaCO₂ etwa 4,1 kPa (30 mmHg), HCO₃⁻ 18–22 mmol/l, pH 7,42–7,44.\nFolge: verminderte Pufferreserve, raschere Azidose bei Apnoe.',
   },
+  {
+    id: 'laktat-protonen',
+    front: 'Woher stammen die Protonen bei der Laktatazidose?',
+    back: 'Aus der ATP-Hydrolyse: ATP + H₂O → ADP + Pᵢ + H⁺.\nDer Schritt Pyruvat → Laktat verbraucht ein H⁺.\nLaktat ist ein starkes Anion (pK′ 3,9) und senkt die SID.\nHyperlaktatämie und Azidose sind zwei Befunde, nicht einer.',
+  },
+  {
+    id: 'laktat-umsatz',
+    front: 'Laktatumsatz und Clearance?',
+    back: 'Produktion etwa 20 mmol/kg/Tag, rund 1300 mmol beim Erwachsenen.\nAbbau: Leber 60 % (Cori-Zyklus), Niere 30 %, Herz- und Skelettmuskel als Substrat.\nHalbwertszeit 20–60 min.\nVerlaufsmaß: Abfall um 10–20 % in 2 h.',
+  },
+  {
+    id: 'laktat-typen',
+    front: 'Einteilung der Laktatazidose nach Cohen und Woods?',
+    back: 'Typ A: Minderperfusion (Schock, Ischämie, schwere Anämie, CO).\nTyp B1: Krankheiten (Sepsis, Malignom, Thiaminmangel, Leber-/Nierenversagen).\nTyp B2: Medikamente (Adrenalin, Salbutamol, Metformin, Propofol, Cyanid).\nTyp B3: angeborene Stoffwechseldefekte.',
+  },
+  {
+    id: 'urin-anionenluecke',
+    front: 'Urin-Anionenlücke bei normaler Anionenlücke im Serum?',
+    back: 'UAL = (Na⁺ + K⁺) − Cl⁻ im Urin, Ersatzmaß für Ammonium.\nNegativ: erhaltene renale Säureausscheidung, Ursache intestinal (Diarrhö, Stoma).\nPositiv: distale renal tubuläre Azidose.\nAlternative: osmolale Lücke im Urin, NH₄⁺ ≈ Lücke/2; über 80 normal, unter 40 gestört.',
+  },
+  {
+    id: 'boston-kopenhagen',
+    front: 'Boston gegen Kopenhagen?',
+    back: 'Boston (Schwartz, Relman): empirische Formeln mit aktuellem Bikarbonat, z. B. Winter.\nKopenhagen (Siggaard-Andersen): Standard-Basenüberschuss, erwarteter PaCO₂ = 40 + SBE (mmHg).\nNicht mischen: der SBE ist schon auf 40 mmHg bezogen.',
+  },
+  {
+    id: 'alpha-stat',
+    front: 'Alpha-stat gegen pH-stat?',
+    back: 'Gerät misst immer bei 37 °C. Je °C Abkühlung: pH + 0,015, PaCO₂ − 4 %, PaO₂ − 7 %.\nAlpha-stat: Zielwerte im Gerätewert (pH 7,40, PaCO₂ 5,3 kPa); konstanter Protonierungsgrad des Imidazols; Standard in der Erwachsenen-Herzchirurgie.\npH-stat: pH 7,40 beim Patienten, verlangt CO₂-Zufuhr, erhöht die Hirndurchblutung.',
+  },
 ]
 
 export default cards
