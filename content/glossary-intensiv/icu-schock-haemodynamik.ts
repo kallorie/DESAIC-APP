@@ -88,8 +88,8 @@ export const entries: GlossaryEntry[] = [
     short: 'α₁-betonter Vasopressor der ersten Wahl im Schock.',
   },
   {
-    term: 'Vasopressin',
-    aliases: ['Argipressin'],
+    term: 'Argipressin',
+    aliases: ['Vasopressin als Vasopressor'],
     chapter: CHAPTER,
     section: 'vasopressoren-und-inotropika',
     short: 'V₁-vermittelter Vasopressor, zweite Wahl im septischen Schock zur Einsparung von Noradrenalin.',
