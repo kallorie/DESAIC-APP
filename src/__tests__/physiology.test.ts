@@ -9,9 +9,18 @@ import {
   wallTension,
 } from '../widgets/physio/models/cardio'
 import {
+  alveolarVentilation,
   alveolarPO2,
+  anatomicalDeadSpace,
+  bohrDeadSpace,
   closingCapacity,
+  co2Content,
+  co2TransportShares,
+  deadSpaceFraction,
+  enghoffDeadSpace,
   frc,
+  paco2From,
+  pressureAtHeight,
   MMHG_PER_KPA,
   NORMAL,
   oxygenContent,
@@ -19,6 +28,7 @@ import {
   p50,
   saturation,
   totalCompliance,
+  westZone,
 } from '../widgets/physio/models/physiology'
 
 describe('Sauerstoffbindungskurve', () => {
@@ -163,5 +173,93 @@ describe('Herz-Kreislauf', () => {
   it('erhöht Dilatation die Wandspannung, Hypertrophie senkt sie', () => {
     expect(wallTension(120, 3, 1)).toBeGreaterThan(wallTension(120, 2, 1))
     expect(wallTension(120, 3, 1.5)).toBeLessThan(wallTension(120, 3, 1))
+  })
+})
+
+describe('Totraum und alveoläre Ventilation', () => {
+  it('schätzt den anatomischen Totraum auf 2 ml je kg', () => {
+    expect(anatomicalDeadSpace(70)).toBe(140)
+  })
+
+  it('ergibt bei 500 ml Atemzugvolumen einen Totraumanteil um 0,3', () => {
+    expect(deadSpaceFraction(150, 500)).toBeCloseTo(0.3, 2)
+  })
+
+  it('rechnet die alveoläre Minutenventilation aus Hub minus Totraum', () => {
+    // 500 − 150 = 350 ml, zwölfmal je Minute
+    expect(alveolarVentilation(500, 150, 12)).toBe(4200)
+  })
+
+  it('zeigt, dass kleine Hübe bei gleichem Minutenvolumen weniger alveolär ventilieren', () => {
+    const gross = alveolarVentilation(600, 150, 10)
+    const klein = alveolarVentilation(300, 150, 20)
+    expect(gross).toBeGreaterThan(klein)
+    expect(klein).toBe(3000)
+  })
+
+  it('liefert bei vollständigem Totraum keine alveoläre Ventilation', () => {
+    expect(alveolarVentilation(150, 150, 12)).toBe(0)
+  })
+
+  it('rechnet die Bohr-Gleichung aus alveolärem und gemischt-exspiratorischem CO₂', () => {
+    // 5,3 kPa alveolär, 3,7 kPa gemischt-exspiratorisch → 0,30
+    expect(bohrDeadSpace(5.3, 3.7)).toBeCloseTo(0.3, 2)
+  })
+
+  it('setzt bei Enghoff den arteriellen Wert ein', () => {
+    expect(enghoffDeadSpace(5.3, 3.7)).toBeCloseTo(bohrDeadSpace(5.3, 3.7), 6)
+  })
+
+  it('hält den PaCO₂ bei normaler alveolärer Ventilation bei 5,3 kPa', () => {
+    expect(paco2From(4200)).toBeCloseTo(5.3, 2)
+  })
+
+  it('verdoppelt den PaCO₂ bei halbierter alveolärer Ventilation', () => {
+    expect(paco2From(2100)).toBeCloseTo(10.6, 2)
+  })
+
+  it('lässt den PaCO₂ mit der CO₂-Produktion steigen', () => {
+    expect(paco2From(4200, 1.5)).toBeCloseTo(7.95, 2)
+  })
+})
+
+describe('West-Zonen', () => {
+  it('ordnet Zone 1 zu, wenn der Alveolardruck den arteriellen übersteigt', () => {
+    expect(westZone(20, 10, 2)).toBe(1)
+  })
+
+  it('ordnet Zone 2 zu, wenn der Alveolardruck zwischen arteriellem und venösem liegt', () => {
+    expect(westZone(8, 15, 2)).toBe(2)
+  })
+
+  it('ordnet Zone 3 zu, wenn beide Gefäßdrücke über dem Alveolardruck liegen', () => {
+    expect(westZone(2, 20, 8)).toBe(3)
+  })
+
+  it('senkt den Gefäßdruck je cm Höhe über dem Herzen um 1 cmH₂O', () => {
+    expect(pressureAtHeight(20, 15)).toBe(5)
+  })
+
+  it('lässt unter hohem PEEP auch in Herzhöhe Zone 1 entstehen', () => {
+    // apikal 15 cm über dem Herzen, systolisch 20 cmH₂O am Herzen
+    expect(westZone(18, pressureAtHeight(20, 15), pressureAtHeight(8, 15))).toBe(1)
+  })
+})
+
+describe('CO₂-Transport', () => {
+  it('trägt venös mehr CO₂ als arteriell', () => {
+    expect(co2Content('venous').total).toBeGreaterThan(co2Content('arterial').total)
+  })
+
+  it('führt den Gesamtgehalt überwiegend als Bikarbonat', () => {
+    const a = co2Content('arterial')
+    expect(a.bicarbonate / a.total).toBeGreaterThan(0.85)
+  })
+
+  it('verteilt die arteriovenöse Differenz auf die drei Formen', () => {
+    const s = co2TransportShares()
+    expect(s.total).toBeCloseTo(1.69, 2)
+    expect(s.share.bicarbonate).toBeCloseTo(0.85, 2)
+    expect(s.share.dissolved + s.share.bicarbonate + s.share.carbamate).toBeCloseTo(1, 6)
   })
 })

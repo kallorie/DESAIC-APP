@@ -91,6 +91,41 @@ const cards: Flashcard[] = [
     front: 'Warum kann hohe FiO₂ bei chronischer Hyperkapnie den PaCO₂ steigern?',
     back: 'Drei Gründe, in dieser Gewichtung: Aufhebung der hypoxischen pulmonalen Vasokonstriktion mit vermehrtem V/Q-Missverhältnis, Haldane-Effekt (oxygeniertes Hb gibt CO₂ und H⁺ ab) und, zu einem kleineren Teil, verminderter hypoxischer Atemantrieb.',
   },
+  {
+    id: 'west-zonen',
+    front: 'West-Zonen der Lunge?',
+    back: 'Zone 1: PA > Pa > Pv — ventiliert, nicht perfundiert, alveolärer Totraum.\nZone 2: Pa > PA > Pv — Fluss folgt Pa − PA, oft nur systolisch.\nZone 3: Pa > Pv > PA — durchgehender Fluss.\nBeim Gesunden keine Zone 1; sie entsteht durch hohen PEEP oder Hypovolämie.',
+  },
+  {
+    id: 'vq-gradient',
+    front: 'V̇/Q̇ von Spitze zu Basis?',
+    back: 'Apikal etwa 3, mittig 0,8, basal etwa 0,6; im Mittel 0,8.\nBeide nehmen zur Basis zu, die Perfusion stärker.\nHigh-V̇/Q̇ wirkt wie Totraum (CO₂), Low-V̇/Q̇ wie Shunt (O₂).',
+  },
+  {
+    id: 'totraum-arten',
+    front: 'Totraumarten und ihre Größe?',
+    back: 'Anatomisch: leitende Atemwege, etwa 2 ml/kg Idealgewicht (~150 ml), Messung nach Fowler.\nAlveolär: ventiliert, nicht perfundiert; beim Gesunden sehr klein.\nPhysiologisch = anatomisch + alveolär, V_D/V_T 0,20–0,35.\nGerät: alles distal des Y-Stücks.',
+  },
+  {
+    id: 'bohr-enghoff',
+    front: 'Bohr- und Enghoff-Gleichung?',
+    back: 'Bohr: V_D/V_T = (P_ACO₂ − P_ĒCO₂) / P_ACO₂.\nEnghoff setzt PaCO₂ statt P_ACO₂ ein, weil messbar — dadurch geht auch der Shunt ein.\nP_ĒCO₂ ist gemischt-exspiratorisch, nicht endexspiratorisch.\nAlveoläre Ventilation = f · (V_T − V_D).',
+  },
+  {
+    id: 'paco2-etco2',
+    front: 'Normale Differenz PaCO₂ zu etCO₂ und ihre Bedeutung?',
+    back: '0,3–0,7 kPa (2–5 mmHg); Maß des alveolären Totraums.\nPlötzliche Zunahme: Lungenembolie, Gasembolie, Hypovolämie, Abfall des HZV.\nZunahme auch bei hohem PEEP und Emphysem.',
+  },
+  {
+    id: 'co2-transportformen',
+    front: 'Transportformen des CO₂ im Blut?',
+    back: 'Bikarbonat etwa 90 % des Gesamtgehalts, Carbamat und gelöstes CO₂ je etwa 5 %.\nKohlensäureanhydrase im Erythrozyten, Beschleunigung etwa 25 000-fach.\nHamburger-Effekt: HCO₃⁻ hinaus, Cl⁻ herein.\nCarbamat bindet an Aminogruppen, nicht an das Häm-Eisen.',
+  },
+  {
+    id: 'haldane-quantitativ',
+    front: 'Haldane-Effekt, quantitativ?',
+    back: 'Desoxygeniertes Hb bindet etwa 3,5-mal so viel CO₂ als Carbamat und puffert mehr H⁺.\nIm Gewebe erleichtert die O₂-Abgabe die CO₂-Aufnahme, in der Lunge umgekehrt.\nCO₂-Kurve im Arbeitsbereich annähernd gerade und steiler als die O₂-Kurve.',
+  },
 ]
 
 export default cards

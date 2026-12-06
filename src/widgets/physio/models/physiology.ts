@@ -92,3 +92,85 @@ export function closingCapacity(age: number, bmi = 24) {
 
 /** Total respiratory compliance from lung and chest wall compliance (springs in series). */
 export const totalCompliance = (cl: number, cw: number) => 1 / (1 / cl + 1 / cw)
+
+/**
+ * Totraum und alveoläre Ventilation.
+ *
+ * Volumina in ml, Frequenz je Minute, Partialdrücke in kPa.
+ */
+
+/** Anatomischer Totraum als Näherung: etwa 2 ml je kg Idealgewicht. */
+export const anatomicalDeadSpace = (idealWeightKg: number) => 2 * idealWeightKg
+
+/** Totraumanteil am Atemzugvolumen. */
+export function deadSpaceFraction(deadSpace: number, tidalVolume: number) {
+  if (tidalVolume <= 0) return Number.NaN
+  return deadSpace / tidalVolume
+}
+
+/** Alveoläre Minutenventilation: Frequenz · (Atemzugvolumen − Totraum). */
+export function alveolarVentilation(tidalVolume: number, deadSpace: number, rate: number) {
+  return Math.max(0, tidalVolume - deadSpace) * rate
+}
+
+/**
+ * Bohr-Gleichung: Totraumanteil aus alveolärem und gemischt-exspiratorischem
+ * CO₂. Enghoff ersetzt den alveolären durch den arteriellen Wert, der am
+ * Patienten messbar ist, und erfasst damit zusätzlich die Shuntwirkung.
+ */
+export function bohrDeadSpace(pAco2: number, peco2: number) {
+  if (pAco2 <= 0) return Number.NaN
+  return (pAco2 - peco2) / pAco2
+}
+
+export const enghoffDeadSpace = (paco2: number, peco2: number) => bohrDeadSpace(paco2, peco2)
+
+/**
+ * PaCO₂ im Gleichgewicht: proportional zur CO₂-Produktion und umgekehrt
+ * proportional zur alveolären Ventilation. Bezug ist ein PaCO₂ von 5,3 kPa
+ * bei 4200 ml/min alveolärer Ventilation und normaler CO₂-Produktion.
+ */
+export function paco2From(alveolarVentilationMl: number, vco2Factor = 1, reference = 4200) {
+  if (alveolarVentilationMl <= 0) return Number.POSITIVE_INFINITY
+  return (5.3 * vco2Factor * reference) / alveolarVentilationMl
+}
+
+/**
+ * West-Zonen der Lunge aus dem Verhältnis von Alveolardruck, arteriellem und
+ * venösem Druck auf der jeweiligen Höhe. Alle Drücke in cmH₂O.
+ */
+export type WestZone = 1 | 2 | 3
+export function westZone(alveolar: number, arterial: number, venous: number): WestZone {
+  if (alveolar > arterial) return 1
+  if (alveolar > venous) return 2
+  return 3
+}
+
+/**
+ * Druck in einem Gefäß auf einer Höhe über dem Herzen: je cm Höhe fällt der
+ * Druck um 1 cmH₂O (etwa 0,74 mmHg).
+ */
+export const pressureAtHeight = (pressureAtHeart: number, heightCm: number) => pressureAtHeart - heightCm
+
+/**
+ * CO₂-Transportformen im Blut. Rückgabe in mmol/l nach den von Geers und
+ * Gros zusammengestellten Werten: gelöst, Bikarbonat und Carbamat.
+ */
+export const CO2_CONTENT = {
+  arterial: { dissolved: 1.08, bicarbonate: 18.53, carbamate: 1.05 },
+  venous: { dissolved: 1.24, bicarbonate: 19.97, carbamate: 1.14 },
+} as const
+
+export function co2Content(side: 'arterial' | 'venous') {
+  const c = CO2_CONTENT[side]
+  return { ...c, total: c.dissolved + c.bicarbonate + c.carbamate }
+}
+
+/** Anteile der drei Formen am Transport, also an der arteriovenösen Differenz. */
+export function co2TransportShares() {
+  const a = CO2_CONTENT.arterial
+  const v = CO2_CONTENT.venous
+  const d = { dissolved: v.dissolved - a.dissolved, bicarbonate: v.bicarbonate - a.bicarbonate, carbamate: v.carbamate - a.carbamate }
+  const total = d.dissolved + d.bicarbonate + d.carbamate
+  return { ...d, total, share: { dissolved: d.dissolved / total, bicarbonate: d.bicarbonate / total, carbamate: d.carbamate / total } }
+}
