@@ -1,0 +1,248 @@
+import type { Question } from '../../../src/content/types'
+
+const questions: Question[] = [
+  {
+    id: 'airway-mtf-1',
+    type: 'mtf',
+    stem: 'Zur Vorhersage des schwierigen Atemwegs:',
+    items: [
+      {
+        text: 'Der modifizierte Mallampati-Test erkennt etwa die Hälfte der schwierigen Intubationen.',
+        correct: true,
+        explanation: 'Die gepoolte Sensitivität für die schwierige Intubation liegt bei 0,51 bei einer Spezifität von 0,87.',
+      },
+      {
+        text: 'Ein unauffälliger thyromentaler Abstand schließt eine schwierige Intubation weitgehend aus.',
+        correct: false,
+        explanation: 'Die Sensitivität beträgt nur 0,24; der Test übersieht drei von vier schwierigen Intubationen.',
+      },
+      {
+        text: 'Bei seltenem Ereignis übersteigt die Zahl der falsch positiven die der richtig positiven Befunde.',
+        correct: true,
+        explanation:
+          'Bei einer Prävalenz um 6 % und einer Spezifität von 0,87 entstehen aus 940 unauffälligen Atemwegen etwa 122 Fehlalarme, denen nur rund 31 erkannte Fälle gegenüberstehen.',
+      },
+      {
+        text: 'Die unmögliche Maskenbeatmung tritt bei etwa 6 % der Narkosen auf.',
+        correct: false,
+        explanation: 'Etwa 6 % betrifft die schwierige Maskenbeatmung; unmöglich ist sie in 0,04 bis 0,15 %.',
+      },
+      {
+        text: 'Eine dokumentierte frühere schwierige Intubation wiegt schwerer als jeder einzelne Bedside-Test.',
+        correct: true,
+        explanation: 'Die Anamnese ist der stärkste verfügbare Hinweis und begründet die Planung einschließlich der Wachintubation.',
+      },
+    ],
+  },
+  {
+    id: 'airway-mtf-2',
+    type: 'mtf',
+    stem: 'Präoxygenierung und apnoeische Oxygenierung:',
+    items: [
+      {
+        text: 'Ziel der Präoxygenierung ist ein endexspiratorischer Sauerstoffanteil von mindestens 0,9.',
+        correct: true,
+        explanation: 'Der gemessene ETO₂ ersetzt die Schätzung nach Zeit und zeigt zugleich, ob die Maske dicht sitzt.',
+      },
+      {
+        text: 'Die funktionelle Residualkapazität ist der wesentliche Sauerstoffspeicher des Körpers.',
+        correct: true,
+        explanation:
+          'Bei 2,4 l FRC enthält die Lunge nach Denitrogenierung etwa 2200 ml Sauerstoff; Blut und Gewebe tragen deutlich weniger bei.',
+      },
+      {
+        text: 'Apnoeische Oxygenierung verhindert den Anstieg des arteriellen Kohlendioxids.',
+        correct: false,
+        explanation:
+          'Das Kohlendioxid steigt weiter, unter High-Flow-Nasensauerstoff nur langsamer, etwa 0,15 statt 0,35 bis 0,45 kPa/min.',
+      },
+      {
+        text: 'Die Oberkörperhochlagerung von mindestens 30° verbessert die Präoxygenierung.',
+        correct: true,
+        explanation: 'Sie vergrößert die funktionelle Residualkapazität und erschwert gleichzeitig den Reflux.',
+      },
+      {
+        text: 'High-Flow-Nasensauerstoff ist das Mittel der Wahl, um eine bereits misslungene Maskenbeatmung zu retten.',
+        correct: false,
+        explanation:
+          'Er wird vor der Einleitung begonnen. Als Rettung nach misslungener Maskenbeatmung ist er ausdrücklich nicht vorgesehen.',
+      },
+    ],
+  },
+  {
+    id: 'airway-mtf-3',
+    type: 'mtf',
+    stem: 'Supraglottische Atemwege:',
+    items: [
+      {
+        text: 'Geräte der zweiten Generation dichten mit etwa 30 cmH₂O höher ab als Geräte der ersten Generation.',
+        correct: true,
+        explanation: 'Die erste Generation erreicht etwa 20 cmH₂O; die festere Cuffform der zweiten Generation erhöht den Dichtungsdruck.',
+      },
+      {
+        text: 'Ein Drainagekanal bietet sicheren Schutz vor Aspiration.',
+        correct: false,
+        explanation: 'Er leitet Regurgitat ab und erlaubt eine Magensonde, ersetzt aber nicht den Tubus als besten verfügbaren Schutz.',
+      },
+      {
+        text: 'Der Cuffdruck soll gemessen und auf höchstens 60 cmH₂O eingestellt werden.',
+        correct: true,
+        explanation: 'Höhere Drücke erhöhen Halsschmerzen, Heiserkeit und Nervenschäden, ohne die Dichtigkeit zu verbessern.',
+      },
+      {
+        text: 'Die blinde Intubation durch die Larynxmaske wird als Standardvorgehen nach misslungener Intubation empfohlen.',
+        correct: false,
+        explanation: 'DAS rät davon ab; mit flexiblem Bronchoskop durch ein geeignetes Gerät ist der Weg dagegen möglich, aber eine Entscheidung für Erfahrene.',
+      },
+      {
+        text: 'Nach gelungener Oxygenierung über den supraglottischen Atemweg ist das Beenden der Narkose der Regelfall.',
+        correct: true,
+        explanation: 'DAS 2025 sieht das Aufwachenlassen als Standard; Weitermachen oder Intubieren durch das Gerät sind Hochrisikooptionen.',
+      },
+    ],
+  },
+  {
+    id: 'airway-mtf-4',
+    type: 'mtf',
+    stem: 'Laryngoskopie und Videolaryngoskopie:',
+    items: [
+      {
+        text: 'Cormack und Lehane Grad III bedeutet, dass nur die Epiglottis sichtbar ist.',
+        correct: true,
+        explanation: 'Grad IV bedeutet, dass auch die Epiglottis nicht dargestellt werden kann.',
+      },
+      {
+        text: 'Videolaryngoskope aller Bauformen senken die Rate misslungener Intubationen.',
+        correct: true,
+        explanation:
+          'Die Cochrane-Übersicht 2022 fand Risikoverhältnisse von 0,41 bis 0,51 über Macintosh-förmige, stark gekrümmte und kanalführende Spatel.',
+      },
+      {
+        text: 'Stark gekrümmte Spatel sollen ohne Führungsstab benutzt werden, um die Sicht nicht zu verdecken.',
+        correct: false,
+        explanation: 'Gerade bei ihnen ist ein Führungsstab oder Bougie nötig, weil die gute Sicht das Vorschieben nicht garantiert.',
+      },
+      {
+        text: 'Bei einer Sicht vom Grad III darf der Bougie blind vorgeschoben werden.',
+        correct: false,
+        explanation: 'DAS 2025 rät davon ab; die blinde Führung erhöht die Verletzungsgefahr, wenn kein Anteil der Stimmritze sichtbar ist.',
+      },
+      {
+        text: 'Die Lagekontrolle erfolgt doppelt: anhaltendes Kapnogramm und Sicht des Tubus zwischen den Stimmlippen.',
+        correct: true,
+        explanation: 'Thoraxexkursion, Beschlag und Auskultation allein sind unzuverlässig.',
+      },
+    ],
+  },
+  {
+    id: 'airway-mtf-5',
+    type: 'mtf',
+    stem: 'Rapid Sequence Induction:',
+    items: [
+      {
+        text: 'Rocuronium wird mit 1,2 mg/kg dosiert, also etwa dem Vierfachen der ED95.',
+        correct: true,
+        explanation: 'Damit werden innerhalb von etwa 60 Sekunden Intubationsbedingungen erreicht, vergleichbar mit Succinylcholin.',
+      },
+      {
+        text: 'Zwischen Hypnotikum und Relaxans wird gewartet, bis die Maskenbeatmung geprüft ist.',
+        correct: false,
+        explanation: 'Die Wartezeit verlängert nur die Apnoe; die Leitlinien geben beide Substanzen unmittelbar hintereinander.',
+      },
+      {
+        text: 'Eine sanfte Zwischenbeatmung mit niedrigem Druck ist bei fallender Sättigung zulässig.',
+        correct: true,
+        explanation: 'Die Hypoxämie ist die größere Gefahr; moderne Leitlinien erlauben die Zwischenbeatmung ausdrücklich.',
+      },
+      {
+        text: 'Die deutsche S1-Leitlinie empfiehlt den Krikoiddruck als Standardmaßnahme der Blitzeinleitung.',
+        correct: false,
+        explanation:
+          'Sie sieht keine Rolle mehr für ihn. DAS 2025 nennt ihn eine pragmatische Option bei besonders hohem Aspirationsrisiko, die bei schlechter Sicht gelöst wird.',
+      },
+      {
+        text: 'Sugammadex macht die Blitzeinleitung mit Rocuronium sicher, weil der Patient nach misslungener Intubation sofort wieder atmet.',
+        correct: false,
+        explanation:
+          'Die Muskelkraft kehrt zurück, der Patient bleibt aber hypnotisiert; bis zur ausreichenden Spontanatmung vergeht Zeit, die bei Hypoxämie fehlt.',
+      },
+    ],
+  },
+  {
+    id: 'airway-mtf-6',
+    type: 'mtf',
+    stem: 'Algorithmus und Notfallzugang:',
+    items: [
+      {
+        text: 'Plan A erlaubt höchstens drei Intubationsversuche und einen weiteren durch die erfahrenere Person.',
+        correct: true,
+        explanation: 'Die Grenze 3 + 1 steht in DAS 2025; die deutsche Leitlinie begrenzt die direkte Laryngoskopie sogar auf zwei Versuche.',
+      },
+      {
+        text: 'Für den Notfallzugang am Hals werden Skalpell Nr. 10, Bougie und ein geblockter Tubus mit 6,0 mm Innendurchmesser verwendet.',
+        correct: true,
+        explanation: 'Diese Ausstattung ist in DAS 2025 festgelegt; der Hautschnitt verläuft senkrecht in der Mittellinie.',
+      },
+      {
+        text: 'Punktionsverfahren sind der chirurgischen Koniotomie überlegen.',
+        correct: false,
+        explanation:
+          'Die deutsche Leitlinie hält das chirurgische Vorgehen bei Geschwindigkeit, Erfolg und Komplikationen für überlegen, ohne eine einzelne Technik evidenzbasiert festlegen zu können.',
+      },
+      {
+        text: 'Vor dem Notfallzugang wird das Muskelrelaxans vollständig nachgegeben.',
+        correct: true,
+        explanation: 'Ein nicht relaxierter Patient erschwert den Zugang und kann Laryngospasmus und Pressen zeigen.',
+      },
+      {
+        text: 'Das Notfallset wird erst geöffnet, wenn „cannot intubate, cannot oxygenate“ ausgerufen wurde.',
+        correct: false,
+        explanation: 'Es wird parallel zu den Plänen A bis C vorbereitet; der häufigste Grund für Misserfolg ist der zu späte Beginn.',
+      },
+    ],
+  },
+  {
+    id: 'airway-sba-1',
+    type: 'sba',
+    stem: 'Eine adipöse Patientin (BMI 44) soll notfallmäßig intubiert werden. Nach vollständiger Präoxygenierung mit ETO₂ 0,9 wird Rocuronium 1,2 mg/kg gegeben. Welche Maßnahme verlängert die Zeit bis zum Abfall der Sättigung am wirksamsten?',
+    options: [
+      'Wechsel von Rocuronium auf Succinylcholin',
+      'Belassen einer Nasenbrille mit hohem Sauerstofffluss während der Laryngoskopie',
+      'Verlängerung der Präoxygenierung auf zehn Minuten',
+      'Krikoiddruck durch eine geübte Assistenz',
+    ],
+    answer: 1,
+    explanation:
+      'Ist der Speicher einmal gefüllt (ETO₂ 0,9), bringt längeres Präoxygenieren nichts mehr; die apnoeische Oxygenierung ersetzt dagegen einen Teil der laufenden Sauerstoffaufnahme und verlängert die tolerierte Apnoe deutlich. Die Wahl des Relaxans ändert die Anschlagzeit um Sekunden, nicht die Reserve, und der Krikoiddruck wirkt auf die Aspiration, nicht auf die Oxygenierung.',
+  },
+  {
+    id: 'airway-sba-2',
+    type: 'sba',
+    stem: 'Nach drei misslungenen Intubationsversuchen und einem vierten durch den Oberarzt lässt sich über eine Larynxmaske der zweiten Generation problemlos beatmen, die Sättigung liegt bei 99 %. Der Eingriff ist elektiv. Was ist das leitliniengerechte Vorgehen?',
+    options: [
+      'Fiberoptische Intubation durch die Larynxmaske, um den Atemweg endgültig zu sichern',
+      'Fortführen des Eingriffs mit der Larynxmaske, da die Beatmung gelingt',
+      'Anhalten, mit dem Team sprechen und die Narkose beenden',
+      'Sofortiger Notfallzugang am Hals, da Plan A gescheitert ist',
+    ],
+    answer: 2,
+    explanation:
+      'Nach gelungenem Plan B ist der Regelfall, anzuhalten, zu besprechen und den Patienten aufwachen zu lassen; der Eingriff ist elektiv und kann geplant mit Wachintubation wiederholt werden. Weitermachen oder durch das Gerät zu intubieren sind Hochrisikooptionen, die eine erfahrene Entscheidung und eine dringliche Indikation verlangen. Ein Notfallzugang ist bei gesicherter Oxygenierung nicht indiziert.',
+  },
+  {
+    id: 'airway-sba-3',
+    type: 'sba',
+    stem: 'Welche Aussage zur Wachintubation trifft zu?',
+    options: [
+      'Die Sedierung ist Voraussetzung für das Gelingen und wird vor der Topikalisierung aufgebaut.',
+      'Die Höchstdosis von Lidocain zur Topikalisierung beträgt 9 mg/kg bezogen auf das Magermasse-Gewicht.',
+      'Nach misslungener Wachintubation ist die Einleitung einer Allgemeinanästhesie der Regelweg.',
+      'Die Ablehnung durch den Patienten ist eine relative Gegenanzeige.',
+    ],
+    answer: 1,
+    explanation:
+      'Die DAS-Leitlinie nennt 9 mg/kg Lidocain bezogen auf das Magermasse-Gewicht als Obergrenze, nicht als Zielwert. Die Sedierung ist optional und ersetzt niemals eine geprüfte Topikalisierung. Nach 3 + 1 erfolglosen Versuchen ist der Regelweg das Verschieben, nicht die Allgemeinanästhesie. Die Ablehnung durch den Patienten ist die einzige absolute Gegenanzeige.',
+  },
+]
+
+export default questions
