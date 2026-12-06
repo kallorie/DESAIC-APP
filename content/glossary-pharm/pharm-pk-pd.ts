@@ -1,7 +1,168 @@
 import type { GlossaryEntry } from '../glossary.ts'
 
-/**
- * Fachbegriffe, die das Kapitel pharm-pk-pd erklärt.
- * chapter ist stets 'pharm-pk-pd', section die Id der erklärenden ##-Überschrift.
- */
-export const entries: GlossaryEntry[] = []
+/** Fachbegriffe aus dem Kapitel „Pharmakokinetik und Pharmakodynamik“. */
+const CHAPTER = 'pharm-pk-pd'
+
+export const entries: GlossaryEntry[] = [
+  {
+    term: 'Bioverfügbarkeit',
+    aliases: ['bioavailability'],
+    chapter: CHAPTER,
+    section: 'aufnahme-bioverfügbarkeit-und-applikationswege',
+    short: 'Anteil der Dosis, der unverändert den systemischen Kreislauf erreicht; intravenös definitionsgemäß 1.',
+  },
+  {
+    term: 'First-Pass-Effekt',
+    aliases: ['first pass', 'First-Pass-Metabolismus'],
+    chapter: CHAPTER,
+    section: 'aufnahme-bioverfügbarkeit-und-applikationswege',
+    short: 'Verstoffwechselung in Darmwand und Leber vor Erreichen des großen Kreislaufs; senkt die orale Bioverfügbarkeit.',
+  },
+  {
+    term: 'Ion trapping',
+    aliases: ['Ionenfalle'],
+    chapter: CHAPTER,
+    section: 'ionisation-proteinbindung-und-gewebegängigkeit',
+    short: 'Anreicherung einer Base im saureren Kompartiment, weil sie dort protoniert wird und nicht zurückdiffundieren kann.',
+  },
+  {
+    term: 'Saures α₁-Glykoprotein',
+    aliases: ['AAG', 'alpha-1-Glykoprotein'],
+    chapter: CHAPTER,
+    section: 'ionisation-proteinbindung-und-gewebegängigkeit',
+    short: 'Akutphaseprotein, das basische Substanzen bindet; steigt postoperativ und senkt deren freien Anteil.',
+  },
+  {
+    term: 'Verteilungsvolumen',
+    aliases: ['Vd', 'volume of distribution', 'Verteilungsvolumens'],
+    chapter: CHAPTER,
+    section: 'verteilungsvolumen-und-gewebegruppen',
+    short: 'Rechengröße Dosis geteilt durch Anfangskonzentration; bestimmt die Aufsättigungsdosis.',
+  },
+  {
+    term: 'Umverteilung',
+    aliases: ['redistribution'],
+    chapter: CHAPTER,
+    section: 'verteilungsvolumen-und-gewebegruppen',
+    short: 'Abstrom aus dem gefäßreichen Gewebe in Muskel und Fett; beendet die Wirkung eines Bolus.',
+  },
+  {
+    term: 'Gefäßreiche Gruppe',
+    aliases: ['vessel rich group', 'gefäßreichen Gruppe'],
+    chapter: CHAPTER,
+    section: 'verteilungsvolumen-und-gewebegruppen',
+    short: 'Gehirn, Herz, Leber und Nieren: 10 % der Masse, 75 % des Herzzeitvolumens, daher rasche Anflutung.',
+  },
+  {
+    term: 'Drei-Kompartiment-Modell',
+    aliases: ['Kompartimentmodell', 'Dreikompartimentmodell'],
+    chapter: CHAPTER,
+    section: 'kompartimentmodelle',
+    short: 'Zentrales Kompartiment plus schnell und langsam equilibrierendes Gewebe; Elimination nur aus dem zentralen.',
+  },
+  {
+    term: 'Terminale Halbwertszeit',
+    aliases: ['Eliminationshalbwertszeit', 'terminalen Halbwertszeit'],
+    chapter: CHAPTER,
+    section: 'kompartimentmodelle',
+    short: 'Halbwertszeit der letzten Eliminationsphase; sagt über die klinische Wirkdauer wenig aus.',
+  },
+  {
+    term: 'Plasmaclearance',
+    aliases: ['totale Clearance', 'hepatische Clearance'],
+    chapter: CHAPTER,
+    section: 'clearance-und-elimination',
+    short: 'Plasmavolumen, das je Zeiteinheit vollständig von einer Substanz befreit wird; bestimmt die Erhaltungsdosis.',
+  },
+  {
+    term: 'Hepatische Extraktionsrate',
+    aliases: ['hepatic extraction ratio'],
+    chapter: CHAPTER,
+    section: 'clearance-und-elimination',
+    short: 'Anteil, den die Leber bei einer Passage entfernt; über 0,7 ist die Clearance perfusionsabhängig.',
+  },
+  {
+    term: 'Kinetik nullter Ordnung',
+    aliases: ['Sättigungskinetik', 'nullter Ordnung'],
+    chapter: CHAPTER,
+    section: 'clearance-und-elimination',
+    short: 'Konstante Menge je Zeiteinheit bei gesättigten Enzymen, etwa bei Ethanol und Phenytoin in höherer Dosis.',
+  },
+  {
+    term: 'Hofmann-Elimination',
+    aliases: ['Hofmann-Abbau', 'Hofmann'],
+    chapter: CHAPTER,
+    section: 'biotransformation-und-ausscheidung',
+    short: 'Spontaner, organunabhängiger Zerfall bei Körpertemperatur und physiologischem pH; Atracurium und Cisatracurium.',
+  },
+  {
+    term: 'CYP2D6',
+    aliases: ['Cytochrom P450 2D6'],
+    chapter: CHAPTER,
+    section: 'biotransformation-und-ausscheidung',
+    short: 'Polymorphes Enzym, das Codein und Tramadol aktiviert; langsame Metabolisierer ohne Analgesie, ultraschnelle gefährdet.',
+  },
+  {
+    term: 'Kontextsensitive Halbwertszeit',
+    aliases: ['context-sensitive half-time', 'CSHT', 'kontextsensitiven Halbwertszeit'],
+    chapter: CHAPTER,
+    section: 'bolus-infusion-und-kontextsensitive-halbwertszeit',
+    short: 'Zeit bis zum Abfall der Plasmakonzentration um 50 % nach Ende einer Infusion, abhängig von deren Dauer.',
+  },
+  {
+    term: 'Effektkompartiment',
+    aliases: ['Effektort', 'effect site', 'Wirkort-Kompartiment'],
+    chapter: CHAPTER,
+    section: 'effektkompartiment-und-wirkungseintritt',
+    short: 'Rechnerisches Kompartiment ohne Volumen, das die Verzögerung zwischen Plasmaspiegel und Wirkung abbildet.',
+  },
+  {
+    term: 'ke0',
+    aliases: ['t½ke0', 'Gleichgewichtshalbwertszeit'],
+    chapter: CHAPTER,
+    section: 'effektkompartiment-und-wirkungseintritt',
+    short: 'Übergangskonstante zum Effektkompartiment; t½ke0 = ln2 / ke0 bestimmt die Zeit bis zum Wirkgipfel.',
+  },
+  {
+    term: 'Hysterese',
+    aliases: ['Hystereseschleife'],
+    chapter: CHAPTER,
+    section: 'effektkompartiment-und-wirkungseintritt',
+    short: 'Schleife zwischen Wirkung und Plasmakonzentration beim An- und Abfluten; sie verschwindet gegen die Effektkonzentration.',
+  },
+  {
+    term: 'EC50',
+    aliases: ['ED50', 'halbmaximale Konzentration'],
+    chapter: CHAPTER,
+    section: 'pharmakodynamik-rezeptoren-und-dosis-wirkungs-beziehungen',
+    short: 'Konzentration für die halbmaximale Wirkung; Maß der Potenz, nicht der Wirksamkeit.',
+  },
+  {
+    term: 'Partieller Agonist',
+    aliases: ['Partialagonist', 'partiellen Agonisten'],
+    chapter: CHAPTER,
+    section: 'pharmakodynamik-rezeptoren-und-dosis-wirkungs-beziehungen',
+    short: 'Erreicht auch in hoher Dosis nur eine submaximale Wirkung und wirkt neben einem vollen Agonisten antagonistisch.',
+  },
+  {
+    term: 'Kompetitiver Antagonismus',
+    aliases: ['kompetitiver Antagonist', 'kompetitiven Antagonisten'],
+    chapter: CHAPTER,
+    section: 'pharmakodynamik-rezeptoren-und-dosis-wirkungs-beziehungen',
+    short: 'Rechtsverschiebung der Konzentrations-Wirkungs-Kurve ohne Senkung des Maximums; durch mehr Agonist überwindbar.',
+  },
+  {
+    term: 'Isobologramm',
+    aliases: ['Isobole', 'isobologram'],
+    chapter: CHAPTER,
+    section: 'pharmakodynamik-rezeptoren-und-dosis-wirkungs-beziehungen',
+    short: 'Darstellung aller Kombinationen zweier Substanzen mit gleichem Effekt; unterhalb der Geraden liegt Synergie vor.',
+  },
+  {
+    term: 'Hill-Gleichung',
+    aliases: ['Hill-Koeffizient', 'Hill'],
+    chapter: CHAPTER,
+    section: 'pharmakodynamik-rezeptoren-und-dosis-wirkungs-beziehungen',
+    short: 'Beschreibt die Konzentrations-Wirkungs-Kurve; der Koeffizient gibt ihre Steilheit an, bei Anästhetika 1,5 bis 5.',
+  },
+]

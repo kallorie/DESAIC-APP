@@ -97,7 +97,7 @@ export const entries: GlossaryEntry[] = [
   },
   {
     term: 'Plasmacholinesterase',
-    aliases: ['Pseudocholinesterase', 'Dibucainzahl'],
+    aliases: ['Pseudocholinesterase', 'Butyrylcholinesterase', 'Dibucainzahl'],
     chapter: CHAPTER,
     section: 'depolarisierende-und-nichtdepolarisierende-blockade',
     short: 'Spaltet Succinylcholin und Mivacurium im Plasma; atypische Varianten verlängern die Wirkung.',
