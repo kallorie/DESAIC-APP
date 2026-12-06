@@ -91,6 +91,52 @@ const questions: Question[] = [
     answer: 2,
     explanation: 'Das passive Beinanheben ist unabhängig von Rhythmus und Atmung verwertbar, sofern das Herzzeitvolumen in Echtzeit gemessen wird. PPV ist bei Arrhythmie und Spontanatmung ungültig, ZVD und PAOP sagen die Reagibilität nicht voraus, die V. cava bei Spontanatmung ist unzuverlässig.',
   },
+  {
+    id: 'mtf-perfusionsmarker',
+    type: 'mtf',
+    stem: 'Zu venöser Sättigung und venoarterieller CO₂-Differenz:',
+    items: [
+      {
+        text: 'Eine Anämie senkt die gemischtvenöse Sättigung auch bei normalem Herzzeitvolumen.',
+        correct: true,
+        explanation: 'Aus dem Fick-Prinzip folgt, dass der extrahierte Anteil bei kleinerem Hämoglobin größer sein muss, um denselben Verbrauch zu decken.',
+      },
+      {
+        text: 'Eine normale venöse Sättigung schließt eine Gewebehypoxie aus.',
+        correct: false,
+        explanation: 'Bei Sepsis und bei Zyanidintoxikation ist die Verwertung gestört; die Sättigung bleibt hoch, während das Laktat steigt.',
+      },
+      {
+        text: 'Die venoarterielle CO₂-Differenz verhält sich umgekehrt proportional zum Herzzeitvolumen.',
+        correct: true,
+        explanation: 'Das Fick-Prinzip gilt auch für CO₂, und der Gehalt hängt im klinischen Bereich annähernd linear vom Partialdruck ab.',
+      },
+      {
+        text: 'Eine CO₂-Differenz über 6 mmHg bei normaler venöser Sättigung spricht für ein ausreichendes Herzzeitvolumen.',
+        correct: false,
+        explanation: 'Umgekehrt: Die Differenz misst den Abtransport und ist unabhängig von der Verwertung. Ein Wert über 6 mmHg spricht für ein zu niedriges Herzzeitvolumen.',
+      },
+      {
+        text: 'Die zentralvenöse Sättigung liegt im Schock meist über der gemischtvenösen.',
+        correct: true,
+        explanation: 'Dem zentralvenösen Blut fehlt das stark desaturierte Blut aus dem Sinus coronarius; der Unterschied kann 8 bis 10 Prozentpunkte betragen.',
+      },
+    ],
+  },
+  {
+    id: 'sba-hohe-svo2-laktat',
+    type: 'sba',
+    stem: 'Ein Patient mit septischem Schock hat eine ScvO₂ von 82 Prozent und ein Laktat von 5 mmol/l. Was erklärt diese Kombination am ehesten?',
+    options: [
+      'Ein zu niedriges Herzzeitvolumen',
+      'Eine gestörte Sauerstoffverwertung bei erhaltenem Angebot',
+      'Eine schwere Anämie',
+      'Eine Hypoxämie',
+    ],
+    answer: 1,
+    explanation:
+      'Bei Sepsis sind Mikrozirkulation und mitochondriale Verwertung gestört: Der Sauerstoff erreicht das Gewebe, wird aber nicht genutzt, und die venöse Sättigung steigt. Ein niedriges Herzzeitvolumen, eine Anämie und eine Hypoxämie würden die Sättigung senken, nicht anheben.',
+  },
 ]
 
 export default questions

@@ -33,7 +33,7 @@ export const entries: GlossaryEntry[] = [
   },
   {
     term: 'Rekapillarisierungszeit',
-    aliases: ['capillary refill time', 'Rekapillarisierung'],
+    aliases: ['capillary refill time', 'Rekapillarisierung', 'Kapillarfüllungszeit'],
     chapter: CHAPTER,
     section: 'schock-definition-und-einteilung',
     short: 'Zeit bis zur Wiederfärbung nach Druck auf das Nagelbett; über 3 s Zeichen der Minderperfusion.',
@@ -107,5 +107,19 @@ export const entries: GlossaryEntry[] = [
     chapter: CHAPTER,
     section: 'kardiogener-obstruktiver-und-anaphylaktischer-schock',
     short: 'Systemische Überempfindlichkeitsreaktion mit Mastzellmediatoren; Therapie der Wahl ist Adrenalin.',
+  },
+  {
+    term: 'Venoarterielle CO₂-Differenz',
+    aliases: ['CO2-Gap', 'CO₂-Gap', 'PCO2-Gap', 'ΔPCO₂'],
+    chapter: CHAPTER,
+    section: 'perfusionsmarker-jenseits-des-blutdrucks',
+    short: 'Differenz zwischen venösem und arteriellem PCO₂; umgekehrt proportional zum Herzzeitvolumen, über 6 mmHg auffällig.',
+  },
+  {
+    term: 'Mottling',
+    aliases: ['Marmorierung', 'Mottling-Score'],
+    chapter: CHAPTER,
+    section: 'perfusionsmarker-jenseits-des-blutdrucks',
+    short: 'Netzförmige Marmorierung der Knie als Zeichen gestörter peripherer Perfusion; wird über einen Score erfasst.',
   },
 ]
