@@ -64,6 +64,9 @@ werden gezeichnet und nicht nur beschrieben.
 - Dünne Achsen mit Zahlen außen, Achsenbeschriftung mit Einheit in eckigen Klammern, Hilfslinien
   gestrichelt, Beschriftung am Objekt statt in einer entfernten Legende, wo es der Platz zulässt.
 - Alle Farben sind Variablen und in hellem wie dunklem Erscheinungsbild definiert.
+- Ausnahme sind Farbskalen, die einen Messwert kodieren und am Gerät festliegen, etwa die Skala des
+  Spektrogramms von blau nach rot. Sie werden fest definiert, damit die Abbildung dem Monitor entspricht, und
+  bekommen immer einen Farbbalken mit Beschriftung.
 
 ## Lerntiefe
 

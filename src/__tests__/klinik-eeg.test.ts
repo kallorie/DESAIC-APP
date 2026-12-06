@@ -8,8 +8,11 @@ import {
   INDEX_CASES,
   alphaPowerForAge,
   burstSuppressionTrace,
+  courseWeight,
+  dbToUnit,
   expectedCases,
   hill,
+  jetRgb,
   powerSpectrum,
   rng,
   spectralDensity,
@@ -99,6 +102,42 @@ describe('Spektrum', () => {
   it('deckt mit den Bändern den Bereich bis 45 Hz lückenlos ab', () => {
     expect(BANDS[0].from).toBeCloseTo(0.1, 6)
     expect(BANDS[BANDS.length - 1].to).toBe(45)
+  })
+})
+
+describe('Verlauf des Beispielfalls', () => {
+  it('ist wach, steigt an, hält und fällt wieder ab', () => {
+    expect(courseWeight(1)).toBe(0)
+    expect(courseWeight(2.5)).toBeCloseTo(0.5, 6)
+    expect(courseWeight(6)).toBe(1)
+    expect(courseWeight(10.25)).toBeCloseTo(0.5, 6)
+    expect(courseWeight(11.5)).toBe(0)
+  })
+})
+
+describe('Farbskala des Spektrogramms', () => {
+  it('beginnt dunkelblau, ist in der Mitte grün und endet dunkelrot', () => {
+    expect(jetRgb(0)).toEqual([0, 0, 128])
+    expect(jetRgb(0.5)).toEqual([128, 255, 128])
+    expect(jetRgb(1)).toEqual([128, 0, 0])
+  })
+  it('durchläuft Cyan und Gelb', () => {
+    expect(jetRgb(0.375)).toEqual([0, 255, 255])
+    expect(jetRgb(0.625)).toEqual([255, 255, 0])
+  })
+  it('steigt im Rotanteil monoton bis drei Viertel', () => {
+    const reds = [0.5, 0.6, 0.7, 0.75].map((t) => jetRgb(t)[0])
+    expect(reds).toEqual([...reds].sort((a, b) => a - b))
+  })
+  it('bleibt außerhalb von 0 bis 1 an den Enden', () => {
+    expect(jetRgb(-2)).toEqual(jetRgb(0))
+    expect(jetRgb(5)).toEqual(jetRgb(1))
+  })
+  it('normiert Dezibelwerte auf die Skala', () => {
+    expect(dbToUnit(14, 14, 34)).toBe(0)
+    expect(dbToUnit(24, 14, 34)).toBeCloseTo(0.5, 6)
+    expect(dbToUnit(40, 14, 34)).toBe(1)
+    expect(dbToUnit(0, 14, 34)).toBe(0)
   })
 })
 
