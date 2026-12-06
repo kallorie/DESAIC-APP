@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Figure, { type FigureProps } from '../../components/Figure'
 import Slider from '../Slider'
 import { de } from './lib/scale'
-import { COAG_FACTORS, TESTS, residualActivity } from './models/haemostase'
+import { COAG_FACTORS, residualActivity } from './models/haemostase'
 
 /**
  * Welcher Globaltest erfasst welchen Faktor, und wie schnell fällt er unter
@@ -11,7 +11,7 @@ import { COAG_FACTORS, TESTS, residualActivity } from './models/haemostase'
 
 const W = 700
 const ROW = 30
-const P = { l: 234, t: 96 }
+const P = { l: 234, t: 110 }
 const COLS = [
   { id: 'pt' as const, x: 252, w: 112, color: 'var(--fig-art)' },
   { id: 'aptt' as const, x: 376, w: 112, color: 'var(--fig-ven)' },
@@ -33,23 +33,23 @@ export default function CoagTestMap(props: FigureProps) {
           Welcher Test erfasst welchen Faktor
         </text>
         <text x={16} y={46} className="fig-note">
-          Ein roter Punkt bedeutet: Ein Mangel dieses Faktors verlängert diesen Test.
+          Ein großer Punkt bedeutet: Ein Mangel dieses Faktors verlängert diesen Test.
         </text>
         {COLS.map((c) => (
           <g key={c.id}>
             <rect x={c.x} y={P.t - 44} width={c.w} height={COAG_FACTORS.length * ROW + 44} rx={4} fill={c.color} opacity={0.06} />
-            <text x={c.x + c.w / 2} y={P.t - 26} textAnchor="middle" className="fig-label" style={{ fill: c.color }}>
+            <text x={c.x + c.w / 2} y={P.t - 34} textAnchor="middle" className="fig-label" style={{ fill: c.color }}>
               {c.id === 'pt' ? 'Quick / INR' : c.id === 'aptt' ? 'aPTT' : 'Thrombinzeit'}
             </text>
-            <text x={c.x + c.w / 2} y={P.t - 12} textAnchor="middle" className="fig-note">
-              {TESTS[c.id].path}
+            <text x={c.x + c.w / 2} y={P.t - 20} textAnchor="middle" className="fig-note">
+              {c.id === 'pt' ? 'extrinsisch' : c.id === 'aptt' ? 'intrinsisch' : 'Fibrinbildung'}
             </text>
           </g>
         ))}
-        <text x={BAR_X} y={P.t - 26} className="fig-label">
+        <text x={BAR_X} y={P.t - 34} className="fig-label">
           Restaktivität
         </text>
-        <text x={BAR_X} y={P.t - 12} className="fig-note">
+        <text x={BAR_X} y={P.t - 20} className="fig-note">
           nach {de(hours, 0)} h
         </text>
 
@@ -73,14 +73,23 @@ export default function CoagTestMap(props: FigureProps) {
                   opacity={f.tests.includes(c.id) ? 0.9 : 0.3}
                 />
               ))}
-              <rect x={BAR_X} y={y - 7} width={BAR_W} height={14} rx={2} fill="var(--fig-fill)" stroke="var(--fig-line)" strokeWidth={0.5} />
-              <rect x={BAR_X} y={y - 7} width={BAR_W * rest} height={14} rx={2} fill={rest < 0.3 ? 'var(--bad)' : 'var(--fig-ven)'} opacity={0.8} />
+              {f.vitaminK ? (
+                <g>
+                  <rect x={BAR_X} y={y - 7} width={BAR_W} height={14} rx={2} fill="var(--fig-fill)" stroke="var(--fig-line)" strokeWidth={0.5} />
+                  <rect x={BAR_X} y={y - 7} width={BAR_W * rest} height={14} rx={2} fill={rest < 0.3 ? 'var(--bad)' : 'var(--fig-ven)'} opacity={0.8} />
+                </g>
+              ) : (
+                <text x={BAR_X + BAR_W / 2} y={y + 4} textAnchor="middle" className="fig-note">
+                  nicht betroffen
+                </text>
+              )}
             </g>
           )
         })}
 
         <text x={16} y={H - 44} className="fig-label">
-          {current.label} · Halbwertszeit {de(current.halfLife, 0)} h · Restaktivität {de(residualActivity(current, hours) * 100, 0)} %
+          {current.label} · Halbwertszeit {de(current.halfLife, 0)} h
+          {current.vitaminK ? ` · Restaktivität ${de(residualActivity(current, hours) * 100, 0)} %` : ''}
         </text>
         <text x={16} y={H - 26} className="fig-note">
           {current.note}

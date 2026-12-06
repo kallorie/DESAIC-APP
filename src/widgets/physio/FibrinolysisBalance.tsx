@@ -12,7 +12,7 @@ import { FIBRINOLYSIS, TXA_REGIMEN, lysisRemaining } from './models/haemostase'
 const W = 700
 const H = 380
 const CENTER = 350
-const BEAM_Y = 118
+const BEAM_Y = 140
 const ROLE_COLOR: Record<string, string> = {
   aktivator: 'var(--fig-art)',
   inhibitor: 'var(--fig-ven)',
@@ -25,7 +25,7 @@ export default function FibrinolysisBalance(props: FigureProps) {
   const rest = lysisRemaining(Math.max(txa, 0.01))
   const lysis = txa === 0 ? 1 : rest
   // Neigung des Balkens: volle Lyse neigt nach links, vollständige Hemmung nach rechts.
-  const tilt = (0.5 - lysis) * 26
+  const tilt = (0.5 - lysis) * 20
 
   const aktivatoren = FIBRINOLYSIS.filter((s) => s.role === 'aktivator')
   const inhibitoren = FIBRINOLYSIS.filter((s) => s.role === 'inhibitor')
@@ -79,8 +79,8 @@ export default function FibrinolysisBalance(props: FigureProps) {
         {/* Lysebalken */}
         <rect x={16} y={54} width={W - 32} height={18} rx={3} fill="var(--fig-fill)" stroke="var(--fig-line)" strokeWidth={0.6} />
         <rect x={16} y={54} width={(W - 32) * lysis} height={18} rx={3} fill="var(--fig-art)" opacity={0.6} />
-        <text x={W - 20} y={68} textAnchor="end" className="fig-value" style={{ fill: 'var(--surface)' }}>
-          {de(lysis * 100, 0)} % der Fibrinolyse
+        <text x={24} y={67} className="fig-value" style={{ fill: lysis > 0.3 ? 'var(--surface)' : 'var(--fig-art)' }}>
+          {de(lysis * 100, 0)} % der Fibrinolyse aktiv
         </text>
       </svg>
 

@@ -11,9 +11,9 @@ import { PBM_PILLARS, PHYSIOLOGIC_TRIGGER, hbRise } from './models/haemostase'
  */
 
 const W = 700
-const H = 300
+const H = 326
 const BAR_X = 60
-const BAR_W = 420
+const BAR_W = 560
 const BAR_Y = 74
 const BAR_H = 36
 const HB_MIN = 4
@@ -45,7 +45,7 @@ export default function TransfusionTrigger(props: FigureProps) {
           Hämoglobinkorridor nach den Querschnitts-Leitlinien
         </text>
         <text x={16} y={46} className="fig-note">
-          Der Wert allein entscheidet nur an den Rändern; dazwischen entscheiden die physiologischen Zeichen.
+          Der Wert entscheidet nur an den Rändern; dazwischen zählen die physiologischen Zeichen.
         </text>
 
         {BANDS.map((b) => (
@@ -74,25 +74,23 @@ export default function TransfusionTrigger(props: FigureProps) {
           + {de(rise, 1)} nach einem Konzentrat
         </text>
 
-        <text x={BAR_X} y={BAR_Y + BAR_H + 66} className="fig-label" style={{ fill: band.color }}>
+        <text x={BAR_X} y={BAR_Y + BAR_H + 62} className="fig-label" style={{ fill: band.color }}>
           {band.label}
         </text>
-        <text x={BAR_X} y={BAR_Y + BAR_H + 86} className="fig-value" style={{ fill: indicated ? 'var(--bad)' : 'var(--fig-ven)' }}>
+        <text x={BAR_X} y={BAR_Y + BAR_H + 80} className="fig-value" style={{ fill: indicated ? 'var(--bad)' : 'var(--fig-ven)' }}>
           {indicated ? 'Transfusion begründbar' : 'keine Transfusion'}
-        </text>
-        <text x={BAR_X} y={BAR_Y + BAR_H + 104} className="fig-note">
-          {signs.length === 0 ? 'kein physiologisches Zeichen angegeben' : `${de(signs.length, 0)} physiologische Zeichen angegeben`}
+          {signs.length > 0 ? ` · ${de(signs.length, 0)} physiologische Zeichen` : ''}
         </text>
 
-        <g transform={`translate(${BAR_X + BAR_W + 32} ${BAR_Y - 20})`}>
-          <text className="fig-label">Drei Säulen des Patient Blood Management</text>
+        <g transform={`translate(16 ${BAR_Y + BAR_H + 108})`}>
+          <text className="fig-label">Patient Blood Management:</text>
           {PBM_PILLARS.map((p, i) => (
-            <g key={p.id}>
-              <circle cx={6} cy={20 + i * 30} r={6} fill="var(--brand)" opacity={0.7} />
-              <text x={6} y={24 + i * 30} textAnchor="middle" className="fig-value" style={{ fill: 'var(--surface)' }}>
+            <g key={p.id} transform={`translate(0 ${20 + i * 18})`}>
+              <circle cx={6} cy={-4} r={6} fill="var(--brand)" opacity={0.7} />
+              <text x={6} y={0} textAnchor="middle" className="fig-value" style={{ fill: 'var(--surface)' }}>
                 {i + 1}
               </text>
-              <text x={20} y={24 + i * 30} className="fig-note">
+              <text x={20} y={0} className="fig-note">
                 {p.label}
               </text>
             </g>

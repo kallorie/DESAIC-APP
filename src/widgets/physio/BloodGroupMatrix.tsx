@@ -92,8 +92,7 @@ export default function BloodGroupMatrix(props: FigureProps) {
           {mode === 'ery' ? '0 negativ ist das Notfallpräparat für Erythrozyten.' : 'AB ist der Universalspender für Plasma; in der Praxis wird AB oder gruppengleich gegeben.'}
         </text>
         <text x={16} y={H - 14} className="fig-note">
-          Rhesus-D: etwa 85 % sind positiv. Rhesus-negative Mädchen und Frauen im gebärfähigen Alter erhalten
-          Rhesus-negative Präparate, um eine Immunisierung gegen D zu vermeiden.
+          Rhesus-D: etwa 85 % sind positiv. Rhesus-negative Frauen im gebärfähigen Alter erhalten Rhesus-negative Präparate.
         </text>
       </svg>
 

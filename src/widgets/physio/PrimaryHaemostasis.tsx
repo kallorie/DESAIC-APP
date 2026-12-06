@@ -8,39 +8,50 @@ import Figure, { type FigureProps } from '../../components/Figure'
  */
 
 const W = 700
-const H = 360
-const VESSEL_TOP = 96
-const VESSEL_H = 150
-const ENDO = 14
+const H = 330
+const WALL_Y = 70
+const WALL_H = 16
+const LUMEN_H = 140
+const R = 14
 
 interface Step {
   id: string
   label: string
   detail: string
-  /** Mittelpunkt der Thrombozyten dieses Schritts. */
   x: number
   drug?: string
 }
 
 const STEPS: Step[] = [
   { id: 'adhaesion', label: 'Adhäsion', detail: 'GPIb bindet über den von-Willebrand-Faktor an freigelegtes Kollagen', x: 150 },
-  { id: 'aktivierung', label: 'Aktivierung', detail: 'Formwandel, Ausbildung von Pseudopodien, Umlagerung von Phosphatidylserin', x: 290 },
-  { id: 'sekretion', label: 'Sekretion', detail: 'ADP aus den dichten Granula, Thromboxan A₂ aus der Cyclooxygenase', x: 430, drug: 'Acetylsalicylsäure hemmt die Cyclooxygenase, Clopidogrel den ADP-Rezeptor P2Y₁₂' },
-  { id: 'aggregation', label: 'Aggregation', detail: 'GPIIb/IIIa bindet Fibrinogen und vernetzt die Thrombozyten zum weißen Thrombus', x: 578, drug: 'Abciximab und Tirofiban blockieren GPIIb/IIIa' },
+  { id: 'aktivierung', label: 'Aktivierung', detail: 'Formwandel, Pseudopodien, Phosphatidylserin wird nach außen gekehrt', x: 284 },
+  {
+    id: 'sekretion',
+    label: 'Sekretion',
+    detail: 'ADP aus den dichten Granula, Thromboxan A₂ über die Cyclooxygenase',
+    x: 418,
+    drug: 'Acetylsalicylsäure hemmt die Cyclooxygenase, Clopidogrel den ADP-Rezeptor P2Y₁₂',
+  },
+  {
+    id: 'aggregation',
+    label: 'Aggregation',
+    detail: 'GPIIb/IIIa bindet Fibrinogen und vernetzt die Thrombozyten zum weißen Thrombus',
+    x: 560,
+    drug: 'Abciximab und Tirofiban blockieren GPIIb/IIIa',
+  },
 ]
 
-function Platelet({ x, y, r, active }: { x: number; y: number; r: number; active: boolean }) {
-  if (!active) return <circle cx={x} cy={y} r={r} fill="var(--fig-cond)" stroke="var(--fig-line)" strokeWidth={0.7} />
-  const spikes = Array.from({ length: 8 }, (_, i) => {
-    const a = (i / 8) * Math.PI * 2
-    return `M${x + Math.cos(a) * r},${y + Math.sin(a) * r}L${x + Math.cos(a) * (r + 5)},${y + Math.sin(a) * (r + 5)}`
+function Spiky({ x, y }: { x: number; y: number }) {
+  const spikes = Array.from({ length: 9 }, (_, i) => {
+    const a = (i / 9) * Math.PI * 2
+    return `M${x + Math.cos(a) * R},${y + Math.sin(a) * R}L${x + Math.cos(a) * (R + 6)},${y + Math.sin(a) * (R + 6)}`
   })
   return (
     <g>
       {spikes.map((d) => (
-        <path key={d} d={d} stroke="var(--fig-cond)" strokeWidth={1.4} />
+        <path key={d} d={d} stroke="var(--fig-cond)" strokeWidth={1.6} strokeLinecap="round" />
       ))}
-      <circle cx={x} cy={y} r={r} fill="var(--fig-cond)" stroke="var(--fig-line)" strokeWidth={0.7} />
+      <circle cx={x} cy={y} r={R} fill="var(--fig-cond)" stroke="var(--fig-line)" strokeWidth={0.7} />
     </g>
   )
 }
@@ -48,7 +59,7 @@ function Platelet({ x, y, r, active }: { x: number; y: number; r: number; active
 export default function PrimaryHaemostasis(props: FigureProps) {
   const [sel, setSel] = useState('adhaesion')
   const current = STEPS.find((s) => s.id === sel)!
-  const reached = STEPS.findIndex((s) => s.id === sel)
+  const surface = WALL_Y + WALL_H
 
   return (
     <Figure title="Primäre Hämostase am verletzten Gefäß" interactive {...props}>
@@ -57,52 +68,76 @@ export default function PrimaryHaemostasis(props: FigureProps) {
           Vier Schritte vom freigelegten Kollagen zum weißen Thrombus
         </text>
 
-        {/* Gefäßwand mit Defekt */}
-        <rect x={16} y={VESSEL_TOP - ENDO} width={W - 32} height={ENDO} fill="var(--fig-tissue)" />
-        <rect x={16} y={VESSEL_TOP} width={W - 32} height={VESSEL_H} fill="var(--fig-art)" opacity={0.07} />
-        <rect x={16} y={VESSEL_TOP + VESSEL_H} width={W - 32} height={ENDO} fill="var(--fig-tissue)" />
-        <rect x={96} y={VESSEL_TOP - ENDO} width={W - 190} height={ENDO} fill="var(--fig-muscle)" />
-        <text x={96} y={VESSEL_TOP - ENDO - 8} className="fig-note">
-          freigelegtes Kollagen der Subendothelialschicht
+        <rect x={current.x - 62} y={WALL_Y - 6} width={124} height={WALL_H + LUMEN_H + 12} rx={6} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.2} />
+
+        <rect x={16} y={WALL_Y} width={W - 32} height={WALL_H} fill="var(--fig-tissue)" />
+        <rect x={84} y={WALL_Y} width={W - 168} height={WALL_H} fill="var(--fig-muscle)" />
+        <rect x={16} y={surface} width={W - 32} height={LUMEN_H} fill="var(--fig-art)" opacity={0.06} />
+        <text x={84} y={WALL_Y - 12} className="fig-note">
+          freigelegtes Kollagen
         </text>
-        <text x={16} y={VESSEL_TOP + VESSEL_H + ENDO + 18} className="fig-note">
+        <text x={16} y={WALL_Y - 12} className="fig-note">
           Endothel
         </text>
 
-        {/* von-Willebrand-Faktor als Brücke */}
+        {/* 1 Adhäsion: flache Scheibe am von-Willebrand-Faktor */}
         <path
-          d={`M${STEPS[0].x - 26},${VESSEL_TOP} C${STEPS[0].x - 14},${VESSEL_TOP + 14} ${STEPS[0].x + 10},${VESSEL_TOP + 6} ${STEPS[0].x + 22},${VESSEL_TOP + 22}`}
+          d={`M${STEPS[0].x - 8},${surface} C${STEPS[0].x - 2},${surface + 10} ${STEPS[0].x + 4},${surface + 6} ${STEPS[0].x},${surface + 20}`}
           fill="none"
           stroke="var(--violet)"
-          strokeWidth={2}
+          strokeWidth={2.2}
         />
-        <text x={STEPS[0].x - 36} y={VESSEL_TOP + 58} className="fig-note" style={{ fill: 'var(--violet)' }}>
-          von-Willebrand-Faktor
+        <ellipse cx={STEPS[0].x} cy={surface + 30} rx={R * 1.3} ry={R * 0.6} fill="var(--fig-cond)" stroke="var(--fig-line)" strokeWidth={0.7} />
+        <text x={STEPS[0].x + 22} y={surface + 16} className="fig-note" style={{ fill: 'var(--violet)' }}>
+          vWF
         </text>
 
-        {STEPS.map((s, i) => {
-          const active = i <= reached
-          const y = VESSEL_TOP + 30 + (i === 3 ? 0 : 6)
-          return (
-            <g key={s.id} onClick={() => setSel(s.id)} style={{ cursor: 'pointer' }}>
-              {i === 3 ? (
-                <g>
-                  {[-24, 0, 24].map((dx, j) => (
-                    <Platelet key={dx} x={s.x + dx} y={y + (j === 1 ? -12 : 4)} r={13} active={active} />
-                  ))}
-                  {[-24, 0].map((dx) => (
-                    <line key={dx} x1={s.x + dx + 10} x2={s.x + dx + 14} y1={y - 4} y2={y - 4} stroke="var(--fig-line)" strokeWidth={2.4} />
-                  ))}
-                </g>
-              ) : (
-                <Platelet x={s.x} y={y} r={15} active={active && i > 0} />
-              )}
-              <text x={s.x} y={VESSEL_TOP + VESSEL_H - 16} textAnchor="middle" className="fig-label" style={{ fill: s.id === sel ? 'var(--fig-art)' : 'var(--text)' }}>
-                {i + 1}. {s.label}
-              </text>
-            </g>
-          )
-        })}
+        {/* 2 Aktivierung */}
+        <Spiky x={STEPS[1].x} y={surface + R + 6} />
+
+        {/* 3 Sekretion: Granulainhalt */}
+        <Spiky x={STEPS[2].x} y={surface + R + 6} />
+        {[
+          [-26, 46],
+          [-10, 58],
+          [12, 52],
+          [28, 44],
+          [2, 70],
+        ].map(([dx, dy]) => (
+          <circle key={`${dx}${dy}`} cx={STEPS[2].x + dx} cy={surface + dy} r={2.6} fill="var(--fig-art)" />
+        ))}
+        <text x={STEPS[2].x} y={surface + 92} textAnchor="middle" className="fig-note" style={{ fill: 'var(--fig-art)' }}>
+          ADP, TXA₂
+        </text>
+
+        {/* 4 Aggregation */}
+        {[
+          [-22, R + 6],
+          [22, R + 6],
+          [0, R + 40],
+        ].map(([dx, dy]) => (
+          <Spiky key={`${dx}${dy}`} x={STEPS[3].x + dx} y={surface + dy} />
+        ))}
+        <line x1={STEPS[3].x - 10} x2={STEPS[3].x + 10} y1={surface + R + 6} y2={surface + R + 6} stroke="var(--fig-ven)" strokeWidth={2.6} />
+        <line x1={STEPS[3].x - 14} x2={STEPS[3].x - 6} y1={surface + R + 18} y2={surface + R + 28} stroke="var(--fig-ven)" strokeWidth={2.6} />
+        <line x1={STEPS[3].x + 14} x2={STEPS[3].x + 6} y1={surface + R + 18} y2={surface + R + 28} stroke="var(--fig-ven)" strokeWidth={2.6} />
+        <text x={STEPS[3].x} y={surface + 92} textAnchor="middle" className="fig-note" style={{ fill: 'var(--fig-ven)' }}>
+          Fibrinogenbrücken
+        </text>
+
+        {STEPS.map((s, i) => (
+          <text
+            key={s.id}
+            x={s.x}
+            y={surface + LUMEN_H - 14}
+            textAnchor="middle"
+            className="fig-label"
+            style={{ fill: s.id === sel ? 'var(--fig-art)' : 'var(--text)', cursor: 'pointer' }}
+            onClick={() => setSel(s.id)}
+          >
+            {i + 1}. {s.label}
+          </text>
+        ))}
 
         <text x={16} y={H - 46} className="fig-label">
           {current.label}

@@ -28,7 +28,7 @@ const LEGEND_X = 560
 const X_MIN = 0.1
 const X_MAX = 0.7
 const Y_MIN = 0.3
-const Y_MAX = 1.8
+const Y_MAX = 2.0
 
 const sx = (h: number) => PLOT.x0 + ((h - X_MIN) / (X_MAX - X_MIN)) * (PLOT.x1 - PLOT.x0)
 const sy = (v: number) => PLOT.y1 - ((Math.min(Math.max(v, Y_MIN), Y_MAX) - Y_MIN) / (Y_MAX - Y_MIN)) * (PLOT.y1 - PLOT.y0)
@@ -94,7 +94,7 @@ export default function BloodComposition(props: FigureProps) {
         <text x={(sx(0.3) + sx(0.45)) / 2} y={PLOT.y0 + 14} textAnchor="middle" className="fig-note">
           Plateau
         </text>
-        {[0.5, 1.0, 1.5].map((v) => (
+        {[0.5, 1.0, 1.5, 2.0].map((v) => (
           <g key={v}>
             <line x1={PLOT.x0} x2={PLOT.x1} y1={sy(v)} y2={sy(v)} className="grid" />
             <text x={PLOT.x0 - 8} y={sy(v) + 4} textAnchor="end" className="tick">

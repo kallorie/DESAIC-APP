@@ -59,7 +59,7 @@ const DISORDERS: Disorder[] = [
   },
   {
     id: 'dic',
-    label: 'disseminierte intravasale Gerinnung',
+    label: 'Verbrauchskoagulopathie (DIC)',
     values: { thrombo: 'niedrig', quick: 'verlängert', aptt: 'verlängert', fib: 'niedrig', dd: 'hoch' },
     leit: 'Verbrauch und Fibrinolyse gleichzeitig; behandelt wird die Ursache, die Gerinnung nur bei Blutung.',
   },

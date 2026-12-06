@@ -122,7 +122,7 @@ export const ANAEMIA_PATTERNS: AnaemiaPattern[] = [
     mcv: 'normozytär',
     ferritin: 'normal',
     transferrinSaturation: 'normal',
-    retikulozyten: 'nach 3 bis 4 Tagen hoch',
+    retikulozyten: 'ab Tag 3 hoch',
     hinweis: 'der Hämoglobinwert fällt erst mit der Volumenverschiebung, nicht im Moment der Blutung',
   },
   {
@@ -176,22 +176,22 @@ export const HAEMOSTASIS_PHASES: HaemostasisPhase[] = [
     cell: 'Thrombozyt',
     thrombinShare: 10,
     steps: [
-      'Thrombin aktiviert den Thrombozyten',
-      'Freisetzung von Faktor V aus den α-Granula',
-      'Aktivierung von Faktor VIII nach Ablösung vom von-Willebrand-Faktor',
+      'Thrombin aktiviert Thrombozyten',
+      'Faktor V aus den α-Granula',
+      'Faktor VIII löst sich vom vWF',
       'Aktivierung von Faktor XI',
     ],
   },
   {
     id: 'propagation',
     label: 'Propagation',
-    cell: 'Oberfläche des aktivierten Thrombozyten',
+    cell: 'aktivierter Thrombozyt',
     thrombinShare: 85,
     steps: [
       'Tenase aus IXa und VIIIa',
       'Prothrombinase aus Xa und Va',
       'Thrombinexplosion',
-      'Fibrinbildung und Quervernetzung durch Faktor XIII',
+      'Fibrin, vernetzt durch XIII',
     ],
   },
 ]
@@ -566,7 +566,7 @@ export const ANAPHYLAXIS_GRADES = [
   { grade: 1, label: 'Haut und Schleimhaut', zeichen: 'Erythem, Urtikaria, Angioödem', therapie: 'Zufuhr stoppen, Antihistaminikum' },
   { grade: 2, label: 'messbare, nicht bedrohliche Organbeteiligung', zeichen: 'Blutdruckabfall, Tachykardie, Dyspnoe, Übelkeit', therapie: 'Volumen, Adrenalin 10 bis 20 µg intravenös' },
   { grade: 3, label: 'bedrohliche Organbeteiligung', zeichen: 'Schock, Bronchospasmus, Bewusstlosigkeit', therapie: 'Adrenalin 50 bis 100 µg intravenös wiederholt, Volumen großzügig' },
-  { grade: 4, label: 'Kreislaufstillstand', zeichen: 'Asystolie oder pulslose elektrische Aktivität', therapie: 'Reanimation, Adrenalin 1 mg, an verlängerte Reanimation denken' },
+  { grade: 4, label: 'Kreislaufstillstand', zeichen: 'Kreislaufstillstand, Asystolie oder PEA', therapie: 'Reanimation, Adrenalin 1 mg, an verlängerte Reanimation denken' },
 ]
 
 export const ANAPHYLAXIS_TRIGGERS = [
@@ -575,7 +575,7 @@ export const ANAPHYLAXIS_TRIGGERS = [
   { id: 'latex', label: 'Latex', share: 6 },
   { id: 'chlorhexidin', label: 'Chlorhexidin', share: 5 },
   { id: 'kolloide', label: 'Kolloide', share: 4 },
-  { id: 'sonstige', label: 'Hypnotika, Opioide, Farbstoffe', share: 10 },
+  { id: 'sonstige', label: 'Hypnotika, Opioide u. a.', share: 10 },
 ]
 
 /**

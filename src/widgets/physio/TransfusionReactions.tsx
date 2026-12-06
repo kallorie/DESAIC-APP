@@ -31,13 +31,13 @@ const TIME_TICKS = [
 ]
 const FREQ_TICKS = [100, 1000, 10000, 100000]
 const OFFSET: Record<string, [number, number]> = {
-  ahtr: [8, -12],
-  fnhtr: [8, 16],
-  allergisch: [8, -12],
-  trali: [8, -12],
-  taco: [8, 16],
-  spaet: [-8, -12],
-  infekt: [8, 14],
+  ahtr: [10, 4],
+  fnhtr: [10, 16],
+  allergisch: [10, -10],
+  trali: [10, -10],
+  taco: [8, 18],
+  spaet: [-10, 16],
+  infekt: [10, -10],
 }
 
 export default function TransfusionReactions(props: FigureProps) {
@@ -73,8 +73,8 @@ export default function TransfusionReactions(props: FigureProps) {
         <line x1={PAD.l} x2={PAD.l} y1={PAD.t} y2={H - PAD.b} stroke="var(--fig-line)" strokeWidth={1.2} />
 
         <rect x={PAD.l} y={PAD.t} width={sx(60) - PAD.l} height={H - PAD.b - PAD.t} fill="var(--bad)" opacity={0.06} />
-        <text x={PAD.l + 8} y={PAD.t + 16} className="fig-note" style={{ fill: 'var(--bad)' }}>
-          erste Stunde: Transfusion sofort beenden
+        <text x={PAD.l + 6} y={H - PAD.b - 8} className="fig-note" style={{ fill: 'var(--bad)' }}>
+          erste Stunde: sofort beenden
         </text>
 
         {TRANSFUSION_REACTIONS.map((r) => {
@@ -113,9 +113,11 @@ export default function TransfusionReactions(props: FigureProps) {
               {v.label}: unter 1:{de(v.oneIn / 1000000, 0)} Mio.
             </text>
           ))}
-          <text y={96} className="fig-note">
-            Die Verwechslung am Bett ist um Größenordnungen wahrscheinlicher als jede Virusübertragung.
-          </text>
+          {['Die Verwechslung am Bett', 'ist um Größenordnungen', 'wahrscheinlicher als jede', 'Virusübertragung.'].map((line, i) => (
+            <text key={line} y={92 + i * 16} className="fig-note">
+              {line}
+            </text>
+          ))}
         </g>
       </svg>
 
