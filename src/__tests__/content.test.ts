@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { splitSections, stripMdx } from '../../plugins/content'
+import { SOURCES } from '../../content/sources'
 
 const CHAPTERS = path.resolve(import.meta.dirname, '../../content/chapters')
 const ids = fs.readdirSync(CHAPTERS).filter((d) => fs.existsSync(path.join(CHAPTERS, d, 'content.mdx')))
@@ -47,6 +48,15 @@ describe('Kapitel-Metadaten', () => {
     expect(meta.title).toBeTruthy()
     expect(meta.syllabus.length).toBeGreaterThan(0)
     expect(meta.sources.length).toBeGreaterThan(0)
+    for (const src of meta.sources) {
+      expect(SOURCES[src.book], `unbekannte Quelle ${src.book}`).toBeTruthy()
+      expect(src.chapter).toBeTruthy()
+      if (SOURCES[src.book].url) {
+        // Webquellen werden mit Link auf den genutzten Artikel zitiert, nicht mit Seitenzahlen.
+        expect(src.url, `${src.book} ohne url`).toMatch(/^https:\/\//)
+        expect(src.pages).toBeUndefined()
+      }
+    }
 
     const questions = (await import(/* @vite-ignore */ path.join(CHAPTERS, id, 'questions.ts'))).default
     expect(new Set(questions.map((q: { id: string }) => q.id)).size).toBe(questions.length)

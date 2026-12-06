@@ -9,10 +9,14 @@ export interface SyllabusNode {
 }
 
 export interface SourceRef {
-  /** Short key of a source book, see SOURCES in content/sources.ts. */
+  /** Short key of a source, see SOURCES in content/sources.ts. */
   book: string
+  /** Chapter of a book, or the title of the article for a web source. */
   chapter: string
+  /** Pages in a book. Web sources carry a url instead. */
   pages?: string
+  /** Deep link to the article used, for web sources. */
+  url?: string
 }
 
 export interface ChapterMeta {

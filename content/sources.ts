@@ -1,5 +1,5 @@
-/** Source books. Text is never copied, only paraphrased in our own words. */
-export const SOURCES: Record<string, { title: string; short: string }> = {
+/** Source books and web resources. Text is never copied, only paraphrased in our own words. */
+export const SOURCES: Record<string, { title: string; short: string; url?: string }> = {
   zwissler: { title: 'Zwißler (Hrsg.): Anästhesiologie', short: 'Zwißler' },
   morgan: { title: "Butterworth, Mackey, Wasnick: Morgan & Mikhail's Clinical Anesthesiology, 7th ed.", short: 'Morgan & Mikhail' },
   striebel: { title: 'Striebel (Hrsg.): Die Anästhesie, 4. Auflage 2019', short: 'Striebel' },
@@ -14,6 +14,11 @@ export const SOURCES: Record<string, { title: string; short: string }> = {
   eeg1: {
     title: 'Purdon et al.: Clinical Electroencephalography for Anesthesiologists, Part I: Background and Basic Signatures. Anesthesiology 2015;123:937–960',
     short: 'Purdon et al. 2015',
+  },
+  deranged: {
+    title: 'Yartsev: Deranged Physiology. Frei zugängliche Lernsammlung zur angewandten Physiologie und Intensivmedizin (CICM-Lehrplan)',
+    short: 'Deranged Physiology',
+    url: 'https://derangedphysiology.com/',
   },
   eeg2: {
     title: 'Clinical Electroencephalography for Anesthesiologists and Intensivists, Part 2: Physiologic Signatures and Active Management. Anesthesiology 2025;143:1595–1618',
