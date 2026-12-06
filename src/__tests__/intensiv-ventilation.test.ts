@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ardsSeverity, predictedBodyWeight, simulateBreath } from '../widgets/klinik/models/ventilation'
+import { ardsSeverity, predictedBodyWeight, simulateBreath, simulateDyssynchrony } from '../widgets/klinik/models/ventilation'
 
 describe('Beatmungsmodell', () => {
   it('berechnet das ideale Körpergewicht nach ARDSNet', () => {
@@ -31,5 +31,60 @@ describe('Beatmungsmodell', () => {
     expect(ardsSeverity(80, 0.5).grade).toBe('moderat')
     expect(ardsSeverity(60, 0.8).grade).toBe('schwer')
     expect(ardsSeverity(100, 0.21).grade).toBe('kein ARDS')
+  })
+})
+
+describe('Asynchronien', () => {
+  const input = { mode: 'vc' as const, vt: 420, peep: 8, compliance: 35, resistance: 12, rate: 15, pause: 0.2 }
+
+  it('synchron: ein Hub je Anstrengung, kein asynchrones Ereignis', () => {
+    const r = simulateDyssynchrony('synchron', input, 2)
+    expect(r.deliveredBreaths).toBe(2)
+    expect(r.efforts).toBe(2)
+    expect(r.asynchronyIndex).toBe(0)
+  })
+
+  it('Flow-Hunger dellt die Druckkurve ein, ohne Fluss und Volumen zu ändern', () => {
+    const ohne = simulateDyssynchrony('synchron', input, 1)
+    const mit = simulateDyssynchrony('flowStarvation', input, 1)
+    const pOhne = Math.max(...ohne.points.map((p) => p.p))
+    const pMit = Math.max(...mit.points.map((p) => p.p))
+    expect(pMit).toBeLessThan(pOhne)
+    expect(mit.maxVolume).toBeCloseTo(ohne.maxVolume, 6)
+    expect(Math.max(...mit.points.map((p) => p.pmus))).toBeGreaterThan(0)
+    // Flow-Hunger ist kein Trigger- oder Zyklusfehler und zählt nicht in den Asynchronieindex.
+    expect(mit.asynchronyIndex).toBe(0)
+  })
+
+  it('Doppeltriggerung stapelt das Volumen und liefert zwei Hübe je Anstrengung', () => {
+    const einzeln = simulateDyssynchrony('synchron', input, 1)
+    const doppelt = simulateDyssynchrony('doubleTrigger', input, 1)
+    expect(doppelt.deliveredBreaths).toBe(2)
+    expect(doppelt.efforts).toBe(1)
+    expect(doppelt.maxVolume).toBeGreaterThan(1.3 * einzeln.maxVolume)
+  })
+
+  it('frustrane Triggerung: zwei Anstrengungen, nur ein Hub', () => {
+    const r = simulateDyssynchrony('ineffectiveEffort', input, 1)
+    expect(r.efforts).toBe(2)
+    expect(r.deliveredBreaths).toBe(1)
+    expect(r.asynchronyIndex).toBeGreaterThan(0)
+    const inExspiration = r.points.filter((p) => p.t > 60 / input.rate / 3)
+    expect(Math.max(...inExspiration.map((p) => p.pmus))).toBeGreaterThan(0)
+    // Der Fluss bleibt exspiratorisch, die Anstrengung löst keinen Hub aus.
+    expect(Math.max(...inExspiration.map((p) => p.flow))).toBeLessThanOrEqual(0)
+    expect(r.maxVolume).toBeLessThan(1.05 * input.vt)
+  })
+
+  it('Autotriggerung: mehr Hübe als Anstrengungen', () => {
+    const r = simulateDyssynchrony('autoTrigger', input, 2)
+    expect(r.deliveredBreaths).toBeGreaterThan(r.efforts)
+    expect(Math.max(...r.points.map((p) => p.pmus))).toBe(0)
+  })
+
+  it('stärkere Anstrengung dellt die Druckkurve tiefer ein', () => {
+    const schwach = simulateDyssynchrony('flowStarvation', input, 1, 4)
+    const stark = simulateDyssynchrony('flowStarvation', input, 1, 12)
+    expect(Math.min(...stark.points.map((p) => p.p))).toBeLessThan(Math.min(...schwach.points.map((p) => p.p)))
   })
 })

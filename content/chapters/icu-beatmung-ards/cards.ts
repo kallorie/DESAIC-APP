@@ -18,6 +18,16 @@ const cards: Flashcard[] = [
   { id: 'hfno-mechanismen', front: 'High-Flow-Sauerstoff: Wirkmechanismen?', back: 'Fluss bis 60 l/min über dem inspiratorischen Spitzenfluss → verlässliche FiO₂\nTotraumauswaschung im Nasen-Rachen-Raum\ngeringer PEEP (etwa 1 cmH₂O je 10 l/min, Mund zu)\nErwärmung und Anfeuchtung' },
   { id: 'ards-ohne-nutzen', front: 'ARDS: Maßnahmen ohne Überlebensvorteil oder mit Schaden?', back: 'Nur Oxygenierung ↑: inhalatives NO, Prostazyklin\nSchaden: Hochfrequenzoszillation (OSCILLATE), lange Rekrutierungsmanöver (ART)\nUneinheitlich: Relaxierung (ACURASYS gegen ROSE)' },
   { id: 'zeitkonstante', front: 'Zeitkonstante des respiratorischen Systems?', back: 'τ = R · C, normal etwa 0,5 s.\nNach 3 τ sind 95 Prozent ausgeatmet; kürzere Exspirationszeit → dynamische Überblähung.' },
+  {
+    id: 'asynchronie-formen',
+    front: 'Vier Asynchronieformen und ihr Kurvenbild?',
+    back: 'Flow-Hunger: eingedellte Druckrampe\nDoppeltriggerung: zwei Hübe ohne Exspiration dazwischen, Volumina addieren sich\nFrustrane Triggerung: Delle im Druck, Knick im Fluss, kein Hub\nAutotriggerung: Hub ohne Anstrengung',
+  },
+  {
+    id: 'frustrane-triggerung',
+    front: 'Frustrane Triggerung: Ursache und wirksame Maßnahme?',
+    back: 'Ursache meist intrinsischer PEEP, den der Patient erst überwinden muss.\nWirksam: externen PEEP auf etwa 80 % des intrinsischen anheben, Exspiration verlängern, Obstruktion behandeln.\nNur den Trigger empfindlicher stellen erzeugt Autotriggerung.',
+  },
 ]
 
 export default cards

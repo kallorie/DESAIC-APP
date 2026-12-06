@@ -103,6 +103,47 @@ const questions: Question[] = [
       { text: 'Bei Risikopatienten senkt eine prophylaktische NIV oder HFNO nach Extubation die Reintubationsrate.', correct: true, explanation: 'Belegt bei Hyperkapnie, Adipositas, Herzinsuffizienz und höherem Alter.' },
     ],
   },
+  {
+    id: 'mtf-asynchronien',
+    type: 'mtf',
+    stem: 'Zu Asynchronien zwischen Patient und Beatmungsgerät:',
+    items: [
+      {
+        text: 'Die häufigste Ursache einer frustranen Triggerung ist ein intrinsischer PEEP.',
+        correct: true,
+        explanation: 'Der Patient muss den intrinsischen PEEP erst überwinden, bevor seine Anstrengung die Triggerschwelle erreicht.',
+      },
+      {
+        text: 'Bei frustraner Triggerung ist das Empfindlicherstellen des Triggers die ursächliche Maßnahme.',
+        correct: false,
+        explanation: 'Das behandelt nur das Symptom und führt leicht zur Autotriggerung. Ursächlich ist, den externen PEEP auf etwa 80 % des intrinsischen anzuheben und die Exspiration zu verlängern.',
+      },
+      {
+        text: 'Eine Doppeltriggerung kann das effektive Tidalvolumen verdoppeln.',
+        correct: true,
+        explanation: 'Wird der zweite Hub vor vollständiger Exspiration geliefert, addieren sich die Volumina; aus zweimal 6 ml/kg wird ein Atemzug von 12 ml/kg bei unveränderter Geräteeinstellung.',
+      },
+      {
+        text: 'Flow-Hunger zeigt sich im volumenkontrollierten Modus als eingedellte Druckkurve.',
+        correct: true,
+        explanation: 'Der Fluss ist die geregelte Größe und bleibt konstant; die Anstrengung des Patienten wirkt sich deshalb nur im Atemwegsdruck aus.',
+      },
+      {
+        text: 'Autotriggerung ist eine bekannte Fehlerquelle bei der Apnoetestung im Rahmen der Hirntoddiagnostik.',
+        correct: true,
+        explanation: 'Kardiale Oszillationen oder ein Leck können Hübe auslösen, die als Eigenatmung fehlgedeutet werden.',
+      },
+    ],
+  },
+  {
+    id: 'sba-druckkurve-delle',
+    type: 'sba',
+    stem: 'Bei volumenkontrollierter Beatmung ist die inspiratorische Druckkurve regelmäßig eingedellt, Fluss und Tidalvolumen sind unverändert. Was liegt vor?',
+    options: ['Bronchospasmus', 'Flow-Hunger', 'Autotriggerung', 'Abgeknickter Tubus'],
+    answer: 1,
+    explanation:
+      'Die Anstrengung des Patienten zieht den Atemwegsdruck nach unten, während der Fluss geregelt bleibt. Bronchospasmus und abgeknickter Tubus erhöhen den Spitzendruck und vergrößern den Abstand zum Plateaudruck. Autotriggerung erzeugt zusätzliche Hübe, keine Delle.',
+  },
 ]
 
 export default questions

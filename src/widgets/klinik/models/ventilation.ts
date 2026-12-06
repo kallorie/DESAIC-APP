@@ -111,3 +111,131 @@ export function ardsSeverity(pao2mmHg: number, fio2: number) {
   const grade = pf <= 100 ? 'schwer' : pf <= 200 ? 'moderat' : pf <= 300 ? 'mild' : 'kein ARDS'
   return { pf, grade }
 }
+
+/** Formen der Patienten-Ventilator-Asynchronie. */
+export type Dyssynchrony = 'synchron' | 'flowStarvation' | 'doubleTrigger' | 'ineffectiveEffort' | 'autoTrigger'
+
+export interface SyncPoint extends VentPoint {
+  /** Muskeldruck des Patienten in cmH₂O, als positive Anstrengung gezählt. */
+  pmus: number
+}
+
+export interface SyncResult {
+  points: SyncPoint[]
+  /** Zahl der vom Gerät gelieferten Atemhübe im Fenster. */
+  deliveredBreaths: number
+  /** Zahl der Atemanstrengungen des Patienten im Fenster. */
+  efforts: number
+  /** Asynchrone Ereignisse geteilt durch alle Atemzüge (gelieferte Hübe plus vergebliche Anstrengungen). */
+  asynchronyIndex: number
+  /** Größtes geliefertes Volumen eines zusammenhängenden Hubs in ml. */
+  maxVolume: number
+}
+
+const halfSine = (x: number) => (x <= 0 || x >= 1 ? 0 : Math.sin(Math.PI * x))
+
+/**
+ * Beatmungskurven mit Atemanstrengung des Patienten. Das Modell ist bewusst einfach:
+ * Der Muskeldruck wird als Halbsinus angesetzt und vom Atemwegsdruck abgezogen; im
+ * volumenkontrollierten Modus bleibt der Fluss dabei unverändert, weshalb die
+ * Druckkurve einsinkt. Die Asynchronieformen unterscheiden sich darin, wann eine
+ * Anstrengung einen Hub auslöst und wann nicht.
+ */
+export function simulateDyssynchrony(
+  kind: Dyssynchrony,
+  input: VentInput,
+  breaths = 3,
+  pmusPeak = 8,
+  samplesPerBreath = 200,
+): SyncResult {
+  const base = simulateBreath(input, samplesPerBreath)
+  const cycle = 60 / input.rate
+  const ti = cycle * (input.inspFraction ?? 1 / 3)
+  const points: SyncPoint[] = []
+  let deliveredBreaths = 0
+  let efforts = 0
+  let wasted = 0
+  let asynchronous = 0
+  let maxVolume = 0
+
+  for (let b = 0; b < breaths; b++) {
+    const t0 = b * cycle
+    deliveredBreaths += 1
+    efforts += 1
+    // Zweiter, nicht beantworteter Trigger beziehungsweise zweiter Hub
+    if (kind === 'ineffectiveEffort') {
+      efforts += 1
+      wasted += 1
+    }
+    if (kind === 'doubleTrigger') deliveredBreaths += 1
+    if (kind === 'autoTrigger') deliveredBreaths += 1
+    // Der Asynchronieindex zählt nach Thille Trigger- und Zyklusfehler, nicht den Flow-Hunger.
+    if (kind !== 'synchron' && kind !== 'flowStarvation') asynchronous += 1
+
+    for (const p of base.points) {
+      const t = t0 + p.t
+      let paw = p.p
+      let flow = p.flow
+      let vol = p.vol
+      let pmus = 0
+
+      if (kind === 'flowStarvation' && p.t <= ti) {
+        pmus = pmusPeak * halfSine(p.t / ti)
+        paw -= pmus
+      }
+      if (kind === 'doubleTrigger') {
+        // Der Hub endet, bevor die Anstrengung vorbei ist. Der zweite Hub folgt unmittelbar,
+        // ohne dass dazwischen ausgeatmet wird; die Volumina addieren sich.
+        const second = p.t - ti
+        const tau = (input.resistance * input.compliance) / 1000
+        const vFirst = base.vt
+        if (p.t <= ti) {
+          pmus = pmusPeak * halfSine(p.t / (1.6 * ti))
+        } else if (second <= ti) {
+          const q = second / ti
+          pmus = pmusPeak * halfSine(0.6 + 0.4 * q)
+          const stacked = base.points[Math.min(base.points.length - 1, Math.round((q * samplesPerBreath) / 3))]
+          vol = vFirst + stacked.vol
+          flow = stacked.flow
+          paw = input.peep + vol / input.compliance + input.resistance * stacked.flow
+        } else {
+          const te = second - ti
+          vol = (vFirst + base.vt) * Math.exp(-te / tau)
+          flow = -vol / 1000 / tau
+          paw = input.peep
+        }
+      }
+      if (kind === 'ineffectiveEffort' && p.t > ti) {
+        const q = (p.t - ti) / (cycle - ti)
+        if (q > 0.12 && q < 0.45) {
+          const notch = halfSine((q - 0.12) / 0.33)
+          pmus = pmusPeak * notch
+          // Die Anstrengung senkt den Atemwegsdruck und bremst den exspiratorischen Fluss,
+          // erreicht die Triggerschwelle aber nicht: der Fluss bleibt exspiratorisch.
+          paw -= 0.35 * pmus
+          flow *= 1 - 0.7 * notch
+        }
+      }
+      if (kind === 'autoTrigger' && p.t > ti) {
+        // Ein zusätzlicher, nicht vom Patienten angeforderter Hub in der Exspiration.
+        const q = (p.t - ti) / (cycle - ti)
+        if (q > 0.4 && q < 0.4 + ti / (cycle - ti)) {
+          const extra = base.points[Math.min(base.points.length - 1, Math.round(((q - 0.4) * (cycle - ti) * samplesPerBreath) / cycle))]
+          vol = p.vol + extra.vol
+          flow = extra.flow
+          paw = p.p + extra.vol / input.compliance
+        }
+      }
+      maxVolume = Math.max(maxVolume, vol)
+      points.push({ t, p: paw, flow, vol, pmus })
+    }
+  }
+
+  return {
+    points,
+    deliveredBreaths,
+    efforts,
+    asynchronyIndex: asynchronous / (deliveredBreaths + wasted),
+    maxVolume,
+  }
+}
