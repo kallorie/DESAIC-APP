@@ -90,3 +90,28 @@ describe('Syllabus', () => {
     }
   })
 })
+
+describe('Abbildungsnummern', () => {
+  it('kommen im ganzen Projekt nur einmal vor', () => {
+    const seen = new Map<string, string>()
+    for (const id of ids) {
+      const mdx = fs.readFileSync(path.join(CHAPTERS, id, 'content.mdx'), 'utf8')
+      for (const m of mdx.matchAll(/nr="(\d+\.\d+)"/g)) {
+        const nr = m[1]
+        expect(seen.has(nr), `Abb. ${nr} in ${id} und ${seen.get(nr)}`).toBe(false)
+        seen.set(nr, id)
+      }
+    }
+  })
+
+  it('laufen in jedem Kapitel aufsteigend und lückenlos', () => {
+    for (const id of ids) {
+      const mdx = fs.readFileSync(path.join(CHAPTERS, id, 'content.mdx'), 'utf8')
+      const nrs = [...mdx.matchAll(/nr="(\d+)\.(\d+)"/g)].map((m) => [m[1], Number(m[2])] as const)
+      if (!nrs.length) continue
+      expect(new Set(nrs.map(([p]) => p)).size, `${id} mischt Präfixe`).toBe(1)
+      const first = nrs[0][1]
+      nrs.forEach(([, n], i) => expect(n, `${id}: Abb. ${n} an Position ${i + 1}`).toBe(first + i))
+    }
+  })
+})
