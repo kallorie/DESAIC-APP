@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  adjustedBodyWeight,
   bateman,
   batemanTmax,
   contextSensitiveHalfTime,
@@ -10,7 +11,13 @@ import {
   hepaticClearance,
   hill,
   ionTrapRatio,
+  idealBodyWeight,
   isobole,
+  leanBodyWeight,
+  mmClearance,
+  mmDecay,
+  mmRate,
+  mmSteadyState,
   simulate,
   therapeuticIndex,
   timeToPeakEffect,
@@ -130,5 +137,70 @@ describe('Pharmakodynamik', () => {
     expect(isobole(0.5, 3)).toBeLessThan(0.5)
     expect(isobole(0.5, -0.5)).toBeGreaterThan(0.5)
     expect(isobole(1, 2)).toBe(0)
+  })
+})
+
+describe('Sättigbare Elimination', () => {
+  it('Rate erreicht bei C = km die Hälfte von vmax und nähert sich vmax', () => {
+    expect(mmRate(10, 100, 10)).toBeCloseTo(50, 6)
+    expect(mmRate(1000, 100, 10)).toBeGreaterThan(99)
+    expect(mmRate(0, 100, 10)).toBe(0)
+  })
+
+  it('weit unterhalb von km verhält sich die Rate proportional zur Konzentration', () => {
+    const low = mmRate(0.1, 100, 10)
+    const double = mmRate(0.2, 100, 10)
+    expect(double / low).toBeCloseTo(2, 1)
+  })
+
+  it('scheinbare Clearance fällt mit steigender Konzentration', () => {
+    expect(mmClearance(0, 100, 10)).toBeCloseTo(10, 6)
+    expect(mmClearance(90, 100, 10)).toBeCloseTo(1, 6)
+    expect(mmClearance(50, 100, 10)).toBeLessThan(mmClearance(10, 100, 10))
+  })
+
+  it('Fließgleichgewicht steigt überproportional und entfällt bei R gleich vmax', () => {
+    expect(mmSteadyState(50, 100, 10)).toBeCloseTo(10, 6)
+    expect(mmSteadyState(80, 100, 10)).toBeCloseTo(40, 6)
+    expect(mmSteadyState(95, 100, 10)).toBeCloseTo(190, 6)
+    expect(mmSteadyState(100, 100, 10)).toBe(Infinity)
+    expect(mmSteadyState(0, 100, 10)).toBe(0)
+  })
+
+  it('Abfall ist oberhalb von km nahezu linear und erreicht null', () => {
+    const pts = mmDecay(60, 100, 10, 50, 48)
+    const slopeHigh = (pts[0][1] - pts[100][1]) / (pts[100][0] - pts[0][0])
+    const slopeMid = (pts[100][1] - pts[200][1]) / (pts[200][0] - pts[100][0])
+    expect(slopeMid / slopeHigh).toBeCloseTo(1, 1)
+    expect(pts[pts.length - 1][1]).toBeLessThan(5)
+  })
+})
+
+describe('Gewichtsmaße', () => {
+  it('Idealgewicht nach Devine', () => {
+    expect(idealBodyWeight(172, 'm')).toBeCloseTo(67.64, 2)
+    expect(idealBodyWeight(172, 'w')).toBeCloseTo(63.14, 2)
+    expect(idealBodyWeight(152.4, 'm')).toBeCloseTo(50, 6)
+  })
+
+  it('fettfreie Masse nach Janmahasatian bleibt auch bei schwerer Adipositas plausibel', () => {
+    const lbw = leanBodyWeight(140, 172, 'm')
+    expect(lbw).toBeGreaterThan(70)
+    expect(lbw).toBeLessThan(85)
+    expect(leanBodyWeight(250, 172, 'm')).toBeGreaterThan(lbw)
+    expect(leanBodyWeight(140, 172, 'w')).toBeLessThan(lbw)
+  })
+
+  it('Gewichtsmaße ordnen sich bei Adipositas als IBW < LBW < ABW < TBW', () => {
+    const h = 172
+    const w = 140
+    expect(idealBodyWeight(h, 'm')).toBeLessThan(leanBodyWeight(w, h, 'm'))
+    expect(leanBodyWeight(w, h, 'm')).toBeLessThan(adjustedBodyWeight(w, h, 'm'))
+    expect(adjustedBodyWeight(w, h, 'm')).toBeLessThan(w)
+  })
+
+  it('angepasstes Gewicht fällt bei Normalgewicht mit dem Idealgewicht zusammen', () => {
+    expect(adjustedBodyWeight(60, 172, 'm')).toBeCloseTo(idealBodyWeight(172, 'm'), 6)
+    expect(adjustedBodyWeight(140, 172, 'm', 0)).toBeCloseTo(idealBodyWeight(172, 'm'), 6)
   })
 })
