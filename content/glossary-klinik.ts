@@ -5,6 +5,7 @@ import regional from './chapters/regionalanaesthesie-rueckenmarknah/glossary.ts'
 import kinder from './chapters/kinderanaesthesie/glossary.ts'
 import herzgefaess from './chapters/herz-gefaesschirurgie/glossary.ts'
 import geriatrie from './chapters/geriatrische-patienten/glossary.ts'
+import narkosetiefe from './chapters/narkosetiefe-eeg/glossary.ts'
 
 /**
  * Fachbegriffe der klinischen Kapitel (Paper B).
@@ -22,4 +23,5 @@ export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   ...kinder,
   ...herzgefaess,
   ...geriatrie,
+  ...narkosetiefe,
 ]
