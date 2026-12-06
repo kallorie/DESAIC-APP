@@ -31,7 +31,11 @@ jobs:
       - run: npx oxlint
       - run: npx vitest run
       - run: npm run build
+      # enablement: true schaltet Pages ein und stellt die Quelle auf GitHub Actions,
+      # falls in den Einstellungen noch "Deploy from a branch" steht.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
