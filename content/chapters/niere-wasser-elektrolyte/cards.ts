@@ -131,6 +131,26 @@ const cards: Flashcard[] = [
     front: 'Anästhetika bei Niereninsuffizienz: was bevorzugen, was meiden?',
     back: 'Opioide: Sufentanil und Remifentanil unbedenklich; Morphin (M6G) und Pethidin (Norpethidin) kumulieren.\nRelaxanzien: Atracurium und Cisatracurium (Hofmann-Elimination) bevorzugen, Pancuronium und Rocuronium verlängert.\nSugammadex wirkt, wird aber renal verzögert eliminiert.',
   },
+  {
+    id: 'harnstoff-rezirkulation',
+    front: 'Harnstoffrezirkulation und ihre Bedeutung?',
+    back: 'Frei filtriert, proximal 40–50 % mit dem Wasser zurück.\nTerminales Sammelrohr unter ADH durchlässig → Harnstoff ins innere Mark.\nTrägt etwa die Hälfte der 1200 mosmol/kg an der Papillenspitze.\nEiweißarme Ernährung verschlechtert die Konzentrierungsfähigkeit.',
+  },
+  {
+    id: 'harnstoff-kreatinin',
+    front: 'Warum steigt Harnstoff bei Hypovolämie stärker als Kreatinin?',
+    back: 'Harnstoff folgt dem rückresorbierten Wasser, Kreatinin nicht.\nHoher Quotient: Hypovolämie, gastrointestinale Blutung, Katabolismus, Steroide.\nProduktion etwa 420 mmol/Tag, Anstieg bei Anurie etwa 10 mmol/l je Tag.',
+  },
+  {
+    id: 'glukose-schwelle',
+    front: 'Nierenschwelle für Glukose?',
+    back: 'Etwa 11 mmol/l, maximale Rückresorption etwa 2 mmol/min (375 mg/min).\nSGLT2 etwa 90 %, SGLT1 etwa 10 %, sekundär aktiv über den Na⁺-Gradienten.\nHohe GFR senkt die Schwelle (Schwangerschaft), niedrige hebt sie.\nÜbergang weich (Splay).',
+  },
+  {
+    id: 'sglt2-perioperativ',
+    front: 'SGLT2-Hemmer perioperativ?',
+    back: 'Risiko: euglykäme Ketoazidose — Azidose mit vergrößerter Anionenlücke bei normalem Blutzucker.\nDiagnose über Ketonkörper, nicht über den Blutzucker.\nEmpfehlungen zum Pausieren uneinheitlich, meist 3 Tage (Ertugliflozin 4).\nVor Notfalleingriffen sofort absetzen.',
+  },
 ]
 
 export default cards

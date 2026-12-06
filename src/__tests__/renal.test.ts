@@ -4,14 +4,20 @@ import {
   clearance,
   cockcroftGault,
   correctedSodium,
+  excretedGlucose,
   feNa,
+  filteredGlucose,
+  glucoseThreshold,
   feUrea,
   filtrationFraction,
   freeWaterDeficit,
   netFiltrationPressure,
   osmolalGap,
+  medullaryOsmolality,
   osmolality,
+  reabsorbedGlucose,
   RENAL_NORMAL,
+  ureaRisePerDay,
   sodiumChangePerLitre,
   TBW_FRACTION,
 } from '../widgets/physio/models/renal'
@@ -130,5 +136,60 @@ describe('KDIGO-Stadien', () => {
   it('Stadium 3 ab dreifachem Kreatinin oder 24 h Anurie', () => {
     expect(akiStage(3.1, 1, 0)).toBe(3)
     expect(akiStage(1, 0.2, 25)).toBe(3)
+  })
+})
+
+describe('Glukose im Tubulus', () => {
+  it('filtriert bei Normoglykämie etwa 0,6 mmol/min', () => {
+    expect(filteredGlucose(125, 5)).toBeCloseTo(0.625, 3)
+  })
+
+  it('resorbiert bei Normoglykämie alles zurück', () => {
+    const load = filteredGlucose(125, 5)
+    expect(reabsorbedGlucose(load)).toBeCloseTo(load, 6)
+    expect(excretedGlucose(load)).toBe(0)
+  })
+
+  it('setzt die Nierenschwelle bei normaler GFR nahe 11 mmol/l', () => {
+    expect(glucoseThreshold(125)).toBeCloseTo(11.6, 1)
+  })
+
+  it('senkt die Schwelle bei hoher GFR, etwa in der Schwangerschaft', () => {
+    expect(glucoseThreshold(170)).toBeLessThan(glucoseThreshold(125))
+  })
+
+  it('hebt die Schwelle bei niedriger GFR', () => {
+    expect(glucoseThreshold(60)).toBeGreaterThan(glucoseThreshold(125))
+  })
+
+  it('scheidet oberhalb der Schwelle zunehmend Glukose aus', () => {
+    const load = filteredGlucose(125, 20)
+    expect(excretedGlucose(load)).toBeGreaterThan(0)
+    expect(reabsorbedGlucose(load)).toBeCloseTo(2.08, 1)
+  })
+
+  it('senkt die Schwelle, wenn die Transportkapazität vermindert ist', () => {
+    // SGLT2-Hemmung: etwa die Hälfte der Kapazität
+    expect(glucoseThreshold(125, 1)).toBeLessThan(glucoseThreshold(125))
+  })
+})
+
+describe('Harnstoff', () => {
+  it('lässt den Serumharnstoff bei Anurie um etwa 10 mmol/l je Tag steigen', () => {
+    expect(ureaRisePerDay()).toBeCloseTo(10, 0)
+  })
+
+  it('steigt langsamer bei größerem Verteilungsvolumen', () => {
+    expect(ureaRisePerDay(420, 60)).toBeLessThan(ureaRisePerDay(420, 42))
+  })
+
+  it('verdoppelt die Markosmolalität unter maximaler ADH-Wirkung', () => {
+    expect(medullaryOsmolality(0).total).toBeCloseTo(300, 0)
+    expect(medullaryOsmolality(1).total).toBeCloseTo(1200, 0)
+  })
+
+  it('lässt an der Papillenspitze etwa die Hälfte auf Harnstoff entfallen', () => {
+    const m = medullaryOsmolality(1)
+    expect(m.urea / m.total).toBeCloseTo(0.5, 1)
   })
 })

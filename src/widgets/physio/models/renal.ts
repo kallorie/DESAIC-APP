@@ -109,3 +109,69 @@ export function akiStage(creatRatio: number, urineMlKgH: number, oliguriaHours: 
   if (creatRatio >= 1.5 || (urineMlKgH < 0.5 && oliguriaHours >= 6)) return 1
   return 0
 }
+
+/**
+ * Tubulärer Umgang mit Glukose.
+ *
+ * Glukose wird frei filtriert und im proximalen Tubulus über SGLT2 (etwa
+ * 90 %) und SGLT1 (etwa 10 %) zurückgeholt. Der Transport ist sättigbar:
+ * Oberhalb der Transportkapazität erscheint Glukose im Harn.
+ */
+
+/** Maximale tubuläre Rückresorption in mmol/min, entspricht etwa 375 mg/min. */
+export const GLUCOSE_TM = 2.08
+
+/** Filtrierte Glukosemenge in mmol/min aus GFR (ml/min) und Plasmaspiegel (mmol/l). */
+export function filteredGlucose(gfrMlMin: number, plasmaMmol: number) {
+  return (gfrMlMin / 1000) * plasmaMmol
+}
+
+/**
+ * Rückresorbierte Menge als Näherung mit Splay: Die Sättigung setzt nicht
+ * schlagartig ein, weil die einzelnen Nephrone unterschiedliche Kapazitäten
+ * haben. Der Übergangsbereich ist über `splay` als Anteil des Tm beschrieben.
+ */
+export function reabsorbedGlucose(load: number, tm = GLUCOSE_TM, splay = 0.3) {
+  const start = tm * (1 - splay)
+  if (load <= start) return load
+  if (load >= tm * (1 + splay)) return tm
+  const t = (load - start) / (2 * splay * tm)
+  return start + (tm - start) * (2 * t - t * t)
+}
+
+/** Ausgeschiedene Glukose in mmol/min. */
+export function excretedGlucose(load: number, tm = GLUCOSE_TM, splay = 0.3) {
+  return Math.max(0, load - reabsorbedGlucose(load, tm, splay))
+}
+
+/**
+ * Nierenschwelle in mmol/l: der Plasmaspiegel, ab dem Glukose im Harn
+ * erscheint. Sie hängt von der GFR ab, weil die filtrierte Menge das
+ * Produkt aus GFR und Plasmaspiegel ist.
+ */
+export function glucoseThreshold(gfrMlMin: number, tm = GLUCOSE_TM, splay = 0.3) {
+  return (tm * (1 - splay)) / (gfrMlMin / 1000)
+}
+
+/**
+ * Harnstoff. Die tägliche Produktion beträgt beim Erwachsenen etwa
+ * 420 mmol; bei Anurie steigt der Serumspiegel entsprechend dem
+ * Verteilungsvolumen des Gesamtkörperwassers.
+ */
+export const UREA_PRODUCTION_PER_DAY = 420
+
+export function ureaRisePerDay(productionMmol = UREA_PRODUCTION_PER_DAY, bodyWaterL = 42) {
+  return productionMmol / bodyWaterL
+}
+
+/**
+ * Zusammensetzung der Markhypertonie: An der Papillenspitze stammt etwa
+ * die Hälfte der Osmolalität aus Natriumchlorid, die andere aus Harnstoff.
+ * Ohne ADH wird das Sammelrohr für Harnstoff weniger durchlässig, der
+ * Harnstoffanteil fällt und der Gradient bricht zusammen.
+ */
+export function medullaryOsmolality(adh: number) {
+  const nacl = 300 + 300 * adh
+  const urea = 600 * adh
+  return { nacl, urea, total: nacl + urea }
+}

@@ -235,6 +235,84 @@ const questions: Question[] = [
     explanation:
       'Bei EKG-Veränderungen wird zuerst die Membran stabilisiert: Calcium wirkt innerhalb von Minuten, senkt das Kalium aber nicht. Unmittelbar danach folgen Insulin-Glukose und β₂-Mimetika zur Verschiebung, die Dialyse zur Elimination. Bikarbonat wirkt nur bei metabolischer Azidose und ist beim Dialysepatienten wegen der Volumenlast problematisch.',
   },
+  {
+    id: 'mtf-harnstoff',
+    type: 'mtf',
+    stem: 'Zum tubulären Umgang mit Harnstoff:',
+    items: [
+      {
+        text: 'Harnstoff wird frei filtriert und anschließend teilweise rückresorbiert.',
+        correct: true,
+        explanation: 'Im proximalen Tubulus werden 40 bis 50 % mit dem Wasser mitgenommen; die Rückresorption nimmt zu, wenn mehr Wasser rückresorbiert wird.',
+      },
+      {
+        text: 'Die Markhypertonie beruht ausschließlich auf Natriumchlorid.',
+        correct: false,
+        explanation: 'An der Papillenspitze stammt etwa die Hälfte der 1200 mosmol/kg aus Harnstoff, der über das terminale Sammelrohr rezirkuliert.',
+      },
+      {
+        text: 'ADH macht das terminale Sammelrohr auch für Harnstoff durchlässiger.',
+        correct: true,
+        explanation: 'Dadurch tritt angereicherter Harnstoff in das innere Mark über und verstärkt den Gradienten; ohne ADH bricht die Konzentrierungsfähigkeit zusammen.',
+      },
+      {
+        text: 'Ein überproportionaler Harnstoffanstieg gegenüber dem Kreatinin spricht für eine renale Ursache.',
+        correct: false,
+        explanation: 'Er spricht für Hypovolämie, gastrointestinale Blutung oder hohen Eiweißumsatz. Harnstoff folgt dem Wasser und bildet deshalb zusätzlich den Volumenstatus ab.',
+      },
+      {
+        text: 'Bei Anurie steigt der Serumharnstoff um etwa 10 mmol/l am Tag.',
+        correct: true,
+        explanation: 'Rund 420 mmol tägliche Produktion verteilen sich auf etwa 42 l Gesamtkörperwasser. Der Wert steigt bei Katabolismus und fällt bei eiweißarmer Ernährung.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-glukose-tubulus',
+    type: 'mtf',
+    stem: 'Zur tubulären Rückresorption der Glukose:',
+    items: [
+      {
+        text: 'SGLT2 im frühen proximalen Tubulus holt den größten Teil der filtrierten Glukose zurück.',
+        correct: true,
+        explanation: 'Etwa 90 %; SGLT1 weiter distal übernimmt mit höherer Affinität, aber kleinerer Kapazität den Rest.',
+      },
+      {
+        text: 'Die Nierenschwelle ist eine feste Größe von 10 mmol/l.',
+        correct: false,
+        explanation: 'Sie liegt bei etwa 11 mmol/l, hängt aber von der GFR ab: Eine hohe GFR senkt sie, eine niedrige hebt sie. Deshalb hat die Schwangere bei normalem Blutzucker oft eine Glukosurie.',
+      },
+      {
+        text: 'Der Transport nutzt den Natriumgradienten als Energiequelle.',
+        correct: true,
+        explanation: 'Die basolaterale Na⁺-K⁺-ATPase hält den Gradienten aufrecht; der Austritt aus der Zelle erfolgt über GLUT-Transporter. Der Transport ist damit sekundär aktiv.',
+      },
+      {
+        text: 'Oberhalb der Schwelle wirkt Glukose als osmotisches Diuretikum.',
+        correct: true,
+        explanation: 'Sie hält Wasser im Tubulus und nimmt Natrium und Kalium mit. Das erklärt Polyurie und Elektrolytverluste bei der entgleisten Hyperglykämie.',
+      },
+      {
+        text: 'Der Übergang zur Glukosurie ist schlagartig.',
+        correct: false,
+        explanation: 'Er ist weich (Splay), weil die einzelnen Nephrone unterschiedliche Transportkapazitäten haben: Einige sind gesättigt, während andere noch Reserve haben.',
+      },
+    ],
+  },
+  {
+    id: 'sba-sglt2-perioperativ',
+    type: 'sba',
+    stem: 'Ein Patient unter Empagliflozin wird zwei Tage nach einer großen Bauchoperation azidotisch: pH 7,21, HCO₃⁻ 14 mmol/l, Anionenlücke 22 mmol/l, Blutzucker 8,4 mmol/l, Laktat 1,2 mmol/l. Welche Untersuchung führt am ehesten zur Diagnose?',
+    options: [
+      'Bestimmung der Osmolalität zur Berechnung der osmolalen Lücke',
+      'Bestimmung der Ketonkörper im Serum',
+      'Bestimmung der Kreatinkinase',
+      'Bestimmung des Urin-pH und der Urin-Anionenlücke',
+    ],
+    answer: 1,
+    explanation:
+      'Die Konstellation aus vergrößerter Anionenlücke, normalem Laktat und nur leicht erhöhtem Blutzucker unter einem SGLT2-Hemmer spricht für eine euglykäme Ketoazidose. Der Glukoseverlust über den Harn senkt den Insulinspiegel und treibt die Ketogenese an; Nahrungskarenz und Operationsstress verstärken das. Der Blutzucker führt hier in die Irre, die Ketonkörper nicht.',
+  },
 ]
 
 export default questions
