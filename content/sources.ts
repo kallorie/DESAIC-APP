@@ -84,4 +84,19 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'Sklar und Wijeysundera 2024',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11568430/',
   },
+  asa_nmb: {
+    title: 'Thilen et al.: 2023 American Society of Anesthesiologists Practice Guidelines for Monitoring and Antagonism of Neuromuscular Blockade. Anesthesiology 2023;138:13-41',
+    short: 'ASA-Leitlinie 2023',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/36520073/',
+  },
+  esaic_nmb: {
+    title: 'Fuchs-Buder et al.: Peri-operative management of neuromuscular blockade. A guideline from the European Society of Anaesthesiology and Intensive Care. Eur J Anaesthesiol 2023;40:82-94',
+    short: 'ESAIC-Leitlinie 2023',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/36377554/',
+  },
+  residual_block: {
+    title: 'Özbey et al.: Residual neuromuscular block in the postanesthesia care unit: incidence, risk factors, and effect of neuromuscular monitoring and reversal agents. Turk J Med Sci 2022;52:1656-1664',
+    short: 'Özbey 2022',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10395735/',
+  },
 }
