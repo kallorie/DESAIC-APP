@@ -142,7 +142,7 @@ export const entries: GlossaryEntry[] = [
   },
   {
     term: 'Aufwachagitation',
-    aliases: ['emergence delirium', 'emergence agitation'],
+    aliases: ['emergence agitation'],
     chapter: C,
     section: S_SUB,
     short: 'Unruhezustand nach dem Erwachen, besonders bei Kleinkindern nach Sevofluran.',

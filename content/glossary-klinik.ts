@@ -2,6 +2,7 @@ import type { GlossaryEntry } from './glossary.ts'
 import { INTENSIV_GLOSSARY } from './glossary-intensiv/index.ts'
 import praeop from './chapters/praeop-evaluation/glossary.ts'
 import regional from './chapters/regionalanaesthesie-rueckenmarknah/glossary.ts'
+import kinder from './chapters/kinderanaesthesie/glossary.ts'
 
 /**
  * Fachbegriffe der klinischen Kapitel (Paper B).
@@ -16,4 +17,5 @@ export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   ...INTENSIV_GLOSSARY,
   ...praeop,
   ...regional,
+  ...kinder,
 ]
