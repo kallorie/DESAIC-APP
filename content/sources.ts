@@ -64,4 +64,24 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'Cochrane Atemwegstests 2018',
     url: 'https://www.cochrane.org/CD008874',
   },
+  tci_review: {
+    title: 'Fernandes et al.: Target-Controlled Infusion of Propofol: A Systematic Review of Recent Results. J Pers Med 2025',
+    short: 'TCI-Übersicht 2025',
+    url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12034585/',
+  },
+  remimazolam: {
+    title: 'Sneyd: Remimazolam for anaesthesia and sedation. Anesthesiology and Perioperative Science 2023;1:19',
+    short: 'Sneyd 2023',
+    url: 'https://link.springer.com/article/10.1007/s44254-023-00021-7',
+  },
+  pris: {
+    title: 'Singh, Anjankar: Propofol-Related Infusion Syndrome. StatPearls, National Library of Medicine',
+    short: 'StatPearls PRIS',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK541077/',
+  },
+  etomidate_mortality: {
+    title: 'Sklar, Wijeysundera: Etomidate for induction in critically ill adults. Editorial zu Wunsch et al., Anesthesiology 2024',
+    short: 'Sklar und Wijeysundera 2024',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11568430/',
+  },
 }
