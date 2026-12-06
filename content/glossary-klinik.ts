@@ -1,5 +1,6 @@
 import type { GlossaryEntry } from './glossary.ts'
 import { INTENSIV_GLOSSARY } from './glossary-intensiv/index.ts'
+import praeop from './chapters/praeop-evaluation/glossary.ts'
 
 /**
  * Fachbegriffe der klinischen Kapitel (Paper B).
@@ -12,4 +13,5 @@ import { INTENSIV_GLOSSARY } from './glossary-intensiv/index.ts'
 export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   // Intensiv-, Notfall- und Schmerzmedizin (eigener Ordner)
   ...INTENSIV_GLOSSARY,
+  ...praeop,
 ]

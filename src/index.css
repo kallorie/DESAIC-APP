@@ -1214,6 +1214,9 @@ button {
   flex-direction: column;
   gap: 0.65rem;
 }
+.controls > p {
+  margin: 0;
+}
 .slider {
   display: flex;
   flex-direction: column;
