@@ -68,7 +68,7 @@ const entries: GlossaryEntry[] = [
   },
   {
     term: 'Euglykämische Ketoazidose',
-    aliases: ['euglykämische diabetische Ketoazidose', 'euglykämischen Ketoazidose', 'EDKA'],
+    aliases: ['euglykämische diabetische Ketoazidose', 'euglykämischen Ketoazidose', 'euglykäme Ketoazidose', 'EDKA'],
     chapter: C,
     section: 'umgang-mit-der-dauermedikation',
     short: 'Ketoazidose unter SGLT-2-Hemmern bei nahezu normalem Blutzucker, ausgelöst durch Nüchternheit und Katabolie.',
