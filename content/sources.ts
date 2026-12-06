@@ -99,4 +99,14 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'Özbey 2022',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10395735/',
   },
+  asra_last: {
+    title: 'Neal, Neal, Weinberg: ASRA Local Anesthetic Systemic Toxicity Checklist, Fassung 2020. Reg Anesth Pain Med 2021;46:81-82',
+    short: 'ASRA-Checkliste 2020',
+    url: 'https://asra.com/the-asra-family/special-interest-groups/ultrasonography-sig/ultrasonography-in-pain-medicine-sig-article-item/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity',
+  },
+  last_review: {
+    title: 'Mahajan, Derian: Local anesthetic systemic toxicity. CMAJ 2022;194:E1288',
+    short: 'CMAJ 2022',
+    url: 'https://www.cmaj.ca/content/194/37/E1288',
+  },
 }
