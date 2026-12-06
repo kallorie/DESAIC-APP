@@ -34,4 +34,34 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'NICE HTG292',
     url: 'https://www.nice.org.uk/guidance/HTG292',
   },
+  das2025: {
+    title: 'Ahmad et al.: Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults. Br J Anaesth 2026;136:283–307',
+    short: 'DAS 2025',
+    url: 'https://www.bjanaesthesia.org.uk/article/S0007-0912(25)00693-2/fulltext',
+  },
+  das_ati: {
+    title: 'Ahmad et al.: Difficult Airway Society guidelines for awake tracheal intubation (ATI) in adults. Anaesthesia 2020;75:509–528',
+    short: 'DAS Wachintubation 2020',
+    url: 'https://das.uk.com/guidelines/das-guidelines-for-awake-tracheal-intubation-ati-in-adults/',
+  },
+  dgai_airway: {
+    title: 'Deutsche Gesellschaft für Anästhesiologie und Intensivmedizin: S1-Leitlinie Atemwegsmanagement, AWMF-Register 001/028, Fassung 2023',
+    short: 'DGAI S1 Atemwegsmanagement 2023',
+    url: 'https://register.awmf.org/de/leitlinien/detail/001-028',
+  },
+  nap4: {
+    title: 'Cook, Woodall, Frerk: Major complications of airway management in the UK. 4th National Audit Project (NAP4) des Royal College of Anaesthetists und der Difficult Airway Society, 2011',
+    short: 'NAP4',
+    url: 'https://rcoa.ac.uk/research/research-projects/national-audit-projects-naps/nap4-major-complications-airway',
+  },
+  cochrane_vl: {
+    title: 'Hansel et al.: Videolaryngoscopy versus direct laryngoscopy for adults undergoing tracheal intubation. Cochrane Database Syst Rev 2022;4:CD011136',
+    short: 'Cochrane Videolaryngoskopie 2022',
+    url: 'https://www.cochrane.org/CD011136',
+  },
+  cochrane_airwaytests: {
+    title: 'Roth et al.: Bedside tests for predicting difficult airways in apparently normal adult patients. Cochrane Database Syst Rev 2018;5:CD008874',
+    short: 'Cochrane Atemwegstests 2018',
+    url: 'https://www.cochrane.org/CD008874',
+  },
 }
