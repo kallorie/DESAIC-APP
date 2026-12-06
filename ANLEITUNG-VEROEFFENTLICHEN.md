@@ -22,8 +22,8 @@ wenn später etwas Neues dazukommt, aktualisiert sich die Seite von allein.
    aus wie `https://zufallsname-12345.netlify.app`.
 
 **Adresse schöner machen (optional):** Unter **Site configuration → Site details → Change site name**
-kannst du zum Beispiel `edaic-atakan` eintragen. Die App ist dann unter
-`https://edaic-atakan.netlify.app` erreichbar.
+kannst du zum Beispiel `edaic-lernapp` eintragen. Die App ist dann unter
+`https://edaic-lernapp.netlify.app` erreichbar.
 
 ## Auf dem Gerät installieren
 
