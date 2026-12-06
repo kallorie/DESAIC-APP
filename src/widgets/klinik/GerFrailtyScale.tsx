@@ -1,13 +1,18 @@
 import { useState } from 'react'
 import Figure, { type FigureProps } from '../../components/Figure'
 
-/** Clinical Frailty Scale (Rockwood, Version 2.0) als anklickbare Stufenleiter. */
+/**
+ * Clinical Frailty Scale (Rockwood, Version 2.0) als anklickbare Stufenleiter.
+ * Die Skala selbst ist urheberrechtlich geschützt (© Dalhousie University, Halifax).
+ * Die Stufenbeschreibungen hier sind eigene deutsche Zusammenfassungen, nicht die
+ * offizielle Übersetzung; die Abbildung nennt die Rechteinhaberin als Quelle.
+ */
 
 const LEVELS: [string, string][] = [
   ['Sehr fit', 'robust, aktiv, energiegeladen; treibt regelmäßig Sport, gehört zu den Fittesten der Altersgruppe'],
   ['Fit', 'keine aktiven Krankheitssymptome, aber weniger fit als Stufe 1; gelegentlich körperlich aktiv'],
   ['Gut zurechtkommend', 'Erkrankungen gut kontrolliert, über Gehen hinaus nicht regelmäßig aktiv'],
-  ['Sehr leicht gebrechlich', 'nicht auf Hilfe angewiesen, aber Symptome schränken Aktivitäten ein; „verlangsamt“, tagsüber müde'],
+  ['Sehr leicht gebrechlich', 'nicht auf Hilfe angewiesen, aber Symptome schränken Aktivitäten ein; wirkt verlangsamt, tagsüber müde'],
   ['Leicht gebrechlich', 'braucht Hilfe bei anspruchsvollen Alltagsaktivitäten (Finanzen, Transport, schwere Hausarbeit, Medikamente)'],
   ['Mittelgradig gebrechlich', 'braucht Hilfe bei allen Aktivitäten außer Haus und im Haushalt, Probleme mit Treppen, Hilfe beim Baden'],
   ['Schwer gebrechlich', 'vollständig auf Hilfe bei der Körperpflege angewiesen, aber stabil; Sterberisiko in 6 Monaten nicht hoch'],

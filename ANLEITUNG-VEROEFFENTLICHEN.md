@@ -22,8 +22,8 @@ wenn später etwas Neues dazukommt, aktualisiert sich die Seite von allein.
    aus wie `https://zufallsname-12345.netlify.app`.
 
 **Adresse schöner machen (optional):** Unter **Site configuration → Site details → Change site name**
-kannst du zum Beispiel `edaic-atakan` eintragen. Die App ist dann unter
-`https://edaic-atakan.netlify.app` erreichbar.
+kannst du zum Beispiel `edaic-lernapp` eintragen. Die App ist dann unter
+`https://edaic-lernapp.netlify.app` erreichbar.
 
 ## Auf dem Gerät installieren
 
@@ -50,9 +50,32 @@ Sobald neue Inhalte in GitHub auf `main` landen, baut Netlify die Seite automati
 nichts tun. Beim nächsten Öffnen der App erscheint oben ein kleiner Hinweis **„Neue Inhalte
 verfügbar“** mit einem Knopf zum Aktualisieren.
 
+## Umzug auf GitHub Pages
+
+GitHub Pages kostet keine Credits und baut bei jedem Push nach `main`. Der Umzug ist vorbereitet:
+Die App nutzt Hash-Routing und relative Pfade, deshalb läuft sie ohne Änderung unter einer Adresse
+wie `https://kallorie.github.io/DESAIC-APP/`. Der Workflow liegt in `.github/workflows/pages.yml`
+und führt vor dem Veröffentlichen Lint, Tests und Build aus.
+
+Einzurichten ist nur eines: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Zwei Dinge sind vorher zu klären:
+
+- **Plan.** GitHub Pages aus einem privaten Repository setzt GitHub Pro oder höher voraus. Im
+  kostenlosen Tarif geht Pages nur aus einem öffentlichen Repository.
+- **Sichtbarkeit.** Die veröffentlichte Seite ist bei Pages immer öffentlich erreichbar, genau wie
+  bisher bei Netlify. Ein Passwortschutz ist erst in GitHub Enterprise Cloud möglich.
+
+Zur Nichtindexierung: Auf einem Projekt-Pages-Pfad wird `robots.txt` von Suchmaschinen **nicht**
+gelesen, weil nur die Datei im Wurzelverzeichnis der Domain zählt. Wirksam bleibt das
+`<meta name="robots" content="noindex, nofollow, noarchive">` in `index.html`, das bereits gesetzt
+ist. Der `X-Robots-Tag`-Header aus `netlify.toml` entfällt, weil Pages keine eigenen Header setzen
+kann.
+
 ## Netlify-Credits schonen
 
-Netlify rechnet im kostenlosen Tarif mit **300 Credits pro Monat**, und zwar nach diesen Sätzen:
+Solange die App bei Netlify liegt, gilt: Netlify rechnet im kostenlosen Tarif mit **300 Credits pro
+Monat**, und zwar nach diesen Sätzen:
 
 | Was | Kosten |
 | --- | --- |
@@ -63,18 +86,15 @@ Netlify rechnet im kostenlosen Tarif mit **300 Credits pro Monat**, und zwar nac
 
 Damit sind die Merges nach `main` der teuerste Posten: 300 Credits reichen für etwa **20 Production-
 Deploys im Monat**, wenn sonst nichts verbraucht wird. Vorschauen zu Pull Requests sind dagegen
-kostenlos und bleiben eingeschaltet. Sind die Credits aufgebraucht, pausiert Netlify alle Projekte
-des Kontos bis zum nächsten Abrechnungszeitraum; nachkaufen ist im kostenlosen Tarif nicht möglich.
+kostenlos. Sind die Credits aufgebraucht, pausiert Netlify alle Projekte des Kontos bis zum nächsten
+Abrechnungszeitraum; nachkaufen ist im kostenlosen Tarif nicht möglich.
 
-Deshalb gilt für dieses Projekt:
+Deshalb gilt bis zum Umzug:
 
 - Alle Änderungen werden auf einem Sammel-Branch gebündelt und **höchstens zwei bis drei Mal pro
-  Woche** mit einem einzigen Pull Request nach `main` gebracht. Es gibt nicht mehr einen Pull
-  Request pro Kapitel.
-- Zwischenstände schaust du dir in der kostenlosen Vorschau des Pull Requests an, Link im Pull
-  Request unter **„Deploy Preview“**.
-- Die App ist eine PWA mit Service Worker, lädt also nach dem ersten Besuch fast alles aus dem
-  Cache. Bandbreite und Requests fallen bei einem einzigen Nutzer kaum ins Gewicht.
+  Woche** mit einem einzigen Pull Request nach `main` gebracht.
+- Zwischenstände schaust du dir in der kostenlosen Vorschau des Pull Requests an.
+- Nach dem Umzug auf Pages entfällt diese Einschränkung, weil Pages keine Credits kostet.
 
 ## Dein Lernstand
 

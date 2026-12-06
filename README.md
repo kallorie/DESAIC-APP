@@ -77,3 +77,19 @@ Die Quelldateien selbst gehören nicht ins Repository (siehe `.gitignore`).
 
 Die App ersetzt kein Lehrbuch und keine klinische Beurteilung. Dosierungen und Grenzwerte sind
 Lernhilfen, keine Handlungsanweisung am Patienten.
+
+## Rechte
+
+Dieses Repository ist öffentlich einsehbar, steht aber unter keiner freien Lizenz: Alle Rechte an
+den Texten, Abbildungen und am Code bleiben beim Autor. Eine Weiterverwendung oder Veröffentlichung
+der Inhalte ist ohne Zustimmung nicht gestattet.
+
+Die Inhalte sind eigene Formulierungen auf Grundlage der in jedem Kapitel genannten Fachbücher und
+Leitlinien; es sind keine Abbildungen, Tabellen oder Textpassagen aus diesen Quellen übernommen.
+Alle Abbildungen sind eigene Darstellungen, die als Vektorgrafik im Code liegen; die Legende nennt
+jeweils die Quelle, nach der sie gezeichnet wurden. Die Quelldateien selbst (PDFs, Scans) liegen
+nicht im Repository.
+
+Fremde, geschützte Instrumente sind als solche gekennzeichnet: Die Clinical Frailty Scale ist
+urheberrechtlich geschützt (© Dalhousie University, Halifax); die Abbildung gibt eine eigene
+deutsche Zusammenfassung der Stufen wieder und nennt die Rechteinhaberin.
