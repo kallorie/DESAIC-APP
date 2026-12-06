@@ -638,15 +638,18 @@ button {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 0.4rem 1.1rem;
+  padding: 0;
   margin: 0;
+  overflow: hidden;
 }
 .toc-area summary {
   cursor: pointer;
-  padding: 0.7rem 0;
+  padding: 0.75rem 1.1rem;
+  background: var(--brand-soft);
+  border-bottom: 1px solid var(--border);
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 0.2rem 1rem;
+  gap: 0.35rem 1rem;
   align-items: center;
   list-style: none;
 }
@@ -657,39 +660,59 @@ button {
   grid-column: 1 / -1;
 }
 .toc-title {
-  font-weight: 650;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.toc-title::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 0.45rem;
+  color: var(--brand);
+  font-size: 0.85em;
+  transition: transform 0.15s ease;
+}
+.toc-area[open] > summary .toc-title::before {
+  transform: rotate(90deg);
 }
 .toc-topics {
   list-style: none;
-  padding: 0 0 0.6rem;
+  padding: 0.35rem 1.1rem 0.8rem;
   margin: 0;
 }
 .toc-topics > li {
-  padding: 0.45rem 0;
-  border-top: 1px solid var(--border);
+  padding: 0.6rem 0 0.2rem;
   display: flex;
   flex-direction: column;
+}
+.toc-topics > li + li {
+  border-top: 1px solid var(--border);
 }
 .toc-topics > li.empty {
   flex-direction: row;
   justify-content: space-between;
   gap: 1rem;
   align-items: baseline;
+  padding-bottom: 0.45rem;
 }
 .toc-topics > li.empty .toc-topic {
   color: var(--muted);
 }
+.toc-topics > li > .toc-topic {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 .toc-topics ul {
   list-style: none;
-  padding: 0.25rem 0 0 0.9rem;
-  margin: 0;
+  padding: 0.3rem 0 0 0.9rem;
+  margin: 0.15rem 0 0 0.15rem;
+  border-left: 2px solid var(--border);
 }
 .toc-topics ul li {
-  padding: 0.2rem 0;
-}
-.toc-topics > li > .toc-topic {
-  font-weight: 600;
-  font-size: 0.95rem;
+  padding: 0.25rem 0;
 }
 .toc-topics ul li a {
   color: var(--text);
