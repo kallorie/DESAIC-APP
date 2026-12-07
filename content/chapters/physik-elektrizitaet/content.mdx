@@ -1,0 +1,307 @@
+Im Operationssaal ist der Patient an mehrere netzbetriebene Geräte angeschlossen, oft über Katheter, die bis ins Herz reichen. Seine
+natürlichen Schutzbarrieren sind durch Narkose, Desinfektion und invasive Zugänge aufgehoben. Elektrische Sicherheit beruht deshalb
+auf dem Verständnis weniger Grundgesetze: Wie viel Strom bei welcher Spannung fließt, welche Stromstärke welche Wirkung hat und wie
+Geräte, Netze und Elektroden so gebaut werden, dass dieser Strom nicht über den Patienten fließt. Dasselbe Wissen erklärt den
+Defibrillator, die Hochfrequenzchirurgie und die Störanfälligkeit der Biosignale.
+
+<Englisch>
+Ohm's law · current density · macroshock · microshock · ventricular fibrillation threshold · capacitor · defibrillator · biphasic
+waveform · protection class · applied part type B, BF, CF · leakage current · isolating transformer · line isolation monitor ·
+residual current device · diathermy · neutral (patient) plate · common mode rejection · laser · airway fire
+</Englisch>
+
+## Elektrische Grundgrößen
+
+<Kurz>
+- Strom ist bewegte Ladung (Ampere), Spannung die treibende Potenzialdifferenz (Volt), Widerstand die Behinderung des Stroms (Ohm).
+- Ohmsches Gesetz: U = R · I; bei gegebener Spannung bestimmt der Widerstand des Stromwegs die Stromstärke.
+- Leistung ist P = U · I = I² · R, Energie das Produkt aus Leistung und Zeit (Joule = Watt · Sekunde).
+- Den größten Widerstand des Körpers bildet die trockene Haut; feuchte oder verletzte Haut und Katheter umgehen ihn.
+</Kurz>
+
+<BodyCurrent
+  nr="43.1"
+  interactive
+  legend="Stromstärke durch den Körper nach dem Ohmschen Gesetz für einstellbare Spannung und typische Größenordnungen des Hautwiderstands, mit den Schwellen der Stromwirkung auf logarithmischer Skala."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Elektrischer **Strom** ist die Bewegung von Ladung; seine Einheit ist das Ampere. Er fließt nur, wenn eine **Spannung** — eine
+Potenzialdifferenz in Volt — ihn antreibt und ein geschlossener Stromkreis besteht. Der **Widerstand** in Ohm beschreibt, wie stark ein
+Leiter den Strom behindert. Das **Ohmsche Gesetz** verknüpft die drei Größen: Spannung ist Widerstand mal Stromstärke. Die umgesetzte
+**Leistung** ist das Produkt aus Spannung und Strom, die **Energie** das Produkt aus Leistung und Zeit; ein Joule entspricht einer
+Wattsekunde. Bei Wechselstrom tritt an die Stelle des Widerstands die **Impedanz**, die bei Kondensatoren mit steigender Frequenz sinkt.
+
+Für die elektrische Sicherheit entscheidet die **Stromstärke**, nicht die Spannung. Sie hängt bei gegebener Netzspannung vom Widerstand
+des gesamten Stromwegs ab. Trockene Haut hat einen Widerstand in der Größenordnung von 100 kΩ, feuchte Haut nur etwa 1 kΩ; Wunden,
+Elektrodengel und Katheter umgehen ihn ganz. Bei 230 V fließen über trockene Haut nur wenige Milliampere, über feuchte Haut dagegen
+Hunderte — genug für Kammerflimmern. Die Wirkung hängt außerdem vom **Stromweg** (durch das Herz oder nicht), von der **Frequenz** und
+von der **Einwirkdauer** ab.
+
+</Lang>
+
+## Wirkungen des Stroms auf den Körper
+
+<Kurz>
+- Beim Makroschock fließt Strom über die Haut: etwa 1 mA wird wahrgenommen, ab etwa 15 mA ist Loslassen unmöglich, um 100 mA droht Kammerflimmern.
+- Beim Mikroschock wird Strom über Katheter oder Elektroden direkt ins Herz geleitet; schon etwa 100 µA können Kammerflimmern auslösen.
+- Die Flimmerschwelle ist bei Netzfrequenz (50–60 Hz) am niedrigsten und steigt oberhalb von etwa 1 kHz steil an.
+- Hohe Stromstärken verursachen Verbrennungen durch Wärme (Joulesche Wärme ∝ I² · R).
+</Kurz>
+
+<CurrentEffectsScale
+  nr="43.2"
+  legend="Schwellen für netzfrequenten Wechselstrom bei Durchströmung über die Haut (Makroschock) und bei direkter Einleitung ins Herz (Mikroschock) auf logarithmischer Skala."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<FrequencyThreshold
+  nr="43.3"
+  legend="Schematische Abhängigkeit der Flimmerschwelle von der Frequenz: Minimum im Bereich der Netzfrequenz, steiler Anstieg im Hochfrequenzbereich der Elektrochirurgie."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Strom wirkt auf den Körper auf zwei Arten: Er **erregt** Nerven und Muskeln, und er **erwärmt** Gewebe. Beim **Makroschock** tritt der
+Strom über die Haut ein und aus, etwa von Hand zu Hand; nur ein kleiner Teil durchfließt das Herz. Netzfrequenter Wechselstrom von etwa
+1 mA wird als Kribbeln wahrgenommen, um 5 mA als Schmerz. Ab etwa 15 mA verkrampfen die Beugemuskeln so, dass der Leiter nicht mehr
+losgelassen werden kann, und die Einwirkzeit verlängert sich. Um 50 mA kann die Atemmuskulatur gelähmt werden, um 100 mA tritt
+**Kammerflimmern** auf. Ströme im Bereich mehrerer Ampere kontrahieren das gesamte Myokard — das Prinzip der Defibrillation — und
+verursachen schwere Verbrennungen.
+
+Beim **Mikroschock** gelangt der Strom über einen leitfähigen Weg direkt ans Herz: über einen flüssigkeitsgefüllten zentralen Katheter,
+eine Schrittmachersonde oder einen Pulmonalarterienkatheter. Weil die gesamte Stromdichte dann am Myokard wirksam wird, genügen etwa
+**100 µA**, um Kammerflimmern auszulösen — ein Strom, den die Hand nicht spürt. Daraus folgen die strengen Grenzwerte für Geräte, die mit
+dem Herzen in Verbindung stehen, und die Regel, das Ende eines zentralen Katheters oder einer Schrittmachersonde nicht gleichzeitig mit
+einem Gerät zu berühren.
+
+Die Gefährdung hängt stark von der **Frequenz** ab. Die Flimmerschwelle ist im Bereich von 50 bis 60 Hz am niedrigsten — ausgerechnet
+bei der Netzfrequenz. Gleichstrom ist bei gleicher Stärke weniger gefährlich, kann aber Verätzungen durch Elektrolyse verursachen. Oberhalb
+von etwa 1 kHz steigt die Schwelle steil an, weil die Membranen der Zellen den schnellen Polaritätswechseln nicht mehr folgen. Darauf beruht
+die **Hochfrequenzchirurgie**, die mit Strömen im Ampere-Bereich bei 0,3 bis 3 MHz arbeitet, ohne das Herz zu erregen; ihre Wirkung ist
+ausschließlich thermisch.
+
+</Lang>
+
+## Kondensator und Defibrillation
+
+<Kurz>
+- Ein Kondensator speichert Ladung; die gespeicherte Energie beträgt E = ½ · C · U².
+- Die Entladung über einen Widerstand verläuft exponentiell mit der Zeitkonstante τ = R · C.
+- Der Defibrillator lädt einen Kondensator auf einige Kilovolt und entlädt ihn über den Thorax; eine Induktivität verlängert den Impuls.
+- Biphasische Impulse sind mit geringerer Energie wirksam und werden an die Thoraximpedanz angepasst.
+</Kurz>
+
+<DefibCapacitor
+  nr="43.4"
+  interactive
+  legend="Energie und exponentielle Entladung des Defibrillator-Kondensators (32 µF) über einen Thoraxwiderstand von 50 Ω bei einstellbarer Ladespannung."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Ein **Kondensator** besteht aus zwei leitenden Platten, die durch einen Isolator getrennt sind. Liegt eine Spannung an, sammelt sich auf
+den Platten Ladung, und im elektrischen Feld zwischen ihnen wird Energie gespeichert. Die **Kapazität** in Farad gibt an, wie viel Ladung
+je Volt aufgenommen wird. Die gespeicherte Energie wächst mit dem **Quadrat der Spannung**: E = ½ · C · U². Ein Kondensator von 32 µF,
+auf 5000 V geladen, speichert 400 J. Wird er über einen Widerstand entladen, fällt die Spannung exponentiell mit der **Zeitkonstante**
+τ = R · C — demselben Gesetz, das die passive Exspiration beschreibt. Für Wechselstrom ist der Kondensator umso durchlässiger, je höher die
+Frequenz; er dient deshalb auch als Filter in Verstärkern.
+
+Der **Defibrillator** nutzt dieses Prinzip. Ein Netzteil lädt den Kondensator auf einige Kilovolt; beim Auslösen entlädt er sich über die
+Elektroden durch den Thorax. Ziel ist es, eine kritische Masse des Myokards gleichzeitig zu depolarisieren, sodass der Sinusknoten den
+Rhythmus wieder übernehmen kann. Eine **Induktivität** im Entladekreis verlängert den Impuls auf einige Millisekunden, weil ein zu kurzer
+Impuls weniger wirksam ist. Moderne Geräte geben **biphasische** Impulse ab, deren Polarität während der Entladung wechselt. Sie sind
+bei geringerer Energie (typisch 120–200 J) mindestens so wirksam wie monophasische Impulse mit 360 J und schädigen das Myokard weniger.
+Die Geräte messen die **Thoraximpedanz** und passen Spannung und Dauer an. Ein Teil der gespeicherten Energie geht im Gerät und an der
+Grenzfläche zur Haut verloren; gute Elektrodenhaftung senkt die Impedanz und verhindert Verbrennungen.
+
+</Lang>
+
+## Schutzklassen und Anwendungsteile
+
+<Kurz>
+- Schutzklasse I: Gehäuse über den Schutzleiter geerdet; Schutzklasse II: doppelte Isolierung; Schutzklasse III: Schutzkleinspannung.
+- Anwendungsteile vom Typ B, BF und CF unterscheiden sich in den zulässigen Patientenableitströmen.
+- Typ CF ist für die direkte Anwendung am Herzen zugelassen: 10 µA im Normalbetrieb, 50 µA im ersten Fehlerfall.
+- Ableitströme entstehen auch bei intakten Geräten durch kapazitive Kopplung zwischen Netzteil und Gehäuse.
+</Kurz>
+
+<LeakageClasses
+  nr="43.5"
+  legend="Schutzklassen gegen Berührungsspannung und zulässige Patientenableitströme der Anwendungsteile vom Typ B, BF und CF im Normalbetrieb und im ersten Fehlerfall."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Jedes netzbetriebene Gerät erzeugt **Ableitströme**: Auch bei intakter Isolierung koppeln Netzteil und Leitungen kapazitiv an das Gehäuse
+und an Patientenanschlüsse, sodass kleine Wechselströme abfließen. Medizinische Geräte sind so gebaut, dass diese Ströme definierte
+Grenzwerte nicht überschreiten — im Normalbetrieb und im **ersten Fehlerfall**, etwa bei unterbrochenem Schutzleiter.
+
+Die **Schutzklasse** beschreibt den Schutz gegen gefährliche Spannung am Gehäuse. Geräte der **Schutzklasse I** haben ein leitfähiges
+Gehäuse, das über den Schutzleiter geerdet ist; bei einem Isolationsfehler fließt der Strom über den Schutzleiter ab und löst die
+Sicherung aus. Geräte der **Schutzklasse II** sind doppelt oder verstärkt isoliert und benötigen keinen Schutzleiter. Geräte der
+**Schutzklasse III** arbeiten mit Schutzkleinspannung, die keinen gefährlichen Strom treiben kann.
+
+Der **Typ des Anwendungsteils** beschreibt den Teil des Geräts, der mit dem Patienten in Kontakt kommt. **Typ B** (body) bietet
+Grundschutz, das Anwendungsteil ist nicht vom Erdpotenzial getrennt. **Typ BF** (body floating) besitzt ein potenzialfreies, vom Netz
+und von der Erde isoliertes Anwendungsteil, typisch für EKG-Elektroden und Blutdruckmanschetten. **Typ CF** (cardiac floating) ist
+ebenfalls potenzialfrei, erfüllt aber die strengsten Grenzwerte und ist als einziger Typ für die direkte Anwendung am Herzen zugelassen,
+etwa für invasive Druckmessung und externe Schrittmacher. Ein zusätzliches Defibrillationsschutz-Symbol kennzeichnet Anwendungsteile, die
+während einer Defibrillation angeschlossen bleiben dürfen.
+
+</Lang>
+
+## Erdung, Trenntransformator und Fehlerstromschutz
+
+<Kurz>
+- Im geerdeten Netz schließt ein Patient, der einen spannungsführenden Leiter und Erde berührt, den Stromkreis.
+- Ein Trenntransformator speist den OP potenzialfrei (IT-Netz); der erste Isolationsfehler führt nicht zum Stromfluss über den Patienten.
+- Die Isolationsüberwachung meldet den ersten Fehler, ohne die Stromversorgung zu unterbrechen.
+- Der Fehlerstromschutzschalter vergleicht Hin- und Rückstrom und schaltet bei einer Differenz von typischerweise 30 mA ab.
+</Kurz>
+
+<IsolatedSupply
+  nr="43.6"
+  legend="Vergleich des geerdeten Netzes, in dem ein Fehlerstrom über den Patienten zur Erde fließen kann, mit dem potenzialfreien IT-Netz hinter einem Trenntransformator mit Isolationsüberwachung (IÜW)."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Das öffentliche Netz ist **geerdet**: Der Neutralleiter ist am Transformator mit der Erde verbunden. Berührt ein Mensch den
+spannungsführenden Außenleiter und hat gleichzeitig Kontakt zu einem geerdeten Gegenstand — einem Metallteil des OP-Tischs, einem
+geerdeten Gerätegehäuse —, schließt er den Stromkreis über seinen Körper. Gerade der narkotisierte Patient, der vielfach angeschlossen ist
+und nicht reagieren kann, ist diesem Risiko ausgesetzt.
+
+In Operationssälen und Intensivstationen wird deshalb ein **IT-Netz** eingesetzt. Ein **Trenntransformator** überträgt die Energie
+magnetisch auf einen Sekundärkreis, der keine Verbindung zur Erde hat. Berührt der Patient einen der beiden Leiter, findet der Strom
+keinen Rückweg über die Erde; der erste Isolationsfehler bleibt folgenlos. Eine **Isolationsüberwachung** misst ständig den Widerstand
+zwischen Netz und Erde und alarmiert, sobald er einen Grenzwert unterschreitet. Die Stromversorgung bleibt dabei erhalten, sodass
+lebenswichtige Geräte weiterlaufen; der Fehler muss aber behoben werden, bevor ein zweiter auftritt.
+
+Der **Fehlerstromschutzschalter** (residual current device) vergleicht den Strom im Außen- und im Neutralleiter. Fließt ein Teil des Stroms
+auf anderem Weg, etwa durch einen Menschen zur Erde, entsteht eine Differenz, und der Schalter trennt innerhalb von Millisekunden. Er
+schützt gegen Makroschock, unterbricht aber die Versorgung und ist deshalb für Geräte der Lebenserhaltung im OP nicht das Mittel der Wahl.
+Ein **Potenzialausgleich** verbindet alle leitfähigen Teile eines Raumes, damit zwischen ihnen keine Spannung entstehen kann. Gegen
+Mikroschock hilft keine dieser Maßnahmen allein; dort schützen nur die Grenzwerte der Anwendungsteile und sorgfältiger Umgang mit
+intrakardialen Zugängen.
+
+</Lang>
+
+## Hochfrequenzchirurgie
+
+<Kurz>
+- Die Hochfrequenzchirurgie nutzt Wechselstrom von 0,3 bis 3 MHz, der Nerven und Herz nicht erregt; ihre Wirkung ist rein thermisch.
+- Monopolar fließt der Strom von der kleinen aktiven Elektrode durch den Patienten zur großflächigen Neutralelektrode.
+- Die Wärme entsteht dort, wo die Stromdichte hoch ist; sie steigt mit dem Quadrat der Stromdichte.
+- Eine teilweise abgelöste Neutralelektrode verursacht Verbrennungen; bipolare Technik benötigt keine Neutralelektrode.
+</Kurz>
+
+<ElectrosurgeryCircuit
+  nr="43.7"
+  legend="Stromkreis der monopolaren Hochfrequenzchirurgie mit aktiver Elektrode und Neutralelektrode sowie der bipolaren Technik, bei der der Strom nur zwischen den Branchen fließt."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<NeutralElectrode
+  nr="43.8"
+  interactive
+  legend="Stromdichte und relative Erwärmung unter der Neutralelektrode in Abhängigkeit von der wirksamen Kontaktfläche."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Die **Hochfrequenzchirurgie** (Diathermie) schneidet und koaguliert Gewebe mit Wärme, die ein hochfrequenter Wechselstrom erzeugt. Bei
+Frequenzen von 0,3 bis 3 MHz liegt die Flimmerschwelle so hoch, dass Ströme im Ampere-Bereich fließen können, ohne Nerven oder Herz zu
+erregen. Die Wärme entsteht nach dem **Jouleschen Gesetz** proportional zum Quadrat der Stromdichte. Ein kontinuierlicher Sinusstrom
+verdampft Zellwasser schlagartig und **schneidet**; ein unterbrochener, modulierter Strom mit hoher Spitzenspannung erhitzt langsamer und
+**koaguliert**.
+
+Bei der **monopolaren** Technik fließt der Strom von der kleinen aktiven Elektrode, wo die hohe Stromdichte den gewünschten Effekt
+erzeugt, durch den Körper zur großflächigen **Neutralelektrode**. Dort verteilt sich derselbe Strom auf eine große Fläche, die Stromdichte
+ist gering, und es entsteht kaum Wärme. Löst sich die Elektrode teilweise ab, steigt die Stromdichte, und weil die Wärme mit ihrem Quadrat
+wächst, kann es zu **Verbrennungen** kommen. Geteilte Neutralelektroden mit **Kontaktqualitätsüberwachung** messen die Impedanz zwischen
+beiden Hälften und unterbrechen den Generator bei unzureichendem Kontakt. Verbrennungen drohen auch an anderen Kontaktstellen mit
+geerdetem Metall, über die der Strom alternativ abfließen kann.
+
+Bei der **bipolaren** Technik fließt der Strom nur zwischen den beiden Branchen einer Pinzette; eine Neutralelektrode ist nicht nötig, und
+der Stromweg ist auf das gefasste Gewebe begrenzt. Sie ist bei Patienten mit **Herzschrittmachern** und implantierten Defibrillatoren zu
+bevorzugen. Monopolarer Strom kann von diesen Geräten als Eigenaktion fehlgedeutet werden und sie hemmen, reprogrammieren oder eine
+Schockabgabe auslösen; die Neutralelektrode wird deshalb so platziert, dass der Stromweg das Aggregat und die Sonden nicht kreuzt.
+
+</Lang>
+
+## Biosignale und Störungen
+
+<Kurz>
+- Biosignale sind klein: EKG etwa 1 mV, EEG etwa 50 µV; sie müssen stark verstärkt werden.
+- Der Differenzverstärker verstärkt die Spannungsdifferenz zweier Elektroden und unterdrückt Störungen, die an beiden gleich anliegen.
+- Die Gleichtaktunterdrückung wird in Dezibel angegeben; 100 dB entsprechen einem Faktor von 100 000.
+- Filter begrenzen die Bandbreite: Der Monitormodus des EKG filtert stärker als der diagnostische Modus und kann ST-Strecken verfälschen.
+</Kurz>
+
+<CommonModeRejection
+  nr="43.9"
+  legend="Prinzip des Differenzverstärkers: Das Netzbrummen liegt an beiden Eingängen gleich an und wird durch die Differenzbildung ausgelöscht, das EKG bleibt erhalten."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Biosignale sind schwach: Das EKG an der Körperoberfläche erreicht etwa 1 mV, das EEG nur einige zehn Mikrovolt. Gleichzeitig ist der
+Patient von Störquellen umgeben, vor allem vom **Netzbrummen** mit 50 Hz, das kapazitiv auf den Körper koppelt und um Größenordnungen
+stärker sein kann als das Signal. Ein einfacher Verstärker würde beides gleichermaßen verstärken.
+
+Der **Differenzverstärker** löst das Problem, indem er nur die **Spannungsdifferenz** zwischen zwei Elektroden verstärkt. Das Netzbrummen
+liegt an beiden Elektroden nahezu gleich an (**Gleichtaktsignal**) und hebt sich bei der Differenzbildung auf, während sich das EKG
+zwischen den Ableitpunkten unterscheidet und erhalten bleibt. Die Güte dieser Unterdrückung ist die **Gleichtaktunterdrückung**
+(common mode rejection ratio), meist über 100 dB. Sie setzt voraus, dass beide Elektroden gleiche Übergangswiderstände haben; schlecht
+haftende oder ausgetrocknete Elektroden verschlechtern sie und lassen Brummen durch.
+
+Zusätzlich begrenzen **Filter** die Bandbreite. Ein Hochpass entfernt langsame Schwankungen der Grundlinie durch Atmung und Bewegung, ein
+Tiefpass hochfrequentes Muskelrauschen. Der **Monitormodus** des EKG arbeitet mit einer engen Bandbreite und liefert eine ruhige Kurve,
+kann aber ST-Strecken verfälschen; für die Ischämiediagnostik ist der **diagnostische Modus** mit weiterer Bandbreite nötig. Die
+Hochfrequenzchirurgie stört das EKG trotz aller Maßnahmen erheblich.
+
+</Lang>
+
+## Laser und Brandschutz
+
+<Kurz>
+- Laserlicht ist monochromatisch, kohärent und parallel; die Wellenlänge bestimmt, welches Gewebe es absorbiert.
+- Der CO₂-Laser wird von Wasser absorbiert und wirkt oberflächlich; der Nd:YAG-Laser dringt tief ein.
+- Personal und Patient benötigen wellenlängenspezifischen Augenschutz.
+- Beim Laser in den Atemwegen drohen Atemwegsbrände: Lasertubus, Cuff mit Kochsalzlösung, niedrige FiO₂ und Verzicht auf Lachgas.
+</Kurz>
+
+<LaserTypes
+  nr="43.10"
+  legend="Gebräuchliche Lasertypen mit Wellenlänge, Eindringtiefe und typischem Einsatz sowie die Maßnahmen gegen Atemwegsbrand und Augenschäden."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Ein **Laser** (light amplification by stimulated emission of radiation) erzeugt Licht einer einzigen Wellenlänge (**monochromatisch**),
+dessen Wellen in Phase schwingen (**kohärent**) und das kaum auseinanderläuft (**kollimiert**). Dadurch lässt sich hohe Leistung auf eine
+sehr kleine Fläche bündeln. Die Wirkung hängt von der Wellenlänge ab, weil sie bestimmt, welcher Gewebebestandteil das Licht absorbiert.
+Der **CO₂-Laser** im fernen Infrarot wird von Wasser absorbiert und verdampft Gewebe sehr oberflächlich und präzise, etwa am Larynx. Der
+**Nd:YAG-Laser** im nahen Infrarot dringt mehrere Millimeter tief ein und koaguliert großflächig. **KTP-** und **Argon-Laser** im
+sichtbaren Bereich werden von Hämoglobin absorbiert und eignen sich für gefäßreiche Läsionen.
+
+Für die Anästhesie stehen zwei Gefahren im Vordergrund. Das Auge ist durch direkte und reflektierte Strahlung gefährdet; Personal und
+Patient tragen **wellenlängenspezifische Schutzbrillen**, die Augen des Patienten werden zusätzlich abgedeckt. Die zweite Gefahr ist der
+**Atemwegsbrand**. Für einen Brand müssen ein brennbares Material (Tubus, Tupfer, Abdeckungen), ein Oxidationsmittel (Sauerstoff, Lachgas)
+und eine Zündquelle (Laser, Hochfrequenzchirurgie) zusammentreffen. Vorbeugend werden **lasergeeignete Tuben** verwendet, der Cuff wird mit
+gefärbter Kochsalzlösung geblockt, damit eine Perforation sichtbar wird, die **inspiratorische Sauerstoffkonzentration** so niedrig wie
+vertretbar gehalten und auf **Lachgas** verzichtet, das ebenfalls die Verbrennung unterhält. Bei einem Atemwegsbrand werden Gaszufuhr und
+Beatmung sofort unterbrochen, der Tubus entfernt, der Brand mit Kochsalzlösung gelöscht und der Atemweg anschließend endoskopisch
+beurteilt.
+
+</Lang>
