@@ -28,7 +28,16 @@ export default function VaporizerSplit(props: FigureProps) {
 
   return (
     <Figure title="Teilungsverhältnis im Bypass-Verdampfer" interactive {...props}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label={ok ? `${agent.name} ${de(target, 1)} Prozent: ${de(frac * 100, 1)} Prozent des Frischgases durch die Kammer` : `${agent.name}: Bypass-Prinzip ungeeignet`}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="chart"
+        role="img"
+        aria-label={
+          ok
+            ? `${agent.name} ${de(target, 1)} Prozent: ${de(frac * 100, 1)} Prozent des Frischgases durch die Kammer`
+            : `${agent.name}: Bypass-Prinzip ungeeignet`
+        }
+      >
         <defs>
           <marker id="vap-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
             <path d="M0,0 L6,3 L0,6 Z" fill="var(--fig-line)" />
@@ -97,12 +106,27 @@ export default function VaporizerSplit(props: FigureProps) {
       <div className="controls">
         <div className="chips row">
           {AGENTS.map((a) => (
-            <button key={a.key} type="button" className={`chip ${key === a.key ? 'on' : ''}`} aria-pressed={key === a.key} onClick={() => setKey(a.key)}>
+            <button
+              key={a.key}
+              type="button"
+              className={`chip ${key === a.key ? 'on' : ''}`}
+              aria-pressed={key === a.key}
+              onClick={() => setKey(a.key)}
+            >
               {a.name}
             </button>
           ))}
         </div>
-        <Slider label="Zielkonzentration" value={target} min={0.5} max={8} step={0.5} unit="%" format={(x) => de(x, 1)} onChange={setTarget} />
+        <Slider
+          label="Zielkonzentration"
+          value={target}
+          min={0.5}
+          max={8}
+          step={0.5}
+          unit="%"
+          format={(x) => de(x, 1)}
+          onChange={setTarget}
+        />
         <p className="muted small">
           {ok
             ? `Sättigungsdampfdruck ${de(agent.svp, 0)} mmHg bei 20 °C. Nur ein kleiner Teil des Frischgases muss durch die Kammer strömen; je höher der Dampfdruck, desto kleiner dieser Anteil.`

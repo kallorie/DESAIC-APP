@@ -25,7 +25,15 @@ export default function CapnogramPatterns(props: FigureProps) {
   return (
     <Figure title="Kapnogramm und typische Muster" interactive {...props}>
       <svg viewBox="0 0 720 260" className="chart" role="img" aria-label={`Kapnogramm: ${info.label}`}>
-        <Axes f={f} xTicks={[0, 2, 4, 6, 8]} yTicks={[0, 20, 40]} xLabel="Zeit [s]" yLabel="pCO₂ [mmHg]" xFormat={(x) => de(x, 0)} yFormat={(y) => de(y, 0)}>
+        <Axes
+          f={f}
+          xTicks={[0, 2, 4, 6, 8]}
+          yTicks={[0, 20, 40]}
+          xLabel="Zeit [s]"
+          yLabel="pCO₂ [mmHg]"
+          xFormat={(x) => de(x, 0)}
+          yFormat={(y) => de(y, 0)}
+        >
           <path d={d} fill="none" stroke="var(--brand)" strokeWidth={2.2} />
           {pattern === 'normal' && (
             <>
@@ -56,7 +64,13 @@ export default function CapnogramPatterns(props: FigureProps) {
       <div className="controls">
         <div className="chips row">
           {CAPNO_PATTERNS.map((p) => (
-            <button key={p.key} type="button" className={`chip ${pattern === p.key ? 'on' : ''}`} aria-pressed={pattern === p.key} onClick={() => setPattern(p.key)}>
+            <button
+              key={p.key}
+              type="button"
+              className={`chip ${pattern === p.key ? 'on' : ''}`}
+              aria-pressed={pattern === p.key}
+              onClick={() => setPattern(p.key)}
+            >
               {p.label}
             </button>
           ))}

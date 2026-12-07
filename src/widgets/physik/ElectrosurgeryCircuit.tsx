@@ -13,7 +13,12 @@ const H = 270
 export default function ElectrosurgeryCircuit(props: FigureProps) {
   return (
     <Figure title="Monopolare und bipolare Hochfrequenzchirurgie" {...props}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Stromkreis der monopolaren und bipolaren Hochfrequenzchirurgie">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="chart"
+        role="img"
+        aria-label="Stromkreis der monopolaren und bipolaren Hochfrequenzchirurgie"
+      >
         {/* Monopolar */}
         <text x={20} y={24} className="fig-value" style={{ fill: 'var(--text)', fontSize: 12 }}>
           monopolar
@@ -34,7 +39,18 @@ export default function ElectrosurgeryCircuit(props: FigureProps) {
         <path d="M244 132 L256 132 L250 150 Z" fill="var(--fig-art)" />
         {Array.from({ length: 7 }, (_, i) => {
           const a = (Math.PI * (i + 1)) / 8
-          return <line key={i} x1={250} y1={150} x2={250 + Math.cos(a) * 44} y2={150 + Math.sin(a) * 34} stroke="var(--fig-art)" strokeWidth={0.8} opacity={0.7} />
+          return (
+            <line
+              key={i}
+              x1={250}
+              y1={150}
+              x2={250 + Math.cos(a) * 44}
+              y2={150 + Math.sin(a) * 34}
+              stroke="var(--fig-art)"
+              strokeWidth={0.8}
+              opacity={0.7}
+            />
+          )
         })}
         <text x={262} y={120} className="fig-value" style={{ fill: 'var(--fig-art)', fontSize: 10.5 }}>
           aktive Elektrode: hohe Stromdichte → Wärme

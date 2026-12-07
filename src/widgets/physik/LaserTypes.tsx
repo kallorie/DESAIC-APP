@@ -16,7 +16,12 @@ export default function LaserTypes(props: FigureProps) {
   const notesY = TOP + LASERS.length * ROW_H + 14
   return (
     <Figure title="Medizinische Laser" {...props}>
-      <svg viewBox={`0 0 ${W} ${notesY + 56}`} className="chart" role="img" aria-label="Lasertypen mit Wellenlänge, Eindringtiefe und Einsatz">
+      <svg
+        viewBox={`0 0 ${W} ${notesY + 56}`}
+        className="chart"
+        role="img"
+        aria-label="Lasertypen mit Wellenlänge, Eindringtiefe und Einsatz"
+      >
         <text x={16} y={34} className="fig-value" style={{ fill: 'var(--text)', fontSize: 12 }}>
           Laser
         </text>

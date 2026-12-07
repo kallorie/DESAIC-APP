@@ -16,7 +16,12 @@ const TOP = 58
 export default function CriticalTemperature(props: FigureProps) {
   return (
     <Figure title="Kritische Temperatur anästhesierelevanter Gase" {...props}>
-      <svg viewBox={`0 0 ${W} ${TOP + CRITICAL_TEMPS.length * ROW_H + 10}`} className="chart" role="img" aria-label="Kritische Temperaturen von Sauerstoff, Lachgas, Kohlendioxid und Luft">
+      <svg
+        viewBox={`0 0 ${W} ${TOP + CRITICAL_TEMPS.length * ROW_H + 10}`}
+        className="chart"
+        role="img"
+        aria-label="Kritische Temperaturen von Sauerstoff, Lachgas, Kohlendioxid und Luft"
+      >
         <text x={16} y={34} className="fig-value" style={{ fill: 'var(--text)' }}>
           Gas
         </text>
@@ -32,7 +37,12 @@ export default function CriticalTemperature(props: FigureProps) {
               <text x={16} y={y + 16} className="fig-value" style={{ fill: 'var(--brand)', fontSize: 12 }}>
                 {c.gas}
               </text>
-              <text x={COL.temp} y={y + 16} className="fig-value" style={{ fill: liquefiable ? 'var(--fig-ven)' : 'var(--text)', fontSize: 12 }}>
+              <text
+                x={COL.temp}
+                y={y + 16}
+                className="fig-value"
+                style={{ fill: liquefiable ? 'var(--fig-ven)' : 'var(--text)', fontSize: 12 }}
+              >
                 {c.kritischeTemp}
               </text>
               <text x={16} y={y + 36} className="fig-note" style={{ fontSize: 10.5, fontStyle: 'italic' }}>

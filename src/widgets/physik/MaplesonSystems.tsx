@@ -16,7 +16,12 @@ const TOP = 58
 export default function MaplesonSystems(props: FigureProps) {
   return (
     <Figure title="Atemsysteme nach Mapleson" {...props}>
-      <svg viewBox={`0 0 ${W} ${TOP + MAPLESON.length * ROW_H + 10}`} className="chart" role="img" aria-label="Mapleson-Systeme A bis F mit Frischgasbedarf">
+      <svg
+        viewBox={`0 0 ${W} ${TOP + MAPLESON.length * ROW_H + 10}`}
+        className="chart"
+        role="img"
+        aria-label="Mapleson-Systeme A bis F mit Frischgasbedarf"
+      >
         <text x={16} y={34} className="fig-value" style={{ fill: 'var(--text)', fontSize: 12 }}>
           Typ
         </text>
@@ -45,10 +50,20 @@ export default function MaplesonSystems(props: FigureProps) {
               <text x={COL.aufbau} y={y + 30} className="fig-note" style={{ fontSize: 10, fontStyle: 'italic' }}>
                 {m.einsatz}
               </text>
-              <text x={COL.spontan} y={y + 14} className="fig-value" style={{ fill: effSpontan ? 'var(--brand)' : 'var(--text)', fontSize: 11 }}>
+              <text
+                x={COL.spontan}
+                y={y + 14}
+                className="fig-value"
+                style={{ fill: effSpontan ? 'var(--brand)' : 'var(--text)', fontSize: 11 }}
+              >
                 {m.spontan}
               </text>
-              <text x={COL.kontr} y={y + 14} className="fig-value" style={{ fill: effKontr ? 'var(--brand)' : 'var(--text)', fontSize: 11 }}>
+              <text
+                x={COL.kontr}
+                y={y + 14}
+                className="fig-value"
+                style={{ fill: effKontr ? 'var(--brand)' : 'var(--text)', fontSize: 11 }}
+              >
                 {m.kontrolliert}
               </text>
               <line x1={16} y1={y + 40} x2={W - 16} y2={y + 40} stroke="var(--fig-line)" strokeWidth={0.3} />

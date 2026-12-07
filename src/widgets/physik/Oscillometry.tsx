@@ -35,8 +35,21 @@ const marks = [
 export default function Oscillometry(props: FigureProps) {
   return (
     <Figure title="Oszillometrische Blutdruckmessung" {...props}>
-      <svg viewBox="0 0 720 290" className="chart" role="img" aria-label="Manschettendruck mit Oszillationen; Maximum beim arteriellen Mitteldruck">
-        <Axes f={f} xTicks={[0, 10, 20, 30]} yTicks={[0, 60, 120, 180]} xLabel="Zeit [s]" yLabel="Manschettendruck [mmHg]" xFormat={(x) => de(x, 0)} yFormat={(y) => de(y, 0)}>
+      <svg
+        viewBox="0 0 720 290"
+        className="chart"
+        role="img"
+        aria-label="Manschettendruck mit Oszillationen; Maximum beim arteriellen Mitteldruck"
+      >
+        <Axes
+          f={f}
+          xTicks={[0, 10, 20, 30]}
+          yTicks={[0, 60, 120, 180]}
+          xLabel="Zeit [s]"
+          yLabel="Manschettendruck [mmHg]"
+          xFormat={(x) => de(x, 0)}
+          yFormat={(y) => de(y, 0)}
+        >
           <path d={d} fill="none" stroke="var(--fig-line)" strokeWidth={1.3} />
           {marks.map((m) => {
             const t = (170 - m.p) / 5

@@ -27,7 +27,12 @@ export default function NeutralElectrode(props: FigureProps) {
 
   return (
     <Figure title="Kontaktfläche der Neutralelektrode" interactive {...props}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label={`Kontaktfläche ${de(contact, 0)} Prozent: Erwärmung ${de(heat, 1)}-fach`}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="chart"
+        role="img"
+        aria-label={`Kontaktfläche ${de(contact, 0)} Prozent: Erwärmung ${de(heat, 1)}-fach`}
+      >
         <rect x={40} y={50} width={pw} height={ph} rx={10} fill="var(--fig-fill)" stroke="var(--fig-line)" strokeWidth={1.2} />
         <rect x={40} y={50} width={(pw * contact) / 100} height={ph} rx={10} fill={color} opacity={0.6} />
         <text x={40 + pw / 2} y={36} textAnchor="middle" className="fig-note" style={{ fontSize: 10.5 }}>
@@ -58,8 +63,8 @@ export default function NeutralElectrode(props: FigureProps) {
       <div className="controls">
         <Slider label="Kontaktfläche" value={contact} min={10} max={100} step={5} unit="%" format={(v) => de(v, 0)} onChange={setContact} />
         <p className="muted small">
-          Die Elektrode gehört auf gut durchblutete, haarfreie Muskulatur nahe dem OP-Gebiet, fern von Knochenvorsprüngen
-          und Metallimplantaten; der Stromweg soll das Herz und Schrittmachersonden nicht kreuzen.
+          Die Elektrode gehört auf gut durchblutete, haarfreie Muskulatur nahe dem OP-Gebiet, fern von Knochenvorsprüngen und
+          Metallimplantaten; der Stromweg soll das Herz und Schrittmachersonden nicht kreuzen.
         </p>
       </div>
     </Figure>

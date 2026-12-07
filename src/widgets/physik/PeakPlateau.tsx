@@ -41,7 +41,12 @@ export default function PeakPlateau(props: FigureProps) {
 
   return (
     <Figure title="Spitzen- und Plateaudruck" interactive {...props}>
-      <svg viewBox="0 0 720 280" className="chart" role="img" aria-label={`Spitzendruck ${de(peak, 0)}, Plateaudruck ${de(plateau, 0)} cmH₂O`}>
+      <svg
+        viewBox="0 0 720 280"
+        className="chart"
+        role="img"
+        aria-label={`Spitzendruck ${de(peak, 0)}, Plateaudruck ${de(plateau, 0)} cmH₂O`}
+      >
         <Axes
           f={f}
           xTicks={[0, 0.5, 1, 1.5, 2]}
@@ -87,8 +92,8 @@ export default function PeakPlateau(props: FigureProps) {
         <Slider label="Resistance" value={r} min={5} max={40} step={1} unit="cmH₂O/(L/s)" format={(x) => de(x, 0)} onChange={setR} />
         <Slider label="Compliance" value={c} min={20} max={100} step={5} unit="mL/cmH₂O" format={(x) => de(x, 0)} onChange={setC} />
         <p className="muted small">
-          Tidalvolumen 500 mL, Flow 30 L/min, PEEP 5 cmH₂O. Steigt nur der Spitzendruck, liegt ein Widerstandsproblem vor
-          (Bronchospasmus, abgeknickter Tubus); steigen Spitzen- und Plateaudruck gemeinsam, ist die Compliance gesunken.
+          Tidalvolumen 500 mL, Flow 30 L/min, PEEP 5 cmH₂O. Steigt nur der Spitzendruck, liegt ein Widerstandsproblem vor (Bronchospasmus,
+          abgeknickter Tubus); steigen Spitzen- und Plateaudruck gemeinsam, ist die Compliance gesunken.
         </p>
       </div>
     </Figure>

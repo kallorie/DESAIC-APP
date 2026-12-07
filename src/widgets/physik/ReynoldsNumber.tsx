@@ -20,7 +20,12 @@ function pos(re: number) {
 export default function ReynoldsNumber(props: FigureProps) {
   return (
     <Figure title="Die Reynolds-Zahl" {...props}>
-      <svg viewBox={`0 0 ${W} 240`} className="chart" role="img" aria-label="Übergang von laminarer zu turbulenter Strömung nach der Reynolds-Zahl">
+      <svg
+        viewBox={`0 0 ${W} 240`}
+        className="chart"
+        role="img"
+        aria-label="Übergang von laminarer zu turbulenter Strömung nach der Reynolds-Zahl"
+      >
         <text x={AX_X} y={46} className="fig-value" style={{ fill: 'var(--text)', fontSize: 13 }}>
           Re = ρ · v · d / η
         </text>
@@ -43,13 +48,31 @@ export default function ReynoldsNumber(props: FigureProps) {
           </g>
         ))}
 
-        <text x={(AX_X + pos(2000)) / 2} y={AX_Y + 5} textAnchor="middle" className="fig-value" style={{ fill: 'var(--surface)', fontSize: 12 }}>
+        <text
+          x={(AX_X + pos(2000)) / 2}
+          y={AX_Y + 5}
+          textAnchor="middle"
+          className="fig-value"
+          style={{ fill: 'var(--surface)', fontSize: 12 }}
+        >
           laminar
         </text>
-        <text x={(pos(2000) + pos(4000)) / 2} y={AX_Y + 5} textAnchor="middle" className="fig-value" style={{ fill: 'var(--surface)', fontSize: 11 }}>
+        <text
+          x={(pos(2000) + pos(4000)) / 2}
+          y={AX_Y + 5}
+          textAnchor="middle"
+          className="fig-value"
+          style={{ fill: 'var(--surface)', fontSize: 11 }}
+        >
           Übergang
         </text>
-        <text x={(pos(4000) + AX_X + AX_W) / 2} y={AX_Y + 5} textAnchor="middle" className="fig-value" style={{ fill: 'var(--surface)', fontSize: 12 }}>
+        <text
+          x={(pos(4000) + AX_X + AX_W) / 2}
+          y={AX_Y + 5}
+          textAnchor="middle"
+          className="fig-value"
+          style={{ fill: 'var(--surface)', fontSize: 12 }}
+        >
           turbulent
         </text>
 

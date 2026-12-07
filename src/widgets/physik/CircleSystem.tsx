@@ -26,7 +26,12 @@ const COMPS: Comp[] = [
 export default function CircleSystem(props: FigureProps) {
   return (
     <Figure title="Das Kreissystem" {...props}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Kreissystem mit Absorber, Ventilen, Frischgaseinlass und Überdruckventil">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="chart"
+        role="img"
+        aria-label="Kreissystem mit Absorber, Ventilen, Frischgaseinlass und Überdruckventil"
+      >
         <defs>
           <marker id="cir-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
             <path d="M0,0 L6,3 L0,6 Z" fill="var(--fig-ven)" />
@@ -35,7 +40,13 @@ export default function CircleSystem(props: FigureProps) {
 
         {/* Schlauchkreis */}
         <rect x={L} y={T} width={R - L} height={B - T} fill="none" stroke="var(--fig-line)" strokeWidth={6} opacity={0.25} />
-        <path d={`M${R} ${T} L${R + 50} ${T} L${R + 50} ${B} L${R} ${B}`} fill="none" stroke="var(--fig-line)" strokeWidth={6} opacity={0.25} />
+        <path
+          d={`M${R} ${T} L${R + 50} ${T} L${R + 50} ${B} L${R} ${B}`}
+          fill="none"
+          stroke="var(--fig-line)"
+          strokeWidth={6}
+          opacity={0.25}
+        />
 
         {/* Richtungspfeile */}
         <line x1={140} y1={T - 18} x2={220} y2={T - 18} stroke="var(--fig-ven)" strokeWidth={1.6} markerEnd="url(#cir-arrow)" />
@@ -53,8 +64,23 @@ export default function CircleSystem(props: FigureProps) {
 
         {COMPS.map((c) => (
           <g key={c.label}>
-            <rect x={c.x} y={c.y - 16} width={c.w} height={32} rx={5} fill="var(--surface)" stroke={c.color ?? 'var(--fig-line)'} strokeWidth={1.2} />
-            <text x={c.x + c.w / 2} y={c.y + 4} textAnchor="middle" className="fig-value" style={{ fill: c.color ?? 'var(--text)', fontSize: 10.5 }}>
+            <rect
+              x={c.x}
+              y={c.y - 16}
+              width={c.w}
+              height={32}
+              rx={5}
+              fill="var(--surface)"
+              stroke={c.color ?? 'var(--fig-line)'}
+              strokeWidth={1.2}
+            />
+            <text
+              x={c.x + c.w / 2}
+              y={c.y + 4}
+              textAnchor="middle"
+              className="fig-value"
+              style={{ fill: c.color ?? 'var(--text)', fontSize: 10.5 }}
+            >
               {c.label}
             </text>
           </g>

@@ -27,7 +27,8 @@ export const entries: GlossaryEntry[] = [
     aliases: ['Satz von Avogadro'],
     chapter: CHAPTER,
     section: 'die-gasgesetze',
-    short: 'Gleiche Gasvolumina enthalten bei gleichem Druck und gleicher Temperatur gleich viele Teilchen; 1 mol ≈ 22,4 L bei Normbedingungen.',
+    short:
+      'Gleiche Gasvolumina enthalten bei gleichem Druck und gleicher Temperatur gleich viele Teilchen; 1 mol ≈ 22,4 L bei Normbedingungen.',
   },
   {
     term: 'Kritische Temperatur',
@@ -54,7 +55,8 @@ export const entries: GlossaryEntry[] = [
     aliases: ['Filling Ratio'],
     chapter: CHAPTER,
     section: 'gase-im-druckzylinder',
-    short: 'Eingefüllte Masse relativ zum Fassungsvermögen eines Zylinders (gemäßigt ~0,75); verhindert Druckanstieg durch Flüssigkeitsausdehnung.',
+    short:
+      'Eingefüllte Masse relativ zum Fassungsvermögen eines Zylinders (gemäßigt ~0,75); verhindert Druckanstieg durch Flüssigkeitsausdehnung.',
   },
   {
     term: 'Daltonsches Gesetz',
@@ -110,14 +112,16 @@ export const entries: GlossaryEntry[] = [
     aliases: ['Satz von Bernoulli'],
     chapter: CHAPTER,
     section: 'bernoulli-prinzip-und-venturi-effekt',
-    short: 'Die Summe aus statischem und dynamischem Druck (½ρv²) bleibt entlang der Strömung konstant; steigt die Geschwindigkeit, fällt der statische Druck.',
+    short:
+      'Die Summe aus statischem und dynamischem Druck (½ρv²) bleibt entlang der Strömung konstant; steigt die Geschwindigkeit, fällt der statische Druck.',
   },
   {
     term: 'Venturi-Effekt',
     aliases: ['Venturi-Prinzip'],
     chapter: CHAPTER,
     section: 'bernoulli-prinzip-und-venturi-effekt',
-    short: 'In einer Engstelle beschleunigt das Fluid, der statische Druck fällt und saugt ein zweites Fluid an; Grundlage der Venturi-Maske.',
+    short:
+      'In einer Engstelle beschleunigt das Fluid, der statische Druck fällt und saugt ein zweites Fluid an; Grundlage der Venturi-Maske.',
   },
   {
     term: 'Coandă-Effekt',

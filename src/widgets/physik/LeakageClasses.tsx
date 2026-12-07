@@ -20,7 +20,12 @@ export default function LeakageClasses(props: FigureProps) {
   const h = top2 + 30 + LEAKAGE.length * 46 + 10
   return (
     <Figure title="Schutzklassen und Anwendungsteile" {...props}>
-      <svg viewBox={`0 0 ${W} ${h}`} className="chart" role="img" aria-label="Schutzklassen I bis III und Ableitstromgrenzen der Typen B, BF und CF">
+      <svg
+        viewBox={`0 0 ${W} ${h}`}
+        className="chart"
+        role="img"
+        aria-label="Schutzklassen I bis III und Ableitstromgrenzen der Typen B, BF und CF"
+      >
         <text x={16} y={24} className="fig-value" style={{ fill: 'var(--text)', fontSize: 12 }}>
           Schutz gegen Berührungsspannung (Gehäuse)
         </text>

@@ -36,19 +36,8 @@ export default function FlowTypes(props: FigureProps) {
           turbulent
         </text>
         <rect x={40} y={182} width={300} height={56} rx={6} fill="none" stroke="var(--fig-line)" strokeWidth={1.2} />
-        <path
-          d="M55 210 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0"
-          fill="none"
-          stroke="var(--bad)"
-          strokeWidth={2}
-        />
-        <path
-          d="M55 196 q20 14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0"
-          fill="none"
-          stroke="var(--bad)"
-          strokeWidth={1.4}
-          opacity={0.6}
-        />
+        <path d="M55 210 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="var(--bad)" strokeWidth={2} />
+        <path d="M55 196 q20 14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="var(--bad)" strokeWidth={1.4} opacity={0.6} />
         <text x={360} y={204} className="fig-note" style={{ fontSize: 11 }}>
           flaches Profil, ungeordnet
         </text>

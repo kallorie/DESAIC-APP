@@ -71,8 +71,8 @@ export default function BoyleInteractive(props: FigureProps) {
       <div className="controls">
         <Slider label="Druck" value={p} min={0.5} max={5} step={0.1} unit="bar" format={(x) => de(x, 1)} onChange={setP} />
         <p className="muted small">
-          Das Produkt aus Druck und Volumen bleibt konstant: Verdopplung des Drucks halbiert das Volumen. Dieselbe
-          Hyperbel beschreibt die Entleerung einer Druckgasflasche und die Kompression des Gases in der Lunge.
+          Das Produkt aus Druck und Volumen bleibt konstant: Verdopplung des Drucks halbiert das Volumen. Dieselbe Hyperbel beschreibt die
+          Entleerung einer Druckgasflasche und die Kompression des Gases in der Lunge.
         </p>
       </div>
     </Figure>

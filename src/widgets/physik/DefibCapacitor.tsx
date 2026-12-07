@@ -29,9 +29,25 @@ export default function DefibCapacitor(props: FigureProps) {
   return (
     <Figure title="Kondensator des Defibrillators" interactive {...props}>
       <svg viewBox="0 0 720 270" className="chart" role="img" aria-label={`${de(u, 0)} V an ${C} µF: ${de(e, 0)} J`}>
-        <Axes f={f} xTicks={[0, 2, 4, 6, 8]} yTicks={[0, 1, 2, 3, 4, 5]} xLabel="Zeit [ms]" yLabel="Spannung [kV]" xFormat={(x) => de(x, 0)} yFormat={(y) => de(y, 0)}>
+        <Axes
+          f={f}
+          xTicks={[0, 2, 4, 6, 8]}
+          yTicks={[0, 1, 2, 3, 4, 5]}
+          xLabel="Zeit [ms]"
+          yLabel="Spannung [kV]"
+          xFormat={(x) => de(x, 0)}
+          yFormat={(y) => de(y, 0)}
+        >
           <path d={d} fill="none" stroke="var(--fig-art)" strokeWidth={2.4} />
-          <line x1={sx(tau)} y1={sy(0)} x2={sx(tau)} y2={sy((u * Math.exp(-1)) / 1000)} stroke="var(--fig-line)" strokeWidth={0.8} strokeDasharray="3 3" />
+          <line
+            x1={sx(tau)}
+            y1={sy(0)}
+            x2={sx(tau)}
+            y2={sy((u * Math.exp(-1)) / 1000)}
+            stroke="var(--fig-line)"
+            strokeWidth={0.8}
+            strokeDasharray="3 3"
+          />
           <text x={sx(tau) + 4} y={sy((u * Math.exp(-1)) / 1000) - 6} className="fig-note" style={{ fontSize: 10 }}>
             τ = R · C = {de(tau, 1)} ms
           </text>
@@ -54,8 +70,8 @@ export default function DefibCapacitor(props: FigureProps) {
       <div className="controls">
         <Slider label="Ladespannung" value={u} min={1000} max={5000} step={100} unit="V" format={(v) => de(v, 0)} onChange={setU} />
         <p className="muted small">
-          Die Verdopplung der Spannung vervierfacht die Energie. Ein Teil geht im Gerät und an der Haut verloren; biphasische
-          Impulse wirken mit geringerer Energie und werden an die gemessene Thoraximpedanz angepasst.
+          Die Verdopplung der Spannung vervierfacht die Energie. Ein Teil geht im Gerät und an der Haut verloren; biphasische Impulse wirken
+          mit geringerer Energie und werden an die gemessene Thoraximpedanz angepasst.
         </p>
       </div>
     </Figure>

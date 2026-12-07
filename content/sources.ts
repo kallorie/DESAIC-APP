@@ -4,8 +4,10 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
   morgan: { title: "Butterworth, Mackey, Wasnick: Morgan & Mikhail's Clinical Anesthesiology, 7th ed.", short: 'Morgan & Mikhail' },
   striebel: { title: 'Striebel (Hrsg.): Die Anästhesie, 4. Auflage 2019', short: 'Striebel' },
   davis: { title: 'Davis, Kenny: Basic Physics and Measurement in Anaesthesia, 5th ed.', short: 'Davis & Kenny' },
+  myles: { title: 'Myles, Gin: Statistical Methods for Anaesthesia and Intensive Care. Butterworth-Heinemann 2000', short: 'Myles & Gin' },
   dgai_preop: {
-    title: 'Zöllner et al.: Präoperative Evaluation erwachsener Patientinnen und Patienten vor elektiven, nicht herz-thoraxchirurgischen Eingriffen. Gemeinsame Empfehlung von DGAI, DGCH und DGIM. Anästh Intensivmed 2024;65:240–270',
+    title:
+      'Zöllner et al.: Präoperative Evaluation erwachsener Patientinnen und Patienten vor elektiven, nicht herz-thoraxchirurgischen Eingriffen. Gemeinsame Empfehlung von DGAI, DGCH und DGIM. Anästh Intensivmed 2024;65:240–270',
     short: 'DGAI/DGCH/DGIM 2024',
   },
   poc_coag: {
@@ -13,7 +15,8 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'Pütz et al. 2026',
   },
   eeg1: {
-    title: 'Purdon et al.: Clinical Electroencephalography for Anesthesiologists, Part I: Background and Basic Signatures. Anesthesiology 2015;123:937–960',
+    title:
+      'Purdon et al.: Clinical Electroencephalography for Anesthesiologists, Part I: Background and Basic Signatures. Anesthesiology 2015;123:937–960',
     short: 'Purdon et al. 2015',
   },
   deranged: {
@@ -22,21 +25,25 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     url: 'https://derangedphysiology.com/',
   },
   eeg2: {
-    title: 'Clinical Electroencephalography for Anesthesiologists and Intensivists, Part 2: Physiologic Signatures and Active Management. Anesthesiology 2025;143:1595–1618',
+    title:
+      'Clinical Electroencephalography for Anesthesiologists and Intensivists, Part 2: Physiologic Signatures and Active Management. Anesthesiology 2025;143:1595–1618',
     short: 'EEG Teil 2, 2025',
   },
   nap5: {
-    title: 'Pandit, Cook et al.: 5th National Audit Project (NAP5) on accidental awareness during general anaesthesia. Royal College of Anaesthetists und Association of Anaesthetists, 2014',
+    title:
+      'Pandit, Cook et al.: 5th National Audit Project (NAP5) on accidental awareness during general anaesthesia. Royal College of Anaesthetists und Association of Anaesthetists, 2014',
     short: 'NAP5',
     url: 'https://rcoa.ac.uk/research/research-projects/national-audit-projects-naps/nap5-accidental-awareness-during-general',
   },
   nice_doa: {
-    title: 'National Institute for Health and Care Excellence: Depth of anaesthesia monitors. BIS, E-Entropy und Narcotrend-Compact M (HTG292)',
+    title:
+      'National Institute for Health and Care Excellence: Depth of anaesthesia monitors. BIS, E-Entropy und Narcotrend-Compact M (HTG292)',
     short: 'NICE HTG292',
     url: 'https://www.nice.org.uk/guidance/HTG292',
   },
   das2025: {
-    title: 'Ahmad et al.: Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults. Br J Anaesth 2026;136:283–307',
+    title:
+      'Ahmad et al.: Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults. Br J Anaesth 2026;136:283–307',
     short: 'DAS 2025',
     url: 'https://www.bjanaesthesia.org.uk/article/S0007-0912(25)00693-2/fulltext',
   },
@@ -46,22 +53,26 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     url: 'https://das.uk.com/guidelines/das-guidelines-for-awake-tracheal-intubation-ati-in-adults/',
   },
   dgai_airway: {
-    title: 'Deutsche Gesellschaft für Anästhesiologie und Intensivmedizin: S1-Leitlinie Atemwegsmanagement, AWMF-Register 001/028, Fassung 2023',
+    title:
+      'Deutsche Gesellschaft für Anästhesiologie und Intensivmedizin: S1-Leitlinie Atemwegsmanagement, AWMF-Register 001/028, Fassung 2023',
     short: 'DGAI S1 Atemwegsmanagement 2023',
     url: 'https://register.awmf.org/de/leitlinien/detail/001-028',
   },
   nap4: {
-    title: 'Cook, Woodall, Frerk: Major complications of airway management in the UK. 4th National Audit Project (NAP4) des Royal College of Anaesthetists und der Difficult Airway Society, 2011',
+    title:
+      'Cook, Woodall, Frerk: Major complications of airway management in the UK. 4th National Audit Project (NAP4) des Royal College of Anaesthetists und der Difficult Airway Society, 2011',
     short: 'NAP4',
     url: 'https://rcoa.ac.uk/research/research-projects/national-audit-projects-naps/nap4-major-complications-airway',
   },
   cochrane_vl: {
-    title: 'Hansel et al.: Videolaryngoscopy versus direct laryngoscopy for adults undergoing tracheal intubation. Cochrane Database Syst Rev 2022;4:CD011136',
+    title:
+      'Hansel et al.: Videolaryngoscopy versus direct laryngoscopy for adults undergoing tracheal intubation. Cochrane Database Syst Rev 2022;4:CD011136',
     short: 'Cochrane Videolaryngoskopie 2022',
     url: 'https://www.cochrane.org/CD011136',
   },
   cochrane_airwaytests: {
-    title: 'Roth et al.: Bedside tests for predicting difficult airways in apparently normal adult patients. Cochrane Database Syst Rev 2018;5:CD008874',
+    title:
+      'Roth et al.: Bedside tests for predicting difficult airways in apparently normal adult patients. Cochrane Database Syst Rev 2018;5:CD008874',
     short: 'Cochrane Atemwegstests 2018',
     url: 'https://www.cochrane.org/CD008874',
   },
@@ -86,17 +97,20 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11568430/',
   },
   asa_nmb: {
-    title: 'Thilen et al.: 2023 American Society of Anesthesiologists Practice Guidelines for Monitoring and Antagonism of Neuromuscular Blockade. Anesthesiology 2023;138:13-41',
+    title:
+      'Thilen et al.: 2023 American Society of Anesthesiologists Practice Guidelines for Monitoring and Antagonism of Neuromuscular Blockade. Anesthesiology 2023;138:13-41',
     short: 'ASA-Leitlinie 2023',
     url: 'https://pubmed.ncbi.nlm.nih.gov/36520073/',
   },
   esaic_nmb: {
-    title: 'Fuchs-Buder et al.: Peri-operative management of neuromuscular blockade. A guideline from the European Society of Anaesthesiology and Intensive Care. Eur J Anaesthesiol 2023;40:82-94',
+    title:
+      'Fuchs-Buder et al.: Peri-operative management of neuromuscular blockade. A guideline from the European Society of Anaesthesiology and Intensive Care. Eur J Anaesthesiol 2023;40:82-94',
     short: 'ESAIC-Leitlinie 2023',
     url: 'https://pubmed.ncbi.nlm.nih.gov/36377554/',
   },
   residual_block: {
-    title: 'Özbey et al.: Residual neuromuscular block in the postanesthesia care unit: incidence, risk factors, and effect of neuromuscular monitoring and reversal agents. Turk J Med Sci 2022;52:1656-1664',
+    title:
+      'Özbey et al.: Residual neuromuscular block in the postanesthesia care unit: incidence, risk factors, and effect of neuromuscular monitoring and reversal agents. Turk J Med Sci 2022;52:1656-1664',
     short: 'Özbey 2022',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10395735/',
   },
@@ -111,7 +125,8 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     url: 'https://www.cmaj.ca/content/194/37/E1288',
   },
   esaic_bleeding: {
-    title: 'Kietaibl et al.: Management of severe peri-operative bleeding: Guidelines from the European Society of Anaesthesiology and Intensive Care. Second update 2022. Eur J Anaesthesiol 2023;40:226-304',
+    title:
+      'Kietaibl et al.: Management of severe peri-operative bleeding: Guidelines from the European Society of Anaesthesiology and Intensive Care. Second update 2022. Eur J Anaesthesiol 2023;40:226-304',
     short: 'ESAIC-Blutungsleitlinie 2023',
     url: 'https://pubmed.ncbi.nlm.nih.gov/36855941/',
   },

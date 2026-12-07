@@ -18,12 +18,26 @@ const d = Array.from({ length: 141 }, (_, i) => {
   return `${i ? 'L' : 'M'}${sx(lf).toFixed(1)},${sy(Math.min(5, v)).toFixed(1)}`
 }).join('')
 
-const FREQ_LABEL: Record<number, string> = { 0: '1 Hz', 1: '10 Hz', 2: '100 Hz', 3: '1 kHz', 4: '10 kHz', 5: '100 kHz', 6: '1 MHz', 7: '10 MHz' }
+const FREQ_LABEL: Record<number, string> = {
+  0: '1 Hz',
+  1: '10 Hz',
+  2: '100 Hz',
+  3: '1 kHz',
+  4: '10 kHz',
+  5: '100 kHz',
+  6: '1 MHz',
+  7: '10 MHz',
+}
 
 export default function FrequencyThreshold(props: FigureProps) {
   return (
     <Figure title="Flimmerschwelle und Frequenz" {...props}>
-      <svg viewBox="0 0 720 280" className="chart" role="img" aria-label="Relative Flimmerschwelle mit Minimum bei Netzfrequenz und starkem Anstieg im Hochfrequenzbereich">
+      <svg
+        viewBox="0 0 720 280"
+        className="chart"
+        role="img"
+        aria-label="Relative Flimmerschwelle mit Minimum bei Netzfrequenz und starkem Anstieg im Hochfrequenzbereich"
+      >
         <Axes
           f={f}
           xTicks={[0, 1, 2, 3, 4, 5, 6, 7]}
@@ -37,8 +51,22 @@ export default function FrequencyThreshold(props: FigureProps) {
           <text x={sx(5.98)} y={sy(4.7)} textAnchor="middle" className="fig-value" style={{ fill: 'var(--violet)', fontSize: 10.5 }}>
             Elektrochirurgie
           </text>
-          <line x1={sx(Math.log10(50))} y1={sy(0)} x2={sx(Math.log10(50))} y2={sy(2.2)} stroke="var(--bad)" strokeWidth={1} strokeDasharray="3 3" />
-          <text x={sx(Math.log10(50))} y={sy(2.35)} textAnchor="middle" className="fig-value" style={{ fill: 'var(--bad)', fontSize: 10.5 }}>
+          <line
+            x1={sx(Math.log10(50))}
+            y1={sy(0)}
+            x2={sx(Math.log10(50))}
+            y2={sy(2.2)}
+            stroke="var(--bad)"
+            strokeWidth={1}
+            strokeDasharray="3 3"
+          />
+          <text
+            x={sx(Math.log10(50))}
+            y={sy(2.35)}
+            textAnchor="middle"
+            className="fig-value"
+            style={{ fill: 'var(--bad)', fontSize: 10.5 }}
+          >
             Netz 50 Hz
           </text>
           <path d={d} fill="none" stroke="var(--brand)" strokeWidth={2.4} />

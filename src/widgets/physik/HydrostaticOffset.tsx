@@ -25,7 +25,12 @@ export default function HydrostaticOffset(props: FigureProps) {
 
   return (
     <Figure title="Höhe des Druckwandlers" interactive {...props}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label={`Wandler ${de(height, 0)} cm relativ zum Herzen: Fehler ${de(err, 1)} mmHg`}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="chart"
+        role="img"
+        aria-label={`Wandler ${de(height, 0)} cm relativ zum Herzen: Fehler ${de(err, 1)} mmHg`}
+      >
         {/* Patient schematisch */}
         <rect x={40} y={REF_Y - 18} width={220} height={36} rx={18} fill="var(--fig-fill)" stroke="var(--fig-line)" strokeWidth={1} />
         <circle cx={120} cy={REF_Y} r={11} fill="var(--fig-art)" opacity={0.8} />
@@ -72,10 +77,19 @@ export default function HydrostaticOffset(props: FigureProps) {
       </svg>
 
       <div className="controls">
-        <Slider label="Höhe des Wandlers über dem Herzen" value={height} min={-30} max={30} step={1} unit="cm" format={(x) => de(x, 0)} onChange={setHeight} />
+        <Slider
+          label="Höhe des Wandlers über dem Herzen"
+          value={height}
+          min={-30}
+          max={30}
+          step={1}
+          unit="cm"
+          format={(x) => de(x, 0)}
+          onChange={setHeight}
+        />
         <p className="muted small">
-          Der Fehler ist für alle Drücke derselbe absolute Betrag. Für den arteriellen Mitteldruck ist er relativ klein,
-          für den zentralvenösen Druck dagegen von derselben Größenordnung wie der Messwert.
+          Der Fehler ist für alle Drücke derselbe absolute Betrag. Für den arteriellen Mitteldruck ist er relativ klein, für den
+          zentralvenösen Druck dagegen von derselben Größenordnung wie der Messwert.
         </p>
       </div>
     </Figure>

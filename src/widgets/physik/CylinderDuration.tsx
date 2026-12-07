@@ -76,11 +76,20 @@ export default function CylinderDuration(props: FigureProps) {
             </button>
           ))}
         </div>
-        <Slider label="Manometerdruck" value={pressure} min={10} max={200} step={10} unit="bar" format={(x) => de(x, 0)} onChange={setPressure} />
+        <Slider
+          label="Manometerdruck"
+          value={pressure}
+          min={10}
+          max={200}
+          step={10}
+          unit="bar"
+          format={(x) => de(x, 0)}
+          onChange={setPressure}
+        />
         <Slider label="Sauerstoff-Flow" value={flow} min={1} max={15} step={1} unit="L/min" format={(x) => de(x, 0)} onChange={setFlow} />
         <p className="muted small">
-          Bei komprimiertem Gas zeigt der Manometerdruck den Inhalt direkt an. Eine halb leere 10-Liter-Flasche enthält
-          noch rund 1000 Liter; bei 15 L/min über eine Maske reicht das nur gut eine Stunde.
+          Bei komprimiertem Gas zeigt der Manometerdruck den Inhalt direkt an. Eine halb leere 10-Liter-Flasche enthält noch rund 1000
+          Liter; bei 15 L/min über eine Maske reicht das nur gut eine Stunde.
         </p>
       </div>
     </Figure>

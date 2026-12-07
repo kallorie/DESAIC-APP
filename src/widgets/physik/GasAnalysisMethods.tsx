@@ -15,7 +15,12 @@ const TOP = 58
 export default function GasAnalysisMethods(props: FigureProps) {
   return (
     <Figure title="Messprinzipien der Gasanalyse" {...props}>
-      <svg viewBox={`0 0 ${W} ${TOP + GAS_METHODS.length * ROW_H + 10}`} className="chart" role="img" aria-label="Verfahren der Atemgasanalyse mit gemessenen Gasen und Prinzip">
+      <svg
+        viewBox={`0 0 ${W} ${TOP + GAS_METHODS.length * ROW_H + 10}`}
+        className="chart"
+        role="img"
+        aria-label="Verfahren der Atemgasanalyse mit gemessenen Gasen und Prinzip"
+      >
         <text x={16} y={34} className="fig-value" style={{ fill: 'var(--text)', fontSize: 12 }}>
           Verfahren
         </text>
