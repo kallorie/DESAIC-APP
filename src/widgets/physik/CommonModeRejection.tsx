@@ -36,10 +36,20 @@ const ROWS = [
 export default function CommonModeRejection(props: FigureProps) {
   return (
     <Figure title="Differenzverstärker und Gleichtaktunterdrückung" {...props}>
-      <svg viewBox={`0 0 ${W} ${ROWS.length * ROW + 40}`} className="chart" role="img" aria-label="Zwei Eingänge mit gleichem Brummen und das Differenzsignal">
+      <svg
+        viewBox={`0 0 ${W} ${ROWS.length * ROW + 40}`}
+        className="chart"
+        role="img"
+        aria-label="Zwei Eingänge mit gleichem Brummen und das Differenzsignal"
+      >
         {ROWS.map((r, i) => (
           <g key={r.label} transform={`translate(0 ${10 + i * ROW})`}>
-            <text x={16} y={34} className="fig-value" style={{ fill: r.color === 'var(--brand)' ? 'var(--brand)' : 'var(--text)', fontSize: 11.5 }}>
+            <text
+              x={16}
+              y={34}
+              className="fig-value"
+              style={{ fill: r.color === 'var(--brand)' ? 'var(--brand)' : 'var(--text)', fontSize: 11.5 }}
+            >
               {r.label}
             </text>
             <text x={16} y={52} className="fig-note" style={{ fontSize: 10 }}>

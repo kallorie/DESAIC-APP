@@ -19,7 +19,12 @@ export default function Co2Absorption(props: FigureProps) {
   const notesY = TOP + STEPS.length * ROW_H + 20
   return (
     <Figure title="CO₂-Absorption im Atemkalk" {...props}>
-      <svg viewBox={`0 0 ${W} ${notesY + 70}`} className="chart" role="img" aria-label="Drei Reaktionsschritte der CO₂-Absorption und klinische Hinweise">
+      <svg
+        viewBox={`0 0 ${W} ${notesY + 70}`}
+        className="chart"
+        role="img"
+        aria-label="Drei Reaktionsschritte der CO₂-Absorption und klinische Hinweise"
+      >
         {STEPS.map((s, i) => {
           const y = TOP + i * ROW_H
           return (

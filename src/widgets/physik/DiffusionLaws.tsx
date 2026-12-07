@@ -16,7 +16,12 @@ const TOP = 48
 export default function DiffusionLaws(props: FigureProps) {
   return (
     <Figure title="Diffusion und Löslichkeit" {...props}>
-      <svg viewBox={`0 0 ${W} ${TOP + TRANSPORT_LAWS.length * ROW_H + 10}`} className="chart" role="img" aria-label="Transportgesetze Graham, Fick und Henry">
+      <svg
+        viewBox={`0 0 ${W} ${TOP + TRANSPORT_LAWS.length * ROW_H + 10}`}
+        className="chart"
+        role="img"
+        aria-label="Transportgesetze Graham, Fick und Henry"
+      >
         <text x={16} y={30} className="fig-value" style={{ fill: 'var(--text)' }}>
           Gesetz
         </text>

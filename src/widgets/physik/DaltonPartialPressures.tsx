@@ -36,10 +36,22 @@ export default function DaltonPartialPressures(props: FigureProps) {
               <rect x={x} y={BAR_Y} width={w} height={BAR_H} fill={g.color} opacity={0.82} stroke="var(--surface)" strokeWidth={1} />
               {g.anteil >= 5 && (
                 <>
-                  <text x={labelX} y={BAR_Y + 30} textAnchor="middle" className="fig-value" style={{ fill: 'var(--surface)', fontSize: 13 }}>
+                  <text
+                    x={labelX}
+                    y={BAR_Y + 30}
+                    textAnchor="middle"
+                    className="fig-value"
+                    style={{ fill: 'var(--surface)', fontSize: 13 }}
+                  >
                     {g.anteil} %
                   </text>
-                  <text x={labelX} y={BAR_Y + 48} textAnchor="middle" className="fig-value" style={{ fill: 'var(--surface)', fontSize: 11 }}>
+                  <text
+                    x={labelX}
+                    y={BAR_Y + 48}
+                    textAnchor="middle"
+                    className="fig-value"
+                    style={{ fill: 'var(--surface)', fontSize: 11 }}
+                  >
                     {pp} mmHg
                   </text>
                 </>

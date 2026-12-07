@@ -15,7 +15,12 @@ const CX = 180
 export default function Rotameter(props: FigureProps) {
   return (
     <Figure title="Rotameter" {...props}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Konisches Messrohr mit Schwimmer, Nadelventil und Strömungsbereichen">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="chart"
+        role="img"
+        aria-label="Konisches Messrohr mit Schwimmer, Nadelventil und Strömungsbereichen"
+      >
         <defs>
           <marker id="rot-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
             <path d="M0,0 L6,3 L0,6 Z" fill="var(--fig-ven)" />
@@ -23,7 +28,12 @@ export default function Rotameter(props: FigureProps) {
         </defs>
 
         {/* konisches Rohr: unten eng, oben weit */}
-        <path d={`M${CX - 14} 270 L${CX - 34} 40 L${CX + 34} 40 L${CX + 14} 270 Z`} fill="var(--fig-fill)" stroke="var(--fig-line)" strokeWidth={1.4} />
+        <path
+          d={`M${CX - 14} 270 L${CX - 34} 40 L${CX + 34} 40 L${CX + 14} 270 Z`}
+          fill="var(--fig-fill)"
+          stroke="var(--fig-line)"
+          strokeWidth={1.4}
+        />
         {/* Skala */}
         {[0, 1, 2, 3, 4, 5].map((i) => {
           const y = 255 - i * 42
@@ -41,7 +51,12 @@ export default function Rotameter(props: FigureProps) {
         </text>
 
         {/* Schwimmer */}
-        <path d={`M${CX - 20} 140 L${CX + 20} 140 L${CX + 8} 162 L${CX - 8} 162 Z`} fill="var(--fig-art)" stroke="var(--fig-line)" strokeWidth={1} />
+        <path
+          d={`M${CX - 20} 140 L${CX + 20} 140 L${CX + 8} 162 L${CX - 8} 162 Z`}
+          fill="var(--fig-art)"
+          stroke="var(--fig-line)"
+          strokeWidth={1}
+        />
         <line x1={CX - 70} y1={140} x2={CX - 24} y2={140} stroke="var(--fig-art)" strokeWidth={1} strokeDasharray="3 3" />
         <text x={CX - 74} y={137} textAnchor="end" className="fig-value" style={{ fill: 'var(--fig-art)', fontSize: 10.5 }}>
           Ablesung

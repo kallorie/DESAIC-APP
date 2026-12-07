@@ -15,7 +15,12 @@ const TOP = 58
 export default function SafetySystems(props: FigureProps) {
   return (
     <Figure title="Sicherheitseinrichtungen am Narkosegerät" {...props}>
-      <svg viewBox={`0 0 ${W} ${TOP + SAFETY.length * ROW_H + 10}`} className="chart" role="img" aria-label="Sicherheitseinrichtungen und wovor sie schützen">
+      <svg
+        viewBox={`0 0 ${W} ${TOP + SAFETY.length * ROW_H + 10}`}
+        className="chart"
+        role="img"
+        aria-label="Sicherheitseinrichtungen und wovor sie schützen"
+      >
         <text x={16} y={34} className="fig-value" style={{ fill: 'var(--text)', fontSize: 12 }}>
           Einrichtung
         </text>

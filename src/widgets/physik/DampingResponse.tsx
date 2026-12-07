@@ -40,8 +40,21 @@ export default function DampingResponse(props: FigureProps) {
 
   return (
     <Figure title="Resonanz und Dämpfung der invasiven Druckmessung" interactive {...props}>
-      <svg viewBox="0 0 720 280" className="chart" role="img" aria-label={`Angezeigt ${de(shown.sys, 0)}/${de(shown.dia, 0)}, wahr ${de(truth.sys, 0)}/${de(truth.dia, 0)} mmHg`}>
-        <Axes f={f} xTicks={[0, 0.5, 1]} yTicks={[40, 80, 120, 160]} xLabel="Zeit [s]" yLabel="Druck [mmHg]" xFormat={(x) => de(x, 1)} yFormat={(y) => de(y, 0)}>
+      <svg
+        viewBox="0 0 720 280"
+        className="chart"
+        role="img"
+        aria-label={`Angezeigt ${de(shown.sys, 0)}/${de(shown.dia, 0)}, wahr ${de(truth.sys, 0)}/${de(truth.dia, 0)} mmHg`}
+      >
+        <Axes
+          f={f}
+          xTicks={[0, 0.5, 1]}
+          yTicks={[40, 80, 120, 160]}
+          xLabel="Zeit [s]"
+          yLabel="Druck [mmHg]"
+          xFormat={(x) => de(x, 1)}
+          yFormat={(y) => de(y, 0)}
+        >
           <path d={truth.d} fill="none" stroke="var(--fig-line)" strokeWidth={1.4} strokeDasharray="4 3" />
           <path d={shown.d} fill="none" stroke="var(--fig-art)" strokeWidth={2.2} />
         </Axes>
@@ -72,8 +85,8 @@ export default function DampingResponse(props: FigureProps) {
         <Slider label="Eigenfrequenz" value={fn} min={6} max={40} step={1} unit="Hz" format={(x) => de(x, 0)} onChange={setFn} />
         <Slider label="Dämpfungskoeffizient ζ" value={zeta} min={0.05} max={1.5} step={0.05} format={(x) => de(x, 2)} onChange={setZeta} />
         <p className="muted small">
-          Lange, weiche Schläuche und Luftblasen senken die Eigenfrequenz. Liegt sie hoch genug (über etwa dem Achtfachen der
-          Herzfrequenz in Hz), wird die Kurve auch bei geringer Dämpfung kaum verfälscht.
+          Lange, weiche Schläuche und Luftblasen senken die Eigenfrequenz. Liegt sie hoch genug (über etwa dem Achtfachen der Herzfrequenz
+          in Hz), wird die Kurve auch bei geringer Dämpfung kaum verfälscht.
         </p>
       </div>
     </Figure>

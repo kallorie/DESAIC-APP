@@ -45,7 +45,12 @@ export default function BodyCurrent(props: FigureProps) {
         <text x={BAR_X} y={34} className="fig-value" style={{ fill: 'var(--text)', fontSize: 13 }}>
           I = U / R = {de(voltage, 0)} V / {de(r, 0)} Ω = {ma >= 10 ? de(ma, 0) : de(ma, 2)} mA
         </text>
-        <text x={BAR_X} y={58} className="fig-value" style={{ fill: ma >= 100 ? 'var(--bad)' : ma >= 15 ? 'var(--warn)' : 'var(--brand)', fontSize: 12 }}>
+        <text
+          x={BAR_X}
+          y={58}
+          className="fig-value"
+          style={{ fill: ma >= 100 ? 'var(--bad)' : ma >= 15 ? 'var(--warn)' : 'var(--brand)', fontSize: 12 }}
+        >
           {macroEffect(ma)}
         </text>
 
@@ -80,15 +85,21 @@ export default function BodyCurrent(props: FigureProps) {
       <div className="controls">
         <div className="chips row">
           {PATHS.map((p) => (
-            <button key={p.key} type="button" className={`chip ${path === p.key ? 'on' : ''}`} aria-pressed={path === p.key} onClick={() => setPath(p.key)}>
+            <button
+              key={p.key}
+              type="button"
+              className={`chip ${path === p.key ? 'on' : ''}`}
+              aria-pressed={path === p.key}
+              onClick={() => setPath(p.key)}
+            >
               {p.label}
             </button>
           ))}
         </div>
         <Slider label="Spannung" value={voltage} min={10} max={400} step={10} unit="V" format={(v) => de(v, 0)} onChange={setVoltage} />
         <p className="muted small">
-          Die Widerstände sind grobe Größenordnungen. Entscheidend sind Stromstärke, Stromweg und Einwirkdauer; der Strom
-          durch das Herz ist nur ein Bruchteil des Gesamtstroms.
+          Die Widerstände sind grobe Größenordnungen. Entscheidend sind Stromstärke, Stromweg und Einwirkdauer; der Strom durch das Herz ist
+          nur ein Bruchteil des Gesamtstroms.
         </p>
       </div>
     </Figure>

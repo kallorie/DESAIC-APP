@@ -34,7 +34,15 @@ export default function FlushTest(props: FigureProps) {
   return (
     <Figure title="Schnellspültest" {...props}>
       <svg viewBox="0 0 720 270" className="chart" role="img" aria-label="Sprungantworten bei Unter-, optimaler und Überdämpfung">
-        <Axes f={f} xTicks={[0, 0.1, 0.2, 0.3]} yTicks={[-1, 0, 1]} xLabel="Zeit nach Loslassen [s]" yLabel="Druck (relativ)" xFormat={(x) => de(x, 1)} yFormat={(y) => de(y, 0)}>
+        <Axes
+          f={f}
+          xTicks={[0, 0.1, 0.2, 0.3]}
+          yTicks={[-1, 0, 1]}
+          xLabel="Zeit nach Loslassen [s]"
+          yLabel="Druck (relativ)"
+          xFormat={(x) => de(x, 1)}
+          yFormat={(y) => de(y, 0)}
+        >
           {CASES.map((c) => (
             <path key={c.zeta} d={path(c.zeta)} fill="none" stroke={c.color} strokeWidth={2} />
           ))}

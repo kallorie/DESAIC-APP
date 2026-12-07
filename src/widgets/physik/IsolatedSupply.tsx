@@ -11,20 +11,18 @@ const W = 720
 const H = 290
 
 function Coil({ x, y }: { x: number; y: number }) {
-  return (
-    <path
-      d={`M${x} ${y} q 10 7 0 14 q 10 7 0 14 q 10 7 0 14 q 10 7 0 14`}
-      fill="none"
-      stroke="var(--fig-line)"
-      strokeWidth={1.6}
-    />
-  )
+  return <path d={`M${x} ${y} q 10 7 0 14 q 10 7 0 14 q 10 7 0 14 q 10 7 0 14`} fill="none" stroke="var(--fig-line)" strokeWidth={1.6} />
 }
 
 export default function IsolatedSupply(props: FigureProps) {
   return (
     <Figure title="Geerdetes Netz und Trenntransformator" {...props}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Vergleich des geerdeten Netzes mit dem potenzialfreien IT-Netz">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="chart"
+        role="img"
+        aria-label="Vergleich des geerdeten Netzes mit dem potenzialfreien IT-Netz"
+      >
         <defs>
           <marker id="iso-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
             <path d="M0,0 L6,3 L0,6 Z" fill="var(--bad)" />

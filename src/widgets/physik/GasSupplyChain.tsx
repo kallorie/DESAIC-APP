@@ -30,7 +30,12 @@ const ZONES = [
 export default function GasSupplyChain(props: FigureProps) {
   return (
     <Figure title="Gasfluss im Narkosegerät" {...props}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Gasweg von Flasche und zentraler Versorgung bis zum Frischgasauslass">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="chart"
+        role="img"
+        aria-label="Gasweg von Flasche und zentraler Versorgung bis zum Frischgasauslass"
+      >
         <defs>
           <marker id="gsc-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
             <path d="M0,0 L6,3 L0,6 Z" fill="var(--fig-line)" />

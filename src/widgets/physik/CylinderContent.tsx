@@ -17,8 +17,15 @@ const f: Frame = { w: 470, h: 290, pad: { l: 50, r: 16, t: 24, b: 46 }, x: [0, 1
 const { sx, sy } = scales(f)
 
 // Ungerundete Stützpunkte: die Kurven sind stückweise linear
-const o2Curve: [number, number][] = [[0, 0], [100, 137]]
-const n2oCurve: [number, number][] = [[0, 0], [25, 44], [100, 44]]
+const o2Curve: [number, number][] = [
+  [0, 0],
+  [100, 137],
+]
+const n2oCurve: [number, number][] = [
+  [0, 0],
+  [25, 44],
+  [100, 44],
+]
 
 function line(pts: [number, number][]) {
   return pts.map(([a, b], i) => `${i ? 'L' : 'M'}${sx(a).toFixed(1)},${sy(b).toFixed(1)}`).join('')
@@ -32,7 +39,12 @@ export default function CylinderContent(props: FigureProps) {
 
   return (
     <Figure title="Manometerdruck und Zylinderinhalt" interactive {...props}>
-      <svg viewBox="0 0 720 290" className="chart" role="img" aria-label={`Bei ${de(content, 0)} Prozent Inhalt: Sauerstoff ${de(o2, 0)} bar, Lachgas ${de(n2o, 0)} bar`}>
+      <svg
+        viewBox="0 0 720 290"
+        className="chart"
+        role="img"
+        aria-label={`Bei ${de(content, 0)} Prozent Inhalt: Sauerstoff ${de(o2, 0)} bar, Lachgas ${de(n2o, 0)} bar`}
+      >
         <Axes
           f={f}
           xTicks={[0, 25, 50, 75, 100]}
@@ -44,7 +56,15 @@ export default function CylinderContent(props: FigureProps) {
         >
           <path d={line(o2Curve)} fill="none" stroke="var(--fig-art)" strokeWidth={2.4} />
           <path d={line(n2oCurve)} fill="none" stroke="var(--fig-ven)" strokeWidth={2.4} />
-          <line x1={sx(content)} y1={sy(0)} x2={sx(content)} y2={sy(150)} stroke="var(--fig-line)" strokeWidth={0.8} strokeDasharray="3 3" />
+          <line
+            x1={sx(content)}
+            y1={sy(0)}
+            x2={sx(content)}
+            y2={sy(150)}
+            stroke="var(--fig-line)"
+            strokeWidth={0.8}
+            strokeDasharray="3 3"
+          />
           <circle cx={sx(content)} cy={sy(o2)} r={5} fill="var(--fig-art)" />
           <circle cx={sx(content)} cy={sy(n2o)} r={5} fill="var(--fig-ven)" />
         </Axes>
@@ -76,9 +96,9 @@ export default function CylinderContent(props: FigureProps) {
       <div className="controls">
         <Slider label="Zylinderinhalt" value={content} min={0} max={100} step={5} unit="%" format={(x) => de(x, 0)} onChange={setContent} />
         <p className="muted small">
-          Beim Sauerstoffzylinder zeigt der halbe Druck den halben Inhalt an. Beim Lachgaszylinder bleibt der Druck
-          konstant, solange Flüssigkeit vorhanden ist; der Vorrat wird stattdessen durch Wägung bestimmt. Erst wenn die
-          Flüssigkeit verbraucht ist, beginnt der Druck zu fallen — ein spätes Warnsignal.
+          Beim Sauerstoffzylinder zeigt der halbe Druck den halben Inhalt an. Beim Lachgaszylinder bleibt der Druck konstant, solange
+          Flüssigkeit vorhanden ist; der Vorrat wird stattdessen durch Wägung bestimmt. Erst wenn die Flüssigkeit verbraucht ist, beginnt
+          der Druck zu fallen — ein spätes Warnsignal.
         </p>
       </div>
     </Figure>

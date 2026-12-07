@@ -1,0 +1,320 @@
+Klinische Entscheidungen in der Anästhesie stützen sich auf Studien, Leitlinien und diagnostische Tests. Ihre Aussagekraft lässt sich
+nur beurteilen, wenn bekannt ist, wie Daten beschrieben, Unterschiede geprüft und Effekte ausgedrückt werden und welche systematischen
+Fehler ein Studiendesign zulässt. Das Kapitel behandelt die beschreibende Statistik, den Hypothesentest mit seinen Fehlerarten, die Wahl
+des passenden Tests, die Kennzahlen diagnostischer Verfahren, die Maße für Therapieeffekte sowie Studiendesign, Bias und Metaanalyse.
+
+<Englisch>
+nominal · ordinal · interval · ratio · mean · median · mode · standard deviation · standard error · confidence interval · null
+hypothesis · p-value · type I error · type II error · power · parametric · non-parametric · sensitivity · specificity · positive
+predictive value · likelihood ratio · ROC curve · relative risk · odds ratio · number needed to treat · randomisation · blinding ·
+intention-to-treat · bias · confounding · meta-analysis · forest plot · heterogeneity · correlation · regression
+</Englisch>
+
+## Datentypen und Lagemaße
+
+<Kurz>
+- Kategoriale Daten sind nominal (ohne Rangfolge, etwa Blutgruppe) oder ordinal (mit Rangfolge, etwa ASA-Klasse, Schmerzskala).
+- Metrische Daten sind intervallskaliert (ohne absoluten Nullpunkt, etwa Temperatur in °C) oder verhältnisskaliert (mit Nullpunkt, etwa Körpergewicht).
+- Lagemaße: Mittelwert (arithmetisches Mittel), Median (mittlerer Wert der geordneten Reihe) und Modus (häufigster Wert).
+- Bei symmetrischer Verteilung fallen alle drei zusammen; bei Rechtsschiefe gilt Modus < Median < Mittelwert.
+- Für ordinale und schiefe Daten beschreiben Median und Interquartilsabstand die Daten besser als Mittelwert und Standardabweichung.
+</Kurz>
+
+<SkewedDistribution
+  nr="44.1"
+  legend="Rechtsschiefe Verteilung, etwa einer Liegedauer, mit einstellbarer Schiefe. Der lange Ausläufer zieht den Mittelwert vom Gipfel weg, der Median liegt dazwischen."
+  source="Myles & Gin, Statistical Methods for Anaesthesia and Intensive Care"
+/>
+
+<Lang>
+
+Die Wahl der statistischen Methode beginnt beim **Skalenniveau**. **Nominale** Daten bilden Kategorien ohne Rangfolge, etwa Geschlecht
+oder Blutgruppe. **Ordinale** Daten besitzen eine Rangfolge, aber keine gleichen Abstände: Der Schritt von ASA II nach ASA III ist nicht
+gleich groß wie der von ASA III nach ASA IV, und ein Schmerzwert von 6 bedeutet nicht doppelt so viel Schmerz wie ein Wert von 3.
+**Metrische** Daten haben gleiche Abstände; bei **intervallskalierten** Daten fehlt ein absoluter Nullpunkt (Temperatur in °C), bei
+**verhältnisskalierten** Daten existiert er (Gewicht, Blutdruck, Temperatur in Kelvin), sodass auch Quotienten sinnvoll sind. Metrische
+Daten sind entweder **stetig** oder **diskret** (Zählwerte).
+
+Die **Lage** einer Verteilung beschreiben drei Maße. Der **Mittelwert** ist die Summe der Werte geteilt durch ihre Zahl; er nutzt alle
+Informationen, reagiert aber empfindlich auf Ausreißer. Der **Median** teilt die geordnete Reihe in zwei Hälften und ist robust. Der
+**Modus** ist der häufigste Wert. Viele klinische Größen — Liegedauer, Blutverlust, Laborwerte, Kosten — sind **rechtsschief**: Sie haben
+eine Untergrenze, aber einen langen Ausläufer nach oben. Dann liegt der Mittelwert rechts vom Median, und dieser rechts vom Modus. Für
+solche Daten und für ordinale Daten sind Median und **Interquartilsabstand** (25. bis 75. Perzentile) die angemessene Beschreibung.
+
+</Lang>
+
+## Streuung und Normalverteilung
+
+<Kurz>
+- Die Standardabweichung (SD) beschreibt die Streuung der Einzelwerte um den Mittelwert; die Varianz ist ihr Quadrat.
+- Bei Normalverteilung liegen etwa 68 % der Werte innerhalb ±1 SD, 95 % innerhalb ±1,96 SD und 99,7 % innerhalb ±3 SD.
+- Der Standardfehler des Mittelwerts (SEM = SD / √n) beschreibt die Genauigkeit des geschätzten Mittelwerts und sinkt mit der Fallzahl.
+- Das 95-%-Konfidenzintervall des Mittelwerts reicht etwa von Mittelwert − 1,96 · SEM bis Mittelwert + 1,96 · SEM.
+- Referenzbereiche umfassen meist die mittleren 95 % Gesunder; 5 % der Gesunden liegen definitionsgemäß außerhalb.
+</Kurz>
+
+<NormalRanges
+  nr="44.2"
+  legend="Gaußsche Glockenkurve mit den Anteilen der Werte innerhalb von einer, 1,96 und drei Standardabweichungen um den Mittelwert."
+  source="Myles & Gin, Statistical Methods for Anaesthesia and Intensive Care"
+/>
+
+<Lang>
+
+Die **Streuung** metrischer Daten beschreibt die **Varianz**, die mittlere quadrierte Abweichung vom Mittelwert, und ihre Wurzel, die
+**Standardabweichung**. Bei einer Stichprobe wird durch n − 1 statt durch n geteilt, weil der Mittelwert aus denselben Daten geschätzt
+wurde. Der **Variationskoeffizient** (SD geteilt durch Mittelwert) erlaubt den Vergleich der Streuung unterschiedlich großer Messgrößen.
+Weitere Streuungsmaße sind die **Spannweite** und der **Interquartilsabstand**.
+
+Die **Normalverteilung** ist symmetrisch und glockenförmig und durch Mittelwert und Standardabweichung vollständig bestimmt. Viele
+biologische Messgrößen sind annähernd normalverteilt; nach dem **zentralen Grenzwertsatz** sind Mittelwerte aus hinreichend großen
+Stichproben es nahezu immer, auch wenn die Einzelwerte es nicht sind. Ob Daten normalverteilt sind, lässt sich grafisch (Histogramm,
+Q-Q-Plot) oder mit Tests (Shapiro-Wilk, Kolmogorow-Smirnow) prüfen.
+
+Die Standardabweichung beschreibt die **Daten**, der **Standardfehler** die **Schätzung**. Der Standardfehler des Mittelwerts ist die
+SD geteilt durch die Wurzel der Fallzahl; eine vierfache Fallzahl halbiert ihn. Aus ihm ergibt sich das **Konfidenzintervall**: Ein
+95-%-Konfidenzintervall ist so konstruiert, dass es bei wiederholten Stichproben in 95 % der Fälle den wahren Wert enthält. Es zeigt
+Größe und Präzision eines Effekts und ist deshalb aussagekräftiger als ein p-Wert allein. Die Angabe „Mittelwert ± SEM“ lässt Daten
+weniger streuend erscheinen, als sie sind, und ist zur Beschreibung von Patientendaten ungeeignet.
+
+</Lang>
+
+## Hypothesentest, Fehler und Teststärke
+
+<Kurz>
+- Die Nullhypothese (H₀) postuliert keinen Unterschied; der p-Wert ist die Wahrscheinlichkeit, unter H₀ ein mindestens so extremes Ergebnis zu beobachten.
+- Fehler 1. Art (α): H₀ wird verworfen, obwohl sie zutrifft (falsch positiver Befund); üblich ist α = 0,05.
+- Fehler 2. Art (β): H₀ wird beibehalten, obwohl ein Effekt besteht (falsch negativer Befund); üblich ist β = 0,1–0,2.
+- Teststärke (Power) = 1 − β; sie steigt mit Effektgröße, Fallzahl und α und sinkt mit der Streuung.
+- Viele Vergleiche erhöhen die Rate falsch positiver Befunde; Korrektur etwa nach Bonferroni (α geteilt durch die Zahl der Tests).
+</Kurz>
+
+<ErrorTypesPower
+  nr="44.3"
+  legend="Verteilung der Teststatistik unter der Nullhypothese und unter der Alternativhypothese bei zweiseitigem α = 0,05. Effektgröße und Fallzahl pro Gruppe sind einstellbar; der Überlappungsbereich unterhalb der kritischen Grenze entspricht β."
+  source="Myles & Gin, Statistical Methods for Anaesthesia and Intensive Care"
+/>
+
+<Lang>
+
+Ein statistischer Test prüft, ob ein beobachteter Unterschied mit dem Zufall vereinbar ist. Ausgangspunkt ist die **Nullhypothese**, dass
+kein Unterschied besteht. Der **p-Wert** gibt an, wie wahrscheinlich ein mindestens so extremes Ergebnis wäre, wenn die Nullhypothese
+zuträfe. Unterschreitet er das vorab festgelegte **Signifikanzniveau α**, meist 0,05, wird die Nullhypothese verworfen. Der p-Wert ist
+weder die Wahrscheinlichkeit, dass die Nullhypothese zutrifft, noch ein Maß für die Größe oder klinische Bedeutung eines Effekts: Bei sehr
+großen Studien werden auch belanglose Unterschiede signifikant.
+
+Zwei Fehler sind möglich. Beim **Fehler 1. Art** wird ein Effekt angenommen, der nicht existiert; seine Wahrscheinlichkeit ist α. Beim
+**Fehler 2. Art** wird ein bestehender Effekt übersehen; seine Wahrscheinlichkeit ist β. Die **Teststärke** 1 − β ist die
+Wahrscheinlichkeit, einen tatsächlich vorhandenen Effekt nachzuweisen. Sie hängt von der erwarteten **Effektgröße**, der **Streuung**, der
+**Fallzahl** und von α ab. Die **Fallzahlplanung** legt vor Studienbeginn fest, wie viele Patienten nötig sind, um einen klinisch
+relevanten Effekt mit einer Teststärke von meist 80–90 % nachzuweisen. Eine zu kleine Studie ohne signifikantes Ergebnis belegt nicht,
+dass kein Effekt besteht.
+
+Tests sind **zweiseitig**, wenn ein Unterschied in beide Richtungen möglich ist, und nur in begründeten Ausnahmen einseitig. Werden viele
+Endpunkte oder Subgruppen getestet, steigt die Wahrscheinlichkeit mindestens eines falsch positiven Befunds rasch an; bei 20 unabhängigen
+Tests mit α = 0,05 ist im Mittel einer zufällig signifikant. Die **Bonferroni-Korrektur** teilt α durch die Zahl der Tests. Deshalb
+werden ein primärer Endpunkt und die Analysen vorab festgelegt.
+
+</Lang>
+
+## Auswahl statistischer Tests
+
+<Kurz>
+- Parametrische Tests (t-Test, ANOVA) setzen metrische, annähernd normalverteilte Daten voraus und vergleichen Mittelwerte.
+- Nichtparametrische Tests (Mann-Whitney-U, Wilcoxon, Kruskal-Wallis) arbeiten mit Rängen und eignen sich für ordinale oder schiefe Daten.
+- Unverbundene Stichproben stammen von verschiedenen Patienten, verbundene von denselben Patienten (vorher und nachher).
+- Häufigkeiten werden mit dem Chi²-Test verglichen, bei kleinen erwarteten Häufigkeiten mit dem exakten Test nach Fisher.
+- Bei mehr als zwei Gruppen ersetzt die Varianzanalyse wiederholte t-Tests, um die Fehlerrate 1. Art zu begrenzen.
+</Kurz>
+
+<StatTestChoice
+  nr="44.4"
+  legend="Gebräuchliche Tests nach Skalenniveau, Verteilung, Zahl der Gruppen und Art der Stichprobe."
+  source="Myles & Gin, Statistical Methods for Anaesthesia and Intensive Care"
+/>
+
+<Lang>
+
+Die Wahl des Tests folgt aus vier Fragen: Welches **Skalenniveau** haben die Daten, sind sie **normalverteilt**, wie viele **Gruppen**
+werden verglichen, und sind die Stichproben **unverbunden** oder **verbunden**? **Parametrische** Tests nutzen die Annahme der
+Normalverteilung und haben, wenn sie erfüllt ist, die größere Teststärke. Der **t-Test** vergleicht zwei Mittelwerte, in der gepaarten
+Form die Differenzen innerhalb derselben Patienten. Die **Varianzanalyse** (ANOVA) vergleicht mehr als zwei Gruppen in einem Schritt;
+erst bei signifikantem Gesamtergebnis werden die Gruppen paarweise mit korrigierten Post-hoc-Tests verglichen.
+
+**Nichtparametrische** Tests ersetzen die Messwerte durch Ränge und benötigen keine Verteilungsannahme. Sie sind für ordinale Daten wie
+Schmerzskalen und für deutlich schiefe Verteilungen geeignet. Dem ungepaarten t-Test entspricht der **Mann-Whitney-U-Test**, dem gepaarten
+der **Wilcoxon-Vorzeichen-Rang-Test**, der ANOVA der **Kruskal-Wallis-Test** und der ANOVA mit Messwiederholung der **Friedman-Test**.
+
+Für **nominale** Daten in Kreuztabellen dient der **Chi²-Test**; ist eine erwartete Zellhäufigkeit kleiner als etwa fünf, ist der
+**exakte Test nach Fisher** vorzuziehen. Verbundene dichotome Daten werden mit dem **McNemar-Test** geprüft. Ereigniszeiten, etwa bis
+zum Tod oder zur Extubation, werden mit **Kaplan-Meier-Kurven** dargestellt und mit dem **Log-Rank-Test** verglichen.
+
+</Lang>
+
+## Diagnostische Tests
+
+<Kurz>
+- Sensitivität = richtig Positive / alle Kranken; ein sehr sensitiver Test schließt bei negativem Ergebnis eine Erkrankung aus.
+- Spezifität = richtig Negative / alle Gesunden; ein sehr spezifischer Test bestätigt bei positivem Ergebnis eine Erkrankung.
+- Positiver und negativer prädiktiver Wert hängen von der Prävalenz ab: Bei seltener Erkrankung sinkt der positive prädiktive Wert.
+- Positive Likelihood Ratio = Sensitivität / (1 − Spezifität); sie ist prävalenzunabhängig und überführt Vortest- in Nachtest-Odds.
+- Die ROC-Kurve zeigt Sensitivität gegen 1 − Spezifität für alle Grenzwerte; die Fläche darunter (AUC) misst die Trennschärfe.
+</Kurz>
+
+<DiagnosticTable
+  nr="44.5"
+  legend="Vierfeldertafel für 1000 untersuchte Personen mit einstellbarer Sensitivität, Spezifität und Prävalenz sowie den daraus folgenden prädiktiven Werten und Likelihood Ratios."
+  source="Myles & Gin, Statistical Methods for Anaesthesia and Intensive Care"
+/>
+
+<RocCurve
+  nr="44.6"
+  legend="Receiver Operating Characteristic für einstellbare Trennschärfe. Der Punkt markiert den gewählten Grenzwert; sein Verschieben tauscht Sensitivität gegen Spezifität."
+  source="Myles & Gin, Statistical Methods for Anaesthesia and Intensive Care"
+/>
+
+<Lang>
+
+Ein diagnostischer Test wird gegen einen **Referenzstandard** geprüft; das Ergebnis lässt sich in einer **Vierfeldertafel** aus richtig
+positiven, falsch positiven, falsch negativen und richtig negativen Befunden darstellen. Die **Sensitivität** ist der Anteil der Kranken
+mit positivem Test, die **Spezifität** der Anteil der Gesunden mit negativem Test. Beide sind Eigenschaften des Tests und des gewählten
+Grenzwerts. Ein hoch sensitiver Test hat wenige falsch Negative; ist er negativ, ist die Erkrankung unwahrscheinlich. Ein hoch
+spezifischer Test hat wenige falsch Positive; ist er positiv, ist die Erkrankung wahrscheinlich.
+
+Für die klinische Situation zählen die **prädiktiven Werte**: Der **positive prädiktive Wert** ist der Anteil der Kranken unter allen
+positiv Getesteten, der **negative prädiktive Wert** der Anteil der Gesunden unter allen negativ Getesteten. Beide hängen von der
+**Prävalenz** ab. Bei einer Prävalenz von 1 % und einer Spezifität von 95 % stehen jedem richtig positiven Befund rund fünf falsch
+positive gegenüber; ein Screening seltener Erkrankungen erzeugt deshalb überwiegend falsch positive Ergebnisse. Die **Likelihood Ratios**
+sind dagegen prävalenzunabhängig: Die Vortest-Odds multipliziert mit der Likelihood Ratio ergeben die Nachtest-Odds. Eine positive
+Likelihood Ratio über 10 oder eine negative unter 0,1 verändert die Wahrscheinlichkeit erheblich.
+
+Bei kontinuierlichen Messgrößen hängen Sensitivität und Spezifität vom **Grenzwert** ab: Ein niedriger Grenzwert erhöht die
+Sensitivität auf Kosten der Spezifität. Die **ROC-Kurve** trägt für alle Grenzwerte die Sensitivität gegen 1 − Spezifität auf. Die
+**Fläche unter der Kurve** (AUC) beträgt 0,5 bei einem Test ohne Trennschärfe und 1 bei perfekter Trennung; Werte über 0,8 gelten als
+gut. Der optimale Grenzwert hängt von den Folgen falsch positiver und falsch negativer Befunde ab.
+
+</Lang>
+
+## Risikomaße
+
+<Kurz>
+- Relatives Risiko (RR) = Ereignisrate unter Therapie / Ereignisrate unter Kontrolle; RR 1 bedeutet keinen Unterschied.
+- Absolute Risikoreduktion (ARR) = Ereignisrate Kontrolle − Ereignisrate Therapie; relative Risikoreduktion (RRR) = ARR / Ereignisrate Kontrolle = 1 − RR.
+- Number Needed to Treat (NNT) = 1 / ARR: Zahl der Patienten, die behandelt werden müssen, um ein Ereignis zu verhindern.
+- Die Odds Ratio (OR) vergleicht Chancen statt Wahrscheinlichkeiten; sie ist das Maß der Fall-Kontroll-Studie und nähert bei seltenen Ereignissen das RR an.
+- Eine gleiche RRR ergibt bei niedrigem Ausgangsrisiko eine kleine ARR und eine große NNT.
+</Kurz>
+
+<RiskReduction
+  nr="44.7"
+  legend="Je 100 Patienten unter Kontrolle und unter Therapie bei einstellbarem Ausgangsrisiko und einstellbarer relativer Risikoreduktion, mit den daraus folgenden ARR, NNT und Odds Ratio."
+  source="Myles & Gin, Statistical Methods for Anaesthesia and Intensive Care"
+/>
+
+<Lang>
+
+Therapieeffekte bei dichotomen Endpunkten lassen sich auf mehrere Arten ausdrücken. Das **relative Risiko** setzt die Ereignisrate unter
+Therapie ins Verhältnis zur Kontrollgruppe; die **relative Risikoreduktion** ist seine Differenz zu 1. Die **absolute Risikoreduktion**
+ist die Differenz der Ereignisraten und ihr Kehrwert die **Number Needed to Treat**. Analog beschreibt die **Number Needed to Harm** die
+Zahl der Behandelten, bei der ein zusätzliches unerwünschtes Ereignis auftritt.
+
+Relative Maße wirken eindrucksvoller als absolute. Eine Halbierung des Risikos bedeutet bei einem Ausgangsrisiko von 20 % eine ARR von
+10 Prozentpunkten und eine NNT von 10, bei einem Ausgangsrisiko von 1 % dagegen eine ARR von 0,5 Prozentpunkten und eine NNT von 200.
+Für die Bewertung beim einzelnen Patienten sind deshalb das **Ausgangsrisiko** und die absoluten Maße entscheidend.
+
+Die **Odds** sind das Verhältnis von Ereignissen zu Nichtereignissen, die **Odds Ratio** der Quotient der Odds zweier Gruppen. Sie ist das
+natürliche Maß der **Fall-Kontroll-Studie**, in der die Ereignisrate durch die Auswahl der Fälle festgelegt ist und kein Risiko berechnet
+werden kann, und das Ergebnis der **logistischen Regression**. Bei seltenen Ereignissen nähert sie das relative Risiko an; bei häufigen
+Ereignissen liegt sie weiter von 1 entfernt und überschätzt den Effekt, wenn sie als relatives Risiko gelesen wird.
+
+</Lang>
+
+## Studiendesign und Bias
+
+<Kurz>
+- Beobachtungsstudien: Querschnitt-, Fall-Kontroll- (retrospektiv, von der Erkrankung zur Exposition) und Kohortenstudie (von der Exposition zum Ereignis).
+- Die randomisierte kontrollierte Studie (RCT) verteilt bekannte und unbekannte Störgrößen zufällig und erlaubt kausale Schlüsse.
+- Bias ist ein systematischer Fehler; er lässt sich, anders als der Zufallsfehler, nicht durch eine größere Fallzahl verringern.
+- Verdeckte Zuteilung schützt vor Selektionsbias, Verblindung vor Performance- und Detection-Bias.
+- Die Intention-to-treat-Analyse wertet alle Patienten in der zugeteilten Gruppe aus und erhält den Vorteil der Randomisierung.
+</Kurz>
+
+<EvidenceLevels
+  nr="44.8"
+  legend="Hierarchie der Studiendesigns nach ihrer Anfälligkeit für systematische Fehler, von der Metaanalyse randomisierter Studien bis zur Expertenmeinung."
+  source="Myles & Gin, Statistical Methods for Anaesthesia and Intensive Care"
+/>
+
+<Lang>
+
+**Beobachtungsstudien** greifen nicht in die Behandlung ein. Die **Querschnittstudie** erhebt Exposition und Erkrankung zu einem Zeitpunkt
+und liefert Prävalenzen. Die **Fall-Kontroll-Studie** vergleicht Erkrankte mit Nichterkrankten rückblickend hinsichtlich früherer
+Expositionen; sie eignet sich für seltene Ereignisse, ist aber anfällig für Erinnerungs- und Auswahlfehler und liefert Odds Ratios. Die
+**Kohortenstudie** verfolgt exponierte und nicht exponierte Personen über die Zeit, liefert Inzidenzen und relative Risiken und eignet
+sich für seltene Expositionen. Beobachtungsstudien zeigen Zusammenhänge, beweisen aber keine Kausalität, weil **Störgrößen**
+(Confounder) mit Exposition und Endpunkt zugleich zusammenhängen können.
+
+Die **randomisierte kontrollierte Studie** teilt Patienten zufällig einer Therapie- oder Kontrollgruppe zu. Die **Randomisierung**
+verteilt bekannte und unbekannte Störgrößen im Mittel gleich; die **verdeckte Zuteilung** (allocation concealment) verhindert, dass die
+Einschließenden die nächste Zuteilung kennen. Die **Verblindung** von Patienten, Behandelnden und Untersuchenden verhindert, dass die
+Kenntnis der Gruppe Behandlung oder Bewertung beeinflusst. Die **Intention-to-treat-Analyse** wertet jeden Patienten in der zugeteilten
+Gruppe aus, auch bei Abbruch oder Wechsel; die Per-Protocol-Analyse betrachtet nur protokollgerecht Behandelte und kann den Effekt
+überschätzen. Bei **Nichtunterlegenheitsstudien** soll gezeigt werden, dass eine neue Therapie um nicht mehr als eine vorab festgelegte
+Grenze schlechter ist.
+
+</Lang>
+
+<BiasTable
+  nr="44.9"
+  legend="Häufige Formen des systematischen Fehlers in klinischen Studien mit ihrem Mechanismus und der jeweiligen methodischen Gegenmaßnahme."
+  source="Myles & Gin, Statistical Methods for Anaesthesia and Intensive Care"
+/>
+
+<Lang>
+
+Die Hierarchie der **Evidenzstufen** ordnet Studiendesigns nach ihrer Anfälligkeit für systematische Fehler. Sie ist eine Faustregel: Eine
+große, gut durchgeführte Kohortenstudie kann belastbarer sein als eine kleine, unverblindete randomisierte Studie. Das **GRADE**-System
+bewertet deshalb die Vertrauenswürdigkeit der Evidenz je Endpunkt und wertet bei Biasrisiko, Inkonsistenz, Indirektheit, Unpräzision und
+Publikationsbias ab, bei großen Effekten oder Dosis-Wirkungs-Beziehungen auf.
+
+</Lang>
+
+## Metaanalyse, Korrelation und Regression
+
+<Kurz>
+- Eine systematische Übersicht sucht und bewertet alle Studien zu einer Frage nach vorab festgelegter Methodik; die Metaanalyse fasst ihre Ergebnisse quantitativ zusammen.
+- Im Forest-Plot steht jede Studie als Punktschätzer mit Konfidenzintervall; die Raute zeigt den gepoolten Effekt.
+- Heterogenität (I²) beschreibt den Anteil der Variabilität zwischen Studien, der nicht durch Zufall erklärt ist; bei hoher Heterogenität dient ein Random-Effects-Modell.
+- Der Funnel-Plot macht Publikationsbias als Asymmetrie sichtbar.
+- Korrelation (r von −1 bis +1) beschreibt die Stärke eines linearen Zusammenhangs, Regression die Vorhersage einer Größe aus einer anderen; beide beweisen keine Kausalität.
+</Kurz>
+
+<ForestPlot
+  nr="44.10"
+  legend="Fünf fiktive Studien mit Risk Ratio und 95-%-Konfidenzintervall auf logarithmischer Skala. Die Kästchengröße entspricht dem Gewicht nach inverser Varianz; die Raute zeigt den gepoolten Schätzer."
+  source="Myles & Gin, Statistical Methods for Anaesthesia and Intensive Care"
+/>
+
+<Lang>
+
+Die **systematische Übersicht** beantwortet eine präzise formulierte Frage, sucht nach einem vorab festgelegten Protokoll alle relevanten
+Studien und bewertet deren Biasrisiko. Die **Metaanalyse** fasst die Effekte statistisch zusammen. Jede Studie geht mit einem Gewicht
+ein, das meist dem Kehrwert ihrer Varianz entspricht; große, präzise Studien zählen mehr. Das **Fixed-Effect-Modell** nimmt einen
+gemeinsamen wahren Effekt an, das **Random-Effects-Modell** eine Verteilung wahrer Effekte und liefert breitere Konfidenzintervalle.
+
+Im **Forest-Plot** steht jede Studie als Quadrat mit horizontalem Konfidenzintervall, der gepoolte Effekt als Raute. Verhältnismaße wie
+RR oder OR werden auf logarithmischer Skala dargestellt, damit gleich große Effekte in beide Richtungen symmetrisch erscheinen; die
+senkrechte Linie bei 1 markiert keinen Unterschied. Kreuzt das Konfidenzintervall diese Linie, ist das Ergebnis nicht signifikant. Die
+Zusammenfassung mehrerer kleiner, einzeln nicht signifikanter Studien kann einen signifikanten Gesamteffekt ergeben. Die
+**Heterogenität** wird mit dem Q-Test und dem Maß **I²** beschrieben; Werte über etwa 50 % sprechen für erhebliche Unterschiede zwischen
+den Studien. Da Studien mit positivem Ergebnis eher veröffentlicht werden, kann eine Metaanalyse den Effekt überschätzen; der
+**Funnel-Plot** zeigt diesen **Publikationsbias** als Asymmetrie.
+
+Die **Korrelation** misst die Stärke eines Zusammenhangs zweier Variablen. Der **Pearson-Koeffizient** r setzt einen linearen Zusammenhang
+und metrische Daten voraus, der **Spearman-Rangkoeffizient** nur eine monotone Beziehung. r² gibt den Anteil der Varianz an, der durch die
+andere Variable erklärt wird. Die **lineare Regression** beschreibt die Abhängigkeit einer Zielgröße von einer oder mehreren
+Einflussgrößen, die **logistische Regression** die Wahrscheinlichkeit eines dichotomen Endpunkts und liefert adjustierte Odds Ratios. Zum
+**Methodenvergleich**, etwa eines neuen Messverfahrens gegen den Referenzstandard, ist die Korrelation ungeeignet; hier dient die
+**Bland-Altman-Analyse** mit mittlerer Abweichung (Bias) und Übereinstimmungsgrenzen (Bias ± 1,96 SD der Differenzen).
+
+</Lang>

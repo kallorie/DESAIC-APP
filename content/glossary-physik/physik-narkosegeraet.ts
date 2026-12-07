@@ -20,28 +20,32 @@ export const entries: GlossaryEntry[] = [
     aliases: ['Pipeline'],
     chapter: CHAPTER,
     section: 'gasversorgung-und-druckminderung',
-    short: 'Krankenhausweite Versorgung mit Sauerstoff, Druckluft und gegebenenfalls Lachgas bei etwa 5 bar über gasartspezifische Wandanschlüsse.',
+    short:
+      'Krankenhausweite Versorgung mit Sauerstoff, Druckluft und gegebenenfalls Lachgas bei etwa 5 bar über gasartspezifische Wandanschlüsse.',
   },
   {
     term: 'Pin-Index-System',
     aliases: ['Pin-Index'],
     chapter: CHAPTER,
     section: 'gasversorgung-und-druckminderung',
-    short: 'Gasartspezifische Anordnung von Stiften und Bohrungen am Flaschenventil, die den Anschluss einer falschen Flasche mechanisch verhindert.',
+    short:
+      'Gasartspezifische Anordnung von Stiften und Bohrungen am Flaschenventil, die den Anschluss einer falschen Flasche mechanisch verhindert.',
   },
   {
     term: 'Rotameter',
     aliases: ['Schwebekörper-Durchflussmesser'],
     chapter: CHAPTER,
     section: 'flussmessung-mit-dem-rotameter',
-    short: 'Flowmeter mit variabler Öffnung und konstanter Druckdifferenz: Ein Schwimmer steigt im konischen Rohr, bis der Ringspalt den Fluss passieren lässt.',
+    short:
+      'Flowmeter mit variabler Öffnung und konstanter Druckdifferenz: Ein Schwimmer steigt im konischen Rohr, bis der Ringspalt den Fluss passieren lässt.',
   },
   {
     term: 'Bypass-Verdampfer',
     aliases: ['Plenum vaporizer', 'variable bypass vaporizer'],
     chapter: CHAPTER,
     section: 'verdampfer',
-    short: 'Verdampfer, der das Frischgas teilt: Ein kleiner Anteil sättigt sich in der Kammer mit Dampf, der Rest strömt vorbei; das Teilungsverhältnis bestimmt die Konzentration.',
+    short:
+      'Verdampfer, der das Frischgas teilt: Ein kleiner Anteil sättigt sich in der Kammer mit Dampf, der Rest strömt vorbei; das Teilungsverhältnis bestimmt die Konzentration.',
   },
   {
     term: 'Teilungsverhältnis',
@@ -54,7 +58,8 @@ export const entries: GlossaryEntry[] = [
     term: 'Temperaturkompensation',
     chapter: CHAPTER,
     section: 'verdampfer',
-    short: 'Bimetall- oder Dehnstoffregelung, die bei Abkühlung durch Verdunstung den Kammeranteil vergrößert und so die abgegebene Konzentration konstant hält.',
+    short:
+      'Bimetall- oder Dehnstoffregelung, die bei Abkühlung durch Verdunstung den Kammeranteil vergrößert und so die abgegebene Konzentration konstant hält.',
   },
   {
     term: 'Mapleson-Klassifikation',
@@ -136,6 +141,7 @@ export const entries: GlossaryEntry[] = [
     aliases: ['Hypoxic guard', 'Link-25'],
     chapter: CHAPTER,
     section: 'sicherheitseinrichtungen-und-gerätecheck',
-    short: 'Mechanische oder pneumatische Kopplung von Lachgas- und Sauerstofffluss, die im Frischgas einen Sauerstoffanteil von mindestens 25 % sichert.',
+    short:
+      'Mechanische oder pneumatische Kopplung von Lachgas- und Sauerstofffluss, die im Frischgas einen Sauerstoffanteil von mindestens 25 % sichert.',
   },
 ]

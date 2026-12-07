@@ -29,7 +29,12 @@ export default function CurrentEffectsScale(props: FigureProps) {
   const h = TOP + CURRENT_EFFECTS.length * ROW_H + 40
   return (
     <Figure title="Stromstärke und Wirkung" {...props}>
-      <svg viewBox={`0 0 ${W} ${h}`} className="chart" role="img" aria-label="Schwellen von Mikroschock und Makroschock auf logarithmischer Skala">
+      <svg
+        viewBox={`0 0 ${W} ${h}`}
+        className="chart"
+        role="img"
+        aria-label="Schwellen von Mikroschock und Makroschock auf logarithmischer Skala"
+      >
         <text x={16} y={28} className="fig-value" style={{ fill: 'var(--violet)', fontSize: 11 }}>
           Mikroschock (direkt am Herzen)
         </text>

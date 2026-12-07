@@ -31,7 +31,12 @@ export default function PoiseuilleFlow(props: FigureProps) {
 
   return (
     <Figure title="Hagen-Poiseuille: Fluss und Radius" interactive {...props}>
-      <svg viewBox="0 0 720 290" className="chart" role="img" aria-label={`Relativer Fluss ${de(rel, 1)} beim Radiusfaktor ${de(ratio, 2)}`}>
+      <svg
+        viewBox="0 0 720 290"
+        className="chart"
+        role="img"
+        aria-label={`Relativer Fluss ${de(rel, 1)} beim Radiusfaktor ${de(ratio, 2)}`}
+      >
         <Axes
           f={f}
           xTicks={[0.5, 1, 1.5, 2, 2.5]}
@@ -42,7 +47,15 @@ export default function PoiseuilleFlow(props: FigureProps) {
           yFormat={(y) => `×${de(y, 0)}`}
         >
           <path d={line(curve)} fill="none" stroke="var(--brand)" strokeWidth={2.4} />
-          <line x1={sx(ratio)} y1={sy(0)} x2={sx(ratio)} y2={sy(Math.min(rel, 40))} stroke="var(--fig-line)" strokeWidth={0.8} strokeDasharray="3 3" />
+          <line
+            x1={sx(ratio)}
+            y1={sy(0)}
+            x2={sx(ratio)}
+            y2={sy(Math.min(rel, 40))}
+            stroke="var(--fig-line)"
+            strokeWidth={0.8}
+            strokeDasharray="3 3"
+          />
           <circle cx={sx(ratio)} cy={sy(Math.min(rel, 40))} r={5} fill="var(--fig-art)" />
         </Axes>
 
@@ -66,11 +79,20 @@ export default function PoiseuilleFlow(props: FigureProps) {
       </svg>
 
       <div className="controls">
-        <Slider label="Radius (Faktor)" value={ratio} min={0.5} max={2.5} step={0.05} unit="×" format={(x) => de(x, 2)} onChange={setRatio} />
+        <Slider
+          label="Radius (Faktor)"
+          value={ratio}
+          min={0.5}
+          max={2.5}
+          step={0.05}
+          unit="×"
+          format={(x) => de(x, 2)}
+          onChange={setRatio}
+        />
         <p className="muted small">
-          Die vierte Potenz macht den Radius zur mit Abstand wichtigsten Größe des Strömungswiderstands. Deshalb fließt
-          Infusion durch eine kurze, dicke Venenkanüle ungleich schneller, und eine leichte Schleimhautschwellung im
-          kindlichen Atemweg steigert den Widerstand drastisch.
+          Die vierte Potenz macht den Radius zur mit Abstand wichtigsten Größe des Strömungswiderstands. Deshalb fließt Infusion durch eine
+          kurze, dicke Venenkanüle ungleich schneller, und eine leichte Schleimhautschwellung im kindlichen Atemweg steigert den Widerstand
+          drastisch.
         </p>
       </div>
     </Figure>

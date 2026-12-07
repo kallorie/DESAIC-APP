@@ -29,7 +29,12 @@ export default function ExhalationTimeConstant(props: FigureProps) {
 
   return (
     <Figure title="Zeitkonstante der Exspiration" interactive {...props}>
-      <svg viewBox="0 0 720 270" className="chart" role="img" aria-label={`Zeitkonstante ${de(tau, 2)} Sekunden, nach ${de(te, 1)} Sekunden noch ${de(left, 0)} Prozent in der Lunge`}>
+      <svg
+        viewBox="0 0 720 270"
+        className="chart"
+        role="img"
+        aria-label={`Zeitkonstante ${de(tau, 2)} Sekunden, nach ${de(te, 1)} Sekunden noch ${de(left, 0)} Prozent in der Lunge`}
+      >
         <Axes
           f={f}
           xTicks={[0, 1, 2, 3, 4]}
@@ -42,14 +47,29 @@ export default function ExhalationTimeConstant(props: FigureProps) {
           {[1, 2, 3].map((k) =>
             k * tau <= T_MAX ? (
               <g key={k}>
-                <line x1={sx(k * tau)} y1={sy(0)} x2={sx(k * tau)} y2={sy(100)} stroke="var(--fig-line)" strokeWidth={0.6} strokeDasharray="2 3" />
+                <line
+                  x1={sx(k * tau)}
+                  y1={sy(0)}
+                  x2={sx(k * tau)}
+                  y2={sy(100)}
+                  stroke="var(--fig-line)"
+                  strokeWidth={0.6}
+                  strokeDasharray="2 3"
+                />
                 <text x={sx(k * tau)} y={sy(100) - 4} textAnchor="middle" className="fig-note" style={{ fontSize: 10 }}>
                   {k}τ
                 </text>
               </g>
             ) : null,
           )}
-          <rect x={sx(te)} y={sy(100)} width={Math.max(0, sx(T_MAX) - sx(te))} height={sy(0) - sy(100)} fill="var(--bad-soft)" opacity={0.5} />
+          <rect
+            x={sx(te)}
+            y={sy(100)}
+            width={Math.max(0, sx(T_MAX) - sx(te))}
+            height={sy(0) - sy(100)}
+            fill="var(--bad-soft)"
+            opacity={0.5}
+          />
           <path d={pts} fill="none" stroke="var(--brand)" strokeWidth={2.4} />
           <circle cx={sx(te)} cy={sy(left)} r={5} fill="var(--fig-art)" />
         </Axes>
@@ -78,8 +98,8 @@ export default function ExhalationTimeConstant(props: FigureProps) {
         <Slider label="Compliance" value={c} min={20} max={100} step={5} unit="mL/cmH₂O" format={(x) => de(x, 0)} onChange={setC} />
         <Slider label="Exspirationszeit" value={te} min={0.5} max={4} step={0.1} unit="s" format={(x) => de(x, 1)} onChange={setTe} />
         <p className="muted small">
-          Obstruktion verlängert τ über die Resistance; eine steife Lunge verkürzt sie. Bei langer Zeitkonstante hilft
-          eine niedrigere Atemfrequenz mit längerer Exspirationszeit, nicht ein höherer Flow.
+          Obstruktion verlängert τ über die Resistance; eine steife Lunge verkürzt sie. Bei langer Zeitkonstante hilft eine niedrigere
+          Atemfrequenz mit längerer Exspirationszeit, nicht ein höherer Flow.
         </p>
       </div>
     </Figure>
