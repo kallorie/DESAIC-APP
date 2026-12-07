@@ -167,4 +167,10 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'ESAIC/ESRA 2022',
     url: 'https://pubmed.ncbi.nlm.nih.gov/34980845/',
   },
+  kinsella2018: {
+    title:
+      'Kinsella, Carvalho, Dyer et al.: International consensus statement on the management of hypotension with vasopressors during caesarean section under spinal anaesthesia. Anaesthesia 2018;73:71-92',
+    short: 'Konsensus Kinsella 2018',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/29090733/',
+  },
 }
