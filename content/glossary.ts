@@ -1,6 +1,7 @@
 import { GLOSSARY_KLINIK } from './glossary-klinik.ts'
 import { PHARM_GLOSSARY } from './glossary-pharm/index.ts'
 import { PHYSIO_GLOSSARY } from './glossary-physio/index.ts'
+import { PHYSIK_GLOSSARY } from './glossary-physik/index.ts'
 
 /**
  * Glossar: Fachbegriffe und der Abschnitt, der sie erklärt.
@@ -28,4 +29,5 @@ export const GLOSSARY: GlossaryEntry[] = [
   ...PHYSIO_GLOSSARY,
   ...GLOSSARY_KLINIK,
   ...PHARM_GLOSSARY,
+  ...PHYSIK_GLOSSARY,
 ]
