@@ -1,0 +1,346 @@
+Sepsis ist eine der häufigsten Todesursachen auf der Intensivstation und begegnet der Anästhesie in jeder Phase: in der Notaufnahme, bei
+der Narkose zur Fokussanierung und in der Intensivbehandlung. Das Kapitel beschreibt die Definition nach Sepsis-3 mit dem SOFA-Score, das
+Screening, die Pathophysiologie der fehlregulierten Wirtsantwort, die zeitkritische Erstbehandlung, die Antibiotikatherapie, die
+hämodynamische Stabilisierung, Organunterstützung und Zusatztherapien, die Narkose beim septischen Patienten und die Nachsorge. Grundlage
+sind die Leitlinien der Surviving Sepsis Campaign von 2026.
+
+<Englisch>
+sepsis · septic shock · dysregulated host response · Sequential Organ Failure Assessment (SOFA) · quick SOFA · National Early Warning
+Score (NEWS) · systemic inflammatory response syndrome (SIRS) · lactate · blood cultures · source control · empiric antimicrobial therapy
+· de-escalation · prolonged infusion · time above MIC · balanced crystalloids · vasopressin · hydrocortisone · capillary refill time ·
+fluid removal · selective digestive decontamination · post-intensive care syndrome
+</Englisch>
+
+## Definition und Einteilung
+
+<Kurz>
+- Sepsis (Sepsis-3): lebensbedrohliche Organdysfunktion durch eine fehlregulierte Wirtsantwort auf eine Infektion.
+- Organdysfunktion: akuter Anstieg des SOFA-Scores um mindestens 2 Punkte; ohne bekannte Vorerkrankung gilt ein Ausgangswert von 0.
+- Septischer Schock: trotz ausreichender Volumengabe Vasopressorbedarf für MAP ≥ 65 mmHg und Laktat über 2 mmol/l.
+- Krankenhausletalität: Sepsis über 10 %, septischer Schock über 40 %.
+- Der Begriff „schwere Sepsis“ und die SIRS-Kriterien gehören nicht mehr zur Definition.
+</Kurz>
+
+<SepsisSets
+  nr="46.1"
+  legend="Infektion, Sepsis und septischer Schock als ineinander liegende Gruppen mit den definierenden Kriterien und der Größenordnung der Krankenhausletalität."
+  source="Sepsis-3"
+/>
+
+<SepsisSofa
+  nr="46.2"
+  legend="Punktwerte der sechs Organsysteme des SOFA-Scores, einzeln einstellbar, mit Gesamtwert und Bewertung nach Sepsis-3."
+  source="Sepsis-3"
+/>
+
+<Lang>
+
+Die Definition von 2016 (Sepsis-3) stellt die **Organdysfunktion** in den Mittelpunkt. Entzündungszeichen wie Fieber, Tachykardie und
+Leukozytose sind bei Infektionen häufig und unspezifisch; lebensbedrohlich wird eine Infektion erst, wenn die Wirtsantwort Organe
+schädigt. Die frühere Einteilung in SIRS, Sepsis und schwere Sepsis wurde deshalb aufgegeben.
+
+Die Organdysfunktion wird mit dem **SOFA-Score** (Sequential Organ Failure Assessment) erfasst. Er bewertet Lunge (Oxygenierungsindex),
+Gerinnung (Thrombozyten), Leber (Bilirubin), Kreislauf (Blutdruck und Katecholaminbedarf), zentrales Nervensystem (Glasgow Coma Scale) und
+Niere (Kreatinin oder Urinausscheidung) mit jeweils 0 bis 4 Punkten. Ein akuter Anstieg um mindestens 2 Punkte als Folge einer Infektion
+definiert die Sepsis und ist mit einer Krankenhausletalität von mehr als 10 % verbunden.
+
+Der **septische Schock** ist die Untergruppe mit so ausgeprägten zirkulatorischen und zellulär-metabolischen Störungen, dass die Letalität
+deutlich steigt. Er ist definiert durch den Bedarf an Vasopressoren, um trotz ausreichender Volumengabe einen MAP von mindestens 65 mmHg zu
+halten, zusammen mit einem Laktat über 2 mmol/l. Die Krankenhausletalität liegt über 40 %.
+
+</Lang>
+
+## Screening und Diagnostik
+
+<Kurz>
+- Für das Screening im Krankenhaus werden NEWS/NEWS2, MEWS oder SIRS empfohlen, nicht der qSOFA allein.
+- qSOFA (Atemfrequenz ≥ 22/min, Bewusstseinsänderung, systolisch ≤ 100 mmHg) zeigt ein erhöhtes Sterberisiko, ist als Suchtest aber zu wenig sensitiv.
+- Laktat wird bei möglicher Sepsis gemessen und bei erhöhtem Wert wiederholt.
+- Blutkulturen (mindestens zwei Paare) so früh wie möglich, möglichst vor dem Antibiotikum, ohne dieses zu verzögern.
+- Kein einzelner Biomarker bestätigt oder schließt eine Sepsis aus; Procalcitonin dient nicht als Entscheidung für den Therapiebeginn.
+</Kurz>
+
+<IcuColumns
+  nr="46.3"
+  title="Werkzeuge zum Screening auf Sepsis"
+  legend="Gegenüberstellung der gebräuchlichen Scores. Frühwarnscores erfassen die Verschlechterung empfindlicher als der qSOFA, der vor allem das Sterberisiko anzeigt."
+  source="SSC 2026"
+  cols={[
+    { head: 'NEWS2', tone: 'ven', items: ['Atemfrequenz, SpO₂, Sauerstoffgabe', 'systolischer Druck, Herzfrequenz', 'Bewusstsein (ACVPU), Temperatur', 'ab 5 Punkten dringliche, ab 7 notfallmäßige Beurteilung'] },
+    { head: 'SIRS', tone: 'cond', items: ['Temperatur über 38 °C oder unter 36 °C', 'Herzfrequenz über 90/min', 'Atemfrequenz über 20/min oder PaCO₂ unter 32 mmHg', 'Leukozyten über 12 oder unter 4 /nl', 'sensitiv, wenig spezifisch'] },
+    { head: 'qSOFA', tone: 'art', items: ['Atemfrequenz ≥ 22/min', 'Bewusstseinsänderung', 'systolisch ≤ 100 mmHg', '≥ 2 Punkte: erhöhtes Sterberisiko', 'nicht als alleiniger Suchtest'] },
+  ]}
+/>
+
+<Lang>
+
+Weil die Behandlung zeitkritisch ist, brauchen Krankenhäuser ein **systematisches Screening** und standardisierte Abläufe. Allgemeine
+**Frühwarnscores** wie NEWS2 oder MEWS fassen Vitalparameter zu einem Punktwert zusammen und erkennen eine Verschlechterung empfindlicher
+als der qSOFA. Der **qSOFA** wurde entwickelt, um außerhalb der Intensivstation Patienten mit hohem Sterberisiko zu erkennen; als alleiniger
+Suchtest übersieht er zu viele Erkrankte. Die **SIRS-Kriterien** sind sehr empfindlich, aber wenig spezifisch.
+
+Bei Verdacht auf Sepsis wird **Laktat** gemessen. Ein erhöhter Wert zeigt eine Gewebehypoxie oder eine adrenerg gesteigerte Glykolyse an,
+ist prognostisch bedeutsam und wird im Verlauf kontrolliert; die Volumentherapie wird jedoch nicht fortgesetzt, nur bis das Laktat
+normalisiert ist. **Blutkulturen**, mindestens zwei Paare aus getrennten Punktionen, und Material vom vermuteten Fokus werden möglichst vor
+der ersten Antibiotikagabe abgenommen, ohne diese zu verzögern.
+
+Biomarker wie **Procalcitonin** oder CRP können eine Sepsis weder sicher bestätigen noch ausschließen. Für die Entscheidung, ein
+Antibiotikum zu beginnen, wird die klinische Beurteilung allein empfohlen; beim Beenden der Therapie kann Procalcitonin helfen, wenn die
+Therapiedauer unklar ist. Die Bildgebung, häufig Sonographie und Computertomographie, sucht den Fokus.
+
+</Lang>
+
+## Pathophysiologie
+
+<Kurz>
+- Erregerbestandteile (PAMPs) und Gewebetrümmer (DAMPs) aktivieren Mustererkennungsrezeptoren wie Toll-like-Rezeptoren.
+- Pro- und antiinflammatorische Mediatoren werden gleichzeitig freigesetzt; eine Immunparalyse begünstigt Sekundärinfektionen.
+- Schädigung von Endothel und Glykokalyx führt zu Kapillarleck, Ödem und Vasoplegie.
+- Gerinnungsaktivierung bis zur disseminierten intravasalen Gerinnung stört die Mikrozirkulation.
+- Mitochondriale Dysfunktion erklärt Organversagen trotz ausreichenden Sauerstoffangebots.
+</Kurz>
+
+<IcuFlow
+  nr="46.4"
+  title="Von der Infektion zum Organversagen"
+  legend="Vereinfachte Kaskade der fehlregulierten Wirtsantwort mit ihren Angriffspunkten an Gefäß, Gerinnung und Zelle."
+  source="Sepsis-3"
+  steps={[
+    { t: 'Infektion', d: 'Erreger und ihre Bestandteile (PAMPs), Gewebeschaden (DAMPs)', tone: 'neutral' },
+    { t: 'Erkennung durch das angeborene Immunsystem', d: 'Toll-like-Rezeptoren auf Makrophagen und Endothel; Komplementaktivierung', tone: 'cond' },
+    { t: 'Fehlregulierte Wirtsantwort', d: 'Zytokine (TNF-α, IL-1, IL-6), gleichzeitig antiinflammatorische Gegenregulation', tone: 'art', side: 'Immunparalyse: Sekundärinfektionen, Reaktivierung von Viren', sideTone: 'neutral' },
+    { t: 'Endothel, Gefäß und Gerinnung', d: 'Glykokalyxschaden, Kapillarleck, Stickstoffmonoxid und Vasoplegie, Mikrothromben bis DIC', tone: 'art' },
+    { t: 'Zelluläre Dysfunktion', d: 'gestörte Mikrozirkulation, mitochondriale Dysfunktion, Laktatanstieg', tone: 'ven' },
+    { t: 'Organdysfunktion', d: 'ARDS, akute Nierenschädigung, Enzephalopathie, Kardiomyopathie, Leberversagen', tone: 'art' },
+  ]}
+/>
+
+<Lang>
+
+Am Anfang steht die Erkennung von **PAMPs** (pathogen-associated molecular patterns) wie Lipopolysaccharid oder Peptidoglykan und von
+**DAMPs** (damage-associated molecular patterns) aus geschädigtem Gewebe durch Mustererkennungsrezeptoren, vor allem **Toll-like-Rezeptoren**
+auf Monozyten, Makrophagen und Endothelzellen. Es folgt eine Freisetzung proinflammatorischer Zytokine wie TNF-α, Interleukin-1 und
+Interleukin-6. Gleichzeitig setzt eine antiinflammatorische Gegenregulation ein; überwiegt sie, entsteht eine **Immunparalyse** mit
+Sekundärinfektionen und Reaktivierung latenter Viren.
+
+Das **Endothel** ist das zentrale Zielorgan. Der Abbau der **Glykokalyx** erhöht die Gefäßdurchlässigkeit; Flüssigkeit und Albumin treten
+ins Interstitium über. Die induzierbare Stickstoffmonoxid-Synthase erzeugt große Mengen NO, das die glatte Gefäßmuskulatur relaxiert und
+gemeinsam mit einem relativen Vasopressinmangel und einer verminderten Ansprechbarkeit der Rezeptoren die **Vasoplegie** verursacht. Tissue
+Factor auf Monozyten und Endothel aktiviert die Gerinnung, während Antithrombin und Protein C verbraucht werden; Mikrothromben bis zur
+**disseminierten intravasalen Gerinnung** stören die Mikrozirkulation.
+
+In der Zelle beeinträchtigen Entzündungsmediatoren und Stickstoffmonoxid die **mitochondriale Atmungskette**. Organe versagen deshalb auch
+dann, wenn das Sauerstoffangebot ausreichend erscheint; die Organe zeigen dabei oft wenig Zelltod, was die mögliche Erholung erklärt.
+Typische Organmanifestationen sind ARDS, akute Nierenschädigung, septische Enzephalopathie mit Delir, septische Kardiomyopathie und
+cholestatische Leberfunktionsstörung.
+
+</Lang>
+
+## Erstbehandlung und Zeitfenster
+
+<Kurz>
+- Septischer Schock und wahrscheinliche Sepsis: Antibiotikum innerhalb von 1 h.
+- Mögliche Sepsis ohne Schock: zeitlich begrenzte Abklärung, Antibiotikum innerhalb von 3 h, wenn der Infektionsverdacht fortbesteht.
+- Bei Hypoperfusion oder Schock mindestens 30 ml/kg Kristalloid in den ersten 3 h, danach individualisiert nach dynamischen Parametern.
+- Vasopressor zur Sicherung eines MAP um 65 mmHg; Beginn über einen peripheren Zugang, ohne auf den ZVK zu warten.
+- Fokussanierung möglichst innerhalb von 6 h.
+</Kurz>
+
+<SepsisBundle
+  nr="46.5"
+  legend="Zielzeiten der Erstmaßnahmen ab Erkennen, umschaltbar nach Schock und Wahrscheinlichkeit der Infektion. Vereinfachte Darstellung."
+  source="SSC 2026"
+/>
+
+<Lang>
+
+Die **Zeit bis zum Antibiotikum** ist beim septischen Schock eng mit der Letalität verknüpft. Deshalb wird bei Schock und bei
+wahrscheinlicher oder gesicherter Sepsis sofort, möglichst innerhalb von 1 h, behandelt. Bei nur möglicher Sepsis ohne Schock ist eine
+kurze, zeitlich begrenzte Abklärung vertretbar; besteht der Verdacht fort, folgt das Antibiotikum innerhalb von 3 h. Ist eine Infektion
+unwahrscheinlich, kann die Gabe unter engmaschiger Beobachtung zurückgestellt werden. Diese Abstufung soll unnötige Antibiotika vermeiden,
+ohne gefährdete Patienten zu verzögern.
+
+Bei Zeichen der **Hypoperfusion** oder im Schock werden in den ersten 3 h mindestens 30 ml/kg **Kristalloid** gegeben, bevorzugt
+balancierte Lösungen statt 0,9 % NaCl. Danach richtet sich jede weitere Gabe nach der **Volumenreagibilität**, geprüft mit dynamischen
+Parametern wie passivem Beinanheben oder Schlagvolumenvariation, und nach Perfusionszeichen wie der **Rekapillarisierungszeit**. Ein
+liberales und ein restriktives Vorgehen nach der Initialphase gelten als gleichwertig; eine Flüssigkeitsüberladung wird vermieden.
+
+Die **Fokussanierung** — Drainage eines Abszesses, Entfernung infizierter Katheter, Laparotomie bei Peritonitis, Débridement einer
+nekrotisierenden Weichteilinfektion — erfolgt möglichst innerhalb von 6 h und auf die am wenigsten invasive wirksame Weise. Ein Team- oder
+„Code-Sepsis“-Ablauf hilft, die Maßnahmen gleichzeitig statt nacheinander zu beginnen.
+
+</Lang>
+
+## Antiinfektive Therapie
+
+<Kurz>
+- Kalkulierte Breitspektrumtherapie nach Fokus, Ort des Erwerbs, Vorbehandlung und lokaler Resistenzlage.
+- Abdeckung multiresistenter Erreger nur bei hohem Risiko; Anaerobier nur bei Risikofaktoren wie Darmperforation; Antimykotika nicht routinemäßig.
+- β-Laktame nach Aufsättigungsdosis als verlängerte oder kontinuierliche Infusion: Ihre Wirkung hängt von der Zeit über der MHK ab.
+- Deeskalation, sobald Erreger und Empfindlichkeit bekannt sind; kürzere Therapiedauer bei saniertem Fokus.
+- Selektive Darmdekontamination nur auf Intensivstationen mit niedriger Resistenzrate.
+</Kurz>
+
+<SepsisBetaLactam
+  nr="46.6"
+  legend="Modellhafte Plasmakonzentration eines β-Laktams bei gleicher Tagesdosis als Kurzinfusion, verlängerte Infusion über 3 h und kontinuierliche Infusion nach Aufsättigung, mit einstellbarer minimaler Hemmkonzentration und dem Anteil der Zeit darüber."
+  source="SSC 2026"
+/>
+
+<Lang>
+
+Die **kalkulierte Therapie** muss die wahrscheinlichen Erreger des vermuteten Fokus erfassen. Ausschlaggebend sind der Ort des Erwerbs
+(ambulant oder nosokomial), Vorbehandlung, Kolonisation, Immunsuppression und die lokale Resistenzlage. Eine empirische Abdeckung
+multiresistenter Erreger ist nur bei hohem Risiko angezeigt. Anaerobier werden nur bei Risikofaktoren wie Darmperforation oder
+nekrotisierender Weichteilinfektion erfasst, Antimykotika nicht routinemäßig, sondern bei speziellen Risiken gegeben.
+
+Die Pharmakokinetik ist in der Sepsis verändert: Kapillarleck und Volumentherapie vergrößern das **Verteilungsvolumen**, eine hyperdyname
+Kreislaufsituation kann die renale Clearance steigern, Organversagen sie senken. Die erste Dosis wird deshalb nie reduziert.
+**β-Laktame** wirken **zeitabhängig**: Entscheidend ist der Anteil des Dosierintervalls, in dem die freie Konzentration über der minimalen
+Hemmkonzentration liegt. Nach einer Aufsättigungsdosis erreicht die **verlängerte oder kontinuierliche Infusion** derselben Tagesdosis
+längere Zeiten über der MHK als die Kurzinfusion; sie wird deshalb empfohlen. **Aminoglykoside** wirken dagegen konzentrationsabhängig und
+werden einmal täglich in hoher Dosis gegeben. Ein therapeutisches Drug Monitoring hilft im Einzelfall.
+
+Sobald Erreger und Empfindlichkeit bekannt sind, wird **deeskaliert**, also auf ein schmaleres Mittel gewechselt oder eine Kombination
+beendet. Bei saniertem Fokus genügt meist eine kürzere Therapiedauer; Procalcitonin kann beim Beenden helfen. Die **selektive
+Darmdekontamination** beatmeter Patienten wird nur auf Intensivstationen mit niedriger Resistenzrate empfohlen.
+
+</Lang>
+
+## Hämodynamische Stabilisierung
+
+<Kurz>
+- Initialer Ziel-MAP 65 mmHg in einem Bereich von etwa ± 5 mmHg; bei Patienten ab 65 Jahren 60–65 mmHg.
+- Noradrenalin ist Vasopressor der ersten Wahl; bei steigendem Bedarf wird Vasopressin ergänzt, danach Adrenalin.
+- Kortikosteroide intravenös im septischen Schock, üblich Hydrocortison 200 mg/d.
+- Bei septischer Kardiomyopathie mit persistierender Minderperfusion Dobutamin zusätzlich zu Noradrenalin oder Adrenalin allein.
+- Kristalloide statt Albumin; Hydroxyethylstärke ist kontraindiziert, Gelatine wird nicht empfohlen; nach Stabilisierung aktive Entwässerung.
+</Kurz>
+
+<IcuLadder
+  nr="46.7"
+  title="Eskalation der Kreislauftherapie im septischen Schock"
+  legend="Stufen der Vasopressor- und Inotropikatherapie bei unzureichendem MAP oder fortbestehender Minderperfusion trotz Volumengabe."
+  source="SSC 2026"
+  axis="steigender Vasopressorbedarf"
+  steps={[
+    { t: 'Noradrenalin', d: 'erste Wahl, peripher beginnen', at: 'Ziel-MAP 65 mmHg' },
+    { t: '+ Vasopressin', d: 'spart Noradrenalin', at: 'steigender Bedarf' },
+    { t: '+ Hydrocortison', d: 'i. v., üblich 200 mg/d', at: 'anhaltender Bedarf' },
+    { t: '+ Adrenalin', d: 'MAP weiter unzureichend', at: 'refraktärer Schock' },
+    { t: 'Dobutamin', d: 'bei Pumpversagen', at: 'Kardiomyopathie' },
+  ]}
+/>
+
+<Lang>
+
+Ziel der Kreislauftherapie ist ein ausreichender Perfusionsdruck. Der **initiale Ziel-MAP** beträgt 65 mmHg, gesteuert in einem Bereich von
+etwa ± 5 mmHg; bei älteren Patienten ab 65 Jahren genügt ein Bereich von 60–65 mmHg, weil höhere Ziele in dieser Gruppe keinen Vorteil
+zeigten. Die arterielle Kanüle wird bei hohem oder steigendem Vasopressorbedarf gelegt.
+
+**Noradrenalin** ist der Vasopressor der ersten Wahl und wird gegenüber Dopamin, Adrenalin, Vasopressin und Angiotensin II bevorzugt. Es
+kann über eine periphere Venenverweilkanüle begonnen werden, damit der Kreislauf nicht bis zur Anlage eines zentralen Katheters ungestützt
+bleibt. Bei steigendem Noradrenalinbedarf wird **Vasopressin** ergänzt, das über V₁-Rezeptoren unabhängig von Katecholaminrezeptoren
+wirkt und den relativen Vasopressinmangel ausgleicht. Reicht dies nicht, folgt **Adrenalin**. Terlipressin und Levosimendan werden nicht
+empfohlen, ebenso β-Blocker zur Behandlung des Schocks.
+
+**Kortikosteroide** intravenös werden im septischen Schock empfohlen; üblich ist Hydrocortison 200 mg pro Tag, verteilt oder als
+Infusion. Sie verkürzen die Schockdauer; ein Überlebensvorteil ist weniger eindeutig. Liegt eine **septische Kardiomyopathie** mit
+fortbestehender Minderperfusion trotz ausreichender Füllung und MAP vor, wird Dobutamin zusätzlich zu Noradrenalin oder Adrenalin allein
+gegeben. Als Infusionslösung dienen Kristalloide; Albumin kann bei großen Volumina oder Leberzirrhose sinnvoll sein. **Hydroxyethylstärke**
+erhöht Nierenversagen und Letalität und ist kontraindiziert. Nach der Stabilisierung wird eine Flüssigkeitsüberladung aktiv entfernt.
+
+</Lang>
+
+## Organunterstützung und Begleittherapie
+
+<Kurz>
+- Lungenprotektive Beatmung: im ARDS 6 ml/kg Idealgewicht, Plateaudruck ≤ 30 cmH₂O, höherer PEEP und Bauchlage über 12 h bei mittelschwerem bis schwerem ARDS.
+- Ohne ARDS 6–8 ml/kg Idealgewicht; High-Flow-Sauerstoff vor nichtinvasiver Beatmung.
+- Restriktive Transfusionsstrategie; Insulin ab Blutzucker 180 mg/dl (10 mmol/l).
+- Nierenersatz nur bei klarer Indikation; Bicarbonat nur bei pH ≤ 7,2 mit akuter Nierenschädigung.
+- Medikamentöse Thromboseprophylaxe mit niedermolekularem Heparin, Stressulkusprophylaxe bei Blutungsrisiko, enterale Ernährung innerhalb von 72 h.
+</Kurz>
+
+<IcuColumns
+  nr="46.8"
+  title="Begleittherapien in der Sepsis"
+  legend="Auswahl empfohlener und nicht empfohlener Begleittherapien. Viele pathophysiologisch plausible Ansätze haben sich in Studien nicht bewährt."
+  source="SSC 2026"
+  cols={[
+    { head: 'empfohlen oder vorgeschlagen', tone: 'ven', items: ['lungenprotektive Beatmung, Bauchlage im ARDS', 'restriktive Transfusion', 'Insulin ab 180 mg/dl', 'NMH-Thromboseprophylaxe', 'PPI bei Blutungsrisiko', 'enterale Ernährung binnen 72 h', 'aktive Entwässerung nach Stabilisierung'] },
+    { head: 'nicht empfohlen', tone: 'art', items: ['Hydroxyethylstärke, Gelatine', 'Vitamin C, Vitamin D', 'Immunglobuline', 'Blutreinigung, Polymyxin-B-Hämoperfusion', 'Levosimendan, Terlipressin', 'Fiebersenkung zur Prognoseverbesserung', 'Nierenersatz ohne klare Indikation', 'Bicarbonat zur Kreislaufstabilisierung'] },
+  ]}
+/>
+
+<Lang>
+
+Die **Beatmung** folgt den Grundsätzen der Lungenprotektion: im ARDS Tidalvolumina von 6 ml/kg Idealgewicht und ein Plateaudruck von
+höchstens 30 cmH₂O, bei mittelschwerem bis schwerem ARDS ein höherer PEEP, Bauchlage über mehr als 12 h täglich und bei Bedarf
+Muskelrelaxanzien als intermittierende Boli; die venovenöse ECMO bleibt erfahrenen Zentren vorbehalten. Ohne ARDS werden 6–8 ml/kg
+Idealgewicht vorgeschlagen. Bei hypoxämischem Versagen ohne Intubation hat High-Flow-Sauerstoff Vorrang vor der nichtinvasiven Beatmung.
+
+Erythrozyten werden **restriktiv** transfundiert. Eine Insulintherapie beginnt ab einem Blutzucker von 180 mg/dl (10 mmol/l). Ein
+**Nierenersatzverfahren** wird nur bei klarer Indikation begonnen, kontinuierlich oder intermittierend. **Natriumbicarbonat** verbessert die
+Hämodynamik bei Laktatazidose nicht; nur bei pH ≤ 7,2 mit akuter Nierenschädigung kann es erwogen werden. Hinzu kommen medikamentöse
+Thromboseprophylaxe mit niedermolekularem Heparin, Stressulkusprophylaxe bei Blutungsrisiko und eine frühe enterale Ernährung.
+
+Zahlreiche Zusatztherapien, die an einzelnen Schritten der Pathophysiologie ansetzen, haben in Studien keinen Nutzen gezeigt und werden
+nicht empfohlen: hochdosiertes Vitamin C, Vitamin D, Immunglobuline, extrakorporale Blutreinigung einschließlich Polymyxin-B-Hämoperfusion
+und die medikamentöse Fiebersenkung zur Verbesserung der Prognose.
+
+</Lang>
+
+## Narkose beim septischen Patienten
+
+<Kurz>
+- Septische Patienten sind bei der Narkoseeinleitung durch Vasoplegie, Hypovolämie und Kardiomyopathie stark kreislaufgefährdet.
+- Vor der Einleitung Volumenstatus optimieren, Vasopressor bereithalten oder laufen lassen, arterielle Druckmessung möglichst vorher.
+- Hypnotika reduziert und titriert dosieren; Ketamin und Etomidat sind kreislaufstabiler als Propofol, Etomidat hemmt kurzzeitig die Nebennierenrinde.
+- Bei Aspirationsrisiko Ileuseinleitung mit Rocuronium oder Succinylcholin; Succinylcholin nicht bei Hyperkaliämie.
+- Intraoperativ lungenprotektive Beatmung, Normothermie, zielgerichtete Volumen- und Vasopressortherapie.
+</Kurz>
+
+<Lang>
+
+Die **Narkose zur Fokussanierung** ist häufig dringlich und trifft auf einen Kreislauf, der seine Reserven bereits ausschöpft.
+Vasodilatation, absolute und relative Hypovolämie sowie eine septische Kardiomyopathie lassen den Blutdruck nach der Einleitung stark
+abfallen, zumal der Sympathikotonus, der den Kreislauf stützt, durch die Hypnotika aufgehoben wird. Vor der Einleitung werden deshalb das
+Volumen optimiert, eine Noradrenalininfusion vorbereitet oder fortgeführt und, wenn die Zeit es erlaubt, eine arterielle Druckmessung
+angelegt.
+
+Die **Hypnotika** werden reduziert und langsam titriert, weil das verminderte Herzzeitvolumen die Anflutung im Gehirn verzögert und eine
+Überdosierung begünstigt. **Ketamin** stützt den Kreislauf über eine sympathomimetische Wirkung, wirkt bei erschöpften Katecholaminspeichern
+aber direkt negativ inotrop. **Etomidat** ist kreislaufneutral, hemmt jedoch die 11β-Hydroxylase und damit die Cortisolsynthese für
+mehrere Stunden; ein Letalitätsnachteil der Einzeldosis ist nicht gesichert. Propofol senkt den Blutdruck am stärksten.
+
+Besteht ein Aspirationsrisiko, etwa bei Ileus oder Peritonitis, erfolgt eine **Ileuseinleitung**; bei Hyperkaliämie, wie sie bei
+Nierenversagen oder längerer Immobilisation vorkommt, wird Rocuronium statt Succinylcholin verwendet. Intraoperativ gelten
+lungenprotektive Beatmung, Normothermie, eine an dynamischen Parametern orientierte Volumentherapie und ein Ziel-MAP um 65 mmHg. Nach dem
+Eingriff wird der Patient meist beatmet auf die Intensivstation verlegt.
+
+</Lang>
+
+## Verlauf und Nachsorge
+
+<Kurz>
+- Überlebende leiden häufig an körperlichen, kognitiven und psychischen Folgen (Post-Intensive-Care-Syndrom).
+- Strukturierte Übergaben bei Verlegung von der Intensivstation, Medikamentenabgleich und schriftliche Informationen für Patienten und Angehörige.
+- Physiotherapeutische Rehabilitation nach Beatmung über 48 h und Nachsorgeangebote für psychische Folgen.
+- Gespräche über Behandlungsziele und Prognose möglichst innerhalb von 72 h.
+- Das Risiko für erneute Infektionen und Krankenhausaufnahmen ist nach Sepsis erhöht.
+</Kurz>
+
+<Lang>
+
+Die Sepsis endet nicht mit der Entlassung von der Intensivstation. Viele Überlebende leiden unter **Muskelschwäche** durch
+Critical-illness-Polyneuromyopathie, **kognitiven Einschränkungen** und **psychischen Folgen** wie Angst, Depression und
+posttraumatischer Belastungsstörung, zusammengefasst als **Post-Intensive-Care-Syndrom**. Das Risiko für erneute Infektionen,
+Wiederaufnahmen und Tod bleibt über Monate erhöht.
+
+Die Leitlinien von 2026 legen deshalb Wert auf die **Übergänge der Versorgung**: strukturierte Übergaben bei Verlegung, einen
+Medikamentenabgleich, schriftliche und mündliche Informationen für Patienten und Angehörige über Erkrankung und Folgen, Rehabilitation nach
+längerer Beatmung und Nachsorgeangebote für psychische Beschwerden. Frühzeitig, möglichst innerhalb von 72 h, werden mit Patienten oder
+Angehörigen Behandlungsziele und Prognose besprochen.
+
+</Lang>
