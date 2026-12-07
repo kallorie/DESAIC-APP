@@ -2,6 +2,7 @@ import type { GlossaryEntry } from './glossary.ts'
 import { INTENSIV_GLOSSARY } from './glossary-intensiv/index.ts'
 import praeop from './chapters/praeop-evaluation/glossary.ts'
 import regional from './chapters/regionalanaesthesie-rueckenmarknah/glossary.ts'
+import peripher from './chapters/regionalanaesthesie-peripher/glossary.ts'
 import kinder from './chapters/kinderanaesthesie/glossary.ts'
 import herzgefaess from './chapters/herz-gefaesschirurgie/glossary.ts'
 import geriatrie from './chapters/geriatrische-patienten/glossary.ts'
@@ -21,6 +22,7 @@ export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   ...INTENSIV_GLOSSARY,
   ...praeop,
   ...regional,
+  ...peripher,
   ...kinder,
   ...herzgefaess,
   ...geriatrie,

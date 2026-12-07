@@ -161,4 +161,10 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'EAACI 2021',
     url: 'https://pubmed.ncbi.nlm.nih.gov/34343358/',
   },
+  esaic_esra_antithrombotic: {
+    title:
+      'Kietaibl, Ferrandis, Godier et al.: Regional anaesthesia in patients on antithrombotic drugs: Joint ESAIC/ESRA guidelines. Eur J Anaesthesiol 2022;39:100-132',
+    short: 'ESAIC/ESRA 2022',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/34980845/',
+  },
 }
