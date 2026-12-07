@@ -1,0 +1,276 @@
+Die Anästhesie bewegt Gase und Flüssigkeiten durch Schläuche, Ventile und Körperöffnungen, und die Gesetze dahinter sind
+überraschend wenige. Wer die Gasgesetze, das Verhalten von Gasen im Druckzylinder und die Regeln der Strömung versteht, kann das
+Narkosegerät, die Entleerung einer Lachgasflasche und den Widerstand eines Tubus aus denselben Grundgrößen herleiten. Dieses
+Kapitel entwickelt sie von den idealen Gasen über Dämpfe und Partialdrücke bis zu laminarer und turbulenter Strömung.
+
+<Englisch>
+ideal gas law · Boyle's law · critical temperature · saturated vapour pressure · filling ratio · partial pressure · Dalton's law ·
+laminar and turbulent flow · Hagen-Poiseuille · Reynolds number · Bernoulli principle · Venturi effect · diffusion · Graham's law ·
+Henry's law · solubility
+</Englisch>
+
+## Die Gasgesetze
+
+<Kurz>
+- Die Gasgesetze verbinden Druck, Volumen, absolute Temperatur und Stoffmenge eines idealen Gases.
+- Boyle-Mariotte: Bei konstanter Temperatur ist das Produkt aus Druck und Volumen konstant (p · V = konstant).
+- Gay-Lussac und Amontons koppeln Volumen bzw. Druck an die absolute Temperatur.
+- Die allgemeine Gasgleichung p · V = n · R · T fasst alle Zustandsgrößen zusammen.
+</Kurz>
+
+<GasLaws
+  nr="40.1"
+  legend="Die einfachen Gasgesetze mit jeweils konstant gehaltener Größe und die allgemeine Gasgleichung."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<BoyleInteractive
+  nr="40.2"
+  interactive
+  legend="Isotherme Druck-Volumen-Hyperbel nach Boyle-Mariotte. Der Regler stellt den Druck ein und liest das Volumen ab; das Produkt bleibt konstant."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Ein ideales Gas wird vollständig durch vier Größen beschrieben: Druck, Volumen, absolute Temperatur (in Kelvin) und Stoffmenge. Die
+historischen Gasgesetze halten jeweils zwei davon konstant und verknüpfen die übrigen. Das **Boyle-Mariotte-Gesetz** gilt bei
+konstanter Temperatur: Druck und Volumen sind umgekehrt proportional, ihr Produkt bleibt konstant, und die Kurve ist eine Hyperbel.
+Das **Gesetz von Gay-Lussac (Charles)** hält den Druck konstant und macht das Volumen der absoluten Temperatur proportional; das
+**Gesetz von Amontons** hält das Volumen konstant und koppelt den Druck an die Temperatur.
+
+Zusammengefasst werden sie in der **allgemeinen Gasgleichung** $p \cdot V = n \cdot R \cdot T$, in der R die universelle Gaskonstante und
+n die Stoffmenge ist. Das **Avogadro-Prinzip** ergänzt, dass gleiche Volumina bei gleichem Druck und gleicher Temperatur gleich viele
+Teilchen enthalten — ein Mol eines idealen Gases nimmt bei Normbedingungen etwa 22,4 Liter ein.
+
+Diese Zusammenhänge sind nicht abstrakt: Die Entleerung einer Druckgasflasche, die Kompression des Gases in Lunge und Beatmungsbeutel
+und die Temperaturabhängigkeit eines Flaschendrucks folgen allesamt diesen Regeln. Wichtig ist, in Berechnungen stets die **absolute
+Temperatur** einzusetzen.
+
+</Lang>
+
+## Kritische Temperatur und Dampfdruck
+
+<Kurz>
+- Die kritische Temperatur ist die Temperatur, oberhalb derer ein Gas durch Druck allein nicht mehr verflüssigt werden kann.
+- Sauerstoff (kritische Temperatur −118 °C) liegt im Zylinder stets als komprimiertes Gas vor.
+- Lachgas (36,5 °C) und Kohlendioxid (31 °C) liegen bei Raumtemperatur als Flüssigkeit mit darüber stehendem Dampf vor.
+- Der Sättigungsdampfdruck ist der Druck des Dampfes im Gleichgewicht mit seiner Flüssigkeit und hängt nur von der Temperatur ab.
+</Kurz>
+
+<CriticalTemperature
+  nr="40.3"
+  legend="Kritische Temperaturen anästhesierelevanter Gase und ihre Konsequenz für die Lagerung im Druckzylinder."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Ob ein Gas sich verflüssigen lässt, entscheidet die **kritische Temperatur**: die Temperatur, oberhalb derer selbst beliebig hoher
+Druck keine Flüssigkeit mehr erzeugt. Oberhalb der kritischen Temperatur existiert nur die Gasphase. **Sauerstoff** hat mit −118 °C
+eine kritische Temperatur weit unter Raumtemperatur und liegt im Zylinder deshalb stets als komprimiertes Gas vor; sein Druck ist ein
+direktes Maß für den Inhalt.
+
+**Lachgas** (kritische Temperatur 36,5 °C) und **Kohlendioxid** (31 °C) liegen bei Raumtemperatur dagegen unterhalb ihrer kritischen
+Temperatur und lassen sich durch Druck verflüssigen. Im Zylinder stehen sie als **Flüssigkeit mit darüber liegendem Dampf** im
+Gleichgewicht. Der Druck dieses Dampfes ist der **Sättigungsdampfdruck**: Er hängt allein von der Temperatur ab, nicht von der
+vorhandenen Menge, und bleibt konstant, solange noch Flüssigkeit vorhanden ist. Für die Verdampfung wird **latente Verdampfungswärme**
+benötigt, weshalb sich ein stark genutzter Lachgas- oder Verdampfergehäuse abkühlt und sich dabei Reif bilden kann.
+
+</Lang>
+
+## Gase im Druckzylinder
+
+<Kurz>
+- Beim Sauerstoffzylinder fällt der Manometerdruck linear mit dem Inhalt und zeigt ihn zuverlässig an.
+- Beim Lachgaszylinder bleibt der Druck konstant, solange Flüssigkeit vorhanden ist, und ist kein Maß für den Inhalt.
+- Der Lachgasvorrat wird durch Wägung bestimmt; der Druckabfall tritt erst spät ein, wenn die Flüssigkeit verbraucht ist.
+- Das Füllungsverhältnis begrenzt die eingefüllte Flüssigkeitsmenge, um einen gefährlichen Druckanstieg bei Erwärmung zu vermeiden.
+</Kurz>
+
+<CylinderContent
+  nr="40.4"
+  interactive
+  legend="Manometerdruck gegen Zylinderinhalt für Sauerstoff (komprimiertes Gas) und Lachgas (Flüssigkeit mit Dampf). Der Regler verschiebt den Inhalt."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Aus der kritischen Temperatur folgt ein praktisch bedeutsamer Unterschied. Der **Sauerstoffzylinder** enthält komprimiertes Gas; nach
+dem Boyle-Mariotte-Gesetz fällt der Druck linear mit dem entnommenen Inhalt, und das Manometer zeigt den Vorrat zuverlässig an.
+
+Der **Lachgaszylinder** enthält überwiegend Flüssigkeit. Das Manometer misst nur den darüber stehenden Dampf und zeigt daher den
+**konstanten Sättigungsdampfdruck** von etwa 44 bar (bei 20 °C) — unabhängig davon, wie viel Flüssigkeit noch vorhanden ist. Erst wenn
+die gesamte Flüssigkeit verdampft ist, beginnt der Druck zu fallen: ein **spätes Warnsignal**. Der tatsächliche Vorrat lässt sich nur
+durch **Wägung** bestimmen (Tara- gegen Istgewicht).
+
+Beim Befüllen begrenzt das **Füllungsverhältnis** (filling ratio) die eingefüllte Masse relativ zum Fassungsvermögen — in gemäßigten
+Klimazonen etwa 0,75. Würde die Flasche vollständig mit Flüssigkeit gefüllt, könnte deren Ausdehnung bei Erwärmung einen gefährlichen
+Druckanstieg verursachen.
+
+</Lang>
+
+## Partialdrücke und das Daltonsche Gesetz
+
+<Kurz>
+- Nach Dalton ist der Gesamtdruck eines Gasgemischs die Summe der Partialdrücke seiner Bestandteile.
+- Jeder Partialdruck ist das Produkt aus Gesamtdruck und Volumenanteil des Gases.
+- In trockener Luft auf Meereshöhe (760 mmHg) beträgt der Sauerstoffpartialdruck rund 160 mmHg.
+- Der Partialdruck, nicht der Volumenanteil, treibt Diffusion und Aufnahme eines Gases.
+</Kurz>
+
+<DaltonPartialPressures
+  nr="40.5"
+  legend="Die Partialdrücke der Luftbestandteile summieren sich zum Gesamtdruck von 760 mmHg; der Sauerstoffanteil von 21 % ergibt rund 160 mmHg."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+In einem Gasgemisch übt jeder Bestandteil den Druck aus, den er allein im gesamten Volumen hätte. Nach dem **Daltonschen Gesetz** ist
+der Gesamtdruck die **Summe dieser Partialdrücke**. Der Partialdruck eines Gases ergibt sich als Produkt aus Gesamtdruck und seinem
+Volumenanteil.
+
+In trockener Luft auf Meereshöhe mit einem Gesamtdruck von 760 mmHg trägt der Stickstoff mit 78 % rund 593 mmHg, der **Sauerstoff** mit
+21 % rund **160 mmHg** bei. Diese Größe ist physiologisch entscheidend, denn nicht der Volumenanteil, sondern der **Partialdruck** treibt
+die Diffusion eines Gases über eine Membran und seine Aufnahme in eine Flüssigkeit. Mit steigender Höhe sinkt der Gesamtdruck und damit
+der Sauerstoffpartialdruck, obwohl der Volumenanteil unverändert 21 % bleibt — die Ursache der Höhenhypoxie. In den Atemwegen mindert
+zudem der Wasserdampf-Partialdruck (47 mmHg bei Körpertemperatur) den für die übrigen Gase verbleibenden Druck.
+
+</Lang>
+
+## Laminare und turbulente Strömung
+
+<Kurz>
+- Laminare Strömung fließt in geordneten Schichten mit parabolischem Profil; ihr Fluss ist der Druckdifferenz proportional.
+- Turbulente Strömung ist ungeordnet mit flachem Profil; ihr Fluss steigt nur mit der Wurzel der Druckdifferenz.
+- Der laminare Fluss folgt Hagen-Poiseuille und ist der vierten Potenz des Radius proportional.
+- Eine kleine Radiusänderung verändert den Widerstand daher dramatisch.
+</Kurz>
+
+<FlowTypes
+  nr="40.6"
+  legend="Laminare Strömung mit parabolischem Profil gegenüber turbulenter Strömung mit flachem, ungeordnetem Profil."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<PoiseuilleFlow
+  nr="40.7"
+  interactive
+  legend="Relativer laminarer Fluss in Abhängigkeit vom Radius. Der Regler zeigt die Proportionalität zur vierten Potenz (Radius ×2 → Fluss ×16)."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Strömung tritt in zwei grundlegend verschiedenen Formen auf. **Laminare Strömung** fließt in geordneten, parallelen Schichten; die
+zentrale Schicht ist am schnellsten, an der Wand ruht das Fluid, und das Geschwindigkeitsprofil ist parabolisch. Ihr Fluss ist der
+treibenden **Druckdifferenz direkt proportional**.
+
+Der laminare Fluss durch ein Rohr folgt dem **Gesetz von Hagen-Poiseuille**:
+
+$$
+Q = \frac{\pi \cdot \Delta p \cdot r^4}{8 \cdot \eta \cdot L}
+$$
+
+Der Fluss steigt mit der vierten Potenz des **Radius** und sinkt mit Länge und Viskosität. Die vierte Potenz macht den Radius zur mit
+Abstand wichtigsten Größe: Eine Verdopplung des Radius erhöht den Fluss auf das Sechzehnfache. Darum liefert eine kurze, großlumige
+Venenkanüle ein Vielfaches des Flusses eines langen dünnen Katheters, und eine geringe Schleimhautschwellung im engen kindlichen
+Atemweg steigert den Widerstand enorm. **Turbulente Strömung** dagegen ist ungeordnet, hat ein flaches Profil und einen höheren
+Widerstand; ihr Fluss steigt nur mit der **Wurzel der Druckdifferenz**.
+
+</Lang>
+
+## Die Reynolds-Zahl
+
+<Kurz>
+- Die Reynolds-Zahl Re = ρ · v · d / η ist dimensionslos und schätzt ab, ob eine Strömung laminar oder turbulent ist.
+- Unterhalb etwa 2000 bleibt die Strömung laminar, oberhalb etwa 4000 wird sie turbulent.
+- Hohe Geschwindigkeit, großer Durchmesser und hohe Dichte fördern Turbulenz, hohe Viskosität verhindert sie.
+- Ein Gasgemisch geringer Dichte wie Heliox senkt die Reynolds-Zahl und hält die Strömung laminar.
+</Kurz>
+
+<ReynoldsNumber
+  nr="40.8"
+  legend="Die Reynolds-Zahl trennt laminare (< 2000), transitionale und turbulente (> 4000) Strömung."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Ob eine Strömung laminar oder turbulent ist, lässt sich mit der dimensionslosen **Reynolds-Zahl** abschätzen:
+
+$$
+Re = \frac{\rho \cdot v \cdot d}{\eta}
+$$
+
+Sie setzt die Trägheitskräfte (Dichte ρ, Geschwindigkeit v, Durchmesser d) ins Verhältnis zu den viskosen Kräften (Viskosität η).
+**Unterhalb etwa 2000** bleibt die Strömung laminar, **oberhalb etwa 4000** wird sie turbulent, dazwischen liegt ein instabiler
+Übergangsbereich. Hohe Geschwindigkeit, großer Durchmesser und hohe Dichte treiben die Zahl nach oben und begünstigen Turbulenz.
+
+Klinisch folgt daraus die Wirkung von **Heliox**, einem Gemisch aus Helium und Sauerstoff: Seine geringe Dichte senkt die
+Reynolds-Zahl und hält die Strömung auch bei einer Atemwegsobstruktion eher laminar, was den Atemwegswiderstand verringert. Umgekehrt
+begünstigen Verzweigungen, Knicke und Stenosen den Umschlag in Turbulenz, wo der Widerstand überproportional steigt.
+
+</Lang>
+
+## Bernoulli-Prinzip und Venturi-Effekt
+
+<Kurz>
+- Nach Bernoulli bleibt die Summe aus statischem Druck und dynamischem Druck (½ρv²) entlang einer Strömung konstant.
+- Wo die Geschwindigkeit steigt, sinkt der statische Druck.
+- In einer Engstelle (Venturi) beschleunigt das Fluid, und der Druckabfall kann ein zweites Fluid ansaugen.
+- Das Prinzip erklärt Venturi-Sauerstoffmasken mit fester Inspirationskonzentration und die Jet-Ventilation.
+</Kurz>
+
+<BernoulliVenturi
+  nr="40.9"
+  legend="In der Engstelle eines Venturi-Rohrs steigt die Geschwindigkeit, der statische Druck fällt und saugt ein zweites Fluid an."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Das **Bernoulli-Prinzip** beschreibt die Erhaltung der Energie in einer strömenden Flüssigkeit: Die Summe aus statischem Druck und
+dynamischem Druck ($\tfrac{1}{2}\rho v^2$) bleibt entlang der Strömung konstant. Wo das Fluid schneller wird, sinkt daher der statische
+Druck.
+
+Der **Venturi-Effekt** nutzt dies in einer Engstelle: Dort beschleunigt das Fluid, der statische Druck fällt, und der entstehende
+Unterdruck kann ein **zweites Fluid ansaugen**. Darauf beruhen die **Venturi-Sauerstoffmasken**, die durch feste Düsengeometrie eine
+definierte, von der Atmung unabhängige Sauerstoffkonzentration liefern, sowie das Mitreißen von Umgebungsluft bei der
+**Jet-Ventilation** und die Funktion älterer Vernebler und Narkosegas-Injektoren. Der verwandte **Coandă-Effekt** — die Anlagerung
+einer Strömung an eine benachbarte Wand — erklärt die ungleiche Verteilung an Verzweigungen, etwa in der Bronchialaufteilung oder in
+fluidischen Beatmungsventilen.
+
+</Lang>
+
+## Diffusion und Löslichkeit
+
+<Kurz>
+- Nach Graham ist die Diffusionsrate umgekehrt proportional zur Wurzel der Molekülmasse; leichte Gase diffundieren schneller.
+- Nach Fick ist der Diffusionsfluss proportional zu Fläche und Partialdruckgradient und umgekehrt proportional zur Membrandicke.
+- Nach Henry ist die gelöste Gasmenge proportional zum Partialdruck über der Flüssigkeit.
+- Diese Gesetze bestimmen den alveolären Gasaustausch und die Aufnahme von Anästhesiegasen ins Blut.
+</Kurz>
+
+<DiffusionLaws
+  nr="40.10"
+  legend="Die Transportgesetze von Graham, Fick und Henry mit ihrer Bedeutung für Gasaustausch und Narkosegasaufnahme."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Der Gasaustausch beruht auf **Diffusion** entlang eines Partialdruckgefälles. Das **Gesetz von Graham** beschreibt die
+Geschwindigkeit der Diffusion eines Gases: Sie ist umgekehrt proportional zur Wurzel der Molekülmasse, sodass leichte Moleküle
+schneller diffundieren. Das **Gesetz von Fick** quantifiziert den Diffusionsfluss durch eine Membran: Er ist proportional zur
+Austauschfläche und zum **Partialdruckgradienten** und umgekehrt proportional zur Membrandicke — die Grundlage des alveolären
+Gasaustauschs und seiner Störung bei verdickter oder verkleinerter Diffusionsfläche.
+
+Das **Gesetz von Henry** schließlich beschreibt die **Löslichkeit**: Die in einer Flüssigkeit gelöste Gasmenge ist proportional zum
+Partialdruck des Gases über der Flüssigkeit. Es erklärt die Aufnahme der Inhalationsanästhetika ins Blut, deren Ausmaß über den
+Blut-Gas-Verteilungskoeffizienten die Anschlagzeit bestimmt, sowie das Entweichen gelöster Gase bei fallendem Druck — vom Öffnen einer
+kohlensäurehaltigen Flasche bis zur Dekompressionskrankheit.
+
+</Lang>

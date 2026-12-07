@@ -7,6 +7,7 @@ import { IconCheck } from './Icons'
 import { physioWidgets } from '../widgets/physio'
 import { klinikWidgets } from '../widgets/klinik'
 import { pharmWidgets } from '../widgets/pharm'
+import { physikWidgets } from '../widgets/physik'
 
 export const ChapterContext = createContext<string>('')
 
@@ -96,4 +97,5 @@ export const mdxComponents = {
   ...physioWidgets,
   ...klinikWidgets,
   ...pharmWidgets,
+  ...physikWidgets,
 }

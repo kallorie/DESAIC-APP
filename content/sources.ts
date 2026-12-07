@@ -3,6 +3,7 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
   zwissler: { title: 'Zwißler (Hrsg.): Anästhesiologie', short: 'Zwißler' },
   morgan: { title: "Butterworth, Mackey, Wasnick: Morgan & Mikhail's Clinical Anesthesiology, 7th ed.", short: 'Morgan & Mikhail' },
   striebel: { title: 'Striebel (Hrsg.): Die Anästhesie, 4. Auflage 2019', short: 'Striebel' },
+  davis: { title: 'Davis, Kenny: Basic Physics and Measurement in Anaesthesia, 5th ed.', short: 'Davis & Kenny' },
   dgai_preop: {
     title: 'Zöllner et al.: Präoperative Evaluation erwachsener Patientinnen und Patienten vor elektiven, nicht herz-thoraxchirurgischen Eingriffen. Gemeinsame Empfehlung von DGAI, DGCH und DGIM. Anästh Intensivmed 2024;65:240–270',
     short: 'DGAI/DGCH/DGIM 2024',
