@@ -1,0 +1,29 @@
+import type { Flashcard } from '../../../src/content/types'
+
+const cards: Flashcard[] = [
+  { id: 'narkosegeraet-c1', front: 'Druckbereiche im Narkosegerät?', back: 'Hochdruck: Flasche (O₂ bis 200 bar).\nMitteldruck: nach Druckminderer bzw. zentrale Versorgung (≈ 5 bar).\nNiederdruck: hinter den Dosierventilen.' },
+  { id: 'narkosegeraet-c2', front: 'Funktion des Druckminderers?', back: 'Reduziert den fallenden Flaschendruck auf einen konstanten Arbeitsdruck.\nFederbelastete Membran regelt ein Ventil gegen den Ausgangsdruck.' },
+  { id: 'narkosegeraet-c3', front: 'Gasvorrat und Laufzeit einer O₂-Flasche?', back: 'Vorrat = Wasservolumen × Fülldruck (Boyle).\n10 L × 200 bar = 2000 L.\nLaufzeit = Vorrat / Flow.' },
+  { id: 'narkosegeraet-c4', front: 'Schutz vor Gasverwechslung?', back: 'Pin-Index an kleinen Flaschen, gasartspezifische Schlauchkupplungen (NIST), Farbkennzeichnung der Flaschenschulter.' },
+  { id: 'narkosegeraet-c5', front: 'Europäische Farbkennzeichnung der Flaschenschulter?', back: 'Sauerstoff weiß, Lachgas blau, Druckluft schwarz-weiß.' },
+  { id: 'narkosegeraet-c6', front: 'Messprinzip des Rotameters?', back: 'Variable Öffnung, konstante Druckdifferenz.\nDruckdifferenz = Gewicht des Schwimmers / Fläche.\nAblesung an der Oberkante, bei Kugel in der Mitte.' },
+  { id: 'narkosegeraet-c7', front: 'Rotameter: wovon hängt die Anzeige ab?', back: 'Niedriger Fluss: laminar → Viskosität.\nHoher Fluss: turbulent → Dichte.\nDaher gasspezifisch kalibriert.' },
+  { id: 'narkosegeraet-c8', front: 'Warum wird O₂ als letztes Gas ins Sammelrohr geleitet?', back: 'Ein Leck in einem anderen Rotameter kann dann kein hypoxisches Gemisch erzeugen.' },
+  { id: 'narkosegeraet-c9', front: 'Prinzip des Bypass-Verdampfers?', back: 'Ein kleiner Teil des Frischgases sättigt sich in der Kammer mit Dampf, der Rest strömt im Bypass vorbei.\nDas Teilungsverhältnis bestimmt die Konzentration.' },
+  { id: 'narkosegeraet-c10', front: 'Kammeranteil für 2 % Sevofluran?', back: 'Sättigung ≈ 157/760 ≈ 21 %.\nNur knapp 8 % des Frischgases müssen die Kammer passieren.' },
+  { id: 'narkosegeraet-c11', front: 'Temperaturkompensation im Verdampfer?', back: 'Verdunstung kühlt → Dampfdruck sinkt.\nMetallblock als Wärmepuffer; Bimetall oder Dehnstoff vergrößert bei Abkühlung den Kammeranteil.' },
+  { id: 'narkosegeraet-c12', front: 'Desfluran-Verdampfer?', back: 'Siedepunkt 22,8 °C, Dampfdruck nahe Atmosphärendruck.\nElektrisch beheizt (≈ 39 °C, ≈ 2 bar); reiner Dampf wird dosiert zugemischt.' },
+  { id: 'narkosegeraet-c13', front: 'Falsches Volatile im Verdampfer?', back: 'Höherer Dampfdruck als kalibriert → Überdosierung (z. B. Isofluran im Sevofluran-Verdampfer).\nNiedrigerer → Unterdosierung.' },
+  { id: 'narkosegeraet-c14', front: 'Mapleson A (Magill)?', back: 'Ventil patientennah, Beutel frischgasnah.\nSpontan: FGF ≈ 1 × AMV (effizientestes).\nKontrolliert: > 3 × AMV (ineffizient).' },
+  { id: 'narkosegeraet-c15', front: 'Mapleson D (Bain)?', back: 'Frischgas patientennah, Ventil am Beutel.\nKontrolliert effizient (1–2 × AMV); spontan 2–3 × AMV.\nBain: koaxiale Frischgaszufuhr.' },
+  { id: 'narkosegeraet-c16', front: 'Mapleson E und F?', back: 'E: Ayre-T-Stück, ohne Beutel und Ventil.\nF: Jackson-Rees, T-Stück mit offenem Beutel.\nKinderanästhesie, geringer Widerstand.' },
+  { id: 'narkosegeraet-c17', front: 'Aufbau des Kreissystems?', back: 'Zwei Richtungsventile, CO₂-Absorber, Frischgaseinlass hinter dem Absorber, APL im Exspirationsschenkel.\nTotraum nur ab Y-Stück.' },
+  { id: 'narkosegeraet-c18', front: 'Chemie der CO₂-Absorption?', back: 'CO₂ + H₂O → H₂CO₃.\nH₂CO₃ + 2 NaOH → Na₂CO₃ + 2 H₂O + Wärme.\nNa₂CO₃ + Ca(OH)₂ → CaCO₃ + 2 NaOH.' },
+  { id: 'narkosegeraet-c19', front: 'Gefahr bei ausgetrocknetem Atemkalk?', back: 'Desfluran → Kohlenmonoxid.\nSevofluran → vermehrt Compound A.\nStarke Erwärmung.' },
+  { id: 'narkosegeraet-c20', front: 'Spitzen- vs. Plateaudruck?', back: 'Spitze = PEEP + Vt/C + R · Flow.\nPlateau = PEEP + Vt/C (kein Flow).\nNur Spitze ↑ → Resistance; beide ↑ → Compliance ↓.' },
+  { id: 'narkosegeraet-c21', front: 'Zeitkonstante der Exspiration?', back: 'τ = R · C.\n1τ: 63 %, 3τ: 95 %, 5τ: > 99 % ausgeatmet.\nTe < 3τ → Air Trapping, intrinsischer PEEP.' },
+  { id: 'narkosegeraet-c22', front: 'Sauerstoffmangelsignal und Lachgassperre?', back: 'Akustischer Alarm bei fallendem O₂-Druck, vom O₂-Druck selbst gespeist.\nLachgassperre unterbricht N₂O bei O₂-Mangel.' },
+  { id: 'narkosegeraet-c23', front: 'Hypoxieschutz?', back: 'Mechanische oder pneumatische Kopplung von N₂O- und O₂-Fluss, FiO₂ im Frischgas ≥ 0,25.\nVersagt bei drittem Gas oder Leck hinter dem Flowmeter → FiO₂-Messung bleibt nötig.' },
+]
+
+export default cards

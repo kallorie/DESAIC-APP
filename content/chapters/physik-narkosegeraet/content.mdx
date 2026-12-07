@@ -1,0 +1,323 @@
+Das Narkosegerät ist angewandte Physik: Es mindert den Druck gespeicherter Gase, misst und dosiert Flüsse, reichert das Frischgas
+mit Dampf an, führt es in einem Atemsystem zum Patienten und beatmet ihn gegen Widerstand und Elastizität seiner Lunge. Jede Stufe
+dieses Weges folgt den Gesetzen aus dem Kapitel zu Gasen und Strömung, und jede Stufe hat eigene Fehlerquellen, gegen die eine
+Sicherheitseinrichtung gerichtet ist. Dieses Kapitel folgt dem Gas von der Flasche bis zur Lunge.
+
+<Englisch>
+pipeline · cylinder · pressure regulator · pin index · flowmeter · rotameter · plenum vaporizer · splitting ratio · breathing
+system · Mapleson classification · circle system · soda lime · peak pressure · plateau pressure · time constant · oxygen failure alarm ·
+hypoxic guard · machine check
+</Englisch>
+
+## Gasversorgung und Druckminderung
+
+<Kurz>
+- Medizinische Gase stammen aus der zentralen Gasversorgung (etwa 5 bar) oder aus Druckgasflaschen (Sauerstoff bis 200 bar).
+- Druckminderer reduzieren den Flaschendruck auf einen konstanten Arbeitsdruck von einigen bar, unabhängig vom Füllstand.
+- Gasartspezifische Anschlüsse (Pin-Index an der Flasche, NIST bzw. gasartspezifische Kupplungen am Schlauch) verhindern Verwechslungen.
+- Der Vorrat einer Sauerstoffflasche ergibt sich nach Boyle-Mariotte aus Wasservolumen mal Fülldruck; geteilt durch den Flow folgt die Laufzeit.
+</Kurz>
+
+<GasSupplyChain
+  nr="41.1"
+  legend="Gasweg im Narkosegerät von Druckgasflasche und zentraler Gasversorgung über Druckminderer, Flowmeter und Verdampfer bis zum Frischgasauslass, gegliedert in Hoch-, Mittel- und Niederdruckbereich."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<CylinderDuration
+  nr="41.2"
+  interactive
+  legend="Flaschengröße, Manometerdruck und Flow sind einstellbar; der Druck fällt bei konstantem Flow linear ab."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Im Krankenhaus speist die **zentrale Gasversorgung** Sauerstoff, Druckluft und gegebenenfalls Lachgas mit einem Versorgungsdruck von
+etwa 5 bar in das Narkosegerät ein. Als Reserve und für den Transport dienen **Druckgasflaschen**, in denen Sauerstoff mit bis zu 200 bar
+komprimiert ist. Dieser Hochdruck ist für die Dosierung unbrauchbar, weil er mit dem Verbrauch fällt. Ein **Druckminderer** reduziert ihn
+deshalb auf einen konstanten Arbeitsdruck. Er arbeitet mit einer Membran, deren Federkraft gegen den Ausgangsdruck ein Ventil öffnet oder
+schließt; der Ausgangsdruck bleibt so bis kurz vor der vollständigen Entleerung stabil. Das Gerät gliedert sich damit in einen
+**Hochdruckbereich** (Flasche), einen **Mitteldruckbereich** (nach Druckminderer und Wandanschluss) und einen **Niederdruckbereich**
+hinter den Dosierventilen.
+
+Verwechslungen sind die gefährlichste Fehlerquelle dieser Stufe. **Gasartspezifische Anschlüsse** machen sie mechanisch unmöglich: Die
+Flaschenventile kleiner Flaschen tragen ein **Pin-Index-System**, bei dem Stifte und Bohrungen für jedes Gas anders angeordnet sind, und
+die Schlauchverbindungen zur Wand sind gasartspezifisch kodiert. Hinzu kommt die Farbkennzeichnung der Flaschenschulter, in Europa für
+Sauerstoff weiß, für Lachgas blau und für Druckluft schwarz-weiß.
+
+Für komprimierte Gase gilt das **Boyle-Mariotte-Gesetz**: Eine Flasche mit 10 Litern Wasservolumen enthält bei 200 bar rund 2000 Liter
+Sauerstoff bei Atmosphärendruck. Bei einem Flow von 2 L/min reicht das gut 16 Stunden, bei 15 L/min nur etwas mehr als zwei Stunden.
+Weil der Druck dem Inhalt proportional ist, lässt sich die Restlaufzeit jederzeit am Manometer abschätzen — anders als bei Lachgas, dessen
+Druck erst nach Verbrauch der Flüssigkeit fällt.
+
+</Lang>
+
+## Flussmessung mit dem Rotameter
+
+<Kurz>
+- Das Rotameter ist ein Flowmeter mit variabler Öffnung und konstanter Druckdifferenz.
+- Der Schwimmer steigt im konischen Rohr, bis der Ringspalt groß genug ist, dass der Druckabfall sein Gewicht trägt.
+- Bei niedrigem Fluss ist die Strömung im engen Ringspalt laminar und viskositätsabhängig, bei hohem Fluss turbulent und dichteabhängig.
+- Jedes Rotameter ist für ein bestimmtes Gas kalibriert; abgelesen wird an der Oberkante des Schwimmers, bei einer Kugel in ihrer Mitte.
+</Kurz>
+
+<Rotameter
+  nr="41.3"
+  legend="Rotameter mit konischem Messrohr, Schwimmer und Nadelventil. Im engen unteren Bereich dominiert laminare, im weiten oberen Bereich turbulente Strömung."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Das klassische **Rotameter** besteht aus einem senkrechten, nach oben konisch erweiterten Glasrohr, in dem ein Schwimmer vom Gasstrom
+getragen wird. Der Fluss wird über ein **Nadelventil** am Rohrfuß eingestellt. Über dem Schwimmer herrscht eine **konstante
+Druckdifferenz**, die seinem Gewicht geteilt durch seine Querschnittsfläche entspricht. Steigt der Fluss, kann dieselbe Druckdifferenz
+ihn nur durch einen größeren Ringspalt treiben; der Schwimmer steigt deshalb so weit, bis der Spalt passt. Das Rotameter ist damit ein
+Flowmeter mit **variabler Öffnung** — im Gegensatz zum Pneumotachographen, der bei fester Öffnung die Druckdifferenz misst.
+
+Die Strömung im Ringspalt wechselt mit der Höhe. Unten ist der Spalt eng und im Verhältnis lang wie ein Rohr; die Strömung ist **laminar**
+und hängt nach Hagen-Poiseuille von der **Viskosität** ab. Oben ist der Spalt weit und kurz wie eine Blende; die Strömung ist
+**turbulent** und hängt von der **Dichte** ab. Deshalb ist jedes Rotameter nur für ein Gas und für definierte Bedingungen von Temperatur
+und Druck korrekt kalibriert. In der Höhe mit niedrigerer Gasdichte zeigt es bei hohen Flüssen zu wenig an, bei niedrigen Flüssen bleibt
+es wegen der kaum veränderten Viskosität genau.
+
+Fehlerquellen sind ein am Rohr haftender Schwimmer, etwa durch statische Aufladung oder Schmutz, ein nicht senkrecht stehendes Rohr und
+ein Riss im Rohr. Weil ein Leck im Sauerstoff-Rotameter bei der traditionellen Anordnung ein hypoxisches Gemisch erzeugen konnte, wird
+Sauerstoff stets **als letztes Gas** stromabwärts dem Sammelrohr zugeführt. Moderne Geräte messen elektronisch, etwa über
+Hitzdraht-Anemometrie, und stellen das Ergebnis als virtuelles Rotameter dar.
+
+</Lang>
+
+## Verdampfer
+
+<Kurz>
+- Im Bypass-Verdampfer (plenum vaporizer) teilt sich das Frischgas: Ein kleiner Anteil sättigt sich in der Verdampferkammer mit Dampf, der Rest strömt vorbei.
+- Das Teilungsverhältnis bestimmt die Auslasskonzentration und hängt vom Sättigungsdampfdruck der Substanz ab.
+- Verdunstung kühlt die Flüssigkeit; eine temperaturkompensierende Bimetall- oder Dehnstoffregelung erhöht dann den Kammeranteil.
+- Desfluran (Siedepunkt 22,8 °C) wird in einem beheizten, druckgeregelten Verdampfer bei etwa 39 °C und 2 bar dosiert.
+</Kurz>
+
+<VaporizerSplit
+  nr="41.4"
+  interactive
+  legend="Für die gewählte Substanz und Zielkonzentration wird der Anteil des Frischgases berechnet, der die Verdampferkammer durchströmen muss."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Über einem flüssigen Inhalationsanästhetikum stellt sich der **Sättigungsdampfdruck** ein, der nur von Substanz und Temperatur abhängt.
+Sevofluran erreicht bei 20 °C etwa 157 mmHg, also rund 21 Vol.-% — eine Konzentration, die weit über dem therapeutischen Bereich liegt.
+Der **Bypass-Verdampfer** (plenum vaporizer, variable bypass) löst das Problem durch Verdünnung: Ein Drehrad stellt ein, welcher Anteil
+des Frischgases durch die Verdampferkammer strömt. Dort sättigt sich das Gas mit Dampf; der übrige Anteil fließt im Bypass vorbei. Am
+Ausgang vereinigen sich beide Ströme. Für 2 % Sevofluran müssen dazu nur knapp 8 % des Frischgases die Kammer passieren.
+Substanzen mit höherem Dampfdruck, etwa Isofluran, benötigen für dieselbe Konzentration einen noch kleineren Kammeranteil. Daraus
+folgt, dass jeder Verdampfer für genau eine Substanz kalibriert ist.
+
+Die Verdunstung entzieht der Flüssigkeit **Verdampfungswärme**. Ohne Gegenmaßnahme sänke ihre Temperatur, mit ihr der Dampfdruck und
+damit die abgegebene Konzentration. Moderne Verdampfer begegnen dem auf zwei Wegen: Ein massiver Metallkörper mit hoher Wärmekapazität und
+Wärmeleitfähigkeit puffert die Temperatur, und ein **temperaturkompensierendes Element** (Bimetallstreifen oder Dehnstoffregler) vergrößert
+bei Abkühlung den Kammeranteil. Dochte vergrößern die Verdunstungsoberfläche, sodass das Kammergas zuverlässig gesättigt ist.
+Die Abgabe bleibt so über einen weiten Bereich von Frischgasfluss und Temperatur konstant.
+
+**Desfluran** passt nicht in dieses Prinzip. Es siedet bei 22,8 °C, und sein Dampfdruck liegt bei Raumtemperatur nahe dem
+Atmosphärendruck. Schon kleine Temperaturschwankungen würden die Abgabe eines Bypass-Verdampfers drastisch verändern. Es wird deshalb in
+einem **elektrisch beheizten Verdampfer** auf etwa 39 °C erwärmt und unter rund 2 bar Druck gehalten; der reine Dampf wird dem Frischgas
+über ein Dosierventil proportional zum Frischgasfluss zugemischt. Die physikochemischen Daten der Volatilen sind im Kapitel
+Inhalationsanästhetika zusammengestellt.
+
+</Lang>
+
+<Vertiefung>
+
+Ein Bypass-Verdampfer ist für Atmosphärendruck auf Meereshöhe kalibriert. In der Höhe bleibt der Sättigungsdampfdruck unverändert, der
+Umgebungsdruck sinkt aber. Der abgegebene **Volumenprozentsatz** steigt dadurch, der **Partialdruck** des Anästhetikums — der allein die
+Wirkung bestimmt — bleibt jedoch nahezu gleich. Der Desfluran-Verdampfer verhält sich umgekehrt: Er gibt einen konstanten
+Volumenprozentsatz ab, in der Höhe also einen niedrigeren Partialdruck, sodass die Einstellung nach oben korrigiert werden muss.
+
+</Vertiefung>
+
+## Halboffene Atemsysteme nach Mapleson
+
+<Kurz>
+- Die Mapleson-Systeme A bis F unterscheiden sich in der Lage von Frischgaseinlass, Überdruckventil und Reservoirbeutel.
+- Rückatmung wird allein durch einen ausreichenden Frischgasfluss verhindert; es gibt keinen CO₂-Absorber.
+- Mapleson A (Magill) ist für Spontanatmung am effizientesten (Frischgas etwa ein Atemminutenvolumen), für kontrollierte Beatmung am ineffizientesten.
+- Mapleson D (Bain als koaxiale Variante) ist für kontrollierte Beatmung effizient; Mapleson F (Jackson-Rees) dient der Kinderanästhesie.
+</Kurz>
+
+<MaplesonSystems
+  nr="41.5"
+  legend="Mapleson-Systeme A bis F mit Aufbau, Einsatzbereich und dem zur Vermeidung von Rückatmung nötigen Frischgasfluss bei Spontanatmung und kontrollierter Beatmung. Die jeweils effizienteste Kombination ist hervorgehoben."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Die halboffenen Atemsysteme bestehen aus Schlauch, Reservoirbeutel, einem **Überdruckventil** (adjustable pressure limiting valve, APL)
+und einem Frischgaseinlass. Mapleson ordnete sie 1954 nach der Lage dieser Bauteile. Da kein Absorber vorhanden ist, hängt die Vermeidung
+von **Rückatmung** allein vom Frischgasfluss ab, und welcher Fluss genügt, hängt davon ab, wo sich Frischgas, Totraumgas und
+Alveolargas während des Atemzyklus im Schlauch befinden.
+
+Im **Mapleson-A-System** (Magill) liegt das Ventil patientennah, der Beutel frischgasnah. Bei Spontanatmung schiebt die Exspiration zuerst
+Totraumgas in den Schlauch, das wiederverwendet werden kann; das CO₂-haltige Alveolargas entweicht über das Ventil, sobald sich der Beutel
+gefüllt hat. Ein Frischgasfluss in Höhe des Atemminutenvolumens reicht deshalb aus. Bei kontrollierter Beatmung öffnet das Ventil dagegen
+in der Inspiration, und Alveolargas wird zurückgedrückt; mehr als das Dreifache des Atemminutenvolumens wäre nötig.
+
+Im **Mapleson-D-System** sind die Verhältnisse umgekehrt: Das Frischgas tritt patientennah ein, das Ventil sitzt am Beutel. Bei
+kontrollierter Beatmung genügen etwa das Ein- bis Zweifache des Atemminutenvolumens. Die **Bain-Anordnung** führt das Frischgas in einem
+inneren Schlauch koaxial zum Patienten. Das **Ayre-T-Stück** (E) und seine Erweiterung mit offenem Beutel nach **Jackson-Rees** (F) haben
+keinen oder nur einen minimalen Widerstand und kein Ventil; sie werden in der Kinderanästhesie verwendet, wo ein geringer
+Atemwegswiderstand und die Beurteilbarkeit der Spontanatmung am Beutel wichtig sind.
+
+</Lang>
+
+## Kreissystem und CO₂-Absorption
+
+<Kurz>
+- Im Kreissystem wird das Exspirationsgas über einen CO₂-Absorber zum Patienten zurückgeführt; zwei Richtungsventile erzwingen den Kreislauf.
+- Das Frischgas tritt hinter dem Absorber ein, das Überdruckventil liegt im Exspirationsschenkel.
+- Der Atemkalk bindet CO₂ in einer exothermen Neutralisation; dabei entstehen Wasser und Wärme.
+- Kreissysteme erlauben Low-Flow- und Minimal-Flow-Anästhesie und sparen Volatile, Wärme und Feuchtigkeit.
+</Kurz>
+
+<CircleSystem
+  nr="41.6"
+  legend="Aufbau des Kreissystems mit CO₂-Absorber, Frischgaseinlass, Inspirations- und Exspirationsventil, Überdruckventil und Reservoirbeutel bzw. Ventilator."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Co2Absorption
+  nr="41.7"
+  legend="Die drei Reaktionsschritte der CO₂-Absorption im Atemkalk sowie Indikatorumschlag und die Risiken ausgetrockneten Kalks."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Das **Kreissystem** (Rückatemsystem) trennt Inspirations- und Exspirationsschenkel durch je ein **Richtungsventil**. Das ausgeatmete Gas
+strömt über das **Überdruckventil** bzw. in den Ventilator, passiert den **CO₂-Absorber** und wird mit Frischgas angereichert erneut
+eingeatmet. Der apparative Totraum beschränkt sich auf den Abschnitt zwischen Y-Stück und Patient. Weil das Frischgas nur noch den
+Verbrauch und die Leckage ersetzen muss, sind Flüsse weit unterhalb des Atemminutenvolumens möglich: **Low-Flow** (etwa 1 L/min) und
+**Minimal-Flow** (etwa 0,5 L/min). Mit sinkendem Fluss werden weniger Volatile verbraucht, Atemgas bleibt wärmer und feuchter, und die
+Umweltbelastung sinkt; zugleich nähert sich die Zusammensetzung im System der des Exspirationsgases an, sodass die in- und exspiratorische
+Gasmessung unverzichtbar wird.
+
+Der **Atemkalk** besteht überwiegend aus Calciumhydroxid mit Wasser und, je nach Produkt, einem kleinen Anteil Natrium- oder
+Kaliumhydroxid als Katalysator. CO₂ bildet mit Wasser Kohlensäure, die zunächst vom Alkalihydroxid neutralisiert wird; das entstehende
+Carbonat reagiert mit Calciumhydroxid zu Calciumcarbonat und regeneriert dabei das Hydroxid. Die Reaktion ist **exotherm** und setzt
+Wasser frei, weshalb der Absorber sich erwärmt und Kondenswasser bildet. Ein **pH-Indikator** schlägt bei Erschöpfung um; da sich die
+Farbe in Ruhe teilweise zurückbilden kann, ist der Anstieg des inspiratorischen CO₂ das verlässlichere Zeichen.
+
+Ausgetrockneter Atemkalk, etwa nach langem Durchströmen mit trockenem Frischgas über ein Wochenende, ist gefährlich: Mit Desfluran
+entsteht **Kohlenmonoxid**, mit Sevofluran vermehrt **Compound A**, und die Erwärmung kann extreme Werte erreichen. Moderne Absorber ohne
+starke Basen reduzieren diese Reaktionen erheblich.
+
+</Lang>
+
+## Druck, Flow und Widerstand am Respirator
+
+<Kurz>
+- Bei volumenkontrollierter Beatmung mit konstantem Flow besteht der Spitzendruck aus PEEP, elastischem Anteil (Vt / C) und resistivem Anteil (R · Flow).
+- Eine endinspiratorische Pause lässt den resistiven Anteil verschwinden; übrig bleibt der Plateaudruck.
+- Ein isolierter Anstieg des Spitzendrucks weist auf erhöhte Resistance, ein gemeinsamer Anstieg von Spitzen- und Plateaudruck auf verminderte Compliance.
+- Die Differenz aus Plateaudruck und PEEP ist der Driving Pressure.
+</Kurz>
+
+<PeakPlateau
+  nr="41.8"
+  interactive
+  legend="Atemwegsdruck bei volumenkontrollierter Beatmung mit endinspiratorischer Pause. Resistance und Compliance sind einstellbar; rechts die Zerlegung in PEEP, elastischen und resistiven Anteil."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Das respiratorische System lässt sich vereinfacht als ein Widerstand (**Resistance**, Atemwege und Tubus) in Reihe mit einer elastischen
+Kammer (**Compliance**, Lunge und Thoraxwand) beschreiben. Der Druck, den das Beatmungsgerät aufbringen muss, ist die Summe aus drei
+Anteilen: dem endexspiratorischen Ausgangsdruck (**PEEP**), dem **elastischen Anteil**, der dem eingebrachten Volumen geteilt durch die
+Compliance entspricht, und dem **resistiven Anteil**, dem Produkt aus Resistance und Flow.
+
+Bei **volumenkontrollierter Beatmung** mit konstantem Flow steigt der Druck zu Beginn der Inspiration sprunghaft um den resistiven Anteil
+und danach linear mit dem Volumen bis zum **Spitzendruck**. Wird am Ende der Inspiration eine **Pause** eingelegt, kommt der Flow zum
+Stillstand, der resistive Anteil entfällt, und der Druck fällt auf den **Plateaudruck**. Die Differenz beider Werte spiegelt den
+Widerstand wider, die Differenz aus Plateaudruck und PEEP — der **Driving Pressure** — die Dehnung der Lunge.
+
+Diese Zerlegung ist das Grundwerkzeug der Fehlersuche bei Druckalarmen. Steigt nur der Spitzendruck, liegt das Problem im Widerstand:
+Bronchospasmus, Sekret, ein abgeknickter oder verlegter Tubus. Steigen Spitzen- und Plateaudruck gemeinsam, ist die Compliance gesunken:
+Pneumothorax, endobronchiale Intubation, Atelektasen, abdominelle Drucksteigerung oder unzureichende Relaxierung. Bei
+**druckkontrollierter Beatmung** ist der Druck vorgegeben; eine Änderung von Resistance oder Compliance zeigt sich stattdessen im
+Tidalvolumen. Die Beatmungsformen und ihre Kurven sind im Kapitel zur Beatmung in der Intensivmedizin dargestellt.
+
+</Lang>
+
+## Zeitkonstante und Exspiration
+
+<Kurz>
+- Die passive Exspiration verläuft exponentiell mit der Zeitkonstante τ = Resistance × Compliance.
+- Nach einer Zeitkonstante sind 63 %, nach drei 95 % und nach fünf über 99 % des Volumens ausgeatmet.
+- Ist die Exspirationszeit kürzer als etwa drei Zeitkonstanten, bleibt Volumen gefangen (Air Trapping, intrinsischer PEEP).
+- Obstruktion verlängert τ; die Abhilfe ist eine längere Exspirationszeit durch niedrigere Atemfrequenz oder kürzere Inspiration.
+</Kurz>
+
+<ExhalationTimeConstant
+  nr="41.9"
+  interactive
+  legend="Exponentielle passive Exspiration mit der Zeitkonstante τ = R · C. Resistance, Compliance und Exspirationszeit sind einstellbar; der rot hinterlegte Bereich zeigt das bei Beginn der nächsten Inspiration noch nicht ausgeatmete Volumen."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Die Exspiration ist beim beatmeten Patienten passiv: Die elastische Rückstellkraft der Lunge treibt das Gas gegen die Resistance aus.
+Der Ausstrom ist anfangs am größten und nimmt proportional zum verbleibenden Volumen ab — das Kennzeichen eines **exponentiellen
+Prozesses**. Seine Geschwindigkeit beschreibt die **Zeitkonstante** τ, das Produkt aus Resistance und Compliance. Mit einer Resistance
+von 10 cmH₂O/(L/s) und einer Compliance von 50 mL/cmH₂O beträgt sie 0,5 Sekunden.
+
+Nach einer Zeitkonstante sind 63 % des Volumens ausgeatmet, nach drei 95 % und nach fünf praktisch alles. Eine **Exspirationszeit**
+von mindestens drei Zeitkonstanten gilt deshalb als ausreichend. Ist sie kürzer, beginnt der nächste Atemzug, bevor die Lunge entleert
+ist: Volumen wird gefangen (**Air Trapping**), und am Ende der Exspiration verbleibt ein **intrinsischer PEEP**. Typisch ist das bei
+obstruktiven Erkrankungen, deren hohe Resistance τ verlängert. Die Folgen reichen von steigendem intrathorakalem Druck mit
+Blutdruckabfall bis zum Barotrauma.
+
+Eine niedrige Compliance, etwa beim ARDS, verkürzt τ: Die steife Lunge entleert sich schnell, erlaubt höhere Atemfrequenzen, verlangt
+aber kleine Tidalvolumina. Dasselbe Exponentialgesetz beschreibt das Auswaschen eines Gases aus dem Atemsystem nach einer Änderung der
+Frischgaszusammensetzung; dort ist die Zeitkonstante das Systemvolumen geteilt durch den Frischgasfluss.
+
+</Lang>
+
+## Sicherheitseinrichtungen und Gerätecheck
+
+<Kurz>
+- Jede Sicherheitseinrichtung richtet sich gegen ein bestimmtes Versagen: Verwechslung, Sauerstoffmangel, hypoxisches Gemisch, Fehldosierung, Barotrauma.
+- Das Sauerstoffmangelsignal alarmiert bei fallendem Versorgungsdruck; die Lachgassperre unterbricht dann den Lachgasfluss.
+- Ein Hypoxieschutz koppelt Lachgas- und Sauerstofffluss, sodass der Sauerstoffanteil des Frischgases nicht unter 25 % fällt.
+- Vor jedem Einsatz ist ein Gerätecheck vorgeschrieben; eine Beatmungsmöglichkeit mit Handbeutel und Sauerstoffquelle muss stets griffbereit sein.
+</Kurz>
+
+<SafetySystems
+  nr="41.10"
+  legend="Gegenüberstellung der Einrichtungen mit dem jeweils verhinderten Versagen und ihrem Funktionsprinzip."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Die Sicherheitseinrichtungen bilden eine Kette, die jeder Stufe des Gaswegs folgt. Gegen **Verwechslungen** wirken die gasartspezifischen
+Anschlüsse und Farbkodierungen. Gegen den **Ausfall der Sauerstoffversorgung** wirkt das **Sauerstoffmangelsignal**, ein akustischer
+Alarm, der bei fallendem Sauerstoffdruck ertönt und seine Energie aus dem verbleibenden Sauerstoffdruck selbst bezieht. Gleichzeitig
+unterbricht die **Lachgassperre** den Lachgasfluss, sobald der Sauerstoffdruck nicht mehr ausreicht.
+
+Ein intakter Sauerstoffdruck garantiert aber noch kein sicheres Gemisch: Ein zu niedrig eingestellter Sauerstofffluss neben hohem
+Lachgasfluss ergäbe ein **hypoxisches Frischgas**. Der **Hypoxieschutz** koppelt beide Flüsse mechanisch (etwa über Zahnräder) oder
+pneumatisch und stellt einen Sauerstoffanteil von mindestens 25 % sicher. Er versagt jedoch, wenn ein drittes Gas zugemischt wird oder
+der Sauerstoff hinter dem Flowmeter verloren geht; deshalb bleibt die **inspiratorische Sauerstoffmessung** die letzte Verteidigungslinie.
+
+Für die Volatilen verhindert eine **Verriegelung**, dass zwei Verdampfer gleichzeitig geöffnet werden, und **substanzspezifische
+Füllsysteme** verhindern die Befüllung mit der falschen Substanz. Gegen **Barotrauma** schützen das einstellbare Überdruckventil und die
+Druckbegrenzung des Ventilators. Vor jedem Einsatz ist ein **Gerätecheck** nach Herstellervorgabe durchzuführen, der Gasversorgung,
+Dichtigkeit des Niederdrucksystems und des Atemsystems, Ventile, Absorber, Verdampfer, Monitoring und Alarme umfasst. Unabhängig davon
+muss stets eine alternative Beatmungsmöglichkeit mit Handbeutel und eigener Sauerstoffquelle verfügbar sein.
+
+</Lang>
