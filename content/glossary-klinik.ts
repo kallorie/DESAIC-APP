@@ -4,6 +4,7 @@ import praeop from './chapters/praeop-evaluation/glossary.ts'
 import regional from './chapters/regionalanaesthesie-rueckenmarknah/glossary.ts'
 import peripher from './chapters/regionalanaesthesie-peripher/glossary.ts'
 import geburtshilfe from './chapters/anaesthesie-geburtshilfe/glossary.ts'
+import akutschmerz from './chapters/akutschmerztherapie/glossary.ts'
 import kinder from './chapters/kinderanaesthesie/glossary.ts'
 import herzgefaess from './chapters/herz-gefaesschirurgie/glossary.ts'
 import geriatrie from './chapters/geriatrische-patienten/glossary.ts'
@@ -25,6 +26,7 @@ export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   ...regional,
   ...peripher,
   ...geburtshilfe,
+  ...akutschmerz,
   ...kinder,
   ...herzgefaess,
   ...geriatrie,
