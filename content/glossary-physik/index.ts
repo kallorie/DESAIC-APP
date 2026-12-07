@@ -1,8 +1,9 @@
 import type { GlossaryEntry } from '../glossary.ts'
 import { entries as gaseFluss } from './physik-gase-fluss.ts'
+import { entries as narkosegeraet } from './physik-narkosegeraet.ts'
 
 /**
  * Fachbegriffe der Kapitel zu Physik, Messtechnik und Statistik (Paper A).
  * Jedes Kapitel führt seine Begriffe in einer eigenen Datei, hier nur gesammelt.
  */
-export const PHYSIK_GLOSSARY: GlossaryEntry[] = [...gaseFluss]
+export const PHYSIK_GLOSSARY: GlossaryEntry[] = [...gaseFluss, ...narkosegeraet]
