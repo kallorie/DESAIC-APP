@@ -5,6 +5,17 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
   striebel: { title: 'Striebel (Hrsg.): Die Anästhesie, 4. Auflage 2019', short: 'Striebel' },
   davis: { title: 'Davis, Kenny: Basic Physics and Measurement in Anaesthesia, 5th ed.', short: 'Davis & Kenny' },
   myles: { title: 'Myles, Gin: Statistical Methods for Anaesthesia and Intensive Care. Butterworth-Heinemann 2000', short: 'Myles & Gin' },
+  erc_als2025: {
+    title: 'Soar et al.: European Resuscitation Council Guidelines 2025 Adult Advanced Life Support. Resuscitation 2025;215 Suppl 1:110769',
+    short: 'ERC 2025 ALS',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/41117572/',
+  },
+  erc_post2025: {
+    title:
+      'Nolan, Sandroni, Cariou et al.: European Resuscitation Council and European Society of Intensive Care Medicine guidelines 2025: post-resuscitation care. Intensive Care Med 2025',
+    short: 'ERC/ESICM 2025',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/41123621/',
+  },
   dgai_preop: {
     title:
       'Zöllner et al.: Präoperative Evaluation erwachsener Patientinnen und Patienten vor elektiven, nicht herz-thoraxchirurgischen Eingriffen. Gemeinsame Empfehlung von DGAI, DGCH und DGIM. Anästh Intensivmed 2024;65:240–270',
