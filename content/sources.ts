@@ -4,6 +4,16 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
   morgan: { title: "Butterworth, Mackey, Wasnick: Morgan & Mikhail's Clinical Anesthesiology, 7th ed.", short: 'Morgan & Mikhail' },
   striebel: { title: 'Striebel (Hrsg.): Die Anästhesie, 4. Auflage 2019', short: 'Striebel' },
   davis: { title: 'Davis, Kenny: Basic Physics and Measurement in Anaesthesia, 5th ed.', short: 'Davis & Kenny' },
+  ssc2026: {
+    title:
+      'Prescott, Antonelli, Alhazzani et al.: Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026. Crit Care Med und Intensive Care Med 2026',
+    short: 'SSC 2026',
+    url: 'https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026',
+  },
+  sepsis3: {
+    title: 'Singer et al.: The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA 2016;315:801–810',
+    short: 'Sepsis-3',
+  },
   myles: { title: 'Myles, Gin: Statistical Methods for Anaesthesia and Intensive Care. Butterworth-Heinemann 2000', short: 'Myles & Gin' },
   erc_als2025: {
     title: 'Soar et al.: European Resuscitation Council Guidelines 2025 Adult Advanced Life Support. Resuscitation 2025;215 Suppl 1:110769',
