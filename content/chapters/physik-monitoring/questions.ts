@@ -1,0 +1,237 @@
+import type { Question } from '../../../src/content/types'
+
+const questions: Question[] = [
+  {
+    id: 'monitoring-mtf-1',
+    type: 'mtf',
+    stem: 'Zur invasiven Druckmessung:',
+    items: [
+      {
+        text: 'Der Druckwandler setzt die Dehnung von Dehnungsmessstreifen in eine Widerstandsänderung um.',
+        correct: true,
+        explanation: 'Die Membran dehnt die Streifen, deren Widerstand sich ändert; eine Wheatstone-Brücke wandelt dies in eine Spannung.',
+      },
+      {
+        text: 'Ein 10 cm über der Herzhöhe angebrachter Wandler zeigt einen um etwa 7 mmHg zu niedrigen Druck an.',
+        correct: true,
+        explanation: 'Der Fehler beträgt etwa 0,74 mmHg je cm; über dem Referenzpunkt wird zu niedrig gemessen.',
+      },
+      {
+        text: 'Beim Nullabgleich wird der Wandler zur Atmosphäre geöffnet.',
+        correct: true,
+        explanation: 'Gemessen wird relativ zum Atmosphärendruck, der beim Nullabgleich als Null gesetzt wird.',
+      },
+      {
+        text: 'Der hydrostatische Fehler wirkt sich auf den ZVD relativ geringer aus als auf den arteriellen Druck.',
+        correct: false,
+        explanation: 'Der absolute Fehler ist gleich; relativ zum kleinen ZVD-Wert ist er deutlich größer.',
+      },
+      {
+        text: 'Nullabgleich und Höhenausrichtung bezeichnen denselben Vorgang.',
+        correct: false,
+        explanation: 'Der Nullabgleich bezieht sich auf den Atmosphärendruck, die Höhenausrichtung auf den Referenzpunkt am Patienten.',
+      },
+    ],
+  },
+  {
+    id: 'monitoring-mtf-2',
+    type: 'mtf',
+    stem: 'Zu Resonanz und Dämpfung des arteriellen Messsystems:',
+    items: [
+      {
+        text: 'Ein unterdämpftes System überschätzt den systolischen Druck.',
+        correct: true,
+        explanation: 'Oberschwingungen nahe der Eigenfrequenz werden verstärkt; die Systole wird überhöht.',
+      },
+      {
+        text: 'Der arterielle Mitteldruck wird durch Dämpfungsfehler am wenigsten verfälscht.',
+        correct: true,
+        explanation: 'Die Verzerrung betrifft vor allem die Amplitude der Oberschwingungen, kaum den Mittelwert.',
+      },
+      {
+        text: 'Luftblasen im System senken die Eigenfrequenz und erhöhen die Dämpfung.',
+        correct: true,
+        explanation: 'Luft ist kompressibel und wirkt als weiche Feder mit Dämpfung.',
+      },
+      {
+        text: 'Ein Dämpfungskoeffizient von 1 gilt als optimal.',
+        correct: false,
+        explanation: 'Optimal ist etwa 0,64; bei kritischer Dämpfung (ζ = 1) reagiert das System zu träge.',
+      },
+      {
+        text: 'Lange, weiche Druckschläuche erhöhen die Eigenfrequenz.',
+        correct: false,
+        explanation: 'Länge und Compliance senken die Eigenfrequenz; kurze, steife Schläuche erhöhen sie.',
+      },
+    ],
+  },
+  {
+    id: 'monitoring-mtf-3',
+    type: 'mtf',
+    stem: 'Zur oszillometrischen Blutdruckmessung:',
+    items: [
+      {
+        text: 'Das Maximum der Oszillationen entspricht dem arteriellen Mitteldruck.',
+        correct: true,
+        explanation: 'Der Mitteldruck ist der direkt gemessene Wert.',
+      },
+      {
+        text: 'Systolischer und diastolischer Druck werden algorithmisch abgeleitet.',
+        correct: true,
+        explanation: 'Sie werden aus festen Anteilen der Hüllkurve geschätzt.',
+      },
+      {
+        text: 'Eine zu schmale Manschette führt zu falsch hohen Werten.',
+        correct: true,
+        explanation: 'Der Manschettendruck wird schlecht auf die Arterie übertragen; es ist mehr Druck zum Verschluss nötig.',
+      },
+      {
+        text: 'Die ideale Manschettenbreite beträgt etwa 80 % des Oberarmumfangs.',
+        correct: false,
+        explanation: 'Empfohlen sind etwa 40 % des Armumfangs.',
+      },
+      {
+        text: 'Bei Vorhofflimmern ist die oszillometrische Messung besonders genau.',
+        correct: false,
+        explanation: 'Wechselnde Schlagvolumina stören die Hüllkurve; die Messung wird unzuverlässig.',
+      },
+    ],
+  },
+  {
+    id: 'monitoring-mtf-4',
+    type: 'mtf',
+    stem: 'Zur Pulsoxymetrie:',
+    items: [
+      {
+        text: 'Bei 660 nm absorbiert Desoxyhämoglobin stärker als Oxyhämoglobin.',
+        correct: true,
+        explanation: 'Im roten Bereich ist die Absorption des Desoxy-Hb deutlich höher.',
+      },
+      {
+        text: 'Ein Verhältnis R = 1 entspricht einer angezeigten Sättigung von etwa 85 %.',
+        correct: true,
+        explanation: 'Darauf beruht die Tendenz zu 85 % bei hohem Methämoglobin.',
+      },
+      {
+        text: 'Bei Kohlenmonoxidvergiftung zeigt das Pulsoxymeter eine falsch normale Sättigung.',
+        correct: true,
+        explanation: 'COHb absorbiert bei 660 nm ähnlich wie Oxy-Hb und wird als oxygeniert gezählt.',
+      },
+      {
+        text: 'Die Kalibrierkurve beruht auf Messungen bis zu einer Sättigung von etwa 30 %.',
+        correct: false,
+        explanation: 'Sie stammt von Probanden bis etwa 70 bis 80 %; darunter ist sie extrapoliert.',
+      },
+      {
+        text: 'Am isosbestischen Punkt absorbiert Oxyhämoglobin doppelt so stark wie Desoxyhämoglobin.',
+        correct: false,
+        explanation: 'Am isosbestischen Punkt (≈ 805 nm) ist die Absorption beider gleich.',
+      },
+    ],
+  },
+  {
+    id: 'monitoring-mtf-5',
+    type: 'mtf',
+    stem: 'Zur Kapnographie und Gasanalyse:',
+    items: [
+      {
+        text: 'CO₂ wird über seine Infrarotabsorption bei etwa 4,3 µm gemessen.',
+        correct: true,
+        explanation: 'Die Absorption ist dem Partialdruck proportional.',
+      },
+      {
+        text: 'Eine erhöhte inspiratorische Basislinie spricht für Rückatmung.',
+        correct: true,
+        explanation: 'Ursachen sind erschöpfter Atemkalk oder ein defektes Inspirationsventil.',
+      },
+      {
+        text: 'Sauerstoff kann paramagnetisch gemessen werden.',
+        correct: true,
+        explanation: 'Sauerstoff wird wegen ungepaarter Elektronen in ein Magnetfeld gezogen.',
+      },
+      {
+        text: 'Sauerstoff wird routinemäßig über Infrarotabsorption gemessen.',
+        correct: false,
+        explanation: 'Als zweiatomiges Molekül aus gleichen Atomen absorbiert Sauerstoff kein Infrarot.',
+      },
+      {
+        text: 'Ein kontinuierlich ansteigendes Plateau (Haifischflosse) ist typisch für Rückatmung.',
+        correct: false,
+        explanation: 'Die Haifischflosse ist typisch für Obstruktion mit ungleichmäßiger Entleerung.',
+      },
+    ],
+  },
+  {
+    id: 'monitoring-mtf-6',
+    type: 'mtf',
+    stem: 'Zur Temperatur- und Flussmessung:',
+    items: [
+      {
+        text: 'Der Widerstand eines NTC-Thermistors fällt mit steigender Temperatur.',
+        correct: true,
+        explanation: 'NTC bedeutet negativer Temperaturkoeffizient.',
+      },
+      {
+        text: 'Das Thermoelement beruht auf dem Seebeck-Effekt.',
+        correct: true,
+        explanation: 'Zwei Metalle erzeugen bei einer Temperaturdifferenz der Verbindungsstellen eine Spannung.',
+      },
+      {
+        text: 'Der Pneumotachograph setzt laminare Strömung im Messelement voraus.',
+        correct: true,
+        explanation: 'Nur dann ist der Druckabfall nach Hagen-Poiseuille dem Fluss proportional.',
+      },
+      {
+        text: 'Die Kennlinie des NTC-Thermistors ist streng linear.',
+        correct: false,
+        explanation: 'Sie ist exponentiell und damit nichtlinear, aber im klinischen Bereich sehr steil.',
+      },
+      {
+        text: 'Das Wright-Respirometer misst bei niedrigen Flüssen zu hohe Volumina.',
+        correct: false,
+        explanation: 'Wegen der Trägheit des Flügelrads unterschätzt es bei niedrigen und überschätzt bei hohen Flüssen.',
+      },
+    ],
+  },
+  {
+    id: 'monitoring-sba-1',
+    type: 'sba',
+    stem: 'Die arterielle Kurve zeigt nach dem Schnellspültest mehrere langsam abklingende Nachschwinger; der Monitor zeigt 168/52 mmHg bei einem Mitteldruck von 85 mmHg. Welche Interpretation trifft am besten zu?',
+    options: [
+      'Überdämpftes System; der wahre systolische Druck ist höher',
+      'Unterdämpftes System; der wahre systolische Druck ist niedriger',
+      'Hydrostatischer Fehler durch zu tief hängenden Wandler',
+      'Fehlender Nullabgleich',
+      'Optimal gedämpftes System; die Werte sind korrekt',
+    ],
+    answer: 1,
+    explanation:
+      'Mehrere langsam abklingende Nachschwinger kennzeichnen ein unterdämpftes System. Oberschwingungen der Druckkurve werden verstärkt: Der systolische Druck wird überschätzt, der diastolische unterschätzt, die Amplitude wirkt übertrieben. Der Mitteldruck ist am wenigsten verfälscht und sollte für Therapieentscheidungen herangezogen werden. Ein hydrostatischer Fehler oder ein fehlender Nullabgleich verschieben die gesamte Kurve und verändern nicht die Form.',
+  },
+  {
+    id: 'monitoring-sba-2',
+    type: 'sba',
+    stem: 'Ein Patient nach Rauchgasinhalation zeigt eine SpO₂ von 99 % unter Raumluft, ist aber verwirrt und tachykard. Welche Messung klärt die Situation am ehesten?',
+    options: [
+      'Wiederholung der Pulsoxymetrie an einem anderen Finger',
+      'Kapnographie',
+      'CO-Oxymetrie aus einer Blutgasprobe',
+      'Messung der Körperkerntemperatur',
+      'Nichtinvasive Blutdruckmessung',
+    ],
+    answer: 2,
+    explanation:
+      'Kohlenmonoxid-Hämoglobin absorbiert bei 660 nm ähnlich wie Oxyhämoglobin und wird vom Zwei-Wellenlängen-Pulsoxymeter als oxygeniert gezählt; die angezeigte Sättigung ist falsch normal. Nur die CO-Oxymetrie misst mit mehreren Wellenlängen die einzelnen Hämoglobinfraktionen und weist COHb nach. Ein Messortwechsel ändert am Prinzip nichts.',
+  },
+  {
+    id: 'monitoring-sba-3',
+    type: 'sba',
+    stem: 'Welches Messprinzip eignet sich für die schnelle Atemzug-für-Atemzug-Messung der in- und exspiratorischen Sauerstoffkonzentration?',
+    options: ['Infrarotabsorption', 'Galvanische Brennstoffzelle', 'Paramagnetische Messung', 'Thermoelement', 'Pneumotachograph'],
+    answer: 2,
+    explanation:
+      'Sauerstoff ist paramagnetisch und wird in ein Magnetfeld gezogen. Moderne paramagnetische Analysatoren reagieren so schnell, dass in- und exspiratorische Werte Atemzug für Atemzug gemessen werden. Die Brennstoffzelle ist zu träge, und Sauerstoff absorbiert kein Infrarot.',
+  },
+]
+
+export default questions

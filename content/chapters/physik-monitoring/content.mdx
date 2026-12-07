@@ -1,0 +1,298 @@
+Jeder Wert auf dem Narkosemonitor ist das Ergebnis einer physikalischen Messkette: Ein Sensor wandelt eine Größe in ein elektrisches
+Signal, das verstärkt, gefiltert und angezeigt wird. Wer das Messprinzip kennt, erkennt die typischen Fehler — den zu hohen
+systolischen Druck eines unterdämpften Systems, die falsch normale Sättigung bei Kohlenmonoxidvergiftung oder den ZVD, der allein durch
+die Höhe des Wandlers falsch ist. Dieses Kapitel behandelt die Prinzipien der Druck-, Sauerstoff-, Kohlendioxid-, Gas-, Temperatur- und
+Flussmessung.
+
+<Englisch>
+transducer · strain gauge · Wheatstone bridge · zeroing · levelling · natural frequency · damping coefficient · fast flush test ·
+oscillometry · pulse oximetry · Beer-Lambert law · isosbestic point · capnography · infrared absorption · paramagnetic analyser ·
+fuel cell · thermistor · thermocouple · Seebeck effect · pneumotachograph · hot-wire anemometer
+</Englisch>
+
+## Druckmessung und Druckwandler
+
+<Kurz>
+- Der Druckwandler setzt Druck über eine Membran mit Dehnungsmessstreifen in eine Widerstandsänderung um, die eine Wheatstone-Brücke in eine Spannung übersetzt.
+- Beim Nullabgleich wird der Wandler zur Atmosphäre geöffnet und die Anzeige auf null gesetzt.
+- Der Wandler muss auf Höhe des Referenzpunkts liegen (Herzhöhe, phlebostatische Achse).
+- Jeder Zentimeter Höhenunterschied verfälscht die Anzeige um etwa 0,74 mmHg; ein zu hoch angebrachter Wandler zeigt zu niedrig an.
+</Kurz>
+
+<WheatstoneBridge
+  nr="42.1"
+  legend="Prinzip des elektronischen Druckwandlers: Ein Dehnungsmessstreifen (DMS) als veränderlicher Widerstand in einer Wheatstone-Brücke, die bei Abgleich keine Spannung liefert."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<HydrostaticOffset
+  nr="42.2"
+  interactive
+  legend="Hydrostatischer Messfehler in Abhängigkeit von der Höhe des Druckwandlers relativ zur Herzhöhe, dargestellt für arteriellen Mitteldruck und zentralvenösen Druck."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Die invasive Druckmessung überträgt den Druck aus dem Gefäß über eine mit Flüssigkeit gefüllte Säule aus Katheter und Druckschlauch auf
+die Membran eines **Druckwandlers** (transducer). Auf der Membran sitzen **Dehnungsmessstreifen**, deren elektrischer Widerstand sich bei
+Dehnung ändert. Diese Änderung ist sehr klein; sie wird deshalb in einer **Wheatstone-Brücke** gemessen, in der vier Widerstände zwei
+parallele Spannungsteiler bilden. Ist die Brücke abgeglichen, liegt zwischen ihren Mittelpunkten keine Spannung an; jede Widerstandsänderung
+eines Zweigs verstimmt sie und erzeugt eine dem Druck proportionale Spannung, die verstärkt und angezeigt wird.
+
+Gemessen wird stets relativ zum Atmosphärendruck. Beim **Nullabgleich** (zeroing) wird der Wandler zur Umgebung geöffnet und die Anzeige
+auf null gesetzt. Davon zu unterscheiden ist die **Höhenausrichtung** (levelling): Der Wandler muss auf der Höhe des Referenzpunkts liegen,
+üblicherweise der phlebostatischen Achse im vierten Interkostalraum in der mittleren Axillarlinie. Liegt er höher, lastet eine geringere
+Flüssigkeitssäule auf ihm, und der angezeigte Druck ist zu niedrig; liegt er tiefer, ist er zu hoch.
+
+Der Fehler beträgt etwa **0,74 mmHg je Zentimeter**, weil Quecksilber 13,6-mal dichter ist als Wasser. Ein um 10 cm zu tief hängender
+Wandler addiert also rund 7 mmHg — für den arteriellen Mitteldruck tolerierbar, für den **zentralvenösen Druck** dagegen ein Fehler in der
+Größenordnung des Messwerts. Bei Lagerungsänderungen, etwa in Beach-Chair-Position, muss die Höhe deshalb neu bedacht werden; für die
+zerebrale Perfusion ist der Bezugspunkt dann die Höhe des äußeren Gehörgangs.
+
+</Lang>
+
+## Resonanz und Dämpfung
+
+<Kurz>
+- Das flüssigkeitsgefüllte Messsystem schwingt wie ein Feder-Masse-System mit einer Eigenfrequenz und einem Dämpfungskoeffizienten ζ.
+- Unterdämpfung überhöht den systolischen und senkt den diastolischen Druck; Überdämpfung glättet die Kurve. Der Mitteldruck bleibt weitgehend korrekt.
+- Optimal ist ein Dämpfungskoeffizient von etwa 0,6 bis 0,7 bei möglichst hoher Eigenfrequenz.
+- Der Schnellspültest liefert aus Abstand und Höhe der Nachschwinger Eigenfrequenz und Dämpfung.
+</Kurz>
+
+<DampingResponse
+  nr="42.3"
+  interactive
+  legend="Wahre (gestrichelt) und angezeigte arterielle Druckkurve bei einstellbarer Eigenfrequenz und Dämpfung des Messsystems."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<FlushTest
+  nr="42.4"
+  legend="Antwort des Messsystems auf den Schnellspültest bei Unterdämpfung, optimaler Dämpfung und Überdämpfung."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Die arterielle Druckkurve ist periodisch und lässt sich nach Fourier als Summe einer Grundschwingung mit der Herzfrequenz und ihrer
+**Oberschwingungen** darstellen. Für eine originalgetreue Wiedergabe müssen etwa die ersten acht bis zehn Harmonischen unverfälscht
+übertragen werden; bei einer Herzfrequenz von 120/min (2 Hz) reicht das Spektrum also bis etwa 20 Hz.
+
+Das Messsystem selbst ist schwingungsfähig: Die Flüssigkeitssäule im Schlauch wirkt als Masse, die Elastizität von Schlauch und Membran als
+Feder, die Reibung der Flüssigkeit als Dämpfung. Es besitzt eine **Eigenfrequenz** (natural frequency), bei der es mit großer Amplitude
+mitschwingt (**Resonanz**). Liegt eine Oberschwingung der Druckkurve in deren Nähe, wird sie verstärkt. Ein **unterdämpftes** System zeigt
+deshalb einen überhöhten, spitzen systolischen Druck und einen zu niedrigen diastolischen Druck. Ein **überdämpftes** System — durch
+Luftblasen, Gerinnsel, Knicke oder zu weiche Schläuche — rundet die Kurve ab, unterschätzt den systolischen und überschätzt den
+diastolischen Druck. Der **Mitteldruck** ist in beiden Fällen am wenigsten verfälscht.
+
+Die Eigenfrequenz steigt mit kurzen, steifen Schläuchen großen Durchmessers und sinkt mit Länge, Compliance und Luftblasen. Der
+**Dämpfungskoeffizient** ζ beschreibt, wie schnell eine Schwingung abklingt: Bei ζ = 1 (kritische Dämpfung) tritt kein Überschwingen
+mehr auf, ist das System aber träge. Als optimal gilt ζ ≈ 0,64, weil dann Amplitude und Phase über den größten Frequenzbereich
+annähernd korrekt bleiben. Beim **Schnellspültest** (fast flush test) wird das Spülventil kurz geöffnet und losgelassen: Der Abstand der
+Nachschwinger ergibt die Eigenfrequenz, das Verhältnis aufeinanderfolgender Amplituden den Dämpfungskoeffizienten. Ein bis zwei rasch
+abklingende Nachschwinger sprechen für ein brauchbares System.
+
+</Lang>
+
+## Nichtinvasive Blutdruckmessung
+
+<Kurz>
+- Die oszillometrische Messung registriert pulssynchrone Druckschwankungen in der Manschette während der Entlüftung.
+- Das Maximum der Oszillationen entspricht dem arteriellen Mitteldruck; systolischer und diastolischer Druck werden algorithmisch abgeleitet.
+- Die Manschette sollte etwa 40 % des Oberarmumfangs breit sein; eine zu schmale Manschette misst zu hohe, eine zu breite zu niedrige Werte.
+- Arrhythmien, Bewegung und sehr niedrige Drücke machen die Messung unzuverlässig.
+</Kurz>
+
+<Oscillometry
+  nr="42.5"
+  legend="Manschettendruck während der Entlüftung mit überlagerten Oszillationen. Ihr Maximum markiert den arteriellen Mitteldruck; systolischer und diastolischer Druck werden aus dem Verlauf der Hüllkurve abgeleitet."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Die automatische nichtinvasive Blutdruckmessung arbeitet **oszillometrisch**. Die Manschette wird über den erwarteten systolischen Druck
+aufgepumpt und schrittweise entlüftet. Ein Drucksensor registriert die kleinen, pulssynchronen Schwankungen des Manschettendrucks, die die
+pulsierende Arterie verursacht. Oberhalb des systolischen Drucks sind sie klein, nehmen mit sinkendem Manschettendruck zu und erreichen ihr
+**Maximum beim arteriellen Mitteldruck**, bevor sie wieder abnehmen. Der Mitteldruck ist damit der direkt gemessene Wert; systolischer und
+diastolischer Druck werden aus festen Anteilen der Hüllkurve mit herstellerspezifischen Algorithmen geschätzt. Das klassische
+auskultatorische Verfahren nach Riva-Rocci und Korotkoff erfasst dagegen systolischen und diastolischen Druck über Strömungsgeräusche.
+
+Die Genauigkeit hängt von der **Manschettengröße** ab. Die aufblasbare Blase sollte etwa 40 % des Armumfangs breit sein und den Arm
+weitgehend umschließen. Eine zu **schmale** Manschette überträgt den Druck schlecht auf die Arterie und misst zu hohe Werte, eine zu
+**breite** zu niedrige. Bei Arrhythmien, Kältezittern, Bewegung und ausgeprägter Hypotonie wird die Messung unzuverlässig oder schlägt fehl.
+Häufig wiederholte Messungen können Hautschäden und Nervenläsionen verursachen.
+
+</Lang>
+
+## Pulsoxymetrie
+
+<Kurz>
+- Das Pulsoxymeter misst die Lichtabsorption bei 660 nm (rot) und 940 nm (infrarot) nach dem Lambert-Beer-Gesetz.
+- Desoxy-Hb absorbiert rotes, Oxy-Hb infrarotes Licht stärker; der pulsatile Anteil isoliert das arterielle Blut.
+- Aus dem Verhältnis R der normierten Absorptionen wird die Sättigung über eine empirische Kalibrierkurve bestimmt; R = 1 entspricht etwa 85 %.
+- Kohlenmonoxid-Hb täuscht eine normale Sättigung vor; Methämoglobin zieht die Anzeige gegen 85 %.
+</Kurz>
+
+<PulseOxSpectra
+  nr="42.6"
+  legend="Extinktion von Oxy- und Desoxyhämoglobin zwischen 600 und 1000 nm auf logarithmischer Skala (gerundete Literaturwerte) mit den beiden Messwellenlängen und dem isosbestischen Punkt."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<PulseOxCalibration
+  nr="42.7"
+  interactive
+  legend="Empirische Kalibrierkurve des Pulsoxymeters: Zuordnung des Absorptionsverhältnisses R zur angezeigten Sättigung. Unterhalb von etwa 75 % ist die Kurve extrapoliert."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Die Pulsoxymetrie beruht auf zwei Gesetzen der Lichtabsorption. Nach **Beer** ist die Absorption der Konzentration der absorbierenden
+Substanz proportional, nach **Lambert** der Schichtdicke. Oxy- und Desoxyhämoglobin unterscheiden sich in ihren **Absorptionsspektren**:
+Bei 660 nm absorbiert Desoxy-Hb deutlich stärker, bei 940 nm Oxy-Hb etwas stärker. Am **isosbestischen Punkt** um 805 nm sind beide
+gleich. Zwei Leuchtdioden senden abwechselnd Licht beider Wellenlängen durch das Gewebe, eine Photodiode misst das durchtretende Licht;
+eine Messung im Dunkeln korrigiert für Umgebungslicht.
+
+Das Licht wird von Haut, Gewebe, venösem und arteriellem Blut absorbiert. Nur das arterielle Blut erzeugt einen **pulsatilen Anteil**
+(AC) über einem konstanten Anteil (DC). Das Gerät bildet für beide Wellenlängen das Verhältnis AC/DC und daraus den Quotienten **R**. Die
+Zuordnung zur Sättigung erfolgt über eine **empirische Kalibrierkurve**, die an gesunden Probanden gewonnen wurde, die Gemische mit
+abnehmendem Sauerstoffanteil atmeten. Unterhalb von etwa 75 bis 80 % ist sie extrapoliert und entsprechend ungenau. Die Messung folgt
+Änderungen der arteriellen Sättigung mit einer Verzögerung, die an der Hand länger ist als am Ohr.
+
+Typische Fehlerquellen ergeben sich direkt aus dem Prinzip. **Kohlenmonoxid-Hb** absorbiert bei 660 nm ähnlich wie Oxy-Hb und wird als
+oxygeniert gezählt; die Anzeige bleibt trotz schwerer Hypoxie normal. **Methämoglobin** absorbiert bei beiden Wellenlängen stark, treibt R
+gegen 1 und die Anzeige gegen etwa 85 %. Farbstoffe wie Methylenblau senken die Anzeige vorübergehend, Nagellack kann sie verfälschen.
+Schlechte Perfusion, Vasokonstriktion, Bewegung und venöse Pulsationen stören das Signal. Bei dunkler Hautpigmentierung wird die
+Sättigung im niedrigen Bereich systematisch überschätzt. Unter Sauerstoffgabe ist die Pulsoxymetrie kein Monitor der Ventilation.
+
+</Lang>
+
+## Kapnometrie und Kapnographie
+
+<Kurz>
+- CO₂ absorbiert Infrarotlicht bei etwa 4,3 µm; die Absorption ist dem Partialdruck proportional.
+- Hauptstrommessung erfolgt direkt am Tubus, Nebenstrommessung saugt kontinuierlich etwa 50 bis 200 mL/min ab.
+- Das normale Kapnogramm hat die Phasen I (Totraum), II (Anstieg), III (alveoläres Plateau) und 0 (Inspiration).
+- Steiler Plateauanstieg weist auf Obstruktion, eine erhöhte Basislinie auf Rückatmung, eine Kerbe im Plateau auf Eigenatmung hin.
+</Kurz>
+
+<CapnogramPatterns
+  nr="42.8"
+  interactive
+  legend="Schematisches Kapnogramm mit den Phasen des normalen Verlaufs und typischen Mustern bei Bronchospasmus, Rückatmung und Eigenatmung."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Moleküle aus mindestens zwei verschiedenen Atomen absorbieren **Infrarotstrahlung** bei charakteristischen Wellenlängen. Für CO₂ liegt
+das Absorptionsmaximum bei etwa 4,3 µm. Im Analysator durchstrahlt Infrarotlicht eine Messkammer; die Abschwächung ist nach Lambert-Beer
+dem CO₂-Partialdruck proportional. Lachgas absorbiert in benachbarten Banden und muss durch Filter abgegrenzt werden. Bei der
+**Hauptstrommessung** sitzt die Messküvette direkt am Tubus; sie misst ohne Verzögerung, ist aber schwer und anfällig für Kondenswasser.
+Die **Nebenstrommessung** saugt kontinuierlich Gas zum Gerät; sie ist leicht und misst zugleich weitere Gase, reagiert aber mit einer
+Verzögerung von einigen Sekunden und entzieht dem Kreissystem Gas, das bei Minimal-Flow zurückgeführt werden muss.
+
+Das **Kapnogramm** gliedert sich in charakteristische Phasen. Phase I enthält das CO₂-freie Gas des Totraums, Phase II den steilen Anstieg
+durch die Mischung von Totraum- und Alveolargas, Phase III das nahezu flache **alveoläre Plateau**, dessen Endwert als **endtidales CO₂**
+angezeigt wird. Mit der Inspiration (Phase 0) fällt der Wert steil auf null. Der Winkel zwischen den Phasen II und III (α-Winkel) weitet
+sich bei ungleichmäßiger Entleerung der Lunge.
+
+Die Form verrät typische Störungen. Bei **Obstruktion** entleeren sich Lungenareale mit langen Zeitkonstanten verzögert; Phase II wird
+flacher, Phase III steigt kontinuierlich an, es entsteht die Haifischflossenform. Eine **erhöhte Basislinie** zeigt Rückatmung an, etwa bei
+erschöpftem Atemkalk oder defektem Inspirationsventil. Eine **Kerbe im Plateau** entsteht durch Zwerchfellkontraktionen bei nachlassender
+Relaxierung. Das plötzliche Verschwinden der Kurve bedeutet Diskonnektion, Atemwegsverlegung, Kreislaufstillstand oder ösophageale
+Intubation. Die Differenz zwischen arteriellem und endtidalem CO₂ beträgt bei Gesunden wenige mmHg und wächst mit dem alveolären Totraum.
+
+</Lang>
+
+## Gasanalyse
+
+<Kurz>
+- Volatile, Lachgas und CO₂ werden meist durch Infrarotabsorption gemessen.
+- Sauerstoff absorbiert kein Infrarot und wird paramagnetisch oder mit einer galvanischen Brennstoffzelle gemessen.
+- Die paramagnetische Messung ist schnell genug für die Messung Atemzug für Atemzug; die Brennstoffzelle ist langsam und verbraucht sich.
+- Massenspektrometrie und Raman-Streuung können alle Gase erfassen, sind aber aufwendig.
+</Kurz>
+
+<GasAnalysisMethods
+  nr="42.9"
+  legend="Verfahren der Atemgasanalyse mit den jeweils gemessenen Gasen und dem physikalischen Prinzip."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Die Infrarotabsorption ist das Standardverfahren für CO₂, Lachgas und die **Volatilen**. Moderne Geräte messen bei mehreren Wellenlängen im
+Bereich um 8 bis 12 µm und können die einzelnen halogenierten Substanzen unterscheiden und eine Verwechslung im Verdampfer erkennen.
+**Sauerstoff** und Stickstoff bestehen aus zwei gleichen Atomen und absorbieren kein Infrarot; für sie sind andere Prinzipien nötig.
+
+Sauerstoff ist **paramagnetisch**: Wegen ungepaarter Elektronen wird er in ein Magnetfeld hineingezogen. Moderne paramagnetische
+Analysatoren leiten Proben- und Referenzgas durch ein wechselndes Magnetfeld und messen die entstehende Druckdifferenz; sie sprechen so
+schnell an, dass sie in- und exspiratorischen Sauerstoff Atemzug für Atemzug erfassen. Die **galvanische Brennstoffzelle** reduziert
+Sauerstoff an einer Kathode und liefert einen dem Partialdruck proportionalen Strom. Sie braucht keine externe Stromquelle, reagiert aber
+langsam, verbraucht sich und dient vor allem der Überwachung der inspiratorischen Konzentration im Atemsystem.
+
+Die **Massenspektrometrie** ionisiert die Moleküle und trennt sie im Magnetfeld nach ihrem Masse-Ladungs-Verhältnis; sie misst alle Gase,
+ist aber groß und teuer. Die **Raman-Streuung** nutzt die molekülspezifische Frequenzverschiebung von gestreutem Laserlicht. Beide werden
+im klinischen Routinebetrieb kaum noch eingesetzt.
+
+</Lang>
+
+## Temperaturmessung
+
+<Kurz>
+- Der NTC-Thermistor ist ein Halbleiter, dessen Widerstand mit steigender Temperatur nichtlinear fällt; er ist klein und sehr empfindlich.
+- Das Thermoelement nutzt den Seebeck-Effekt: Zwei Metalle erzeugen an ihrer Verbindungsstelle eine temperaturabhängige Spannung.
+- Platin-Widerstandsthermometer haben einen nahezu linearen positiven Temperaturkoeffizienten.
+- Infrarotthermometer messen die Wärmestrahlung, etwa des Trommelfells.
+</Kurz>
+
+<TemperatureSensors
+  nr="42.10"
+  legend="Kennlinien eines NTC-Thermistors (nichtlinear fallender Widerstand, hervorgehoben der klinische Bereich) und eines Thermoelements aus Kupfer und Konstantan (annähernd lineare Spannung)."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Elektrische Thermometer wandeln die Temperatur in eine elektrische Größe. Beim **Widerstandsthermometer** aus Platin steigt der Widerstand
+nahezu linear mit der Temperatur; es ist genau, aber vergleichsweise träge. Der **Thermistor** ist ein Halbleiterelement, bei der in der
+Medizin verbreiteten NTC-Variante (negativer Temperaturkoeffizient) fällt sein Widerstand mit steigender Temperatur exponentiell. Die
+Kennlinie ist nichtlinear, im physiologischen Bereich aber sehr steil und damit empfindlich; Thermistoren sind klein, schnell und billig und
+sitzen in Temperatursonden ebenso wie in der Spitze des Pulmonalarterienkatheters für die Thermodilution.
+
+Das **Thermoelement** besteht aus zwei unterschiedlichen Metallen, etwa Kupfer und Konstantan, die an zwei Stellen verbunden sind. Besteht
+zwischen beiden Verbindungsstellen eine Temperaturdifferenz, entsteht nach dem **Seebeck-Effekt** eine kleine Spannung von etwa 40 µV je
+Kelvin, die der Differenz annähernd proportional ist. Die Referenzstelle muss auf bekannter Temperatur gehalten oder elektronisch
+kompensiert werden. **Infrarotthermometer** messen die von einer Oberfläche abgegebene Wärmestrahlung, am Trommelfell als Näherung der
+Kerntemperatur. Geeignete Messorte der Kerntemperatur sind die distale Speiseröhre, der Nasopharynx, die Harnblase und die Pulmonalarterie.
+
+</Lang>
+
+## Fluss- und Volumenmessung
+
+<Kurz>
+- Der Pneumotachograph misst den Druckabfall über einem Widerstand mit laminarer Strömung; nach Hagen-Poiseuille ist er dem Fluss proportional.
+- Das Hitzdraht-Anemometer misst die Kühlung eines beheizten Drahtes durch den Gasstrom.
+- Das Volumen ergibt sich durch Integration des Flusses über die Zeit.
+- Das Wright-Respirometer misst Volumen mechanisch über ein Flügelrad; es unterschätzt bei niedrigen und überschätzt bei hohen Flüssen.
+</Kurz>
+
+<Lang>
+
+Am Beatmungsgerät werden Fluss und Volumen meist indirekt bestimmt. Der **Pneumotachograph** enthält einen definierten Widerstand, etwa ein
+Bündel feiner Röhrchen oder ein Sieb, durch das das Gas laminar strömt. Nach Hagen-Poiseuille ist der Druckabfall über diesem Widerstand
+dem Fluss proportional; ein Differenzdrucksensor misst ihn. Damit die Strömung laminar bleibt, ist der Messbereich begrenzt, und das
+Element wird beheizt, damit sich kein Kondenswasser niederschlägt. Die Kalibrierung hängt von der Viskosität und damit von der
+Gaszusammensetzung ab. Eine Variante ist der Messkopf mit variabler Öffnung, dessen Klappe sich mit dem Fluss weiter öffnet.
+
+Das **Hitzdraht-Anemometer** nutzt einen elektrisch beheizten feinen Draht, der vom Gasstrom gekühlt wird. Der Strom, der nötig ist, um
+seine Temperatur konstant zu halten, ist ein Maß für den Fluss. Es misst schnell und mit geringem Widerstand. Aus dem Fluss ergibt sich
+das **Volumen** durch Integration über die Zeit. Das mechanische **Wright-Respirometer** misst das Volumen über ein vom Gasstrom
+angetriebenes Flügelrad; wegen der Trägheit unterschätzt es bei niedrigen Flüssen und überschätzt bei hohen.
+
+</Lang>
