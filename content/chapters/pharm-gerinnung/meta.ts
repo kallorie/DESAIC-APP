@@ -1,0 +1,17 @@
+import type { ChapterMeta } from '../../../src/content/types'
+
+const meta: ChapterMeta = {
+  id: 'pharm-gerinnung',
+  title: 'Antikoagulanzien und Gerinnung',
+  summary:
+    'Pharmakologie der Gerinnungshemmung für die perioperative Medizin: die Angriffspunkte in plasmatischer Gerinnung, zellulärer Hämostase und Fibrinolyse; die Antithrombin-vermittelte Wirkung der Heparine und Fondaparinux mit Monitoring und Protaminantagonisierung; die direkten oralen Antikoagulanzien gegen Faktor Xa und Thrombin mit ihren spezifischen Antidoten; die verzögerte Wirkung der Vitamin-K-Antagonisten über den Abfall der Faktoren II, VII, IX und X und die Konsequenz des Bridgings; die Thrombozytenaggregationshemmer an COX-1, P2Y₁₂ und GP-IIb/IIIa; Fibrinolytika und die antifibrinolytische Tranexamsäure; die Antagonisierung mit Protamin, PPSB, Idarucizumab und Andexanet; sowie das perioperative Management einschließlich der Karenzzeiten vor rückenmarknaher Anästhesie',
+  syllabus: ['pharm.coag'],
+  sources: [
+    { book: 'zwissler', chapter: 'Kap. 15 Pharmakologie der Hämostase' },
+    { book: 'striebel', chapter: 'Kap. 9 Gerinnung und gerinnungsaktive Medikamente' },
+  ],
+  minutes: 60,
+  version: 1,
+}
+
+export default meta
