@@ -1,0 +1,348 @@
+Die akute Nierenschädigung ist auf der Intensivstation häufig und selten isoliert: Meist entsteht sie im Rahmen von Sepsis, Schock,
+großen Operationen oder Herzinsuffizienz und verschlechtert deren Prognose. Dieses Kapitel behandelt die intensivmedizinische Seite:
+Verlauf, Diagnostik am Krankenbett, konservative Therapie und die Nierenersatzverfahren mit Indikation, Technik, Dosis und
+Antikoagulation. Physiologie, KDIGO-Definition, fraktionelle Exkretion und perioperativer Nierenschutz sind im Kapitel Niere, Wasser
+und Elektrolyte dargestellt.
+
+<Englisch>
+acute kidney injury (AKI) · KDIGO staging · oliguria · acute tubular necrosis · fluid overload · nephrotoxins · renal replacement therapy
+(RRT) · continuous renal replacement therapy (CRRT) · CVVH · CVVHD · CVVHDF · intermittent haemodialysis (IHD) · sustained low-efficiency
+dialysis (SLED) · diffusion · convection · ultrafiltration · solvent drag · sieving coefficient · effluent dose · predilution ·
+postdilution · filtration fraction · regional citrate anticoagulation · citrate accumulation · total-to-ionised calcium ratio ·
+contrast-associated AKI · rhabdomyolysis · hepatorenal syndrome · abdominal compartment syndrome
+</Englisch>
+
+## Verlauf und Diagnostik
+
+<Kurz>
+- AKI betrifft einen großen Teil der Intensivpatienten; als isoliertes Organversagen ist die Letalität gering, im Multiorganversagen hoch.
+- Ursachen: prärenal etwa 70 %, renal etwa 20 %, postrenal etwa 10 %; auf der Intensivstation meist multifaktoriell (Sepsis, Hypoperfusion, Nephrotoxine).
+- Kreatinin steigt erst, wenn die GFR um mehr als die Hälfte gefallen ist, und verzögert; Oligurie ist ein spätes Zeichen, ein Teil der Patienten ist polyurisch.
+- Basisdiagnostik: stündliche Urinmenge, Katheterkontrolle, Sonographie zum Ausschluss einer Obstruktion, Urinstatus, Elektrolyte, Blutgase, Medikamentenliste.
+- Überlebende erholen sich meist; ein Teil bleibt dialysepflichtig, und das Risiko einer chronischen Nierenerkrankung steigt.
+</Kurz>
+
+<IcuFlow
+  nr="56.1"
+  title="Vorgehen bei Oligurie auf der Intensivstation"
+  legend="Schrittweises Vorgehen bei einer Urinausscheidung unter 0,5 ml/kg/h: zuerst Katheter und Obstruktion, dann Volumenstatus und Perfusionsdruck; Diuretika nur zur Volumenkontrolle."
+  source="Zwißler, Kap. 144, Abb. 10; Morgan, Kap. 30"
+  steps={[
+    { t: 'Oligurie unter 0,5 ml/kg/h', d: 'Katheter durchgängig? Blasenkatheter spülen oder wechseln', tone: 'neutral' },
+    { t: 'Obstruktion ausschließen', d: 'Sonographie von Nieren und Blase', side: 'postrenal: Harnableitung', sideTone: 'tissue' },
+    { t: 'Volumenstatus und Perfusion', d: 'Volumenreagibilität prüfen, MAD über 65 mmHg, bei Hypertonikern höher', side: 'Volumen oder Noradrenalin', sideTone: 'art', tone: 'art' },
+    { t: 'Nephrotoxine und Ursachen', d: 'Medikamente prüfen, Sepsisfokus, Kompartmentdruck', tone: 'cond' },
+    { t: 'Anhaltendes Versagen', d: 'Komplikationen überwachen, Diuretika nur bei Überwässerung', side: 'Nierenersatz bei Indikation', sideTone: 'ven', tone: 'ven' },
+  ]}
+/>
+
+<Lang>
+
+Die akute Nierenschädigung ist durch einen raschen Abfall der glomerulären Filtrationsrate mit Anstieg harnpflichtiger Substanzen und
+meist abnehmender Urinmenge gekennzeichnet. Auf der Intensivstation entwickelt sie sich bei mehr als der Hälfte der Patienten in
+irgendeinem Stadium. Die Prognose hängt weniger von der Niere selbst als von der Grunderkrankung ab: Bei isoliertem Nierenversagen ist die
+Letalität niedrig, im Rahmen eines Multiorganversagens nach Schock oder Sepsis liegt sie um ein Vielfaches höher. Schon kleine
+Kreatininanstiege sind mit längerer Liegedauer, höherer Letalität und späterer chronischer Nierenerkrankung verbunden. War die Niere vorher
+gesund, erholt sie sich bei Überlebenden in den meisten Fällen teilweise oder vollständig; ein Teil der Patienten bleibt dialysepflichtig.
+
+Klinisch verläuft das Nierenversagen in Phasen: einer Schädigungsphase, einer oligurischen oder normourischen Phase mit Anstieg der
+Retentionswerte, einer polyurischen Erholungsphase mit großen Wasser- und Kaliumverlusten und der Restitution. Die Komplikationen ergeben
+sich aus dem Verlust der Ausscheidungsfunktion: Überwässerung mit Lungenödem und Hypertonie, Hyperkaliämie mit Rhythmusstörungen,
+metabolische Azidose, Hyperphosphatämie, urämische Enzephalopathie, Perikarditis, Thrombozytenfunktionsstörung mit Blutungsneigung,
+Anämie und eine erhöhte Infektanfälligkeit. Der Stoffwechsel ist katabol mit Insulinresistenz und Proteinabbau; die Pharmakokinetik
+renal eliminierter Medikamente ändert sich.
+
+Die Diagnostik beginnt mit dem Einfachsten. Eine plötzliche Anurie ist bis zum Beweis des Gegenteils ein verlegter Katheter. Die
+Sonographie schließt eine Obstruktion aus, beurteilt Nierengröße und Blase. Die Urinmenge ist kontinuierlich verfügbar, aber unspezifisch:
+Ein Teil der Patienten bleibt trotz Nierenversagen normo- oder polyurisch. Kreatinin hängt von der Muskelmasse ab, steigt erst bei deutlichem
+Filtrationsverlust und mit Verzögerung und wird durch Verdünnung nach großen Infusionsmengen falsch niedrig. Urinindizes wie Natrium,
+Osmolalität und fraktionelle Exkretion helfen, eine prärenale Filtratdrosselung von einer tubulären Schädigung zu trennen, sind unter
+Diuretika aber nur eingeschränkt aussagekräftig. Cystatin C und tubuläre Schädigungsmarker zeigen eine Schädigung früher an, sind aber in
+der Routine nicht etabliert.
+
+</Lang>
+
+<Pruefung>
+Prüfungsrelevant sind die Einteilung prärenal, renal und postrenal mit typischen Urinbefunden, die Aussagegrenzen von Kreatinin und
+Urinmenge sowie die Komplikationen, die eine Nierenersatztherapie erzwingen.
+</Pruefung>
+
+## Konservative Therapie und Nephroprotektion
+
+<Kurz>
+- Einziger wirksamer Ansatz: Ursache beseitigen, renalen Perfusionsdruck sichern, Hypovolämie korrigieren, Nephrotoxine absetzen, Dosierungen anpassen.
+- Volumen gezielt nach Reagibilität; Überwässerung verschlechtert die Prognose (renale Stauung, interstitielles Ödem).
+- Balancierte Kristalloide statt großer Mengen 0,9 % NaCl; keine Hydroxyethylstärke bei Sepsis und kritisch Kranken.
+- Ohne Nutzen zur Prävention oder Therapie: Dopamin in Nierendosis, Furosemid, Mannit, Acetylcystein, Theophyllin. Schleifendiuretika nur zur Volumenkontrolle.
+- Ernährung: kein Proteinentzug; 1,0–1,5 g/kg/d Aminosäuren unter Nierenersatz, Verluste an wasserlöslichen Vitaminen und Phosphat ersetzen.
+</Kurz>
+
+<IcuColumns
+  nr="56.2"
+  title="Nephroprotektion: was hilft, was nicht"
+  legend="Bei der akuten Nierenschädigung gibt es keine spezifische Pharmakotherapie. Wirksam sind Perfusion, angemessenes Volumen und das Vermeiden weiterer Schäden."
+  source="Zwißler, Kap. 144, Abschn. 5; Morgan, Kap. 30"
+  cols={[
+    { head: 'Wirksam', tone: 'tissue', items: ['MAD sichern', 'Volumen nach Bedarf', 'Nephrotoxine absetzen', 'Dosis anpassen'] },
+    { head: 'Vermeiden', tone: 'cond', items: ['Überwässerung', 'HES-Lösungen', 'viel NaCl 0,9 %', 'NSAR, Kontrastmittel'] },
+    { head: 'Ohne Nutzen', tone: 'art', items: ['Dopamin', 'Furosemid', 'Mannit', 'Acetylcystein'] },
+  ]}
+/>
+
+<Lang>
+
+Ist die akute Nierenschädigung manifest, lässt sie sich medikamentös nicht mehr durchbrechen. Die Behandlung zielt darauf, die Ursache zu
+beseitigen, die Sauerstoffversorgung der Niere zu sichern und weitere Schäden zu verhindern. Grundlage ist ein ausreichender
+Perfusionsdruck: Ein MAD von 65 mmHg genügt vielen Patienten, chronische Hypertoniker profitieren von höheren Werten. Volumen wird gegeben,
+solange der Patient volumenreagibel ist; danach schadet weitere Flüssigkeit. Eine positive Bilanz erhöht den venösen Druck, staut die in
+einer starren Kapsel liegende Niere und ist unabhängig mit höherer Letalität verbunden. Balancierte Kristalloide sind isotoner
+Kochsalzlösung vorzuziehen, hydroxyethylstärkehaltige Kolloide erhöhen bei kritisch Kranken den Bedarf an Nierenersatz und sind dort
+kontraindiziert. Noradrenalin ist der Vasopressor der Wahl und verschlechtert die Nierendurchblutung bei Vasodilatation nicht.
+
+Zahlreiche Substanzen wurden ohne Erfolg geprüft. Dopamin in sogenannter Nierendosis steigert zwar die Diurese, verhindert aber weder
+ein Nierenversagen noch verbessert es die Kreatininclearance und kann Rhythmusstörungen auslösen. Schleifendiuretika senken theoretisch
+den Sauerstoffverbrauch der Henle-Schleife, verbessern aber weder Prognose noch Erholung; sie eignen sich lediglich, um bei
+diuretikaresponsiven Patienten eine Überwässerung zu behandeln oder die Zeit bis zum Nierenersatz zu überbrücken. Mannit kann die
+Schädigung sogar fördern. Acetylcystein und Theophyllin werden nicht empfohlen.
+
+Nephrotoxische Medikamente wie Aminoglykoside, Glykopeptide, Amphotericin B, nichtsteroidale Antirheumatika, Aciclovir und
+Röntgenkontrastmittel werden nur bei klarer Indikation und, wo möglich, mit Spiegelkontrolle gegeben. Renal eliminierte Arzneimittel
+werden nach der aktuellen Clearance dosiert; unter Nierenersatz hängt die Elimination vom Verfahren und von Proteinbindung und
+Verteilungsvolumen ab. Allergische Reaktionen, etwa eine interstitielle Nephritis durch Antibiotika, Diuretika oder Analgetika, sind
+eine wichtige Differenzialdiagnose. Die Ernährung folgt den Prinzipien beim kritisch Kranken: Energie nach Bedarf, keine Proteinrestriktion,
+unter Nierenersatz wegen der Aminosäureverluste eher 1,0–1,5 g/kg/d; wasserlösliche Vitamine, Spurenelemente und Phosphat gehen über den
+Filter verloren.
+
+</Lang>
+
+<Klinik>
+Furosemid „zum Ausprobieren“ beantwortet nur, ob die Niere noch auf ein Diuretikum anspricht. Steigt die Urinmenge, ist das kein Zeichen
+der Erholung, und eine Ausscheidung unter Diuretika darf eine notwendige Nierenersatztherapie nicht verzögern.
+</Klinik>
+
+## Indikation und Zeitpunkt der Nierenersatztherapie
+
+<Kurz>
+- Notfallindikationen nach AEIOU: refraktäre Azidose, Elektrolytentgleisung (Hyperkaliämie), Intoxikation mit dialysierbarer Substanz, Overload, Urämiezeichen.
+- Weitere: anhaltende Oligurie oder Anurie, Azotämie, selten Hyperthermie; in der Hyperkaliämie überbrücken Kalzium, Insulin-Glukose und β₂-Mimetika nur.
+- Ein früher, allein stadienbasierter Beginn (KDIGO 2–3) verbesserte in großen Studien das Überleben nicht und führte zu unnötigen Behandlungen.
+- Abwarten unter engmaschiger Kontrolle ist bei vielen Patienten möglich; ein Teil erholt sich ohne Nierenersatz.
+- Zu langes Abwarten bei zunehmender Überwässerung oder Komplikationen schadet ebenso: Entscheidung nach Verlauf, nicht nach Einzelwerten.
+</Kurz>
+
+<NvIndication
+  nr="56.3"
+  legend="KDIGO-Stadium aus Kreatinin und Urinausscheidung und die Notfallindikationen zur Nierenersatztherapie. Das Stadium beschreibt den Schweregrad, die Indikation ergibt sich aus refraktären Komplikationen."
+  source="Zwißler, Kap. 144, Abschn. 6; Morgan, Kap. 31"
+/>
+
+<Lang>
+
+Ein Nierenersatzverfahren ersetzt die Ausscheidungsfunktion, bis sich die Niere erholt. Unstrittig ist es bei lebensbedrohlichen
+Komplikationen, die sich konservativ nicht beherrschen lassen: einer schweren metabolischen Azidose, einer Hyperkaliämie mit
+EKG-Veränderungen oder Werten um 6,5 mmol/l und darüber, einer Intoxikation mit einer dialysierbaren Substanz wie Lithium, Methanol,
+Ethylenglykol oder Salicylaten, einer diuretikarefraktären Überwässerung mit Lungenödem und urämischen Komplikationen wie Perikarditis,
+Enzephalopathie oder Blutungsneigung. Kalzium, Insulin mit Glukose, β₂-Mimetika und Bikarbonat senken das Kalium nur vorübergehend oder
+schützen das Myokard; sie gewinnen Zeit bis zur Elimination.
+
+Schwieriger ist die Frage nach dem Zeitpunkt ohne Notfallindikation. Frühere Metaanalysen deuteten einen Vorteil eines frühen Beginns an;
+große randomisierte Studien fanden jedoch zwischen einem frühen, stadienbasierten und einem verzögerten, komplikationsgesteuerten Beginn
+keinen Unterschied in der Letalität. Bei verzögerter Strategie benötigte ein relevanter Teil der Patienten gar keinen Nierenersatz, und
+die Rate an Komplikationen wie Hypotension und Katheterinfektionen war geringer. Ein sehr langes Abwarten bei anhaltender Oligurie und
+steigenden Retentionswerten war in einer Studie dagegen mit Nachteilen verbunden. Die Entscheidung fällt daher individuell nach Verlauf,
+Flüssigkeitsbilanz, Schwere der Grunderkrankung und erwarteter Erholung.
+
+Beendet wird der Nierenersatz, wenn die Eigenfunktion den Bedarf deckt: Die Urinmenge steigt ohne oder mit Diuretika deutlich, die
+Retentionswerte bleiben in Pausen stabil. Ein spontaner Urinfluss von mehreren hundert Millilitern pro Tag ist ein guter Prädiktor für
+einen erfolgreichen Auslassversuch.
+
+</Lang>
+
+<Merke>
+Indikation zur Nierenersatztherapie sind die Komplikationen, nicht das Kreatinin: AEIOU, wenn konservativ nicht beherrschbar.
+</Merke>
+
+## Verfahren: Diffusion und Konvektion
+
+<Kurz>
+- Diffusion (Dialyse): Stoffaustausch entlang des Konzentrationsgefälles zum Dialysat im Gegenstrom; sehr effektiv für kleine Moleküle wie Harnstoff und Kalium.
+- Konvektion (Filtration): Druckgetriebener Wasserfluss reißt gelöste Stoffe mit („solvent drag“), auch mittelgroße Moleküle; Ersatz durch Substitutionslösung.
+- Kontinuierlich (CVVH, CVVHD, CVVHDF, 24 h): kreislaufschonend, gleichmäßige Elektrolyt- und Volumenkontrolle, keine Hirndruckspitzen.
+- Intermittierend (IHD, 4–6 h): am effektivsten bei Hyperkaliämie und Intoxikation, mobilisationsfreundlich, aber Hypotension und Osmolalitätssprünge; kontraindiziert bei erhöhtem ICP.
+- Hybridverfahren (SLED, 8–16 h) verbinden Stabilität und Effizienz; die Letalität unterscheidet sich zwischen den Verfahren nicht.
+</Kurz>
+
+<NvModes
+  nr="56.4"
+  legend="Prinzipien der Nierenersatzverfahren. Bei Dialyse diffundieren gelöste Stoffe über die Membran ins Dialysat, bei Filtration werden sie mit dem Ultrafiltrat konvektiv mitgenommen; die Hämodiafiltration kombiniert beides."
+  source="Zwißler, Kap. 144, Abschn. 6.1–6.4"
+/>
+
+<Lang>
+
+Alle extrakorporalen Verfahren leiten Blut über einen doppellumigen großlumigen Katheter durch einen Filter aus einer semipermeablen
+Membran. Bei der **Hämodialyse** fließt auf der Gegenseite eine Dialysierlösung im Gegenstrom; gelöste Stoffe diffundieren entlang ihres
+Konzentrationsgefälles. Diffusion ist für kleine Moleküle sehr effektiv und nimmt mit der Molekülgröße rasch ab. Bei der
+**Hämofiltration** presst ein transmembranöser Druck Plasmawasser durch die Membran; gelöste Stoffe bis zur Porengröße werden
+konvektiv mitgenommen. Wie gut ein Stoff durchtritt, beschreibt der Siebkoeffizient. Das entzogene Volumen wird bis auf den gewünschten
+Nettoentzug durch eine bikarbonatgepufferte Substitutionslösung ersetzt, entweder vor dem Filter (Prädilution) oder danach
+(Postdilution). Die **Hämodiafiltration** kombiniert beide Prinzipien. Die Ultrafiltration ohne Substitution dient nur dem
+Flüssigkeitsentzug.
+
+Kontinuierliche venovenöse Verfahren werden über 24 h mit Blutflüssen von etwa 100–300 ml/min betrieben. Sie entziehen Flüssigkeit und
+gelöste Stoffe langsam und gleichmäßig, belasten den Kreislauf kaum und vermeiden rasche Osmolalitätsverschiebungen, die beim
+Hirnödem den Hirndruck steigern. Sie benötigen eine kontinuierliche Antikoagulation und eine automatische Bilanzierung, weil große
+Flüssigkeitsmengen bewegt werden. Die intermittierende Hämodialyse erreicht mit hohen Dialysatflüssen in wenigen Stunden die höchste
+Clearance kleiner Moleküle und ist das Verfahren der Wahl bei bedrohlicher Hyperkaliämie und dialysierbaren Intoxikationen. Der rasche
+Entzug verursacht jedoch bei instabilen Patienten Hypotensionen, und bei erhöhtem Hirndruck ist sie kontraindiziert. Hybridverfahren wie
+die verlängerte tägliche Dialyse liegen dazwischen. Die Peritonealdialyse spielt beim Erwachsenen auf der Intensivstation kaum eine Rolle,
+wird aber bei Kindern eingesetzt.
+
+Metaanalysen zeigen keinen Unterschied der Letalität zwischen kontinuierlichen und intermittierenden Verfahren. Die Auswahl richtet sich
+nach Kreislaufstabilität, Hirndruck, Volumenstatus, Dringlichkeit, Mobilisation und Verfügbarkeit.
+
+</Lang>
+
+## Dosis, Gefäßzugang und praktische Durchführung
+
+<Kurz>
+- Dosis kontinuierlicher Verfahren als Effluentrate: erreicht 20–25 ml/kg/h; wegen Unterbrechungen und Prädilution meist 25–30 ml/kg/h verordnen.
+- Höhere Dosen (etwa 35–40 ml/kg/h) verbesserten das Überleben nicht und fördern Hypophosphatämie und Verluste von Medikamenten.
+- Prädilution verdünnt das Blut vor dem Filter (längere Filterstandzeit, geringere Effizienz); Postdilution ist effizienter, erhöht aber die Filtrationsfraktion.
+- Filtrationsfraktion bei Postdilution unter etwa 20–25 % halten, sonst Hämokonzentration und Filterthrombose.
+- Zugang: großlumiger Doppellumenkatheter bevorzugt in der rechten V. jugularis interna, dann V. femoralis; V. subclavia wegen Stenosegefahr meiden.
+</Kurz>
+
+<NvFiltration
+  nr="56.5"
+  legend="Verordnete und tatsächlich erreichte Dosis der kontinuierlichen Hämofiltration. Prädilution und Ausfallzeiten verringern die Dosis, eine hohe postdilutionale Filtrationsfraktion verkürzt die Filterlaufzeit."
+  source="Zwißler, Kap. 144, Abschn. 6.1 und 6.5"
+/>
+
+<Lang>
+
+Die Dosis kontinuierlicher Verfahren wird als Effluentfluss pro Kilogramm Körpergewicht und Stunde angegeben, also als Summe aus Dialysat,
+Substitution und Nettoentzug. Nach frühen positiven Einzelstudien fanden zwei große randomisierte Studien keinen Überlebensvorteil
+intensiverer Behandlung gegenüber etwa 20–25 ml/kg/h. Diese Dosis soll tatsächlich erreicht werden. Filterwechsel, Transporte zu
+Untersuchungen und Operationen unterbrechen die Behandlung, und die Prädilution senkt die Konzentration der zu entfernenden Stoffe am
+Filter. Deshalb wird meist etwas mehr verordnet. Bei der intermittierenden Dialyse wird die Dosis über die Harnstoffclearance (Kt/V) und die
+Häufigkeit gesteuert; dreimal wöchentlich reicht beim katabolen Intensivpatienten oft nicht aus.
+
+Die Filtrationsfraktion beschreibt, welcher Anteil des Plasmaflusses als Ultrafiltrat abgepresst wird. Steigt sie bei Postdilution über
+etwa 20–25 %, werden Blutzellen und Proteine im Filter so stark konzentriert, dass er rasch gerinnt. Abhilfe schaffen ein höherer
+Blutfluss, ein Teil der Substitution in Prädilution oder die Umstellung auf Dialyse. Der Gefäßzugang ist ein großlumiger
+Doppellumenkatheter; bevorzugt wird die rechte V. jugularis interna wegen des geraden Verlaufs, alternativ die V. femoralis. Die
+V. subclavia wird gemieden, weil Stenosen einen späteren Dialyseshunt am Arm gefährden. Die Katheterspitze und eine ausreichende Länge
+bestimmen, ob der Blutfluss ohne Ansaugalarme gelingt; eine Rezirkulation vermindert die Effektivität.
+
+Unter Nierenersatz verändern sich Wärmehaushalt und Pharmakokinetik. Das extrakorporale Blut kühlt ab und kann eine Hypothermie
+verschleiern oder Fieber maskieren. Wasserlösliche Medikamente mit geringer Proteinbindung, darunter viele Antibiotika wie
+β-Laktame und Vancomycin, werden relevant eliminiert und müssen nach Spiegel oder angepasster Tabelle dosiert werden; eine Unterdosierung
+in der Sepsis ist häufiger als eine Kumulation. Phosphat, Magnesium und Kalium werden durch phosphathaltige Lösungen oder Substitution
+ausgeglichen.
+
+</Lang>
+
+<Pruefung>
+Rechenbeispiel: 80 kg, Postdilution 2 000 ml/h plus 100 ml/h Nettoentzug ergeben etwa 26 ml/kg/h verordnet. Bei 4 h Unterbrechung pro Tag
+werden nur etwa 22 ml/kg/h erreicht.
+</Pruefung>
+
+## Antikoagulation des extrakorporalen Kreislaufs
+
+<Kurz>
+- Fremdoberflächen aktivieren die Gerinnung; Filterthrombosen unterbrechen die Behandlung und kosten Blut.
+- Regionale Citratantikoagulation ist bei kontinuierlichen Verfahren Methode der Wahl, besonders bei Blutungsrisiko: längere Filterlaufzeit, weniger Blutungen, kein HIT-Risiko.
+- Citrat bindet ionisiertes Kalzium vor dem Filter (Ziel postfilter 0,25–0,35 mmol/l); Kalzium wird vor der Rückgabe ersetzt (systemisch 1,0–1,2 mmol/l).
+- Citratakkumulation bei Leberversagen oder schwerem Schock mit Laktatanstieg: Gesamt- zu ionisiertem Kalzium über 2,5, fallendes ionisiertes Ca²⁺, Azidose mit großer Anionenlücke.
+- Alternative: unfraktioniertes Heparin (Bolus, dann 10–20 IE/kg/h, aPTT nach Protokoll), Gefahr systemischer Blutung und HIT; bei HIT Argatroban.
+</Kurz>
+
+<NvCitrate
+  nr="56.6"
+  legend="Regionale Citratantikoagulation: Citrat senkt das ionisierte Kalzium im Kreislauf vor dem Filter, Kalzium wird vor der Rückgabe ersetzt. Postfilter- und systemisches Kalzium steuern die Dosis, die Ca-Ratio zeigt eine Akkumulation."
+  source="Zwißler, Kap. 144, Abschn. 6"
+/>
+
+<Lang>
+
+Ohne Antikoagulation gerinnt der Filter meist innerhalb weniger Stunden. Bei der **regionalen Citratantikoagulation** wird Citrat so früh
+wie möglich in den zuführenden Schenkel infundiert; es bindet ionisiertes Kalzium und hebt die Gerinnung im extrakorporalen Kreislauf nahezu
+auf. Gesteuert wird nach dem ionisierten Kalzium hinter dem Filter mit einem Ziel um 0,25–0,35 mmol/l. Ein Teil des Citrat-Kalzium-Komplexes
+geht über den Filter verloren, der Rest gelangt zum Patienten. Kalzium wird deshalb vor der Rückgabe oder systemisch ersetzt, bis das
+ionisierte Kalzium im Patientenblut normal ist. Citrat wird in Leber, Muskel und Niere im Citratzyklus verstoffwechselt, wobei Bikarbonat
+entsteht; die Dialysier- und Substitutionslösungen enthalten deshalb weniger Puffer. Im Vergleich mit Heparin verlängert Citrat die
+Filterlaufzeit, verursacht weniger Blutungen und keine heparininduzierte Thrombozytopenie und wird von KDIGO für kontinuierliche Verfahren
+bevorzugt.
+
+Ist der Abbau gestört, etwa bei Leberversagen oder im schweren Schock mit Laktatanstieg, akkumuliert Citrat. Dann steigt das Gesamtkalzium,
+weil gebundenes Kalzium zurückkommt, während das ionisierte Kalzium trotz steigender Substitution fällt. Ein Verhältnis von Gesamt- zu
+ionisiertem Kalzium über etwa 2,5 und eine metabolische Azidose mit erhöhter Anionenlücke sind die Zeichen. Behandelt wird durch
+Reduktion oder Pause der Citratzufuhr, höheren Dialysatfluss und Kalziumersatz. Umgekehrt führt eine im Verhältnis zur Clearance zu hohe
+Citratmenge bei erhaltener Leberfunktion zu metabolischer Alkalose. Eine Leberinsuffizienz ist eine relative Kontraindikation, unter
+engmaschiger Kontrolle aber kein absolutes Hindernis.
+
+**Unfraktioniertes Heparin** wird mit einem Bolus begonnen und kontinuierlich nach aPTT dosiert; es wirkt auch systemisch und erhöht das
+Blutungsrisiko. Bei einer heparininduzierten Thrombozytopenie wird Argatroban eingesetzt, das hepatisch eliminiert wird. Bei hohem
+Blutungsrisiko ist auch ein Verfahren ohne Antikoagulation möglich, mit Prädilution, hohem Blutfluss und kürzeren Filterlaufzeiten.
+
+</Lang>
+
+<Klinik>
+Fällt unter Citrat das systemische ionisierte Kalzium trotz steigender Kalziumsubstitution, wird zuerst an eine Akkumulation gedacht und
+die Ca-Ratio bestimmt, bevor weiter Kalzium gesteigert wird.
+</Klinik>
+
+## Kontrastmittel, Rhabdomyolyse und besondere Formen
+
+<Kurz>
+- Kontrastmittelassoziierte AKI: Risiko vor allem bei vorbestehender Niereninsuffizienz, Diabetes, Hypovolämie; Prophylaxe durch isotone Hydrierung bei Risikopatienten, Nephrotoxine pausieren, Volumen und Dosis minimieren.
+- Rhabdomyolyse: Myoglobin präzipitiert im sauren Urin und schädigt die Tubuli; CK oft über 5 000 U/l, Hyperkaliämie, Hypokalzämie, Hyperphosphatämie.
+- Therapie der Rhabdomyolyse: frühe großzügige Kristalloidgabe mit hoher Diurese; Alkalisierung des Urins (pH über 6) nur bei Myoglobin- oder Hämoglobinurie erwogen.
+- Abdominelles Kompartmentsyndrom (Blasendruck über 20 mmHg mit Organversagen) und hepatorenales Syndrom sind prärenale Sonderformen.
+- Intoxikationen: kleine, wasserlösliche, gering proteingebundene Substanzen sind dialysierbar (Lithium, Methanol, Ethylenglykol, Salicylate, Metformin).
+</Kurz>
+
+<IcuColumns
+  nr="56.7"
+  title="Besondere Formen der akuten Nierenschädigung"
+  legend="Ursachen der akuten Nierenschädigung mit spezifischen Maßnahmen auf der Intensivstation."
+  source="Zwißler, Kap. 144, Abschn. 5; Morgan, Kap. 30"
+  cols={[
+    { head: 'Kontrastmittel', tone: 'cond', items: ['Hydrierung bei Risiko', 'NSAR pausieren', 'Menge minimieren', 'kein ACC'] },
+    { head: 'Rhabdomyolyse', tone: 'art', items: ['CK, Myoglobin', 'Kristalloide früh', 'Kalium kontrollieren', 'Faszien prüfen'] },
+    { head: 'Abdomen', tone: 'ven', items: ['Blasendruck', 'über 20 mmHg', 'Entlastung', 'Bilanz begrenzen'] },
+    { head: 'Leber', tone: 'tissue', items: ['hepatorenal', 'Albumin', 'Terlipressin', 'Transplantation'] },
+  ]}
+/>
+
+<Lang>
+
+Die **kontrastmittelassoziierte Nierenschädigung** zeigt sich als Kreatininanstieg 48–72 h nach intravasaler Gabe. Gefährdet sind
+Patienten mit eingeschränkter Nierenfunktion, Diabetes, Herzinsuffizienz und Volumenmangel, besonders bei hohen Dosen und wiederholter
+Gabe. Die Bedeutung bei normaler Nierenfunktion wird heute geringer eingeschätzt als früher. Prophylaktisch werden bei Risikopatienten
+isotone Kristalloide vor und nach der Untersuchung infundiert, nephrotoxische Medikamente pausiert und die Kontrastmittelmenge begrenzt.
+Acetylcystein, Theophyllin und eine prophylaktische Hämodialyse haben keinen Nutzen. Eine notwendige Untersuchung wird wegen des Risikos
+nicht unterlassen.
+
+Bei der **Rhabdomyolyse** gelangen aus zerstörter Muskulatur Myoglobin, Kalium, Phosphat und Purine ins Blut. Ursachen sind Trauma,
+Kompartmentsyndrom, Lagerungsschäden bei langen Eingriffen, Immobilisation, maligne Hyperthermie, Krampfanfälle, Drogen, Statine und
+Elektrounfälle. Myoglobin wirkt in den Tubuli direkt toxisch, verursacht Vasokonstriktion und bildet im sauren Urin obstruierende Zylinder.
+Die Kreatinkinase ist stark erhöht; der Urin ist braun, der Teststreifen zeigt Blut ohne Erythrozyten im Sediment. Kalzium fällt in der
+Frühphase durch Ablagerung im Muskel. Entscheidend ist eine frühe, großzügige Infusion von Kristalloiden mit dem Ziel einer hohen
+Urinausscheidung, solange keine Überwässerung droht. Eine Alkalisierung mit Bikarbonat erhöht die Löslichkeit von Myoglobin im Urin bei
+einem pH über 6 und wird bei Myoglobinurie erwogen; ihr Nutzen ist nicht sicher belegt. Hypokalzämie wird nur bei Symptomen oder
+Rhythmusstörungen ausgeglichen, weil Kalzium sich in der Erholungsphase rückverlagert. Ein Kompartmentsyndrom wird gesucht und entlastet.
+
+Das **abdominelle Kompartmentsyndrom** vermindert über den erhöhten intraabdominellen Druck Nierenperfusion und venösen Abfluss; der
+Blasendruck wird gemessen, Werte über 20 mmHg mit neuem Organversagen erfordern eine Entlastung. Das **hepatorenale Syndrom** ist ein
+funktionelles Nierenversagen bei fortgeschrittener Lebererkrankung mit ausgeprägter renaler Vasokonstriktion; es wird mit Albumin und
+Vasokonstriktoren wie Terlipressin behandelt, definitiv durch die Lebertransplantation. Bei **Intoxikationen** eignen sich kleine,
+wasserlösliche Substanzen mit geringer Proteinbindung und kleinem Verteilungsvolumen für die Elimination, bevorzugt mit
+intermittierender Hämodialyse.
+
+</Lang>
+
+<Merke>
+Brauner Urin, positiver Blutnachweis im Teststreifen ohne Erythrozyten im Sediment und hohe CK sprechen für eine Myoglobinurie.
+</Merke>

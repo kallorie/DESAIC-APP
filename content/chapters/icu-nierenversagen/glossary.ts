@@ -1,0 +1,111 @@
+import type { GlossaryEntry } from '../../glossary.ts'
+
+const entries: GlossaryEntry[] = [
+  {
+    term: 'Nierenersatztherapie',
+    aliases: ['Nierenersatzverfahren', 'renal replacement therapy', 'RRT'],
+    chapter: 'icu-nierenversagen',
+    section: 'indikation-und-zeitpunkt-der-nierenersatztherapie',
+    short: 'Extrakorporale oder peritoneale Entfernung von Wasser und gelösten Stoffen bei Nierenversagen.',
+  },
+  {
+    term: 'AEIOU',
+    aliases: ['AEIOU-Regel'],
+    chapter: 'icu-nierenversagen',
+    section: 'indikation-und-zeitpunkt-der-nierenersatztherapie',
+    short: 'Merkwort für Notfallindikationen zur Dialyse: Azidose, Elektrolyte, Intoxikation, Overload, Urämie.',
+  },
+  {
+    term: 'Hämodialyse',
+    aliases: ['haemodialysis', 'hemodialysis', 'Dialyse'],
+    chapter: 'icu-nierenversagen',
+    section: 'verfahren-diffusion-und-konvektion',
+    short: 'Nierenersatz durch Diffusion gelöster Stoffe über eine Membran in eine Dialysierlösung.',
+  },
+  {
+    term: 'Hämofiltration',
+    aliases: ['haemofiltration', 'hemofiltration'],
+    chapter: 'icu-nierenversagen',
+    section: 'verfahren-diffusion-und-konvektion',
+    short: 'Nierenersatz durch Konvektion: Ultrafiltration mit Ersatz durch Substitutionslösung.',
+  },
+  {
+    term: 'Hämodiafiltration',
+    aliases: ['haemodiafiltration', 'hemodiafiltration'],
+    chapter: 'icu-nierenversagen',
+    section: 'verfahren-diffusion-und-konvektion',
+    short: 'Kombination aus Diffusion und Konvektion.',
+  },
+  {
+    term: 'Kontinuierliche Nierenersatztherapie',
+    aliases: ['CRRT', 'CVVH', 'CVVHD', 'CVVHDF', 'continuous renal replacement therapy'],
+    chapter: 'icu-nierenversagen',
+    section: 'verfahren-diffusion-und-konvektion',
+    short: 'Über 24 h laufende venovenöse Verfahren mit hoher Kreislaufstabilität.',
+  },
+  {
+    term: 'SLED',
+    aliases: ['sustained low-efficiency dialysis', 'verlängerte tägliche Dialyse', 'Hybridverfahren'],
+    chapter: 'icu-nierenversagen',
+    section: 'verfahren-diffusion-und-konvektion',
+    short: 'Hybridverfahren über 8–16 h zwischen kontinuierlicher und intermittierender Dialyse.',
+  },
+  {
+    term: 'Konvektive Clearance',
+    aliases: ['solvent drag'],
+    chapter: 'icu-nierenversagen',
+    section: 'verfahren-diffusion-und-konvektion',
+    short: 'Mitnahme gelöster Stoffe mit einem druckgetriebenen Wasserfluss durch eine Membran.',
+  },
+  {
+    term: 'Siebkoeffizient',
+    aliases: ['sieving coefficient'],
+    chapter: 'icu-nierenversagen',
+    section: 'verfahren-diffusion-und-konvektion',
+    short: 'Verhältnis der Konzentration eines Stoffes im Ultrafiltrat zu der im Plasma.',
+  },
+  {
+    term: 'Effluentdosis',
+    aliases: ['effluent dose', 'Effluentrate'],
+    chapter: 'icu-nierenversagen',
+    section: 'dosis-gefäßzugang-und-praktische-durchführung',
+    short: 'Dosis kontinuierlicher Verfahren als Summe aus Dialysat, Substitution und Nettoentzug pro kg und Stunde.',
+  },
+  {
+    term: 'Prädilution',
+    aliases: ['predilution', 'Postdilution'],
+    chapter: 'icu-nierenversagen',
+    section: 'dosis-gefäßzugang-und-praktische-durchführung',
+    short: 'Zugabe der Substitutionslösung vor (Prä-) oder hinter (Post-) dem Filter.',
+  },
+  {
+    term: 'Regionale Citratantikoagulation',
+    aliases: ['RCA', 'Citratantikoagulation', 'regional citrate anticoagulation'],
+    chapter: 'icu-nierenversagen',
+    section: 'antikoagulation-des-extrakorporalen-kreislaufs',
+    short: 'Antikoagulation des extrakorporalen Kreislaufs durch Kalziumbindung mit Citrat und Ersatz vor der Rückgabe.',
+  },
+  {
+    term: 'Citratakkumulation',
+    aliases: ['citrate accumulation', 'Ca-Ratio'],
+    chapter: 'icu-nierenversagen',
+    section: 'antikoagulation-des-extrakorporalen-kreislaufs',
+    short: 'Gestörter Citratabbau mit steigender Ca-Ratio über 2,5, fallendem ionisiertem Kalzium und Azidose.',
+  },
+  {
+    term: 'Rhabdomyolyse',
+    aliases: ['rhabdomyolysis'],
+    chapter: 'icu-nierenversagen',
+    section: 'kontrastmittel-rhabdomyolyse-und-besondere-formen',
+    short: 'Zerfall von Skelettmuskulatur mit Myoglobinämie, Hyperkaliämie und Gefahr der Nierenschädigung.',
+  },
+  {
+    term: 'Kontrastmittelassoziierte Nierenschädigung',
+    aliases: ['kontrastmittelinduzierte Nephropathie', 'contrast-associated AKI', 'CI-AKI'],
+    chapter: 'icu-nierenversagen',
+    section: 'kontrastmittel-rhabdomyolyse-und-besondere-formen',
+    short: 'Kreatininanstieg 48–72 h nach Kontrastmittelgabe, vor allem bei Risikopatienten.',
+  },
+]
+
+export default entries
