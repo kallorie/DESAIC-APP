@@ -7,6 +7,7 @@ import geburtshilfe from './chapters/anaesthesie-geburtshilfe/glossary.ts'
 import akutschmerz from './chapters/akutschmerztherapie/glossary.ts'
 import aufwachraum from './chapters/aufwachraum/glossary.ts'
 import fluessigkeit from './chapters/fluessigkeit-transfusion/glossary.ts'
+import komplikationen from './chapters/perioperative-komplikationen/glossary.ts'
 import kinder from './chapters/kinderanaesthesie/glossary.ts'
 import herzgefaess from './chapters/herz-gefaesschirurgie/glossary.ts'
 import geriatrie from './chapters/geriatrische-patienten/glossary.ts'
@@ -31,6 +32,7 @@ export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   ...akutschmerz,
   ...aufwachraum,
   ...fluessigkeit,
+  ...komplikationen,
   ...kinder,
   ...herzgefaess,
   ...geriatrie,
