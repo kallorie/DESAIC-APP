@@ -12,6 +12,7 @@ import thorax from './chapters/thoraxanaesthesie/glossary.ts'
 import neuro from './chapters/neuroanaesthesie/glossary.ts'
 import trauma from './chapters/trauma-verbrennungen/glossary.ts'
 import nierenversagen from './chapters/icu-nierenversagen/glossary.ts'
+import neurointensiv from './chapters/neurointensivmedizin/glossary.ts'
 import kinder from './chapters/kinderanaesthesie/glossary.ts'
 import herzgefaess from './chapters/herz-gefaesschirurgie/glossary.ts'
 import geriatrie from './chapters/geriatrische-patienten/glossary.ts'
@@ -41,6 +42,7 @@ export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   ...neuro,
   ...trauma,
   ...nierenversagen,
+  ...neurointensiv,
   ...kinder,
   ...herzgefaess,
   ...geriatrie,
