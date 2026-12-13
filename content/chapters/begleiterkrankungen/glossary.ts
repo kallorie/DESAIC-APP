@@ -1,0 +1,111 @@
+import type { GlossaryEntry } from '../../glossary.ts'
+
+const entries: GlossaryEntry[] = [
+  {
+    term: 'Pulmonale Hypertonie',
+    aliases: ['pulmonary hypertension', 'PH', 'Lungenhochdruck'],
+    chapter: 'begleiterkrankungen',
+    section: 'herzinsuffizienz-pulmonale-hypertonie-und-rhythmusimplantate',
+    short: 'Pulmonalarterieller Mitteldruck über 20 mmHg in Ruhe.',
+  },
+  {
+    term: 'Kardiales implantierbares elektronisches Gerät',
+    aliases: ['CIED', 'cardiac implantable electronic device'],
+    chapter: 'begleiterkrankungen',
+    section: 'herzinsuffizienz-pulmonale-hypertonie-und-rhythmusimplantate',
+    short: 'Sammelbegriff für Herzschrittmacher, ICD und CRT-Geräte.',
+  },
+  {
+    term: 'Implantierbarer Kardioverter-Defibrillator',
+    aliases: ['ICD', 'implantable cardioverter-defibrillator'],
+    chapter: 'begleiterkrankungen',
+    section: 'herzinsuffizienz-pulmonale-hypertonie-und-rhythmusimplantate',
+    short: 'Implantat, das ventrikuläre Tachyarrhythmien erkennt und durch Überstimulation oder Schock beendet.',
+  },
+  {
+    term: 'Magnetmodus',
+    aliases: ['magnet mode', 'Magnetauflage'],
+    chapter: 'begleiterkrankungen',
+    section: 'herzinsuffizienz-pulmonale-hypertonie-und-rhythmusimplantate',
+    short: 'Geräteverhalten bei aufgelegtem Magneten: asynchrone Stimulation beim Schrittmacher, ausgesetzte Schockabgabe beim ICD.',
+  },
+  {
+    term: 'Obstruktive Schlafapnoe',
+    aliases: ['OSA', 'OSAS', 'obstructive sleep apnoea', 'obstruktives Schlafapnoesyndrom'],
+    chapter: 'begleiterkrankungen',
+    section: 'lungenerkrankungen-adipositas-und-schlafapnoe',
+    short: 'Wiederholte Obstruktion der oberen Atemwege im Schlaf mit Apnoen und Entsättigungen.',
+  },
+  {
+    term: 'Adipositas-Hypoventilationssyndrom',
+    aliases: ['OHS', 'obesity hypoventilation syndrome', 'Pickwick-Syndrom'],
+    chapter: 'begleiterkrankungen',
+    section: 'lungenerkrankungen-adipositas-und-schlafapnoe',
+    short: 'Adipositas mit Hyperkapnie am Tag ohne andere Ursache.',
+  },
+  {
+    term: 'Urämische Thrombozytopathie',
+    aliases: ['uremic platelet dysfunction'],
+    chapter: 'begleiterkrankungen',
+    section: 'chronische-nieren--und-lebererkrankung',
+    short: 'Gestörte Thrombozytenfunktion bei Urämie trotz normaler Thrombozytenzahl.',
+  },
+  {
+    term: 'Serotoninsyndrom',
+    aliases: ['serotonin syndrome', 'serotonerges Syndrom'],
+    chapter: 'begleiterkrankungen',
+    section: 'neurologische-und-psychiatrische-erkrankungen-substanzgebrauch',
+    short: 'Überstimulation serotonerger Rezeptoren mit Hyperthermie, Klonus, Agitation und autonomer Instabilität.',
+  },
+  {
+    term: 'MAO-Hemmer',
+    aliases: ['Monoaminoxidasehemmer', 'MAOI'],
+    chapter: 'begleiterkrankungen',
+    section: 'neurologische-und-psychiatrische-erkrankungen-substanzgebrauch',
+    short: 'Antidepressiva, die den Abbau von Monoaminen hemmen; Interaktionen mit Pethidin und indirekten Sympathomimetika.',
+  },
+  {
+    term: 'Opioidsubstitution',
+    aliases: ['Substitutionstherapie', 'opioid substitution therapy', 'Methadonsubstitution'],
+    chapter: 'begleiterkrankungen',
+    section: 'neurologische-und-psychiatrische-erkrankungen-substanzgebrauch',
+    short: 'Dauerbehandlung einer Opioidabhängigkeit mit Methadon, Levomethadon oder Buprenorphin.',
+  },
+  {
+    term: 'Atlantoaxiale Instabilität',
+    aliases: ['atlantoaxial instability', 'atlantoaxiale Subluxation'],
+    chapter: 'begleiterkrankungen',
+    section: 'systemerkrankungen-rheuma-sichelzellkrankheit-porphyrie-und-trisomie-21',
+    short: 'Abnorme Beweglichkeit zwischen Atlas und Axis mit Gefahr der Rückenmarkkompression.',
+  },
+  {
+    term: 'Sichelzellkrankheit',
+    aliases: ['sickle cell disease', 'Sichelzellanämie', 'HbS'],
+    chapter: 'begleiterkrankungen',
+    section: 'systemerkrankungen-rheuma-sichelzellkrankheit-porphyrie-und-trisomie-21',
+    short: 'Hämoglobinopathie mit Polymerisation von HbS und Vasookklusion bei Desoxygenierung.',
+  },
+  {
+    term: 'Akutes Thoraxsyndrom',
+    aliases: ['acute chest syndrome'],
+    chapter: 'begleiterkrankungen',
+    section: 'systemerkrankungen-rheuma-sichelzellkrankheit-porphyrie-und-trisomie-21',
+    short: 'Lungenkomplikation der Sichelzellkrankheit mit Fieber, Thoraxschmerz und neuen Infiltraten.',
+  },
+  {
+    term: 'Akute hepatische Porphyrie',
+    aliases: ['acute porphyria'],
+    chapter: 'begleiterkrankungen',
+    section: 'systemerkrankungen-rheuma-sichelzellkrankheit-porphyrie-und-trisomie-21',
+    short: 'Defekt der Hämsynthese mit Attacken aus Bauchschmerz, Neuropathie und Psychose, ausgelöst durch Enzyminduktoren.',
+  },
+  {
+    term: 'Trisomie 21',
+    aliases: ['Down-Syndrom', 'Down syndrome'],
+    chapter: 'begleiterkrankungen',
+    section: 'systemerkrankungen-rheuma-sichelzellkrankheit-porphyrie-und-trisomie-21',
+    short: 'Chromosomenanomalie mit Atemwegsbesonderheiten, Herzfehlern und atlantoaxialer Instabilität.',
+  },
+]
+
+export default entries
