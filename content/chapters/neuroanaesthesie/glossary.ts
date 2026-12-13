@@ -1,0 +1,118 @@
+import type { GlossaryEntry } from '../../glossary.ts'
+
+const entries: GlossaryEntry[] = [
+  {
+    term: 'Intrakranieller Druck',
+    aliases: ['ICP', 'intracranial pressure', 'Hirndruck'],
+    chapter: 'neuroanaesthesie',
+    section: 'hirndruck-und-hirndurchblutung',
+    short: 'Druck im Schädelinneren; normal unter 10–15 mmHg, behandlungsbedürftig ab etwa 20–22 mmHg.',
+  },
+  {
+    term: 'Monro-Kellie-Doktrin',
+    aliases: ['Monro-Kellie', 'Monro-Kellie doctrine'],
+    chapter: 'neuroanaesthesie',
+    section: 'hirndruck-und-hirndurchblutung',
+    short: 'Konzept des starren Schädels, in dem Hirn, Blut und Liquor sich gegenseitig verdrängen müssen.',
+  },
+  {
+    term: 'Zerebrale Autoregulation',
+    aliases: ['cerebral autoregulation', 'Autoregulation der Hirndurchblutung'],
+    chapter: 'neuroanaesthesie',
+    section: 'hirndruck-und-hirndurchblutung',
+    short: 'Konstanthaltung der Hirndurchblutung über einen Bereich des MAD von etwa 60–150 mmHg.',
+  },
+  {
+    term: 'CO₂-Reaktivität',
+    aliases: ['CO2-Reaktivität', 'CO₂ reactivity', 'zerebrale CO₂-Reaktivität'],
+    chapter: 'neuroanaesthesie',
+    section: 'hirndruck-und-hirndurchblutung',
+    short: 'Gleichsinnige Änderung der Hirndurchblutung mit dem paCO₂, etwa 2–4 % je mmHg.',
+  },
+  {
+    term: 'Cushing-Reflex',
+    aliases: ['Cushing reflex', 'Cushing-Triade'],
+    chapter: 'neuroanaesthesie',
+    section: 'hirndruck-und-hirndurchblutung',
+    short: 'Hypertension, Bradykardie und Atemstörung bei kritischem Hirndruck.',
+  },
+  {
+    term: 'Hirnödem',
+    aliases: ['cerebral oedema', 'cerebral edema', 'Hirnschwellung'],
+    chapter: 'neuroanaesthesie',
+    section: 'hirnödem-osmotherapie-und-narkoseführung',
+    short: 'Vermehrung des Wassergehalts im Hirngewebe: vasogen, zytotoxisch, osmotisch oder hydrozephal.',
+  },
+  {
+    term: 'Osmotherapie',
+    aliases: ['osmotherapy', 'hyperosmolare Therapie'],
+    chapter: 'neuroanaesthesie',
+    section: 'hirnödem-osmotherapie-und-narkoseführung',
+    short: 'Senkung des ICP durch osmotisch wirksame Lösungen wie Mannit oder hypertone Kochsalzlösung.',
+  },
+  {
+    term: 'Mannit',
+    aliases: ['Mannitol'],
+    chapter: 'neuroanaesthesie',
+    section: 'hirnödem-osmotherapie-und-narkoseführung',
+    short: 'Osmotherapeutikum, 0,25–1 g/kg über 15–30 min zur Senkung des Hirndrucks.',
+  },
+  {
+    term: 'Mayfield-Klemme',
+    aliases: ['Mayfield', 'Dreipunktfixierung', 'Kopfklemme'],
+    chapter: 'neuroanaesthesie',
+    section: 'hirnödem-osmotherapie-und-narkoseführung',
+    short: 'Dreipunktfixierung des Kopfes an der Schädelkalotte; Schmerzreiz vergleichbar dem Hautschnitt.',
+  },
+  {
+    term: 'Wachkraniotomie',
+    aliases: ['awake craniotomy', 'asleep-awake-asleep'],
+    chapter: 'neuroanaesthesie',
+    section: 'tumorchirurgie-wachkraniotomie-und-hintere-schädelgrube',
+    short: 'Kraniotomie mit wachem, kooperativem Patienten zur Funktionsprüfung während der Resektion.',
+  },
+  {
+    term: 'Skalpblock',
+    aliases: ['scalp block', 'Kopfhautblock'],
+    chapter: 'neuroanaesthesie',
+    section: 'tumorchirurgie-wachkraniotomie-und-hintere-schädelgrube',
+    short: 'Blockade der sensiblen Nerven der Kopfhaut für Kraniotomie und Pinstellen.',
+  },
+  {
+    term: 'Subarachnoidalblutung',
+    aliases: ['SAB', 'subarachnoid haemorrhage', 'subarachnoid hemorrhage'],
+    chapter: 'neuroanaesthesie',
+    section: 'aneurysma-und-subarachnoidalblutung',
+    short: 'Blutung in den Subarachnoidalraum, meist durch Ruptur eines Aneurysmas.',
+  },
+  {
+    term: 'Hunt-und-Hess-Klassifikation',
+    aliases: ['Hunt und Hess', 'Hunt-Hess'],
+    chapter: 'neuroanaesthesie',
+    section: 'aneurysma-und-subarachnoidalblutung',
+    short: 'Klinische Einteilung der Subarachnoidalblutung in Grade 1–5.',
+  },
+  {
+    term: 'Zerebraler Vasospasmus',
+    aliases: ['Vasospasmus', 'vasospasm', 'verzögerte zerebrale Ischämie'],
+    chapter: 'neuroanaesthesie',
+    section: 'aneurysma-und-subarachnoidalblutung',
+    short: 'Verengung der Hirnarterien nach SAB, meist Tag 4–14, mit Gefahr der Ischämie.',
+  },
+  {
+    term: 'Nimodipin',
+    aliases: ['nimodipine'],
+    chapter: 'neuroanaesthesie',
+    section: 'aneurysma-und-subarachnoidalblutung',
+    short: 'Kalziumantagonist zur Vorbeugung ischämischer Defizite nach Subarachnoidalblutung.',
+  },
+  {
+    term: 'Zerebrales Salzverlustsyndrom',
+    aliases: ['cerebral salt wasting', 'CSW'],
+    chapter: 'neuroanaesthesie',
+    section: 'hypophysenchirurgie-und-natriumstörungen',
+    short: 'Hyponatriämie mit Natriurese und Hypovolämie nach SAB oder Trauma.',
+  },
+]
+
+export default entries
