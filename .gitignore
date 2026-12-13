@@ -27,3 +27,7 @@ dist-ssr
 *.pdf
 sources/
 dev-dist
+
+# Cloudflare (lokal)
+.wrangler
+.dev.vars
