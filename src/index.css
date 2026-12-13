@@ -1772,3 +1772,40 @@ select,
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ---------- Konto ---------- */
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.account-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  max-width: 22rem;
+}
+.account-form input {
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.55rem 0.7rem;
+  min-height: 44px;
+}
+.account-form input:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+.account-error {
+  color: var(--bad);
+  font-weight: 600;
+}
+.card details {
+  margin-top: 0.9rem;
+}
