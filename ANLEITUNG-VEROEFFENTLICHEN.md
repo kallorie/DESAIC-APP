@@ -14,11 +14,11 @@ steht nirgends im Repository, sondern nur als Secret bei Cloudflare.
 2. **Import a repository** bzw. **Continue with GitHub** wählen. GitHub fragt nach Zugriff: **Only
    select repositories**, dort **DESAIC-APP**, dann **Install & Authorize**.
 3. **kallorie/DESAIC-APP** auswählen. Auf der Einstellungsseite:
-   - **Project name:** `edaic-lernapp` (muss zu `name` in `wrangler.jsonc` passen)
+   - **Project name:** `desaic-app` (muss zu `name` in `wrangler.jsonc` passen)
    - **Build command:** `npm run build`
    - **Deploy command:** `npx wrangler deploy` (steht meist schon da)
    - Dann **Deploy**.
-4. Nach ein bis zwei Minuten ist die Seite unter `https://edaic-lernapp.<dein-konto>.workers.dev`
+4. Nach ein bis zwei Minuten ist die Seite unter `https://desaic-app.<dein-konto>.workers.dev`
    erreichbar und zeigt zunächst „noch nicht eingerichtet“. Das ist Absicht: Ohne Code bleibt sie zu.
 5. Im neuen Worker **Settings → Variables and Secrets → Add**: Typ **Secret**, Name `ACCESS_CODE`,
    Wert = euer Zugangscode. **Deploy** klicken. Ab jetzt fragt die Seite nach dem Code.
@@ -55,3 +55,9 @@ Ohne Konto liegt der Lernstand im Browser des jeweiligen Geräts. Mit einem Kont
 Konto und Synchronisation) wird er über Supabase zwischen Geräten abgeglichen; die Einrichtung
 beschreibt [supabase/EINRICHTUNG.md](supabase/EINRICHTUNG.md). Nimmst du in Supabase denselben
 Zugangscode wie bei Cloudflare, ist er beim Anmelden schon vorausgefüllt.
+
+## Wichtig: Cloudflare baut `main`
+
+Cloudflare baut den Branch, der bei Cloudflare als **Production branch** eingetragen ist. Er muss
+`main` sein: im Worker unter **Settings → Build → Branch control**. Am einfachsten stellt man auch in
+GitHub unter **Settings → General → Default branch** `main` ein.

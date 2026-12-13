@@ -3,7 +3,7 @@
 // Zugangscode aus. Den Code als Secret ACCESS_CODE im Cloudflare-Dashboard hinterlegen, nie hier.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "edaic-lernapp",
+  "name": "desaic-app",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
