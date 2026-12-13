@@ -1,0 +1,118 @@
+import type { GlossaryEntry } from '../../glossary.ts'
+
+const entries: GlossaryEntry[] = [
+  {
+    term: 'Dritter Raum',
+    aliases: ['third space', 'dritten Raum'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'flüssigkeitsräume-und-vaskuläre-barriere',
+    short: 'Postulierter nicht funktioneller Flüssigkeitsraum; tatsächlich verschiebt sich Flüssigkeit ins Interstitium.',
+  },
+  {
+    term: 'Kristalloide',
+    aliases: ['Kristalloid', 'crystalloid', 'crystalloids'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'kristalloide-und-kolloide',
+    short: 'Infusionslösungen aus Elektrolyten ohne Makromoleküle; verteilen sich auf den Extrazellulärraum.',
+  },
+  {
+    term: 'Kolloide',
+    aliases: ['Kolloid', 'colloid', 'colloids'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'kristalloide-und-kolloide',
+    short: 'Infusionslösungen mit Makromolekülen (Albumin, Gelatine, HES), die bei intakter Gefäßbarriere intravasal bleiben.',
+  },
+  {
+    term: 'Gelatine',
+    aliases: ['Gelatinelösung', 'gelatin'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'kristalloide-und-kolloide',
+    short: 'Künstliches Kolloid aus Rinderkollagen mit kurzer Wirkdauer und hoher Rate anaphylaktoider Reaktionen.',
+  },
+  {
+    term: 'Kontextsensitiver Volumeneffekt',
+    aliases: ['context-sensitive volume effect'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'kristalloide-und-kolloide',
+    short: 'Abhängigkeit des intravasalen Verbleibs eines Kolloids vom Volumenstatus: hoch bei Hypovolämie, gering bei Normovolämie.',
+  },
+  {
+    term: 'Perspiratio insensibilis',
+    aliases: ['insensible losses', 'insensibler Wasserverlust'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'perioperativer-flüssigkeitsbedarf-und-zielgerichtete-therapie',
+    short: 'Unmerklicher Wasserverlust über Haut und Atemwege, in Narkose etwa 0,5–1 ml/kg/h.',
+  },
+  {
+    term: 'Zielgerichtete Volumentherapie',
+    aliases: ['goal-directed fluid therapy', 'GDFT', 'goal-directed therapy', 'Schlagvolumenoptimierung'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'perioperativer-flüssigkeitsbedarf-und-zielgerichtete-therapie',
+    short: 'Volumengabe in Boli, gesteuert nach Schlagvolumen oder dynamischen Vorlastparametern.',
+  },
+  {
+    term: 'Tolerabler Blutverlust',
+    aliases: ['maximum allowable blood loss', 'MABL', 'maximal tolerabler Blutverlust'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'anämietoleranz-und-tolerabler-blutverlust',
+    short: 'Blutverlust bis zu einer gewählten Transfusionsschwelle bei Normovolämie, etwa Blutvolumen × ln(Hb₀/Hb_min).',
+  },
+  {
+    term: 'Anämietoleranz',
+    aliases: ['anaemia tolerance', 'anemia tolerance'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'anämietoleranz-und-tolerabler-blutverlust',
+    short: 'Fähigkeit, eine normovoläme Anämie ohne Gewebehypoxie zu kompensieren; begrenzt vor allem durch das Herz.',
+  },
+  {
+    term: 'Maschinelle Autotransfusion',
+    aliases: ['cell salvage', 'Cell Saver', 'MAT', 'intraoperative Autotransfusion'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'patient-blood-management',
+    short: 'Sammeln, Waschen und Rückgabe von Wundblut als Erythrozytensuspension.',
+  },
+  {
+    term: 'Fibrinogenkonzentrat',
+    aliases: ['fibrinogen concentrate'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'massivblutung-und-gerinnungstherapie',
+    short: 'Virusinaktiviertes Fibrinogen aus Plasma zur volumenarmen Substitution, typisch 2–4 g.',
+  },
+  {
+    term: 'Gefrorenes Frischplasma',
+    aliases: ['GFP', 'FFP', 'fresh frozen plasma', 'Frischplasma'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'massivblutung-und-gerinnungstherapie',
+    short: 'Plasma mit allen Gerinnungsfaktoren; wirksam erst ab etwa 30 ml/kg.',
+  },
+  {
+    term: 'Massivtransfusion',
+    aliases: ['massive transfusion', 'Massivtransfusionsprotokoll'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'massivblutung-und-gerinnungstherapie',
+    short: 'Gabe von mindestens 10 Erythrozytenkonzentraten in 24 h oder Ersatz eines Blutvolumens.',
+  },
+  {
+    term: 'Erythrozytenkonzentrat',
+    aliases: ['EK', 'packed red blood cells', 'PRBC'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'transfusion-im-operationssaal',
+    short: 'Leukozytendepletierte Erythrozyten in Additivlösung; hebt das Hb beim Erwachsenen um etwa 1 g/dl.',
+  },
+  {
+    term: 'Thrombozytenkonzentrat',
+    aliases: ['TK', 'platelet concentrate'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'transfusion-im-operationssaal',
+    short: 'Thrombozyten aus Apherese oder Pool, gelagert bei 22 °C unter Bewegung.',
+  },
+  {
+    term: 'Citratintoxikation',
+    aliases: ['citrate toxicity', 'Citratüberladung'],
+    chapter: 'fluessigkeit-transfusion',
+    section: 'transfusion-im-operationssaal',
+    short: 'Hypokalzämie durch Citrat aus Blutprodukten bei rascher Transfusion, besonders bei Leberinsuffizienz.',
+  },
+]
+
+export default entries
