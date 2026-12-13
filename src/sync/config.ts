@@ -8,6 +8,6 @@
  * Solange die Werte leer sind, blendet die App Anmeldung und Synchronisation aus.
  */
 export const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL || ''
-export const SUPABASE_KEY: string = import.meta.env.VITE_SUPABASE_KEY || ''
+export const SUPABASE_KEY: string = import.meta.env.VITE_SUPABASE_KEY || 'sb_publishable_1nWKu37Szsllb4LfwM2lyw_EA5Jcxzi'
 
 export const syncAvailable = () => Boolean(SUPABASE_URL && SUPABASE_KEY)
