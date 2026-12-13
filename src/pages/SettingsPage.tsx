@@ -5,6 +5,8 @@ import { readTheme, storeTheme, type Theme } from '../theme'
 import DepthControl from '../components/DepthControl'
 import { setDefaultDepth, useDefaultDepth } from '../depth'
 import { chapters } from '../content/registry'
+import AccountCard from '../components/AccountCard'
+import { getSyncStatus, resetSyncMarkers } from '../sync/sync'
 
 export default function SettingsPage() {
   const defaultDepth = useDefaultDepth()
@@ -37,8 +39,13 @@ export default function SettingsPage() {
   }
 
   async function reset() {
-    if (!window.confirm('Wirklich den gesamten Lernstand auf diesem Gerät löschen?')) return
+    const account = getSyncStatus().account
+    const question = account
+      ? 'Wirklich den gesamten Lernstand auf diesem Gerät löschen? Der Lernstand in deinem Konto bleibt erhalten und wird beim nächsten Abgleich wieder geholt.'
+      : 'Wirklich den gesamten Lernstand auf diesem Gerät löschen?'
+    if (!window.confirm(question)) return
     await Promise.all(db.tables.map((t) => t.clear()))
+    resetSyncMarkers()
     setMsg('Lernstand gelöscht.')
   }
 
@@ -86,11 +93,12 @@ export default function SettingsPage() {
         </fieldset>
       </section>
 
+      <AccountCard />
+
       <section className="card">
         <h2>Lernstand sichern</h2>
         <p className="muted">
-          Der Lernstand liegt derzeit nur auf diesem Gerät. Bis die Synchronisation kommt, kannst du ihn als Datei exportieren und auf einem anderen
-          Gerät importieren. Beim Import werden die Stände zusammengeführt, pro Eintrag gewinnt der neuere.
+          Ohne Konto liegt der Lernstand nur auf diesem Gerät. Du kannst ihn als Datei exportieren und auf einem anderen Gerät importieren. Beim Import werden die Stände zusammengeführt, pro Eintrag gewinnt der neuere.
         </p>
         <div className="row">
           <button className="btn" onClick={doExport}>Exportieren</button>

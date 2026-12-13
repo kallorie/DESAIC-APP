@@ -23,9 +23,9 @@ zum Home-Bildschirm bzw. ins Dock legen und funktioniert nach dem ersten Laden o
 
 ## Veröffentlichen
 
-Das Repository ist für **Netlify** vorbereitet (`netlify.toml`): Build `npm run build`, Ausgabe
-`dist`, SPA-Fallback, `noindex`-Header und `robots.txt`, damit die Inhalte nicht über Suchmaschinen
-auffindbar sind. Eine Schritt-für-Schritt-Anleitung steht in
+Die App läuft bei **Cloudflare** (`wrangler.jsonc`) hinter einer Zugangssperre: Der Worker in
+`worker/index.ts` liefert Dateien nur mit gültigem Zugangscode aus, der Code liegt als Secret bei
+Cloudflare. Dazu `noindex`-Header und `robots.txt`. Eine Schritt-für-Schritt-Anleitung steht in
 [ANLEITUNG-VEROEFFENTLICHEN.md](ANLEITUNG-VEROEFFENTLICHEN.md).
 
 ## Entwicklung
