@@ -1,0 +1,118 @@
+import type { GlossaryEntry } from '../../glossary.ts'
+
+const entries: GlossaryEntry[] = [
+  {
+    term: 'ABCDE-Schema',
+    aliases: ['ABCDE', 'ABCDE approach'],
+    chapter: 'notfaelle',
+    section: 'erstuntersuchung-und-innerklinisches-notfallteam',
+    short: 'Strukturierte Erstuntersuchung nach Airway, Breathing, Circulation, Disability, Exposure.',
+  },
+  {
+    term: 'Rapid-Response-Team',
+    aliases: ['Medical Emergency Team', 'innerklinisches Notfallteam'],
+    chapter: 'notfaelle',
+    section: 'erstuntersuchung-und-innerklinisches-notfallteam',
+    short: 'Team, das bei Verschlechterung auf Normalstation alarmiert wird, bevor ein Kreislaufstillstand eintritt.',
+  },
+  {
+    term: 'Crisis Resource Management',
+    aliases: ['CRM'],
+    chapter: 'notfaelle',
+    section: 'erstuntersuchung-und-innerklinisches-notfallteam',
+    short: 'Prinzipien der Teamarbeit in Notfällen: Führung, Kommunikation, Ressourcennutzung.',
+  },
+  {
+    term: 'SBAR',
+    aliases: ['Situation Background Assessment Recommendation'],
+    chapter: 'notfaelle',
+    section: 'erstuntersuchung-und-innerklinisches-notfallteam',
+    short: 'Struktur für Übergaben und Notrufe.',
+  },
+  {
+    term: 'Akutes Koronarsyndrom',
+    aliases: ['acute coronary syndrome'],
+    chapter: 'notfaelle',
+    section: 'akutes-koronarsyndrom-und-lungenembolie',
+    short: 'Instabile Angina, NSTEMI und STEMI als Folge einer Plaqueruptur mit Thrombus.',
+  },
+  {
+    term: 'ST-Hebungsinfarkt',
+    aliases: ['STEMI'],
+    chapter: 'notfaelle',
+    section: 'akutes-koronarsyndrom-und-lungenembolie',
+    short: 'Myokardinfarkt mit ST-Hebungen; Indikation zur sofortigen Reperfusion.',
+  },
+  {
+    term: 'Lungenembolie',
+    aliases: ['LE', 'pulmonary embolism', 'Lungenarterienembolie'],
+    chapter: 'notfaelle',
+    section: 'akutes-koronarsyndrom-und-lungenembolie',
+    short: 'Verschluss von Lungenarterien durch Thromben, meist aus den Beinvenen.',
+  },
+  {
+    term: 'sPESI',
+    aliases: ['simplified Pulmonary Embolism Severity Index'],
+    chapter: 'notfaelle',
+    section: 'akutes-koronarsyndrom-und-lungenembolie',
+    short: 'Klinischer Score zur Schweregradeinschätzung der Lungenembolie.',
+  },
+  {
+    term: 'Silent Chest',
+    aliases: ['stille Lunge'],
+    chapter: 'notfaelle',
+    section: 'akute-atemnot',
+    short: 'Fehlendes Atemgeräusch beim schweren Asthmaanfall; Zeichen der Lebensgefahr.',
+  },
+  {
+    term: 'Toxidrom',
+    aliases: ['toxidrome'],
+    chapter: 'notfaelle',
+    section: 'vergiftungen',
+    short: 'Typische Konstellation klinischer Befunde, die auf eine Giftgruppe hinweist.',
+  },
+  {
+    term: 'Aktivkohle',
+    aliases: ['activated charcoal', 'Carbo medicinalis'],
+    chapter: 'notfaelle',
+    section: 'vergiftungen',
+    short: 'Adsorbens zur primären Giftelimination aus dem Gastrointestinaltrakt.',
+  },
+  {
+    term: 'N-Acetylcystein',
+    aliases: ['NAC', 'Acetylcystein'],
+    chapter: 'notfaelle',
+    section: 'vergiftungen',
+    short: 'Antidot der Paracetamolvergiftung, füllt Glutathion auf.',
+  },
+  {
+    term: 'Akzidentelle Hypothermie',
+    aliases: ['accidental hypothermia', 'Unterkühlung'],
+    chapter: 'notfaelle',
+    section: 'umweltnotfälle',
+    short: 'Kerntemperatur unter 35 °C durch Kälteexposition.',
+  },
+  {
+    term: 'Afterdrop',
+    aliases: ['after-drop'],
+    chapter: 'notfaelle',
+    section: 'umweltnotfälle',
+    short: 'Weiterer Abfall der Kerntemperatur nach der Rettung.',
+  },
+  {
+    term: 'Hitzschlag',
+    aliases: ['heat stroke'],
+    chapter: 'notfaelle',
+    section: 'umweltnotfälle',
+    short: 'Kerntemperatur über 40 °C mit Störung des zentralen Nervensystems.',
+  },
+  {
+    term: 'Ertrinken',
+    aliases: ['drowning', 'Beinahe-Ertrinken'],
+    chapter: 'notfaelle',
+    section: 'umweltnotfälle',
+    short: 'Respiratorische Beeinträchtigung durch Untertauchen in Flüssigkeit.',
+  },
+]
+
+export default entries
