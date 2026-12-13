@@ -12,5 +12,7 @@
     "run_worker_first": true,
     "not_found_handling": "single-page-application"
   },
-  "observability": { "enabled": false }
+  "observability": { "enabled": false },
+  // Für Vorschauen von anderen Branches als main (Cloudflare führt dort "wrangler preview" aus).
+  "previews": {}
 }
