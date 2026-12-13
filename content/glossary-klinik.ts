@@ -14,6 +14,7 @@ import trauma from './chapters/trauma-verbrennungen/glossary.ts'
 import nierenversagen from './chapters/icu-nierenversagen/glossary.ts'
 import neurointensiv from './chapters/neurointensivmedizin/glossary.ts'
 import icuSedierung from './chapters/icu-sedierung-ernaehrung/glossary.ts'
+import notfaelle from './chapters/notfaelle/glossary.ts'
 import kinder from './chapters/kinderanaesthesie/glossary.ts'
 import herzgefaess from './chapters/herz-gefaesschirurgie/glossary.ts'
 import geriatrie from './chapters/geriatrische-patienten/glossary.ts'
@@ -45,6 +46,7 @@ export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   ...nierenversagen,
   ...neurointensiv,
   ...icuSedierung,
+  ...notfaelle,
   ...kinder,
   ...herzgefaess,
   ...geriatrie,
