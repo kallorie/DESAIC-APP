@@ -124,6 +124,21 @@ export function gatePage(next: string, error = '') {
 </html>`
 }
 
+/**
+ * Ersatz-Service-Worker für Browser ohne Zugang. Ein Service Worker aus der Zeit vor der Sperre
+ * würde die App sonst weiter aus seinem Zwischenspeicher ausliefern. Dieser hier löscht den
+ * Zwischenspeicher, meldet sich ab und lädt offene Fenster neu, die dann die Eingabemaske zeigen.
+ */
+export const KILL_SW = `self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) await caches.delete(key);
+    await self.registration.unregister();
+    for (const client of await self.clients.matchAll({ type: 'window' })) client.navigate(client.url);
+  })());
+});
+`
+
 function html(body: string, status: number, extra: Record<string, string> = {}) {
   return new Response(body, {
     status,
@@ -163,6 +178,12 @@ export default {
 
     const cookie = readCookie(request, COOKIE)
     if (cookie && (await safeEqual(cookie, token))) return withHeaders(await env.ASSETS.fetch(request), path)
+
+    if (path === '/sw.js') {
+      return new Response(KILL_SW, {
+        headers: { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache', ...SECURITY_HEADERS },
+      })
+    }
 
     return html(gatePage(safeNext(path + url.search)), 401)
   },

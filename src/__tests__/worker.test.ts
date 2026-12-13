@@ -14,13 +14,21 @@ async function enter(code: string, next = '/') {
 
 describe('Zugangssperre', () => {
   it('liefert ohne Cookie nur die Eingabemaske', async () => {
-    for (const path of ['/', '/index.html', '/assets/index.js', '/sw.js']) {
+    for (const path of ['/', '/index.html', '/assets/index.js']) {
       const res = await get(path)
       expect(res.status).toBe(401)
       const text = await res.text()
       expect(text).toContain('Zugangscode')
       expect(text).not.toContain('Datei')
     }
+  })
+
+  it('ersetzt ohne Zugang einen alten Service Worker durch einen, der sich selbst entfernt', async () => {
+    const res = await get('/sw.js')
+    expect(res.status).toBe(200)
+    const text = await res.text()
+    expect(text).toContain('unregister')
+    expect(text).not.toContain('Datei')
   })
 
   it('lässt Symbol und Manifest ohne Code durch', async () => {
