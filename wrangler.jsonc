@@ -6,13 +6,13 @@
   "name": "desaic-app",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
-  // Baut die App vor jedem Hochladen selbst, unabhängig vom Build command im Dashboard.
-  "build": { "command": "npm run build" },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": true,
     "not_found_handling": "single-page-application"
   },
-  "observability": { "enabled": false }
+  "observability": { "enabled": false },
+  // Für Vorschauen von anderen Branches als main (Cloudflare führt dort "wrangler preview" aus).
+  "previews": {}
 }
