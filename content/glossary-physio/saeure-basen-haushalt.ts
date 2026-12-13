@@ -89,6 +89,13 @@ export const entries: GlossaryEntry[] = [
     short: 'Erwarteter PaCO₂ in mmHg bei metabolischer Azidose = 1,5 · HCO₃⁻ + 8 ± 2.',
   },
   {
+    term: 'Blutgasanalyse',
+    aliases: ['BGA', 'Blutgase', 'arterielle Blutgasanalyse', 'blood gas analysis', 'ABG'],
+    chapter: CHAPTER,
+    section: 'blutgasanalyse-am-patienten',
+    short: 'Messung von pH, PaO₂, PaCO₂, Bikarbonat, Base Excess, Laktat und Elektrolyten; Befundung in fester Reihenfolge von Oxygenierung bis Anionenlücke.',
+  },
+  {
     term: 'Anionenlücke',
     aliases: ['anion gap', 'Anionenlücken'],
     chapter: CHAPTER,
