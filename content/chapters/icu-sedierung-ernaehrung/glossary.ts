@@ -1,0 +1,111 @@
+import type { GlossaryEntry } from '../../glossary.ts'
+
+const entries: GlossaryEntry[] = [
+  {
+    term: 'Richmond Agitation-Sedation Scale',
+    aliases: ['RASS'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'analgesie-und-sedierung',
+    short: 'Skala von +4 (streitlustig) bis −5 (nicht erweckbar) zur Beschreibung von Agitation und Sedierungstiefe.',
+  },
+  {
+    term: 'Dexmedetomidin',
+    aliases: ['dexmedetomidine'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'analgesie-und-sedierung',
+    short: 'Selektiver α₂-Agonist zur kooperativen Sedierung ohne wesentliche Atemdepression.',
+  },
+  {
+    term: 'Inhalative Sedierung',
+    aliases: ['inhaled sedation', 'volatile Sedierung'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'analgesie-und-sedierung',
+    short: 'Sedierung mit Isofluran oder Sevofluran über ein Reflektorsystem am Beatmungsgerät.',
+  },
+  {
+    term: 'Delir',
+    aliases: ['delirium', 'ICU-Delir', 'Durchgangssyndrom'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'delir-auf-der-intensivstation',
+    short: 'Akute, fluktuierende Störung von Aufmerksamkeit und Bewusstsein.',
+  },
+  {
+    term: 'CAM-ICU',
+    aliases: ['Confusion Assessment Method for the ICU'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'delir-auf-der-intensivstation',
+    short: 'Delirscreening aus vier Merkmalen, auch beim beatmeten Patienten durchführbar.',
+  },
+  {
+    term: 'ICDSC',
+    aliases: ['Intensive Care Delirium Screening Checklist'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'delir-auf-der-intensivstation',
+    short: 'Delir-Checkliste mit acht Items über eine Schicht.',
+  },
+  {
+    term: 'Indirekte Kalorimetrie',
+    aliases: ['indirect calorimetry'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'ernährung-kritisch-kranker',
+    short: 'Messung des Energieumsatzes aus O₂-Aufnahme und CO₂-Abgabe.',
+  },
+  {
+    term: 'Refeeding-Syndrom',
+    aliases: ['refeeding syndrome'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'ernährung-kritisch-kranker',
+    short: 'Elektrolytverschiebung mit Hypophosphatämie nach Wiederbeginn der Ernährung bei Mangelernährung.',
+  },
+  {
+    term: 'Stressulkusprophylaxe',
+    aliases: ['stress ulcer prophylaxis', 'Stressblutungsprophylaxe'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'gastrointestinale-probleme-und-intraabdominelle-hypertension',
+    short: 'Säuresuppression zur Verhütung von Schleimhautblutungen bei Risikopatienten.',
+  },
+  {
+    term: 'Ogilvie-Syndrom',
+    aliases: ['akute Pseudoobstruktion des Kolons', 'acute colonic pseudo-obstruction'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'gastrointestinale-probleme-und-intraabdominelle-hypertension',
+    short: 'Massive Kolondilatation ohne mechanisches Hindernis.',
+  },
+  {
+    term: 'Intraabdominelle Hypertension',
+    aliases: ['IAH', 'intra-abdominal hypertension'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'gastrointestinale-probleme-und-intraabdominelle-hypertension',
+    short: 'Anhaltender intraabdomineller Druck ab 12 mmHg.',
+  },
+  {
+    term: 'Abdominelles Kompartmentsyndrom',
+    aliases: ['ACS', 'abdominal compartment syndrome'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'gastrointestinale-probleme-und-intraabdominelle-hypertension',
+    short: 'Intraabdomineller Druck anhaltend über 20 mmHg mit neuer Organdysfunktion.',
+  },
+  {
+    term: 'Akutes Leberversagen',
+    aliases: ['acute liver failure', 'ALV', 'fulminantes Leberversagen'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'akutes-leberversagen-und-multiorganversagen',
+    short: 'Koagulopathie und Enzephalopathie bei zuvor gesunder Leber.',
+  },
+  {
+    term: 'Multiorganversagen',
+    aliases: ['MOV', 'MODS', 'multiple organ dysfunction syndrome'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'akutes-leberversagen-und-multiorganversagen',
+    short: 'Gleichzeitiges oder aufeinanderfolgendes Versagen mehrerer Organsysteme.',
+  },
+  {
+    term: 'Prinzip der Doppelwirkung',
+    aliases: ['principle of double effect', 'Doppelwirkung'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'akutes-leberversagen-und-multiorganversagen',
+    short: 'Ethische Rechtfertigung symptomlindernder Therapie trotz möglicher Lebensverkürzung als Nebenwirkung.',
+  },
+]
+
+export default entries
