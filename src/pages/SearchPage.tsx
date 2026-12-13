@@ -37,8 +37,8 @@ export default function SearchPage() {
             h.kind === 'section'
               ? `/kapitel/${h.chapterId}?s=${h.sectionId}`
               : h.kind === 'question'
-                ? `/fragen?k=${h.chapterId}`
-                : `/karten?k=${h.chapterId}`
+                ? `/fragen?k=${h.chapterId}&id=${encodeURIComponent(h.id.slice(2))}`
+                : `/karten?k=${h.chapterId}&id=${encodeURIComponent(h.id.slice(2))}`
           return (
             <li key={h.id}>
               <Link to={to} className="card card-link">
