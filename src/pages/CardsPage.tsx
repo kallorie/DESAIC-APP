@@ -20,11 +20,21 @@ const GRADES: { grade: Grade; label: string; cls: string }[] = [
 export default function CardsPage() {
   const [params, setParams] = useSearchParams()
   const chapterId = params.get('k') ?? ''
+  const singleId = params.get('id')
   const { data: all } = useAsync(() => loadCards(), [])
   const states = useLiveQuery(() => db.cards.toArray(), [])
-  const [queue, setQueue] = useState<WithChapter<Flashcard>[] | null>(null)
+  const [ownQueue, setQueue] = useState<WithChapter<Flashcard>[] | null>(null)
   const [flipped, setFlipped] = useState(false)
   const [done, setDone] = useState(0)
+
+  // Aus der Suche: genau diese Karte zeigen, bis die Runde beendet wird.
+  const single = singleId ? all?.find((c) => c.uid === singleId) : undefined
+  const queue = ownQueue ?? (single ? [single] : null)
+
+  function leave() {
+    setQueue(null)
+    if (singleId) setParams(chapterId ? { k: chapterId } : {}, { replace: true })
+  }
 
   const stateById = new Map(states?.map((s) => [s.id, s]))
   const scoped = (all ?? []).filter((c) => !chapterId || c.chapterId === chapterId)
@@ -41,13 +51,13 @@ export default function CardsPage() {
 
   async function rate(card: WithChapter<Flashcard>, grade: Grade) {
     const next = await reviewCard(card.uid, card.chapterId, grade)
-    setQueue((q) => {
-      if (!q) return q
-      const rest = q.slice(1)
-      // Short-term relearning: if the card is due again within 20 minutes, keep it in this session.
+    const rest = (queue ?? []).slice(1)
+    // Short-term relearning: if the card is due again within 20 minutes, keep it in this session.
+    // A card opened from the search is shown once only.
+    if (!single || ownQueue) {
       if (next.due.getTime() - Date.now() < 20 * 60 * 1000) rest.splice(Math.min(rest.length, 3), 0, card)
-      return rest
-    })
+    }
+    setQueue(rest)
     setDone((d) => d + 1)
     setFlipped(false)
   }
@@ -59,7 +69,7 @@ export default function CardsPage() {
         <div className="page">
           <h1>Geschafft</h1>
           <p>{done} Wiederholungen in dieser Runde. Die nächsten Karten werden automatisch fällig.</p>
-          <button className="btn" onClick={() => setQueue(null)}>Zurück</button>
+          <button className="btn" onClick={leave}>Zurück</button>
         </div>
       )
     const preview = previewIntervals(stateById.get(card.uid))
@@ -69,7 +79,7 @@ export default function CardsPage() {
           <span className="muted small">
             Noch {queue.length} · <Link to={`/kapitel/${card.chapterId}`}>{chapterById.get(card.chapterId)?.title}</Link>
           </span>
-          <button className="btn small secondary" onClick={() => setQueue(null)}>Beenden</button>
+          <button className="btn small secondary" onClick={leave}>Beenden</button>
         </div>
         <div className={`flashcard ${flipped ? 'flipped' : ''}`} onClick={() => !flipped && setFlipped(true)}>
           <div className="fc-front">{card.front}</div>

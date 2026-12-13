@@ -20,12 +20,22 @@ function shuffle<T>(arr: T[]) {
 export default function QuizPage() {
   const [params, setParams] = useSearchParams()
   const chapterId = params.get('k') ?? ''
+  const singleId = params.get('id')
   const { data: all } = useAsync(() => loadQuestions(), [])
   const [filter, setFilter] = useState<Filter>('alle')
-  const [session, setSession] = useState<WithChapter<Question>[] | null>(null)
+  const [ownSession, setSession] = useState<WithChapter<Question>[] | null>(null)
   const [pos, setPos] = useState(0)
   const [scores, setScores] = useState<number[]>([])
   const [answered, setAnswered] = useState(false)
+
+  // Aus der Suche: genau diese Frage zeigen.
+  const single = singleId ? all?.find((q) => q.uid === singleId) : undefined
+  const session = ownSession ?? (single ? [single] : null)
+
+  function leave() {
+    setSession(null)
+    if (singleId) setParams(chapterId ? { k: chapterId } : {}, { replace: true })
+  }
 
   const scoped = useMemo(() => (all ?? []).filter((q) => !chapterId || q.chapterId === chapterId), [all, chapterId])
 
@@ -48,7 +58,7 @@ export default function QuizPage() {
       return (
         <div className="page">
           <p>Keine passenden Fragen gefunden.</p>
-          <button className="btn" onClick={() => setSession(null)}>Zurück</button>
+          <button className="btn" onClick={leave}>Zurück</button>
         </div>
       )
     if (pos >= session.length) {
@@ -61,8 +71,8 @@ export default function QuizPage() {
             {session.length} Fragen, davon {scores.filter((s) => s === 1).length} vollständig richtig.
           </p>
           <div className="row">
-            <button className="btn" onClick={() => { setFilter('falsch'); setSession(null) }}>Fehler wiederholen</button>
-            <button className="btn secondary" onClick={() => setSession(null)}>Neue Runde</button>
+            <button className="btn" onClick={() => { setFilter('falsch'); leave() }}>Fehler wiederholen</button>
+            <button className="btn secondary" onClick={leave}>Neue Runde</button>
           </div>
         </div>
       )
@@ -74,7 +84,7 @@ export default function QuizPage() {
           <span className="muted small">
             Frage {pos + 1} von {session.length} · <Link to={`/kapitel/${q.chapterId}`}>{chapterById.get(q.chapterId)?.title}</Link>
           </span>
-          <button className="btn small secondary" onClick={() => setSession(null)}>Beenden</button>
+          <button className="btn small secondary" onClick={leave}>Beenden</button>
         </div>
         <QuestionView
           key={q.uid}
