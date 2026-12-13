@@ -5,7 +5,14 @@ import { deleteAccount, login, logout, syncNow, useSyncStatus } from '../sync/sy
 /** Konto und Synchronisation in den Einstellungen. Ohne Konto bleibt alles wie bisher auf dem Gerät. */
 export default function AccountCard() {
   const status = useSyncStatus()
-  const [code, setCode] = useState('')
+  // Den Zugangscode der Seite (Eingabemaske vor der App) als Vorschlag übernehmen.
+  const [code, setCode] = useState(() => {
+    try {
+      return localStorage.getItem('edaic-zugangscode') ?? ''
+    } catch {
+      return ''
+    }
+  })
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -19,7 +26,6 @@ export default function AccountCard() {
     setError('')
     try {
       await login(code.trim(), name, create)
-      setCode('')
     } catch (err) {
       setError((err as Error).message)
     } finally {

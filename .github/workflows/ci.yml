@@ -1,0 +1,27 @@
+# Prüft jede Änderung: Lint, Tests, Build.
+# Veröffentlicht wird bei Cloudflare (siehe ANLEITUNG-VEROEFFENTLICHEN.md), nicht mehr auf GitHub Pages,
+# weil GitHub Pages keine Zugangssperre kennt.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx oxlint
+      - run: npx vitest run
+      - run: npm run build
