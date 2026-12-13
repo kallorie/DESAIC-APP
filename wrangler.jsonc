@@ -6,6 +6,8 @@
   "name": "desaic-app",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
+  // Baut die App vor jedem Hochladen selbst, unabhängig vom Build command im Dashboard.
+  "build": { "command": "npm run build" },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
