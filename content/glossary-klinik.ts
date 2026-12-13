@@ -10,6 +10,7 @@ import fluessigkeit from './chapters/fluessigkeit-transfusion/glossary.ts'
 import komplikationen from './chapters/perioperative-komplikationen/glossary.ts'
 import thorax from './chapters/thoraxanaesthesie/glossary.ts'
 import neuro from './chapters/neuroanaesthesie/glossary.ts'
+import trauma from './chapters/trauma-verbrennungen/glossary.ts'
 import kinder from './chapters/kinderanaesthesie/glossary.ts'
 import herzgefaess from './chapters/herz-gefaesschirurgie/glossary.ts'
 import geriatrie from './chapters/geriatrische-patienten/glossary.ts'
@@ -37,6 +38,7 @@ export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   ...komplikationen,
   ...thorax,
   ...neuro,
+  ...trauma,
   ...kinder,
   ...herzgefaess,
   ...geriatrie,
