@@ -17,6 +17,8 @@ import icuSedierung from './chapters/icu-sedierung-ernaehrung/glossary.ts'
 import notfaelle from './chapters/notfaelle/glossary.ts'
 import chronischerSchmerz from './chapters/chronischer-schmerz/glossary.ts'
 import begleiterkrankungen from './chapters/begleiterkrankungen/glossary.ts'
+import hnoAugeMkg from './chapters/hno-auge-mkg/glossary.ts'
+import uroOrthoLaparoskopie from './chapters/uro-ortho-laparoskopie/glossary.ts'
 import kinder from './chapters/kinderanaesthesie/glossary.ts'
 import herzgefaess from './chapters/herz-gefaesschirurgie/glossary.ts'
 import geriatrie from './chapters/geriatrische-patienten/glossary.ts'
@@ -51,6 +53,8 @@ export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   ...notfaelle,
   ...chronischerSchmerz,
   ...begleiterkrankungen,
+  ...hnoAugeMkg,
+  ...uroOrthoLaparoskopie,
   ...kinder,
   ...herzgefaess,
   ...geriatrie,
