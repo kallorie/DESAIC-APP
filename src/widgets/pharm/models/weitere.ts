@@ -136,6 +136,6 @@ export function stressDose(predEqMgPerDay: number, weeks: number, load: SurgeryL
   if (!suppressed) return { suppressed, plan: 'übliche Dosis am OP-Morgen, keine zusätzliche Substitution' }
   if (load === 'klein') return { suppressed, plan: 'übliche Dosis, zusätzlich Tagesdosis verdoppeln oder Hydrocortison 25–50 mg i.v.' }
   if (load === 'mittel')
-    return { suppressed, plan: 'Hydrocortison 100 mg i.v. zur Einleitung, dann 100–200 mg/24 h für 24–48 h, danach zurück zur Dauerdosis' }
+    return { suppressed, plan: 'Hydrocortison 100 mg i.v. zur Einleitung, dann 100–300 mg/24 h, anschließend orale Dosis 24–48 h verdoppelt, dann Reduktion' }
   return { suppressed, plan: 'Hydrocortison 100 mg i.v. zur Einleitung, dann 200 mg/24 h kontinuierlich für 48–72 h, dann reduzieren' }
 }
