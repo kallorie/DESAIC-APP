@@ -37,11 +37,11 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 
 | Nr. | Kapitel | Wörter vorher | Abschn. | Fragen | Karten | Wichtigste Lücken laut Lehrbuchabgleich | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | neurointensivmedizin | 2.251 | 5 | 20 | 30 | Subarachnoidalblutung auf der Intensivstation (Vasospasmus, verzögerte Ischämie), Meningitis und Enzephalitis; Abschnitte zum Hirndruck und Status ohne Vertiefung | offen |
-| 2 | chronischer-schmerz | 1.990 | 5 | 20 | 32 | Medikamentöse Therapie neuropathischer Schmerzen mit Dosen und Evidenz, chronischer postoperativer Schmerz und Phantomschmerz, opioidinduzierte Hyperalgesie | offen |
-| 3 | notfaelle | 2.196 | 5 | 20 | 32 | Metabolische Notfälle (Hypoglykämie, diabetische Ketoazidose, hyperosmolares Syndrom), Intra- und Interhospitaltransport, hypertensiver Notfall | offen |
-| 4 | icu-sedierung-ernaehrung | 2.380 | 5 | 20 | 32 | Akute Pankreatitis, Stressulkusprophylaxe und GI-Blutung, Scores (SOFA, APACHE II, SAPS), Frühmobilisation und Post-Intensive-Care-Syndrom | offen |
-| 5 | pharm-weitere | 1.521 | 7 | 9 | 22 | Pharmaka der Inneren Medizin: Psychopharmaka, Antiepileptika, Diuretika, Glukokortikoide und Immunsuppressiva, Interaktionen (Serotoninsyndrom, MAO-Hemmer); zu wenige Fragen | offen |
+| 1 | neurointensivmedizin | 2.251 | 5 | 20 | 30 | Subarachnoidalblutung auf der Intensivstation (Vasospasmus, verzögerte Ischämie), Meningitis und Enzephalitis; Abschnitte zum Hirndruck und Status ohne Vertiefung | vertieft 16.12.2026, #80, 4.336 Wörter |
+| 2 | chronischer-schmerz | 1.990 | 5 | 20 | 32 | Medikamentöse Therapie neuropathischer Schmerzen mit Dosen und Evidenz, chronischer postoperativer Schmerz und Phantomschmerz, opioidinduzierte Hyperalgesie | vertieft 16.12.2026, #80, 3.925 Wörter |
+| 3 | notfaelle | 2.196 | 5 | 20 | 32 | Metabolische Notfälle (Hypoglykämie, diabetische Ketoazidose, hyperosmolares Syndrom), Intra- und Interhospitaltransport, hypertensiver Notfall | vertieft 16.12.2026, #80, 4.065 Wörter |
+| 4 | icu-sedierung-ernaehrung | 2.380 | 5 | 20 | 32 | Akute Pankreatitis, Stressulkusprophylaxe und GI-Blutung, Scores (SOFA, APACHE II, SAPS), Frühmobilisation und Post-Intensive-Care-Syndrom | vertieft 16.12.2026, #80, 4.010 Wörter |
+| 5 | pharm-weitere | 1.521 | 7 | 9 | 22 | Pharmaka der Inneren Medizin: Psychopharmaka, Antiepileptika, Diuretika, Glukokortikoide und Immunsuppressiva, Interaktionen (Serotoninsyndrom, MAO-Hemmer); zu wenige Fragen | vertieft 16.12.2026, #80, 3.937 Wörter |
 | 6 | begleiterkrankungen | 2.015 | 5 | 20 | 32 | Nach Merge von PR 79 (Innere: Herz-Kreislauf, Lunge, endokrin) ohne Doppelung vertiefen: Niere und Leber, Hämatologie (Anämie, Polyzythämie, Methämoglobinämie), Transplantierte, Myopathien, Parkinson und MS | offen |
 | 7 | pharm-gerinnung | 2.067 | 8 | 9 | 30 | Heparininduzierte Thrombozytopenie, Bridging, Dosierungstabellen DOAK bei Niereninsuffizienz, P2Y12-Hemmer und Stents; zu wenige Fragen | offen |
 | 8 | physik-gase-fluss | 2.011 | 8 | 9 | 22 | SI-Einheiten und Druckumrechnung, Befeuchtung und Wärme-Feuchte-Tauscher, Henry, Graham und Fick, Poynting-Effekt; zu wenige Fragen | offen |
