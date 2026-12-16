@@ -192,7 +192,7 @@ const cards: Flashcard[] = [
     back: 'Gabapentin 1.200–3.600 mg/d in 3 Dosen, sättigbare Resorption.\nPregabalin 300–600 mg/d in 2 Dosen, linear.\nBeide renal: Dosis nach Clearance; mit Opioiden Atemdepression; Missbrauch.',
   },
   {
-    id: 'ch-tca',
+    id: 'ch-tca-nw',
     front: 'Trizyklika in der Schmerztherapie: Nebenwirkungen und Kontraindikationen?',
     back: 'Anticholinerg (Mundtrockenheit, Harnverhalt, Obstipation, Delir), Orthostase, QT-Verlängerung, Sedierung.\nMeiden bei Älteren, KHK, Rhythmusstörungen, Engwinkelglaukom, Prostatahyperplasie.',
   },
@@ -202,7 +202,7 @@ const cards: Flashcard[] = [
     back: 'SNRI, SSRI oder Trizyklika plus Tramadol, Pethidin, Fentanyl, Methylenblau oder Linezolid; MAO-Hemmer plus Pethidin.',
   },
   {
-    id: 'ch-oih',
+    id: 'ch-oih-abgrenzung',
     front: 'Toleranz oder opioidinduzierte Hyperalgesie?',
     back: 'Toleranz: lokalisiert, bessert sich nach Steigerung.\nHyperalgesie: diffus, zunehmend trotz Steigerung.\nTherapie: reduzieren, rotieren (Methadon, Buprenorphin), Ketamin.',
   },
@@ -217,7 +217,7 @@ const cards: Flashcard[] = [
     back: 'Oral : intravenös : epidural : intrathekal etwa 300 : 100 : 10 : 1.',
   },
   {
-    id: 'ch-scs',
+    id: 'ch-scs-praxis',
     front: 'Rückenmarkstimulation: Indikationen und Vorgehen?',
     back: 'Neuropathischer Schmerz nach Wirbelsäulen-OP, CRPS, refraktäre Angina.\nTestphase etwa 1 Woche, Erfolg ab 50 % Reduktion.\nMRT nur kompatibel, bei monopolarer Elektrochirurgie ausschalten.',
   },
