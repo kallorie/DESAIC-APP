@@ -134,3 +134,35 @@ export const SYMP_BLOCKS: SympBlock[] = [
     risk: 'Rektumperforation',
   },
 ]
+
+/**
+ * Number needed to treat aus Ansprechraten unter Verum und Placebo:
+ * NNT = 1 / (p_Verum − p_Placebo). Ohne Vorteil des Verums ist die NNT unendlich.
+ */
+export function nnt(pVerum: number, pPlacebo: number): number {
+  const arr = pVerum - pPlacebo
+  return arr > 0 ? 1 / arr : Infinity
+}
+
+export interface NeuropathicDrug {
+  id: string
+  label: string
+  /** gepoolte NNT für 50 % Schmerzreduktion (Finnerup 2015, gerundet); Infinity = nicht berechenbar */
+  nnt: number
+  /** gepoolte NNH für Studienabbruch wegen Nebenwirkungen (gerundet); Infinity = nicht berechenbar */
+  nnh: number
+  line: 1 | 2 | 3
+  dose: string
+}
+
+export const NEUROPATHIC_DRUGS: NeuropathicDrug[] = [
+  { id: 'tca', label: 'Trizyklika', nnt: 3.6, nnh: 13.4, line: 1, dose: 'Amitriptylin 10–25 mg zur Nacht, bis 75 mg' },
+  { id: 'snri', label: 'SNRI (Duloxetin)', nnt: 6.4, nnh: 11.8, line: 1, dose: 'Duloxetin 30 mg, Ziel 60–120 mg/d' },
+  { id: 'pgb', label: 'Pregabalin', nnt: 7.7, nnh: 13.9, line: 1, dose: '2 × 75 mg, Ziel 300–600 mg/d' },
+  { id: 'gbp', label: 'Gabapentin', nnt: 6.3, nnh: 25.6, line: 1, dose: '3 × 100–300 mg, Ziel 1.200–3.600 mg/d' },
+  { id: 'lido', label: 'Lidocain-Pflaster', nnt: Infinity, nnh: Infinity, line: 2, dose: 'bis 3 Pflaster für 12 h' },
+  { id: 'caps', label: 'Capsaicin 8 %', nnt: 10.6, nnh: Infinity, line: 2, dose: 'einmalig 30–60 min, Wiederholung nach 3 Monaten' },
+  { id: 'tram', label: 'Tramadol', nnt: 4.7, nnh: 12.6, line: 2, dose: '50–400 mg/d' },
+  { id: 'opioid', label: 'Starke Opioide', nnt: 4.3, nnh: 11.7, line: 3, dose: 'nur mit Therapieziel, unter 120 mg MME/d' },
+  { id: 'botox', label: 'Botulinumtoxin A', nnt: 1.9, nnh: Infinity, line: 3, dose: 'subkutan im Schmerzareal, spezialisiert' },
+]

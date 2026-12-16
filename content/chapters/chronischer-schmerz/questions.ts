@@ -526,6 +526,135 @@ const questions: Question[] = [
     answer: 1,
     explanation: 'Alternativ Sumatriptan s.c. oder nasal.',
   },
+  {
+    id: 'ch-mtf-cpsp',
+    type: 'mtf',
+    stem: 'Zum chronischen postoperativen Schmerz:',
+    items: [
+      {
+        text: 'Er setzt definitionsgemäß eine Dauer von mindestens 3 Monaten nach der Operation voraus.',
+        correct: true,
+        explanation: 'Dazu muss er nach der Operation entstanden oder stärker geworden sein, und andere Ursachen müssen ausgeschlossen sein.',
+      },
+      {
+        text: 'Die Intensität des akuten postoperativen Schmerzes ist ein starker Prädiktor.',
+        correct: true,
+        explanation: 'Sie gilt als stärkster einzelner Risikofaktor, neben präoperativem Schmerz und psychologischen Faktoren.',
+      },
+      {
+        text: 'Nach Thorakotomie ist er selten (unter 5 %).',
+        correct: false,
+        explanation: 'Nach Thorakotomie berichten etwa 25–50 % über anhaltende Schmerzen, meist neuropathisch durch Läsion der Interkostalnerven.',
+      },
+      {
+        text: 'Perioperative Gabapentinoide senken nach neueren Metaanalysen zuverlässig sein Auftreten.',
+        correct: false,
+        explanation: 'Ein Effekt auf chronische Schmerzen ist nicht belegt; Sedierung und Schwindel nehmen zu.',
+      },
+      {
+        text: 'Eine Paravertebralblockade vor Brustoperationen kann das Risiko senken.',
+        correct: true,
+        explanation: 'Metaanalysen zeigen eine relative Risikoreduktion etwa um ein Viertel bis ein Drittel, ebenso für die Epiduralanalgesie bei Thorakotomie.',
+      },
+    ],
+  },
+  {
+    id: 'ch-mtf-phantom',
+    type: 'mtf',
+    stem: 'Nach Amputation:',
+    items: [
+      {
+        text: 'Ein nicht schmerzhaftes Phantomgefühl tritt bei fast allen Patienten auf.',
+        correct: true,
+        explanation: 'Es ist von Phantomschmerz und Stumpfschmerz zu trennen.',
+      },
+      {
+        text: 'Phantomschmerz betrifft etwa 50–80 % der Amputierten.',
+        correct: true,
+        explanation: 'Er beginnt meist in den ersten Tagen; präoperativ starke Schmerzen erhöhen das Risiko.',
+      },
+      {
+        text: 'Stumpfschmerz hat häufig eine lokale, behandelbare Ursache.',
+        correct: true,
+        explanation: 'Neurom, Entzündung oder schlecht sitzende Prothese.',
+      },
+      {
+        text: 'Kortikale Reorganisation spielt beim Phantomschmerz keine Rolle.',
+        correct: false,
+        explanation: 'Benachbarte Areale übernehmen das verwaiste Gebiet im somatosensorischen Kortex; darauf zielt die Spiegeltherapie.',
+      },
+      {
+        text: 'Eine präoperative Epiduralanalgesie verhindert Phantomschmerz sicher.',
+        correct: false,
+        explanation: 'Die Daten sind uneinheitlich; sie verbessert aber die akute Analgesie.',
+      },
+    ],
+  },
+  {
+    id: 'ch-mtf-pharmako',
+    type: 'mtf',
+    stem: 'Zur Pharmakotherapie neuropathischer Schmerzen:',
+    items: [
+      {
+        text: 'Gabapentin und Pregabalin werden bei Niereninsuffizienz in der Dosis reduziert.',
+        correct: true,
+        explanation: 'Beide werden unverändert renal ausgeschieden.',
+      },
+      {
+        text: 'Selektive Serotonin-Wiederaufnahmehemmer sind ebenso wirksam wie Amitriptylin.',
+        correct: false,
+        explanation: 'SSRI wirken kaum analgetisch; wirksam sind Trizyklika und SNRI, die auch Noradrenalin betreffen.',
+      },
+      {
+        text: 'Die Kombination von Duloxetin und Tramadol kann ein Serotoninsyndrom auslösen.',
+        correct: true,
+        explanation: 'Ebenso mit Pethidin, Methylenblau und Linezolid.',
+      },
+      {
+        text: 'Carbamazepin ist Mittel der Wahl bei Trigeminusneuralgie.',
+        correct: true,
+        explanation: 'Alternativ Oxcarbazepin, das häufiger eine Hyponatriämie verursacht.',
+      },
+      {
+        text: 'NSAR sind beim neuropathischen Schmerz Mittel der ersten Wahl.',
+        correct: false,
+        explanation: 'NSAR wirken bei entzündlichen und muskuloskelettalen Schmerzen, beim neuropathischen Schmerz kaum.',
+      },
+    ],
+  },
+  {
+    id: 'ch-sba-nnt',
+    type: 'sba',
+    stem: 'In einer Studie erreichen 45 % der Patienten unter Verum und 25 % unter Placebo eine Schmerzreduktion um mindestens 50 %. Wie groß ist die Number needed to treat?',
+    options: ['2', '4', '5', '20', '45'],
+    answer: 2,
+    explanation:
+      'NNT = 1 / absolute Risikodifferenz = 1 / (0,45 − 0,25) = 1 / 0,20 = 5. Fünf Patienten müssen behandelt werden, damit einer zusätzlich profitiert.',
+  },
+  {
+    id: 'ch-sba-oih',
+    type: 'sba',
+    stem: 'Ein Patient unter 240 mg Morphinäquivalent pro Tag berichtet trotz zweimaliger Dosissteigerung über zunehmende, diffuse Schmerzen auch an vorher schmerzfreien Stellen. Was ist am wahrscheinlichsten und was folgt?',
+    options: [
+      'Toleranz; Dosis weiter steigern',
+      'Opioidinduzierte Hyperalgesie; Dosis reduzieren oder rotieren, Ketamin erwägen',
+      'Entzugssyndrom; Naloxon geben',
+      'Tumorprogress; Dosis verdoppeln',
+      'Pseudoabhängigkeit; keine Änderung',
+    ],
+    answer: 1,
+    explanation:
+      'Schmerzen, die trotz Dosissteigerung zunehmen und sich ausbreiten, sprechen für Hyperalgesie. Bei Toleranz bleibt der Schmerz lokalisiert und bessert sich nach Steigerung. Naloxon würde einen Entzug auslösen.',
+  },
+  {
+    id: 'ch-sba-pumpe',
+    type: 'sba',
+    stem: 'Eine Patientin mit intrathekaler Baclofenpumpe wird nach einer Operation zunehmend unruhig, febril, spastisch und entwickelt eine Rhabdomyolyse. Die Pumpe ist leer gelaufen. Was liegt vor?',
+    options: ['Maligne Hyperthermie', 'Baclofenentzug', 'Serotoninsyndrom', 'Malignes neuroleptisches Syndrom', 'Meningitis ohne Zusammenhang'],
+    answer: 1,
+    explanation:
+      'Das abrupte Ende einer intrathekalen Baclofengabe verursacht einen lebensbedrohlichen Entzug mit Spastik, Hyperthermie, Rhabdomyolyse und Krämpfen. Behandelt wird mit Wiederaufnahme der intrathekalen Gabe, überbrückend oral Baclofen und Benzodiazepine.',
+  },
 ]
 
 export default questions

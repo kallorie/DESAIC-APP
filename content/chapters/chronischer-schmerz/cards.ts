@@ -161,6 +161,71 @@ const cards: Flashcard[] = [
     front: 'Interdisziplinäre multimodale Schmerztherapie?',
     back: 'Medizin, Psychologie, Physio- und Ergotherapie mit gemeinsamem Konzept; Ziel Funktion und Teilhabe.',
   },
+  {
+    id: 'ch-cpsp-def',
+    front: 'Chronischer postoperativer Schmerz: Definition und Häufigkeit?',
+    back: 'Nach OP entstanden oder verstärkt, mindestens 3 Monate, andere Ursachen ausgeschlossen.\nAmputation 30–80 %, Thorakotomie 25–50 %, Mastektomie 20–30 %, Leistenhernie etwa 10 %; stark bei 2–10 %.',
+  },
+  {
+    id: 'ch-cpsp-risiko',
+    front: 'Risikofaktoren für chronischen postoperativen Schmerz?',
+    back: 'Starker akuter Schmerz (stärkster Prädiktor), präoperativer Schmerz, Nervenläsion, Katastrophisieren, Angst, jüngeres Alter, Bestrahlung, Chemotherapie.',
+  },
+  {
+    id: 'ch-cpsp-praevention',
+    front: 'Was senkt das Risiko chronischer postoperativer Schmerzen nachweislich am ehesten?',
+    back: 'Regionalverfahren: thorakale Epiduralanalgesie (Thorakotomie), Paravertebralblockade (Brust-OP).\nHinweise: Lidocain i.v., Ketamin. Gabapentinoide: kein Effekt.',
+  },
+  {
+    id: 'ch-phantom',
+    front: 'Phantomgefühl, Phantomschmerz, Stumpfschmerz?',
+    back: 'Phantomgefühl: fast immer, nicht schmerzhaft.\nPhantomschmerz: 50–80 %, im fehlenden Glied, kortikale Reorganisation.\nStumpfschmerz: im Stumpf, oft Neurom oder Prothese.',
+  },
+  {
+    id: 'ch-nnt',
+    front: 'NNT der Mittel gegen neuropathischen Schmerz (Finnerup 2015)?',
+    back: 'Trizyklika 3,6; Tramadol 4,7; starke Opioide 4,3; Gabapentin 6,3; SNRI 6,4; Pregabalin 7,7; Capsaicin 8 % 10,6; Botulinumtoxin 1,9.',
+  },
+  {
+    id: 'ch-gabapentinoide-dosis',
+    front: 'Gabapentin und Pregabalin: Dosierung und Besonderheiten?',
+    back: 'Gabapentin 1.200–3.600 mg/d in 3 Dosen, sättigbare Resorption.\nPregabalin 300–600 mg/d in 2 Dosen, linear.\nBeide renal: Dosis nach Clearance; mit Opioiden Atemdepression; Missbrauch.',
+  },
+  {
+    id: 'ch-tca',
+    front: 'Trizyklika in der Schmerztherapie: Nebenwirkungen und Kontraindikationen?',
+    back: 'Anticholinerg (Mundtrockenheit, Harnverhalt, Obstipation, Delir), Orthostase, QT-Verlängerung, Sedierung.\nMeiden bei Älteren, KHK, Rhythmusstörungen, Engwinkelglaukom, Prostatahyperplasie.',
+  },
+  {
+    id: 'ch-serotonin',
+    front: 'Serotoninsyndrom in der Schmerztherapie: typische Kombinationen?',
+    back: 'SNRI, SSRI oder Trizyklika plus Tramadol, Pethidin, Fentanyl, Methylenblau oder Linezolid; MAO-Hemmer plus Pethidin.',
+  },
+  {
+    id: 'ch-oih',
+    front: 'Toleranz oder opioidinduzierte Hyperalgesie?',
+    back: 'Toleranz: lokalisiert, bessert sich nach Steigerung.\nHyperalgesie: diffus, zunehmend trotz Steigerung.\nTherapie: reduzieren, rotieren (Methadon, Buprenorphin), Ketamin.',
+  },
+  {
+    id: 'ch-pamora',
+    front: 'Opioidbedingte Obstipation: Prophylaxe und Therapie?',
+    back: 'Keine Toleranz: Laxans von Beginn an.\nRefraktär: PAMORA (Methylnaltrexon, Naloxegol); kontraindiziert bei mechanischem Ileus.',
+  },
+  {
+    id: 'ch-it-ratio',
+    front: 'Morphinäquivalenz nach Applikationsweg?',
+    back: 'Oral : intravenös : epidural : intrathekal etwa 300 : 100 : 10 : 1.',
+  },
+  {
+    id: 'ch-scs',
+    front: 'Rückenmarkstimulation: Indikationen und Vorgehen?',
+    back: 'Neuropathischer Schmerz nach Wirbelsäulen-OP, CRPS, refraktäre Angina.\nTestphase etwa 1 Woche, Erfolg ab 50 % Reduktion.\nMRT nur kompatibel, bei monopolarer Elektrochirurgie ausschalten.',
+  },
+  {
+    id: 'ch-rf',
+    front: 'Facettengelenk: Diagnostik und Therapie?',
+    back: 'Blockade der Rami mediales, positiv ab 50–80 % Linderung, oft doppelt bestätigt.\nDann thermische Radiofrequenzdenervation (80–90 °C), Wirkung über Monate.',
+  },
 ]
 
 export default cards

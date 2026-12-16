@@ -134,6 +134,27 @@ const entries: GlossaryEntry[] = [
     section: 'interventionelle-und-multimodale-verfahren',
     short: 'Gleichzeitige, abgestimmte medizinische, psychologische und physiotherapeutische Behandlung.',
   },
+  {
+    term: 'Phantomschmerz',
+    aliases: ['phantom limb pain'],
+    chapter: 'chronischer-schmerz',
+    section: 'chronischer-postoperativer-schmerz-und-phantomschmerz',
+    short: 'Schmerz, der in einem amputierten Körperteil empfunden wird; abzugrenzen von Phantomgefühl und Stumpfschmerz.',
+  },
+  {
+    term: 'PAMORA',
+    aliases: ['peripher wirksame µ-Antagonisten', 'Methylnaltrexon', 'Naloxegol'],
+    chapter: 'chronischer-schmerz',
+    section: 'tumorschmerz-und-opioidlangzeittherapie',
+    short: 'Peripher wirksame Opioidantagonisten gegen opioidbedingte Obstipation, ohne die zentrale Analgesie aufzuheben.',
+  },
+  {
+    term: 'Radiofrequenzdenervation',
+    aliases: ['Radiofrequenzablation der Facettengelenke', 'radiofrequency denervation'],
+    chapter: 'chronischer-schmerz',
+    section: 'rückenschmerz-und-kopfschmerz',
+    short: 'Thermische Läsion der Rami mediales bei Facettengelenkschmerz nach positiver diagnostischer Blockade.',
+  },
 ]
 
 export default entries
