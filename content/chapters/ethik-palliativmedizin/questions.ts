@@ -1,0 +1,161 @@
+import type { Question } from '../../../src/content/types'
+
+const questions: Question[] = [
+  {
+    id: 'ep-mtf-prinzipien',
+    type: 'mtf',
+    stem: 'Zu den Grundlagen ethischer Entscheidungen in der Intensivmedizin:',
+    items: [
+      { text: 'Jede Behandlung braucht eine ärztliche Indikation und die Zustimmung des Patienten oder seines Vertreters.', correct: true, explanation: 'Die zwei Säulen jeder Behandlung.' },
+      { text: 'Angehörige ohne Vollmacht entscheiden stellvertretend über die Behandlung.', correct: false, explanation: 'Sie werden angehört und vermitteln den Willen; entscheiden dürfen nur Vertreter.' },
+      { text: 'Eine nicht indizierte Maßnahme muss auch auf Wunsch nicht angeboten werden.', correct: true, explanation: 'Der Patientenwille kann eine fehlende Indikation nicht ersetzen.' },
+      { text: 'Medizinische Aussichtslosigkeit bezieht sich immer auf ein bestimmtes Therapieziel.', correct: true, explanation: 'Eine Maßnahme kann für ein Ziel aussichtslos und für ein anderes sinnvoll sein.' },
+      { text: 'Gerechtigkeit gehört nicht zu den vier Prinzipien nach Beauchamp und Childress.', correct: false, explanation: 'Autonomie, Nichtschaden, Fürsorge und Gerechtigkeit.' },
+    ],
+  },
+  {
+    id: 'ep-mtf-verfuegung',
+    type: 'mtf',
+    stem: 'Zur Patientenverfügung in Deutschland:',
+    items: [
+      { text: 'Sie muss schriftlich verfasst und unterschrieben sein.', correct: true, explanation: 'Mündliche Äußerungen sind Behandlungswünsche oder Hinweise auf den mutmaßlichen Willen.' },
+      { text: 'Sie muss notariell beglaubigt sein.', correct: false, explanation: 'Eine Unterschrift genügt; Formulare dürfen verwendet werden.' },
+      { text: 'Sie gilt nur bei unumkehrbar tödlich verlaufender Erkrankung.', correct: false, explanation: 'Sie gilt unabhängig von Art und Stadium der Erkrankung.' },
+      { text: 'Sie kann jederzeit formlos widerrufen werden.', correct: true, explanation: 'Auch mündlich oder durch Gesten.' },
+      { text: 'Die Formulierung „keine Apparatemedizin“ ist ausreichend konkret.', correct: false, explanation: 'Bindend sind konkrete Maßnahmen und Situationen.' },
+    ],
+  },
+  {
+    id: 'ep-sba-rangfolge',
+    type: 'sba',
+    stem: 'Ein bewusstloser Patient ohne Patientenverfügung und ohne Vollmacht wird nach Schlaganfall beatmet. Seine Ehefrau berichtet, er habe nie „an Schläuchen hängen“ wollen. Was ist richtig?',
+    options: [
+      'Die Äußerung ist bedeutungslos, weil sie nicht schriftlich ist',
+      'Die Äußerung ist ein Hinweis auf den mutmaßlichen Willen und wird mit der Prognose in die Entscheidung einbezogen',
+      'Die Ehefrau kann ohne weitere Prüfung die Beendigung der Beatmung anordnen',
+      'Vor jeder Therapiebegrenzung ist eine Genehmigung des Betreuungsgerichts nötig',
+      'Die Behandlung muss bis zum Hirntod fortgeführt werden',
+    ],
+    answer: 1,
+    explanation:
+      'Ohne Patientenverfügung gelten Behandlungswünsche und der mutmaßliche Wille. Die Ehefrau kann über das Notvertretungsrecht Vertreterin sein; das Gericht ist nur bei Dissens zwischen Arzt und Vertreter nötig.',
+  },
+  {
+    id: 'ep-mtf-vertretung',
+    type: 'mtf',
+    stem: 'Zur Stellvertretung in Gesundheitsfragen:',
+    items: [
+      { text: 'Ein Betreuer wird vom Betreuungsgericht bestellt.', correct: true, explanation: 'Im Rahmen eines festgelegten Aufgabenkreises.' },
+      { text: 'Das Notvertretungsrecht für Ehegatten gilt unbefristet.', correct: false, explanation: 'Es gilt höchstens sechs Monate und nur ohne Vollmacht oder Betreuer.' },
+      { text: 'Einigen sich Arzt und Vertreter über eine Therapiebegrenzung nach dem Patientenwillen, ist keine Gerichtsgenehmigung nötig.', correct: true, explanation: 'Das Betreuungsgericht wird nur bei Dissens angerufen.' },
+      { text: 'Einwilligungsfähigkeit wird für jede Entscheidung einzeln beurteilt.', correct: true, explanation: 'Sie hängt von der Komplexität der Entscheidung ab.' },
+      { text: 'Ein Kind sorgeberechtigter Zeugen Jehovas darf bei Lebensgefahr nie transfundiert werden.', correct: false, explanation: 'Das Familiengericht kann die Einwilligung ersetzen; im Notfall gilt der rechtfertigende Notstand.' },
+    ],
+  },
+  {
+    id: 'ep-mtf-sterbehilfe',
+    type: 'mtf',
+    stem: 'Zur Rechtslage am Lebensende in Deutschland:',
+    items: [
+      { text: 'Das Abschalten einer Beatmung nach dem Willen des Patienten ist zulässig.', correct: true, explanation: 'Behandlungsabbruch auch durch aktives Tun (BGH 2010).' },
+      { text: 'Tötung auf Verlangen ist zulässig, wenn der Patient einwilligungsfähig ist.', correct: false, explanation: 'Sie ist nach § 216 StGB verboten.' },
+      { text: 'Symptomlinderung mit möglicher Lebensverkürzung als Nebenwirkung ist zulässig.', correct: true, explanation: 'Die Lebensverkürzung wird in Kauf genommen, nicht beabsichtigt.' },
+      { text: 'Nicht beginnen und beenden einer Maßnahme sind ethisch gleichwertig.', correct: true, explanation: 'Beides ist zulässig, wenn Indikation oder Zustimmung fehlen.' },
+      { text: 'Muskelrelaxanzien werden bei der Beendigung der Beatmung fortgeführt, um Atemnot zu verhindern.', correct: false, explanation: 'Sie werden beendet, weil sie Zeichen von Leiden verbergen.' },
+    ],
+  },
+  {
+    id: 'ep-sba-therapieziel',
+    type: 'sba',
+    stem: 'Bei einem Patienten mit Multiorganversagen wird im Team entschieden, die Therapie nicht weiter zu eskalieren. Welche Festlegung ist am sinnvollsten?',
+    options: [
+      'Alle Maßnahmen einschließlich Schmerztherapie sofort beenden',
+      'Keine Reanimation, keine Steigerung der Katecholamine, keine neue Dialyse; Symptomkontrolle fortführen und dokumentieren',
+      'Entscheidung allein den Angehörigen überlassen',
+      'Therapie unverändert fortführen, bis sich die Angehörigen melden',
+      'Patienten auf Normalstation verlegen, ohne die Festlegung zu dokumentieren',
+    ],
+    answer: 1,
+    explanation: 'Die Therapiezieländerung wird konkret festgelegt und dokumentiert; Linderung und Zuwendung werden fortgeführt.',
+  },
+  {
+    id: 'ep-mtf-dnar',
+    type: 'mtf',
+    stem: 'Zum Verzicht auf Reanimation (DNAR):',
+    items: [
+      { text: 'Er schließt eine Intensivtherapie aus.', correct: false, explanation: 'Er betrifft nur die Reanimation bei Kreislaufstillstand.' },
+      { text: 'Er wird vor einer Anästhesie automatisch aufgehoben.', correct: false, explanation: 'Er wird ausdrücklich neu besprochen.' },
+      { text: 'Perioperativ kann eine auf bestimmte Maßnahmen begrenzte Reanimation vereinbart werden.', correct: true, explanation: 'Neben voller und zielbezogener Reanimation.' },
+      { text: 'Kreislaufstillstände unter Narkose haben oft behandelbare Ursachen.', correct: true, explanation: 'Medikamente, Atemweg oder Eingriff sind häufig auslösend.' },
+      { text: 'Die Entscheidung wird eindeutig dokumentiert und dem Team bekannt gemacht.', correct: true, explanation: 'Unklare Festlegungen führen im Notfall zu falschen Entscheidungen.' },
+    ],
+  },
+  {
+    id: 'ep-sba-dnar-op',
+    type: 'sba',
+    stem: 'Eine Patientin mit metastasiertem Karzinom und DNAR-Festlegung soll eine palliative Osteosynthese erhalten. Was ist vor dem Eingriff angezeigt?',
+    options: [
+      'Den Eingriff ablehnen, weil DNAR besteht',
+      'DNAR stillschweigend für die Operation aufheben',
+      'Mit der Patientin besprechen, welche Maßnahmen perioperativ gelten und wann die Festlegung wieder gilt, und dies dokumentieren',
+      'Den Eingriff in Allgemeinanästhesie ohne Intubation erzwingen',
+      'Die Entscheidung allein dem Operateur überlassen',
+    ],
+    answer: 2,
+    explanation: 'Die erforderliche Neubewertung klärt volle, maßnahmenbezogene oder zielbezogene Reanimation und den Zeitpunkt der Wiederinkraftsetzung.',
+  },
+  {
+    id: 'ep-mtf-palliativ',
+    type: 'mtf',
+    stem: 'Zur Symptomkontrolle in der Palliativmedizin:',
+    items: [
+      { text: 'Bei Opioidtherapie wird von Beginn an ein Laxans gegeben.', correct: true, explanation: 'Opioidinduzierte Obstipation tritt regelmäßig auf und toleriert sich nicht.' },
+      { text: 'Bei Atemnot ohne Hypoxämie ist Sauerstoff das Mittel der Wahl.', correct: false, explanation: 'Opioide und ein Luftstrom auf das Gesicht sind wirksamer.' },
+      { text: 'Bei schwerer Niereninsuffizienz ist Hydromorphon günstiger als Morphin.', correct: true, explanation: 'Aktive Morphinmetaboliten kumulieren.' },
+      { text: 'Metoclopramid ist bei kompletter maligner Darmobstruktion Mittel der Wahl.', correct: false, explanation: 'Prokinetika sind bei kompletter Obstruktion kontraindiziert.' },
+      { text: 'Haloperidol eignet sich bei Übelkeit metabolischer Ursache.', correct: true, explanation: 'Etwa bei Urämie, Hyperkalzämie oder opioidbedingter Übelkeit.' },
+    ],
+  },
+  {
+    id: 'ep-sba-delir',
+    type: 'sba',
+    stem: 'Ein Palliativpatient wird nachts unruhig und desorientiert. Was ist zuerst zu tun?',
+    options: [
+      'Hohe Dosis Lorazepam',
+      'Nach behandelbaren Ursachen wie Harnverhalt, Obstipation, Medikamenten und Hyperkalzämie suchen',
+      'Fixierung',
+      'Sofortige kontinuierliche tiefe Sedierung',
+      'Alle Opioide absetzen',
+    ],
+    answer: 1,
+    explanation: 'Ein Delir hat oft behandelbare Ursachen. Medikamentös ist Haloperidol niedrig dosiert erste Wahl; Benzodiazepine allein können das Delir verstärken.',
+  },
+  {
+    id: 'ep-mtf-sterbephase',
+    type: 'mtf',
+    stem: 'Zur Sterbephase und palliativen Sedierung:',
+    items: [
+      { text: 'Rasselatmung wird routinemäßig abgesaugt.', correct: false, explanation: 'Absaugen reizt; Lagerung, weniger Flüssigkeit, Anticholinergika.' },
+      { text: 'Durst wird vor allem mit Mundpflege gelindert.', correct: true, explanation: 'Infusionen lindern Durst kaum und verstärken Ödeme und Rasselatmung.' },
+      { text: 'Midazolam ist das Mittel der ersten Wahl zur palliativen Sedierung.', correct: true, explanation: 'Alternativen sind Levomepromazin und Propofol.' },
+      { text: 'Opioide werden zur Vertiefung einer palliativen Sedierung hoch dosiert.', correct: false, explanation: 'Opioide sind keine Sedativa und dienen der Symptomkontrolle.' },
+      { text: 'Ziel der palliativen Sedierung ist die Linderung therapierefraktärer Symptome.', correct: true, explanation: 'Nicht die Verkürzung des Lebens.' },
+    ],
+  },
+  {
+    id: 'ep-sba-spikes',
+    type: 'sba',
+    stem: 'Welcher Schritt steht im SPIKES-Schema vor der Übermittlung der Information?',
+    options: [
+      'Zusammenfassen und Planung',
+      'Erfragen, was der Gesprächspartner bereits weiß und wissen möchte',
+      'Angebot einer Ethikberatung',
+      'Schriftliche Aufklärung',
+      'Übergabe an den Hausarzt',
+    ],
+    answer: 1,
+    explanation: 'Setting, Perception, Invitation, dann Knowledge, Emotions, Strategy and Summary.',
+  },
+]
+
+export default questions

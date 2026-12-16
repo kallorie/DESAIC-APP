@@ -31,6 +31,7 @@ import lunge from './chapters/innere-lunge/glossary.ts'
 import endokrin from './chapters/innere-endokrin-neuromuskulaer/glossary.ts'
 import befund from './chapters/befundinterpretation/glossary.ts'
 import neugeborene from './chapters/reanimation-neugeborene-kinder/glossary.ts'
+import ethik from './chapters/ethik-palliativmedizin/glossary.ts'
 
 /**
  * Fachbegriffe der klinischen Kapitel (Paper B).
@@ -74,4 +75,5 @@ export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   ...endokrin,
   ...befund,
   ...neugeborene,
+  ...ethik,
 ]
