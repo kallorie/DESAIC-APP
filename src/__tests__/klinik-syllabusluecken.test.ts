@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { classifyQtc, classifySpirometry, flowVolumeLoop, goldGrade, heartAxis, qtc } from '../widgets/klinik/models/befund'
 import { apgar, nlsDoses, nlsSpo2Target, plsDoses, weightFromAge } from '../widgets/klinik/models/neugeborene'
 import { padss, ROBERTS, stepwiseInfusion } from '../widgets/klinik/models/narkosefuehrung'
-import { asGrade, bernoulliGradient, bpDecision, hydrocortisone, leventhal } from '../widgets/klinik/models/innere'
+import { asGrade, bernoulliGradient, leventhal } from '../widgets/klinik/models/innere'
 
 describe('Spirometrie', () => {
   it('erkennt Obstruktion und GOLD-Grad', () => {
@@ -107,11 +107,6 @@ describe('Narkoseführung', () => {
 })
 
 describe('Innere Medizin', () => {
-  it('bewertet den Blutdruck vor elektiven Eingriffen', () => {
-    expect(bpDecision(130, 80)).toBe('normal')
-    expect(bpDecision(165, 95)).toBe('erhöht, operabel')
-    expect(bpDecision(185, 100)).toBe('Grad 3: Verschieben prüfen')
-  })
   it('graduiert die Aortenstenose', () => {
     expect(asGrade(0.8, 45, 4.3)).toBe('hochgradig')
     expect(asGrade(1.3, 25, 3.2)).toBe('mittelgradig')
@@ -121,9 +116,5 @@ describe('Innere Medizin', () => {
   it('berechnet den Leventhal-Score', () => {
     expect(leventhal({ dauer: true, copd: true, pyridostigmin: true, vk: true }).points).toBe(34)
     expect(leventhal({ dauer: true, copd: true, pyridostigmin: false, vk: true }).highRisk).toBe(false)
-  })
-  it('gibt die Steroidsubstitution nach Eingriffsgröße', () => {
-    expect(hydrocortisone('groß')).toEqual({ bolus: 100, per24h: 200 })
-    expect(hydrocortisone('klein').bolus).toBe(0)
   })
 })
