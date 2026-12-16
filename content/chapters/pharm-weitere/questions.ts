@@ -238,6 +238,141 @@ const questions: Question[] = [
     explanation:
       'Die wichtigste Maßnahme bleibt die Einhaltung der Nüchternheitsgrenzen und bei Risikopatienten die Rapid Sequence Induction. Die medikamentöse Prophylaxe mit PPI, H₂-Antagonisten, Natriumcitrat oder Prokinetika senkt Volumen und Azidität, ersetzt die Nüchternheit aber nicht; partikuläre Antazida sind zu vermeiden.',
   },
+  {
+    id: 'weitere-mtf-7',
+    type: 'mtf',
+    stem: 'Zu Psychopharmaka und Neurologika in der perioperativen Phase:',
+    items: [
+      {
+        text: 'Unter einem irreversiblen MAO-Hemmer ist Ephedrin der Vasopressor der Wahl.',
+        correct: false,
+        explanation: 'Ephedrin setzt gespeichertes Noradrenalin frei und kann eine hypertensive Krise auslösen; direkt wirkende Substanzen in kleiner Dosis sind zu bevorzugen.',
+      },
+      {
+        text: 'Tramadol und Pethidin können zusammen mit SSRI ein Serotoninsyndrom auslösen.',
+        correct: true,
+        explanation: 'Beide hemmen die Serotonin-Wiederaufnahme; Klonus, Hyperthermie und Agitation sind die Leitsymptome.',
+      },
+      {
+        text: 'Carbamazepin verlängert die Wirkdauer von Rocuronium.',
+        correct: false,
+        explanation: 'Als Enzyminduktor verkürzt die Dauertherapie die Wirkung von Aminosteroid-Relaxanzien; nur akut gegebenes Phenytoin verstärkt die Blockade.',
+      },
+      {
+        text: 'Levodopa wird bis kurz vor der Einleitung und frühestmöglich danach weitergegeben.',
+        correct: true,
+        explanation: 'Wegen der kurzen Halbwertszeit von 1–3 h drohen sonst akinetische Krise und parkinsonistisches Hyperpyrexiesyndrom.',
+      },
+      {
+        text: 'NSAR und Thiazide können den Lithiumspiegel erhöhen.',
+        correct: true,
+        explanation: 'Beide vermindern die renale Lithiumausscheidung; ebenso Volumenmangel und ACE-Hemmer.',
+      },
+    ],
+  },
+  {
+    id: 'weitere-mtf-8',
+    type: 'mtf',
+    stem: 'Zu Glukokortikoiden, Diuretika und Immunsuppressiva:',
+    items: [
+      {
+        text: '20 mg Hydrocortison entsprechen etwa 5 mg Prednisolon.',
+        correct: true,
+        explanation: 'Weitere Äquivalente: 4 mg Methylprednisolon und 0,75 mg Dexamethason.',
+      },
+      {
+        text: 'Eine Suppression der Nebennierenrinde ist ab etwa 5 mg Prednisolonäquivalent über mehr als vier Wochen möglich.',
+        correct: true,
+        explanation: 'Sie kann bis zu drei Monate nach dem Absetzen fortbestehen; dann droht unter Stress eine Addison-Krise.',
+      },
+      {
+        text: 'Dexamethason hat eine ausgeprägte mineralokortikoide Wirkung.',
+        correct: false,
+        explanation: 'Dexamethason ist praktisch rein glukokortikoid; Hydrocortison wirkt glukokortikoid und mineralokortikoid.',
+      },
+      {
+        text: 'Spironolacton kann zusammen mit ACE-Hemmern eine Hyperkaliämie verursachen.',
+        correct: true,
+        explanation: 'Aldosteronantagonisten sparen Kalium; die Kombination mit ACE-Hemmern, NSAR oder Niereninsuffizienz verstärkt das.',
+      },
+      {
+        text: 'Clarithromycin senkt den Tacrolimusspiegel.',
+        correct: false,
+        explanation: 'Makrolide hemmen CYP3A4 und erhöhen den Spiegel von Calcineurinhemmern; Rifampicin und Carbamazepin senken ihn.',
+      },
+    ],
+  },
+  {
+    id: 'weitere-mtf-9',
+    type: 'mtf',
+    stem: 'Zur Antibiotikaprophylaxe und Aspirationsprophylaxe:',
+    items: [
+      {
+        text: 'Bei Erwachsenen über 120 kg werden 3 g Cefazolin gegeben.',
+        correct: true,
+        explanation: 'Standard sind 2 g; ab 120 kg werden 3 g empfohlen, Kinder erhalten 30 mg/kg.',
+      },
+      {
+        text: 'Bei einer Penicillinallergie ohne schwere Sofortreaktion kann Cefazolin gegeben werden.',
+        correct: true,
+        explanation: 'Cefazolin hat eine eigene Seitenkette und eine sehr geringe Kreuzreaktivität mit Penicillinen.',
+      },
+      {
+        text: 'Vancomycin wird als Bolus über 5 min gegeben.',
+        correct: false,
+        explanation: 'Eine zu schnelle Gabe löst eine histaminvermittelte Flush-Reaktion mit Hypotonie aus; infundiert wird über mindestens 60 min.',
+      },
+      {
+        text: 'Aminoglykoside können die Wirkung nichtdepolarisierender Relaxanzien verstärken.',
+        correct: true,
+        explanation: 'Sie hemmen die präsynaptische Acetylcholinfreisetzung, ähnlich wie Magnesium.',
+      },
+      {
+        text: 'Natriumcitrat wird am Vorabend der Operation eingenommen.',
+        correct: false,
+        explanation: 'Es wirkt nur etwa eine Stunde und wird deshalb höchstens 20 min vor der Einleitung getrunken.',
+      },
+    ],
+  },
+  {
+    id: 'weitere-sba-4',
+    type: 'sba',
+    stem: 'Eine Patientin mit Tranylcypromin-Dauertherapie wird nach der Einleitung hypoton (70/40 mmHg). Was ist am besten geeignet?',
+    options: [
+      'Ephedrin 10 mg i.v.',
+      'Phenylephrin in kleinen, titrierten Dosen',
+      'Pethidin zur Analgesie und Volumengabe',
+      'Akrinor als Bolus',
+      'Abwarten ohne Therapie',
+    ],
+    answer: 1,
+    explanation:
+      'Unter irreversiblen MAO-Hemmern führen indirekt wirkende Sympathomimetika wie Ephedrin oder Akrinor (enthält Cafedrin) zur überschießenden Noradrenalinfreisetzung mit hypertensiver Krise. Direkt wirkende Vasopressoren wie Phenylephrin oder Noradrenalin werden vorsichtig titriert, weil auch hier die Rezeptorempfindlichkeit erhöht sein kann. Pethidin ist kontraindiziert.',
+  },
+  {
+    id: 'weitere-sba-5',
+    type: 'sba',
+    stem: 'Ein Patient nimmt seit einem Jahr 10 mg Prednisolon täglich und erhält eine Hemikolektomie. Welches Vorgehen ist richtig?',
+    options: [
+      'Prednisolon 7 Tage vor der Operation absetzen',
+      'Nur die Morgendosis, keine weitere Substitution',
+      'Morgendosis plus 100 mg Hydrocortison zur Einleitung und 200 mg/24 h bis zur enteralen Einnahme',
+      'Dexamethason 0,75 mg einmalig',
+      'Fludrocortison statt Prednisolon',
+    ],
+    answer: 2,
+    explanation:
+      'Bei 10 mg Prednisolon über ein Jahr ist eine Achsensuppression wahrscheinlich, und die Hemikolektomie ist ein großer Eingriff. Die Dauermedikation wird nie abgesetzt; zusätzlich werden 100 mg Hydrocortison zur Einleitung und anschließend etwa 200 mg pro 24 h gegeben, bis die orale Einnahme wieder möglich ist, dann stufenweise reduziert.',
+  },
+  {
+    id: 'weitere-sba-6',
+    type: 'sba',
+    stem: 'Ein Patient mit Morbus Parkinson hat einen Apfel-Score von 3. Welches Antiemetikum ist kontraindiziert?',
+    options: ['Ondansetron', 'Dexamethason', 'Droperidol', 'Aprepitant', 'Domperidon'],
+    answer: 2,
+    explanation:
+      'Droperidol, Metoclopramid und Haloperidol blockieren zentrale D₂-Rezeptoren und verschlechtern die Parkinsonsymptomatik; Droperidol ist absolut kontraindiziert. Ondansetron, Dexamethason und Aprepitant sind geeignet; Domperidon überwindet die Blut-Hirn-Schranke kaum.',
+  },
 ]
 
 export default questions

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { camIcu, iapGrade, nutritionFraction, nutritionPlan, rassAssess } from '../widgets/klinik/models/icuweitere'
+import { atlanta, camIcu, iapGrade, nutritionFraction, nutritionPlan, rassAssess, smr } from '../widgets/klinik/models/icuweitere'
 
 describe('RASS', () => {
   it('ordnet Zielbereich und CAM-ICU-Fähigkeit zu', () => {
@@ -46,5 +46,23 @@ describe('Intraabdomineller Druck', () => {
     expect(iapGrade(22, 80, true).acs).toBe(true)
     expect(iapGrade(18, 80, true).acs).toBe(false)
     expect(iapGrade(30, 80, false).grade).toBe(4)
+  })
+})
+
+describe('Standardisierte Mortalitätsrate', () => {
+  it('berechnet SMR und Konfidenzintervall', () => {
+    const r = smr(50, 40)
+    expect(r.smr).toBeCloseTo(1.25)
+    expect(r.lower).toBeCloseTo(0.93, 2)
+    expect(r.upper).toBeCloseTo(1.65, 2)
+  })
+})
+
+describe('Atlanta-Klassifikation', () => {
+  it('stuft nach Dauer des Organversagens und lokalen Komplikationen ein', () => {
+    expect(atlanta(0, false)).toBe('leicht')
+    expect(atlanta(0, true)).toBe('mittelschwer')
+    expect(atlanta(24, false)).toBe('mittelschwer')
+    expect(atlanta(72, false)).toBe('schwer')
   })
 })

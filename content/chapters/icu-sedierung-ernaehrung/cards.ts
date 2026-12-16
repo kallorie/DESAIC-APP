@@ -161,6 +161,56 @@ const cards: Flashcard[] = [
     front: 'Prinzip der Doppelwirkung?',
     back: 'Symptomlindernde Dosis ist gerechtfertigt, auch wenn sie als unbeabsichtigte Nebenwirkung das Leben verkürzen kann.',
   },
+  {
+    id: 'ie-pankreatitis-diagnose',
+    front: 'Akute Pankreatitis: Diagnosekriterien?',
+    back: 'Zwei von drei: typischer Oberbauchschmerz, Lipase über das Dreifache der Norm, typische Bildgebung.\nLipasehöhe sagt nichts über den Schweregrad.',
+  },
+  {
+    id: 'ie-atlanta',
+    front: 'Revidierte Atlanta-Klassifikation?',
+    back: 'Leicht: kein Organversagen.\nMittelschwer: Organversagen unter 48 h oder lokale Komplikationen.\nSchwer: Organversagen über 48 h (Letalität etwa 30 %).',
+  },
+  {
+    id: 'ie-pankreatitis-therapie',
+    front: 'Therapie der akuten Pankreatitis?',
+    back: 'Moderate, zielgerichtete Volumengabe mit balancierter Lösung; Analgesie inkl. Opioide; frühe enterale Ernährung; keine prophylaktischen Antibiotika; ERCP in 24 h nur bei Cholangitis.',
+  },
+  {
+    id: 'ie-nekrose',
+    front: 'Infizierte Pankreasnekrose: Vorgehen?',
+    back: 'Meist ab Woche 2; Carbapenem.\nStep-up: Drainage (perkutan oder endoskopisch), dann minimalinvasive Nekrosektomie, möglichst nach 4 Wochen (abgekapselt).',
+  },
+  {
+    id: 'ie-apache',
+    front: 'APACHE II und SAPS II?',
+    back: 'Aufnahmescores aus den schlechtesten Werten der ersten 24 h.\nAPACHE II: 12 Variablen + Alter + chronische Erkrankungen, max. 71.\nSAPS II: 17 Variablen inkl. Aufnahmeart.\nZweck: Gruppenvergleich, nicht Einzelentscheidung.',
+  },
+  {
+    id: 'ie-smr',
+    front: 'Standardisierte Mortalitätsrate?',
+    back: 'Beobachtete / erwartete Todesfälle (Summe der vorhergesagten Wahrscheinlichkeiten).\nUnter 1 besser, über 1 schlechter als erwartet, wenn das 95-%-KI die 1 nicht einschließt.',
+  },
+  {
+    id: 'ie-pics',
+    front: 'Post-Intensive-Care-Syndrom?',
+    back: 'Körperlich (Schwäche), kognitiv (bis ein Drittel nach 1 Jahr), psychisch (PTBS etwa jeder Fünfte, Angst, Depression); Angehörige: PICS-F.\nPrävention: ABCDEF, Mobilisation, Tagebuch, Nachsorge.',
+  },
+  {
+    id: 'ie-fruehmobilisation',
+    front: 'Nutzen der Frühmobilisation?',
+    back: 'Kürzere Delirdauer und Beatmungszeit, bessere Selbstständigkeit bei Entlassung; setzt flache Sedierung voraus; auch beatmet möglich.',
+  },
+  {
+    id: 'ie-sedativa-dosis',
+    front: 'Dosierung der Sedativa auf der Intensivstation?',
+    back: 'Propofol 0,5–4 mg/kg/h.\nMidazolam 0,02–0,2 mg/kg/h.\nDexmedetomidin 0,2–1,4 µg/kg/h ohne Bolus.\nClonidin 0,5–2 µg/kg/h.\nIsofluran inhalativ endtidal etwa 0,2–0,7 Vol.-%.',
+  },
+  {
+    id: 'ie-ernaehrung-studien',
+    front: 'Was haben große Ernährungsstudien gezeigt?',
+    back: 'Frühe ergänzende PN schadet gut Ernährten.\nVollkalorisch früh ohne Vorteil, im Schock mehr Darmischämien.\nHohe Proteinzufuhr früh ohne klaren Nutzen.\nGlutamin hochdosiert erhöht Letalität bei MOV.',
+  },
 ]
 
 export default cards

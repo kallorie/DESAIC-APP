@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { budapest, opioidRotation, SYMP_BLOCKS } from '../widgets/klinik/models/chronschmerz'
+import { budapest, NEUROPATHIC_DRUGS, nnt, opioidRotation, SYMP_BLOCKS } from '../widgets/klinik/models/chronschmerz'
 
 describe('Budapest-Kriterien', () => {
   const base = {
@@ -34,5 +34,16 @@ describe('Sympathikusblockaden', () => {
   it('ordnet die Blockaden von kranial nach kaudal', () => {
     const levels = SYMP_BLOCKS.map((b) => b.level)
     expect([...levels].sort((a, b) => a - b)).toEqual(levels)
+  })
+})
+
+describe('Number needed to treat', () => {
+  it('berechnet die NNT aus Ansprechraten', () => {
+    expect(nnt(0.5, 0.25)).toBeCloseTo(4)
+    expect(nnt(0.3, 0.3)).toBe(Infinity)
+  })
+  it('ordnet Trizyklika die kleinste NNT der systemischen Mittel erster Wahl zu', () => {
+    const first = NEUROPATHIC_DRUGS.filter((d) => d.line === 1)
+    expect(Math.min(...first.map((d) => d.nnt))).toBe(NEUROPATHIC_DRUGS.find((d) => d.id === 'tca')?.nnt)
   })
 })

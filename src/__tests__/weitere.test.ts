@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { apfelCount, apfelRisk, prophylaxisCoverage } from '../widgets/pharm/models/weitere'
+import { apfelCount, apfelRisk, prednisoloneEquivalent, prophylaxisCoverage, stressDose } from '../widgets/pharm/models/weitere'
 
 describe('apfelCount', () => {
   it('zählt keine Faktoren', () => {
@@ -50,5 +50,19 @@ describe('prophylaxisCoverage', () => {
       expect(c).toBeGreaterThanOrEqual(0)
       expect(c).toBeLessThanOrEqual(100)
     }
+  })
+})
+
+describe('Glukokortikoide', () => {
+  it('rechnet in Prednisolonäquivalent um', () => {
+    expect(prednisoloneEquivalent('hc', 20)).toBeCloseTo(5)
+    expect(prednisoloneEquivalent('dexa', 1.5)).toBeCloseTo(10)
+    expect(prednisoloneEquivalent('mp', 8)).toBeCloseTo(10)
+  })
+  it('empfiehlt Stressdosis nur bei möglicher Achsensuppression', () => {
+    expect(stressDose(4, 52, 'groß').suppressed).toBe(false)
+    expect(stressDose(10, 2, 'groß').suppressed).toBe(false)
+    expect(stressDose(10, 12, 'groß').plan).toContain('200 mg/24 h')
+    expect(stressDose(10, 12, 'klein').plan).toContain('verdoppeln')
   })
 })

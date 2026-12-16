@@ -526,6 +526,135 @@ const questions: Question[] = [
     answer: 1,
     explanation: 'Das Ziel ist die Linderung, nicht der Tod.',
   },
+  {
+    id: 'ie-mtf-pankreatitis',
+    type: 'mtf',
+    stem: 'Zur akuten Pankreatitis:',
+    items: [
+      {
+        text: 'Die Höhe der Lipase korreliert mit dem Schweregrad.',
+        correct: false,
+        explanation: 'Die Lipase dient der Diagnose (über das Dreifache der Norm), nicht der Schweregradeinschätzung.',
+      },
+      {
+        text: 'Eine schwere Pankreatitis ist durch ein Organversagen über 48 h definiert.',
+        correct: true,
+        explanation: 'Revidierte Atlanta-Klassifikation; ein vorübergehendes Organversagen definiert die mittelschwere Form.',
+      },
+      {
+        text: 'Prophylaktische Antibiotika senken die Letalität der nekrotisierenden Pankreatitis.',
+        correct: false,
+        explanation: 'Sie senken weder Infektionsrate noch Letalität; Antibiotika erst bei nachgewiesener oder vermuteter Infektion.',
+      },
+      {
+        text: 'Enterale Ernährung ist der parenteralen vorzuziehen.',
+        correct: true,
+        explanation: 'Sie erhält die Darmbarriere und senkt Infektionen; eine Magensonde ist meist ausreichend.',
+      },
+      {
+        text: 'Eine aggressive Volumentherapie mit 20 ml/kg Bolus und 3 ml/kg/h verbessert das Ergebnis.',
+        correct: false,
+        explanation: 'In einer randomisierten Studie führte sie häufiger zu Volumenüberladung ohne klinischen Vorteil; empfohlen wird ein moderates, zielgerichtetes Vorgehen.',
+      },
+    ],
+  },
+  {
+    id: 'ie-mtf-scores',
+    type: 'mtf',
+    stem: 'Zu Prognosescores auf der Intensivstation:',
+    items: [
+      {
+        text: 'APACHE II verwendet die schlechtesten Werte der ersten 24 h.',
+        correct: true,
+        explanation: 'Zwölf physiologische Variablen, Alter und chronische Erkrankungen; Maximum 71 Punkte.',
+      },
+      {
+        text: 'Eine vorhergesagte Letalität von 90 % rechtfertigt allein die Therapiebegrenzung beim einzelnen Patienten.',
+        correct: false,
+        explanation: 'Scores sind für Gruppen kalibriert; über Therapieziele entscheiden Verlauf, Grunderkrankung und Patientenwille.',
+      },
+      {
+        text: 'Die standardisierte Mortalitätsrate ist das Verhältnis aus beobachteten und erwarteten Todesfällen.',
+        correct: true,
+        explanation: 'Werte unter 1 sprechen für eine bessere Versorgung als erwartet, wenn das Konfidenzintervall die 1 nicht einschließt.',
+      },
+      {
+        text: 'Der SOFA-Score wird nur bei Aufnahme erhoben.',
+        correct: false,
+        explanation: 'Er wird täglich erhoben und beschreibt den Verlauf des Organversagens.',
+      },
+      {
+        text: 'Ältere Modelle überschätzen mit der Zeit oft die Letalität.',
+        correct: true,
+        explanation: 'Die Versorgung verbessert sich, die Kalibrierung veraltet; Modelle müssen angepasst werden.',
+      },
+    ],
+  },
+  {
+    id: 'ie-mtf-pics',
+    type: 'mtf',
+    stem: 'Zum Post-Intensive-Care-Syndrom und zur Frühmobilisation:',
+    items: [
+      {
+        text: 'Das Syndrom umfasst körperliche, kognitive und psychische Folgen.',
+        correct: true,
+        explanation: 'Muskelschwäche, Gedächtnis- und Aufmerksamkeitsstörungen, Angst, Depression und posttraumatische Belastungsstörung.',
+      },
+      {
+        text: 'Angehörige sind nicht betroffen.',
+        correct: false,
+        explanation: 'Auch Angehörige entwickeln Angst, Depression und Belastungsstörungen (PICS-F).',
+      },
+      {
+        text: 'Delir auf der Intensivstation ist ein Risikofaktor für langfristige kognitive Störungen.',
+        correct: true,
+        explanation: 'Die Dauer des Delirs korreliert mit den kognitiven Defiziten nach einem Jahr.',
+      },
+      {
+        text: 'Frühmobilisation ist bei beatmeten Patienten grundsätzlich kontraindiziert.',
+        correct: false,
+        explanation: 'Unter Sicherheitskriterien ist sie auch beatmet möglich und verkürzt Delir und Beatmung.',
+      },
+      {
+        text: 'Intensivtagebücher können posttraumatische Symptome vermindern.',
+        correct: true,
+        explanation: 'Sie füllen Erinnerungslücken und helfen, Wahnerinnerungen einzuordnen.',
+      },
+    ],
+  },
+  {
+    id: 'ie-sba-pankreatitis-ercp',
+    type: 'sba',
+    stem: 'Ein Patient mit biliärer Pankreatitis hat Fieber, Ikterus und steigende Cholestaseparameter. Wann ist eine ERCP indiziert?',
+    options: [
+      'Nie während der akuten Pankreatitis',
+      'Innerhalb von 24 h wegen begleitender Cholangitis',
+      'Erst nach 4 Wochen',
+      'Nur bei Lipase über dem Zehnfachen der Norm',
+      'Routinemäßig bei jeder biliären Pankreatitis innerhalb von 6 h',
+    ],
+    answer: 1,
+    explanation:
+      'Fieber, Ikterus und Cholestase sprechen für eine Cholangitis; dann ist eine ERCP innerhalb von 24 h indiziert. Ohne Cholangitis bringt eine frühe ERCP keinen Vorteil. Die Lipasehöhe ist kein Kriterium.',
+  },
+  {
+    id: 'ie-sba-smr',
+    type: 'sba',
+    stem: 'Auf einer Intensivstation sterben im Jahr 60 von 400 Patienten. Die Summe der mit SAPS II vorhergesagten Sterbewahrscheinlichkeiten beträgt 80. Wie lautet die standardisierte Mortalitätsrate?',
+    options: ['0,15', '0,75', '1,33', '0,2', '6,7'],
+    answer: 1,
+    explanation:
+      'SMR = beobachtete / erwartete Todesfälle = 60 / 80 = 0,75. Ob die Station damit signifikant besser ist, hängt vom Konfidenzintervall ab, hier etwa 0,57–0,97.',
+  },
+  {
+    id: 'ie-sba-dexmedetomidin',
+    type: 'sba',
+    stem: 'Ein frisch extubierter Patient ist agitiert, aber kooperationsfähig; er soll ohne Atemdepression sediert werden. Welches Mittel ist am besten geeignet?',
+    options: ['Midazolam-Bolus', 'Dexmedetomidin als Infusion ohne Bolus', 'Propofol 4 mg/kg/h', 'Haloperidol hochdosiert', 'Thiopental'],
+    answer: 1,
+    explanation:
+      'α₂-Agonisten sedieren ohne wesentliche Atemdepression, der Patient bleibt erweckbar. Ein Bolus wird wegen Bradykardie und biphasischer Blutdruckwirkung vermieden. Midazolam fördert das Delir, hohe Propofoldosen gefährden die Atmung des extubierten Patienten.',
+  },
 ]
 
 export default questions

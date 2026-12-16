@@ -106,6 +106,55 @@ const entries: GlossaryEntry[] = [
     section: 'akutes-leberversagen-und-multiorganversagen',
     short: 'Ethische Rechtfertigung symptomlindernder Therapie trotz möglicher Lebensverkürzung als Nebenwirkung.',
   },
+  {
+    term: 'Akute Pankreatitis',
+    aliases: ['acute pancreatitis'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'akute-pankreatitis',
+    short: 'Entzündung des Pankreas durch intrazelluläre Enzymaktivierung; schwer bei Organversagen über 48 h.',
+  },
+  {
+    term: 'Atlanta-Klassifikation',
+    aliases: ['revidierte Atlanta-Klassifikation', 'revised Atlanta classification'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'akute-pankreatitis',
+    short: 'Einteilung der akuten Pankreatitis in leicht, mittelschwer und schwer nach Dauer des Organversagens und lokalen Komplikationen.',
+  },
+  {
+    term: 'Step-up-Vorgehen',
+    aliases: ['step-up approach'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'akute-pankreatitis',
+    short: 'Stufenweise Behandlung infizierter Pankreasnekrosen: erst Drainage, dann minimalinvasive Nekrosektomie.',
+  },
+  {
+    term: 'APACHE II',
+    aliases: ['Acute Physiology and Chronic Health Evaluation'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'prognosescores-frühmobilisation-und-langzeitfolgen',
+    short: 'Prognosescore aus zwölf physiologischen Variablen der ersten 24 h, Alter und chronischen Erkrankungen.',
+  },
+  {
+    term: 'SAPS II',
+    aliases: ['Simplified Acute Physiology Score'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'prognosescores-frühmobilisation-und-langzeitfolgen',
+    short: 'Prognosescore aus 17 Variablen der ersten 24 h zur Schätzung der Krankenhausletalität.',
+  },
+  {
+    term: 'Standardisierte Mortalitätsrate',
+    aliases: ['SMR', 'standardised mortality ratio'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'prognosescores-frühmobilisation-und-langzeitfolgen',
+    short: 'Verhältnis beobachteter zu erwarteter Todesfälle; dient dem Vergleich von Intensivstationen.',
+  },
+  {
+    term: 'Intensivtagebuch',
+    aliases: ['ICU diary'],
+    chapter: 'icu-sedierung-ernaehrung',
+    section: 'prognosescores-frühmobilisation-und-langzeitfolgen',
+    short: 'Von Pflege, Ärzten und Angehörigen geführtes Tagebuch, das Erinnerungslücken nach Intensivtherapie füllt.',
+  },
 ]
 
 export default entries

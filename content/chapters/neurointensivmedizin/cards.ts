@@ -151,6 +151,76 @@ const cards: Flashcard[] = [
     front: 'Was schließt den Hirnfunktionsausfall nicht aus?',
     back: 'Spinale Reflexe, fehlender Diabetes insipidus, normale Temperatur, ausreichender Blutdruck ohne Katecholamine.',
   },
+  {
+    id: 'ni-dci',
+    front: 'Verzögerte zerebrale Ischämie nach SAB: Zeitraum, Häufigkeit, Mechanismen?',
+    back: 'Tag 4–14, etwa 30 %.\nVasospasmus großer Arterien, Mikrothrombosen, gestörte Autoregulation, kortikale Streudepolarisationen.\nKlinik: neues fokales Defizit oder GCS-Abfall um mindestens 2.',
+  },
+  {
+    id: 'ni-nimodipin',
+    front: 'Nimodipin nach SAB: Dosis und Besonderheit?',
+    back: '60 mg alle 4 h enteral über 21 Tage; bei Hypotension 30 mg alle 2 h.\nVerbessert das Ergebnis, senkt den angiographischen Spasmus aber kaum.',
+  },
+  {
+    id: 'ni-dci-therapie',
+    front: 'Therapie der symptomatischen verzögerten Ischämie?',
+    back: 'Euvolämie, induzierte Hypertension (Noradrenalin) bis zur Besserung.\nRefraktär: intraarterielle Spasmolyse (Nimodipin, Milrinon), Angioplastie.\nKeine prophylaktische Triple-H-Therapie.',
+  },
+  {
+    id: 'ni-lindegaard',
+    front: 'Lindegaard-Index?',
+    back: 'V(A. cerebri media) / V(A. carotis interna extrakraniell).\nUnter 3 Hyperämie, über 3 Spasmus, über 6 schwerer Spasmus.\nV(MCA) über 120 cm/s auffällig, über 200 cm/s schwer.',
+  },
+  {
+    id: 'ni-csw-siadh',
+    front: 'Hyponatriämie nach SAB: Salzverlust oder SIADH?',
+    back: 'Salzverlust: hypovoläm, Polyurie, Hämokonzentration; Natrium und Volumen ersetzen, ggf. Fludrocortison.\nSIADH: euvoläm; Restriktion. Nach SAB nie unkritisch restringieren.',
+  },
+  {
+    id: 'ni-sab-herz',
+    front: 'Kardiale Folgen der SAB?',
+    back: 'QT-Verlängerung, Repolarisationsstörungen, Troponinanstieg, Stress-Kardiomyopathie (nicht koronar verteilte Wandbewegungsstörungen), neurogenes Lungenödem.',
+  },
+  {
+    id: 'ni-meningitis-erreger',
+    front: 'Erreger der bakteriellen Meningitis nach Situation?',
+    back: 'Erwachsene: Pneumokokken, Meningokokken.\nÄltere, Schwangere, Immunsupprimierte: zusätzlich Listerien.\nNeugeborene: Streptokokken Gruppe B, E. coli.\nNach Neurochirurgie, Drainage: Staphylokokken, Gramnegative.',
+  },
+  {
+    id: 'ni-meningitis-therapie',
+    front: 'Empirische Therapie der ambulant erworbenen Meningitis?',
+    back: 'Blutkulturen, dann sofort Dexamethason 10 mg (alle 6 h, 4 Tage) und Ceftriaxon 2 g alle 12 h.\nPlus Ampicillin bei Listerienrisiko.\nCT vor Punktion bei Bewusstseinsstörung, Anfall, Fokalneurologie, Immunsuppression, Therapie aber vorher.',
+  },
+  {
+    id: 'ni-liquor',
+    front: 'Liquor bei bakterieller Meningitis?',
+    back: 'Über 1.000 Zellen/µl, über 80 % Granulozyten, Glukosequotient unter 0,4, Protein über 100 mg/dl, Laktat über 3,5 mmol/l, Öffnungsdruck erhöht.',
+  },
+  {
+    id: 'ni-meningokokken',
+    front: 'Meningokokken: Hygiene und Kontaktpersonen?',
+    back: 'Tröpfchenisolation bis 24 h nach Therapiebeginn.\nChemoprophylaxe enger Kontakte (auch Personal nach ungeschützter Intubation): Ciprofloxacin 500 mg einmalig, Rifampicin 2 Tage oder Ceftriaxon 250 mg i.m.\nMeldepflicht.',
+  },
+  {
+    id: 'ni-hsv',
+    front: 'Herpes-simplex-Enzephalitis?',
+    back: 'Fieber, Wesensänderung, Aphasie, Anfälle; temporale Läsionen im MRT, PCR im Liquor.\nAciclovir 10 mg/kg alle 8 h, 14–21 Tage, sofort bei Verdacht.\nUnbehandelt Letalität etwa 70 %.',
+  },
+  {
+    id: 'ni-icp-wellen',
+    front: 'ICP-Pulskurve und Lundberg-Wellen?',
+    back: 'P1 arteriell, P2 Compliance, P3 dikrot; P2 über P1 = erschöpfte Reserve.\nA-Wellen: Plateaus 50–100 mmHg über 5–20 min, drohende Einklemmung.\nB-Wellen: rhythmisch, kürzer. C-Wellen: harmlos.',
+  },
+  {
+    id: 'ni-lyse-dosis',
+    front: 'Dosierung der systemischen Lyse beim Schlaganfall?',
+    back: 'Alteplase 0,9 mg/kg (max. 90 mg): 10 % Bolus, Rest über 60 min.\nTenecteplase 0,25 mg/kg (max. 25 mg) als Bolus.\n24 h keine Antikoagulation oder Thrombozytenhemmung.',
+  },
+  {
+    id: 'ni-status-narkose',
+    front: 'Narkose im refraktären Status epilepticus: Dosen?',
+    back: 'Midazolam 0,2 mg/kg, dann 0,05–2 mg/kg/h.\nPropofol 1–2 mg/kg, dann 2–5 mg/kg/h (PRIS-Risiko).\nThiopental 2–7 mg/kg, dann 0,5–5 mg/kg/h.\nZiel: EEG-Anfallsfreiheit oder Burst-Suppression 24–48 h.',
+  },
 ]
 
 export default cards

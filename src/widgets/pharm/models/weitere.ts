@@ -97,3 +97,45 @@ export const ANTIBIOTIC_REDOSING = [
   { antibiotikum: 'Vancomycin', intervall: 'keine Nachdosierung üblich', halbwertszeit: '~6 h' },
   { antibiotikum: 'Metronidazol', intervall: 'keine Nachdosierung üblich', halbwertszeit: '~8 h' },
 ] as const
+
+export interface Steroid {
+  id: string
+  label: string
+  /** äquivalente Dosis in mg (entspricht 20 mg Hydrocortison) */
+  eqMg: number
+  /** relative mineralokortikoide Wirkung, Hydrocortison = 1 */
+  mineralo: number
+  /** biologische Halbwertszeit grob, h */
+  hours: string
+}
+
+/** Äquivalenztabelle systemischer Glukokortikoide (gerundet nach Zwißler Kap. 85, Tab. 5). */
+export const STEROIDS: Steroid[] = [
+  { id: 'hc', label: 'Hydrocortison', eqMg: 20, mineralo: 1, hours: '8–12' },
+  { id: 'pred', label: 'Prednisolon', eqMg: 5, mineralo: 0.8, hours: '12–36' },
+  { id: 'mp', label: 'Methylprednisolon', eqMg: 4, mineralo: 0.5, hours: '12–36' },
+  { id: 'tri', label: 'Triamcinolon', eqMg: 4, mineralo: 0, hours: '12–36' },
+  { id: 'dexa', label: 'Dexamethason', eqMg: 0.75, mineralo: 0, hours: '36–54' },
+]
+
+/** Umrechnung einer Tagesdosis in Prednisolonäquivalent (mg). */
+export function prednisoloneEquivalent(steroidId: string, mgPerDay: number): number {
+  const s = STEROIDS.find((x) => x.id === steroidId)
+  return s ? (mgPerDay / s.eqMg) * 5 : NaN
+}
+
+export type SurgeryLoad = 'klein' | 'mittel' | 'groß'
+
+/**
+ * Perioperative Glukokortikoid-Substitution bei möglicher Suppression der
+ * Hypothalamus-Hypophysen-Nebennieren-Achse: ab etwa 5 mg Prednisolonäquivalent
+ * täglich über mehr als 4 Wochen innerhalb der letzten drei Monate.
+ */
+export function stressDose(predEqMgPerDay: number, weeks: number, load: SurgeryLoad): { suppressed: boolean; plan: string } {
+  const suppressed = predEqMgPerDay >= 5 && weeks > 4
+  if (!suppressed) return { suppressed, plan: 'übliche Dosis am OP-Morgen, keine zusätzliche Substitution' }
+  if (load === 'klein') return { suppressed, plan: 'übliche Dosis, zusätzlich Tagesdosis verdoppeln oder Hydrocortison 25–50 mg i.v.' }
+  if (load === 'mittel')
+    return { suppressed, plan: 'Hydrocortison 100 mg i.v. zur Einleitung, dann 100–300 mg/24 h, anschließend orale Dosis 24–48 h verdoppelt, dann Reduktion' }
+  return { suppressed, plan: 'Hydrocortison 100 mg i.v. zur Einleitung, dann 200 mg/24 h kontinuierlich für 48–72 h, dann reduzieren' }
+}

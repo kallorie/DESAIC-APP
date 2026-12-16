@@ -125,3 +125,27 @@ export function iapGrade(iap: number, map: number, newOrganDysfunction: boolean)
   const label = acs ? 'abdominelles Kompartmentsyndrom' : grade === 0 ? 'normal' : `IAH Grad ${['I', 'II', 'III', 'IV'][grade - 1]}`
   return { grade, label, acs, app: map - iap }
 }
+
+/**
+ * Standardisierte Mortalitätsrate (SMR) einer Intensivstation: beobachtete durch
+ * erwartete Todesfälle, die erwarteten als Summe der vorhergesagten Sterbe-
+ * wahrscheinlichkeiten (z. B. aus SAPS II oder APACHE II). 95-%-Konfidenzintervall
+ * nach der Näherung von Byar für Poisson-verteilte Zählwerte.
+ */
+export function smr(observed: number, expected: number): { smr: number; lower: number; upper: number } {
+  if (expected <= 0) return { smr: NaN, lower: NaN, upper: NaN }
+  const z = 1.96
+  const lower = observed > 0 ? (observed * Math.pow(1 - 1 / (9 * observed) - z / (3 * Math.sqrt(observed)), 3)) / expected : 0
+  const o1 = observed + 1
+  const upper = (o1 * Math.pow(1 - 1 / (9 * o1) + z / (3 * Math.sqrt(o1)), 3)) / expected
+  return { smr: observed / expected, lower, upper }
+}
+
+export type PancreatitisSeverity = 'leicht' | 'mittelschwer' | 'schwer'
+
+/** Schweregrad der akuten Pankreatitis nach der revidierten Atlanta-Klassifikation (2012). */
+export function atlanta(organFailureHours: number, localComplications: boolean): PancreatitisSeverity {
+  if (organFailureHours > 48) return 'schwer'
+  if (organFailureHours > 0 || localComplications) return 'mittelschwer'
+  return 'leicht'
+}

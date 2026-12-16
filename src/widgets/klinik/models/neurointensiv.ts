@@ -118,3 +118,43 @@ export function ihaRequirements(age: AgeGroup, lesion: LesionType) {
   if (lesion === 'sekundär') return { hours: 72, apparative: 'ersetzt die Wartezeit', note: 'z. B. hypoxisch nach Reanimation' }
   return { hours: 12, apparative: 'ersetzt die Wartezeit', note: 'z. B. Blutung, Trauma, Tumor' }
 }
+
+export interface TcdResult {
+  /** Lindegaard-Index: mittlere Flussgeschwindigkeit A. cerebri media / extrakranielle A. carotis interna */
+  ratio: number
+  grade: 'normal' | 'Hyperämie' | 'leichter Vasospasmus' | 'mäßiger Vasospasmus' | 'schwerer Vasospasmus'
+  note: string
+}
+
+/**
+ * Transkranieller Doppler nach Subarachnoidalblutung: Einordnung der mittleren
+ * Flussgeschwindigkeit in der A. cerebri media (cm/s) mit dem Lindegaard-Index.
+ * Grenzwerte gerundet nach Morgan Kap. 27 und gängiger Praxis; vereinfacht.
+ */
+export function tcdSpasm(vMca: number, vIca: number): TcdResult {
+  const ratio = vIca > 0 ? vMca / vIca : 0
+  if (vMca < 120) return { ratio, grade: 'normal', note: 'unter 120 cm/s kein relevanter Spasmus' }
+  if (ratio < 3) return { ratio, grade: 'Hyperämie', note: 'hoher Fluss ohne Engstellung, z. B. induzierte Hypertension, Anämie, Fieber' }
+  if (vMca >= 200 || ratio >= 6) return { ratio, grade: 'schwerer Vasospasmus', note: 'über 200 cm/s oder Index ab 6: Klinik und Perfusion prüfen' }
+  if (vMca >= 150 || ratio >= 4.5) return { ratio, grade: 'mäßiger Vasospasmus', note: 'Verlauf täglich, Perfusionsbildgebung erwägen' }
+  return { ratio, grade: 'leichter Vasospasmus', note: '120–150 cm/s bei Index ab 3' }
+}
+
+export interface CsfInput {
+  /** Leukozyten pro µl */
+  cells: number
+  /** Anteil Granulozyten, 0–1 */
+  neutrophils: number
+  /** Liquor-Serum-Glukosequotient */
+  glucoseRatio: number
+  /** Protein mg/dl */
+  protein: number
+}
+
+/** Grobe Einordnung eines Liquorbefunds bei Verdacht auf ZNS-Infektion (Zwißler Kap. 147). */
+export function csfPattern(v: CsfInput): 'unauffällig' | 'bakteriell' | 'viral' | 'tuberkulös oder Pilz' {
+  if (v.cells <= 5 && v.protein <= 45) return 'unauffällig'
+  if (v.neutrophils >= 0.6 && (v.cells >= 1000 || v.glucoseRatio < 0.4)) return 'bakteriell'
+  if (v.glucoseRatio < 0.4 && v.protein > 100) return 'tuberkulös oder Pilz'
+  return 'viral'
+}
