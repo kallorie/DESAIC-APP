@@ -1,0 +1,310 @@
+Herz-Kreislauf-Erkrankungen sind die häufigsten Begleiterkrankungen bei nichtkardialen Eingriffen und die häufigste Ursache perioperativer
+Todesfälle. Dieses Kapitel behandelt die anästhesiologische Führung von Patienten mit koronarer Herzkrankheit, arterieller Hypertonie,
+Klappenvitien, Rhythmus- und Leitungsstörungen und angeborenen Herzfehlern. Die präoperative Risikoabschätzung ist im Kapitel zur
+präoperativen Evaluation dargestellt, Herzinsuffizienz, pulmonale Hypertonie und Rhythmusimplantate im Kapitel zu den Begleiterkrankungen,
+die intraoperative Myokardischämie im Kapitel zu den perioperativen Komplikationen.
+
+<Englisch>
+coronary artery disease · myocardial oxygen supply and demand · rate-pressure product · myocardial injury after non-cardiac surgery (MINS) · drug-eluting
+stent · dual antiplatelet therapy · stent thrombosis · perioperative beta-blockade · hypertension · hypertensive urgency · aortic stenosis · aortic valve
+area · mean gradient · low-flow low-gradient · mitral stenosis · mitral regurgitation · aortic regurgitation · hypertrophic obstructive cardiomyopathy ·
+systolic anterior motion · atrial fibrillation · rate control · atrioventricular block · Wolff-Parkinson-White syndrome · long QT syndrome · torsades de
+pointes · adult congenital heart disease · shunt · Eisenmenger syndrome · Fontan circulation · infective endocarditis prophylaxis
+</Englisch>
+
+## Koronare Herzkrankheit
+
+<Kurz>
+- Ziel ist das Gleichgewicht von myokardialem Sauerstoffangebot und -bedarf: Herzfrequenz niedrig, diastolischer Druck ausreichend, Hämoglobin und Oxygenierung erhalten.
+- Keine routinemäßige Revaskularisation vor nichtkardialen Eingriffen bei stabiler KHK; sie ist nur indiziert, wo sie unabhängig vom Eingriff angezeigt wäre.
+- Betablocker und Statine weiterführen; einen Betablocker nicht kurz vor dem Eingriff in hoher Dosis neu beginnen.
+- Elektive Eingriffe nach elektiver Stentimplantation frühestens nach 6 Monaten, nach akutem Koronarsyndrom nach 12 Monaten; ASS möglichst fortführen.
+- Myokardschaden nach nichtkardialer Operation (MINS) meist ohne Symptome; Troponinmessung bei Risikopatienten vor und an den Tagen 1 und 2.
+</Kurz>
+
+<IcuColumns
+  nr="66.1"
+  title="Myokardiales Sauerstoffangebot und Sauerstoffbedarf"
+  legend="Die Determinanten von Angebot und Bedarf. Tachykardie wirkt doppelt ungünstig: Sie steigert den Bedarf und verkürzt die Diastole, in der der linke Ventrikel perfundiert wird."
+  source="Zwißler, Kap. 93; Morgan & Mikhail, Kap. 21"
+  cols={[
+    { head: 'Angebot', tone: 'ven', items: ['Koronarperfusionsdruck = diastolischer Aortendruck minus LVEDP', 'Diastolendauer, also Herzfrequenz', 'Koronarer Durchmesser, Stenosen, Kollateralen', 'Sauerstoffgehalt: Hämoglobin und Sättigung'] },
+    { head: 'Bedarf', tone: 'art', items: ['Herzfrequenz', 'Wandspannung: Nachlast und Vorlast (Laplace)', 'Kontraktilität', 'Grundumsatz, Temperatur, Kältezittern'] },
+  ]}
+/>
+
+<Lang>
+
+Bei der stabilen KHK begrenzt eine fixierte Stenose das Sauerstoffangebot; Ischämie entsteht, wenn der Bedarf steigt oder der
+Perfusionsdruck fällt. Perioperativ sind Tachykardie, Hypotonie, Anämie, Hypoxämie und Kältezittern die wichtigsten Auslöser. Daneben steht der
+seltenere, aber gefährlichere Typ-1-Infarkt durch Ruptur einer Plaque in der prothrombotischen und entzündlichen Stressreaktion nach dem
+Eingriff.
+
+Die präoperative Revaskularisation verbessert das Ergebnis nichtkardialer Eingriffe bei stabiler KHK nicht; Bypassoperation oder PCI werden nur
+durchgeführt, wenn sie auch ohne den geplanten Eingriff indiziert wären, etwa bei Hauptstammstenose mit Symptomen. Entscheidend sind die
+Fortführung der Dauermedikation, die Optimierung der Hämodynamik und die Erkennung von Myokardschäden.
+
+| Situation | Empfehlung nach ESC 2022 |
+| --- | --- |
+| Elektive PCI bei stabiler KHK | elektive Eingriffe nach 6 Monaten, zeitkritische nach 1 Monat DAPT |
+| Akutes Koronarsyndrom mit Stent | elektive Eingriffe nach 12 Monaten |
+| ASS bei Stent | perioperativ fortführen, wenn das Blutungsrisiko es zulässt |
+| P2Y₁₂-Hemmer | Clopidogrel und Ticagrelor 5 Tage, Prasugrel 7 Tage vor dem Eingriff pausieren |
+| Betablocker | fortführen; Neubeginn nur bei Indikation, früh genug, titriert |
+
+Das größte Risiko nach Stentimplantation ist die Stentthrombose bei vorzeitigem Absetzen der dualen Plättchenhemmung; sie führt meist zum
+Infarkt mit hoher Letalität. Die Entscheidung über Pausieren und Fortführen wird mit Kardiologie und Chirurgie gemeinsam getroffen, und
+Eingriffe mit hohem Thromboserisiko werden in Zentren mit jederzeit verfügbarer Herzkatheterbereitschaft durchgeführt.
+
+<IcuScale
+  nr="66.2"
+  title="Elektive Eingriffe nach Stentimplantation"
+  legend="Zeitfenster für elektive nichtkardiale Eingriffe nach Implantation eines medikamentenfreisetzenden Stents. Zeitkritische Eingriffe sind nach elektiver PCI frühestens nach 1 Monat vertretbar."
+  source="Halvorsen et al., ESC 2022"
+  min={0}
+  max={14}
+  ticks={[0, 1, 3, 6, 12]}
+  unit="Monate nach Stentimplantation"
+  bands={[
+    { from: 0, to: 1, label: 'nur Notfälle', tone: 'art' },
+    { from: 1, to: 6, label: 'nur zeitkritische Eingriffe', tone: 'cond' },
+    { from: 6, to: 12, label: 'elektiv nach elektiver PCI', tone: 'ven' },
+    { from: 12, to: 14, label: 'auch nach ACS', tone: 'neutral' },
+  ]}
+/>
+
+Die intraoperativen Ziele folgen der Physiologie: Herzfrequenz niedrig-normal, MAP über 65 mmHg und nahe dem Ausgangswert, Normothermie,
+Normovolämie und eine Hämoglobinkonzentration, die bei manifester KHK nicht deutlich unter 8 g/dl fallen sollte. Kein Anästhetikum ist dem
+anderen hinsichtlich des Outcomes überlegen; die Präkonditionierung durch volatile Anästhetika hat sich in nichtkardialer Chirurgie klinisch
+nicht als Vorteil erwiesen. Ein erweitertes Monitoring mit arterieller Druckmessung ist bei relevanter KHK und größeren Eingriffen sinnvoll.
+
+<Merke>
+Myokardschaden nach nichtkardialer Operation (MINS) bedeutet einen postoperativen Troponinanstieg ischämischer Ursache innerhalb von 30 Tagen,
+mit oder ohne Symptome. Über 80 % verlaufen ohne Brustschmerz, aber mit erhöhter 30-Tages-Letalität. Die ESC empfiehlt bei Risikopatienten
+hochsensitives Troponin vor dem Eingriff sowie 24 und 48 h danach.
+</Merke>
+
+<Pruefung>
+In POISE senkte hoch dosiertes Metoprolol, am Operationstag begonnen, die Rate an Myokardinfarkten, erhöhte aber Schlaganfälle und
+Gesamtletalität durch Hypotonie und Bradykardie. Daraus folgt: Betablocker fortführen, nicht akut neu beginnen; ein Neubeginn erfolgt
+früh genug vor dem Eingriff und titriert.
+</Pruefung>
+
+</Lang>
+
+## Arterielle Hypertonie
+
+<Kurz>
+- Hypertonie verschiebt die Autoregulation von Gehirn und Niere zu höheren Drücken; Blutdruckabfälle werden schlechter toleriert.
+- Elektive Eingriffe nur bei Blutdruck ab 180/110 mmHg und Endorganschaden aufschieben; Grad-1- und -2-Hypertonie ist kein Grund zum Verschieben.
+- Antihypertensiva am OP-Tag weiterführen; ACE-Hemmer und Sartane werden häufig 24 h zuvor pausiert, um refraktäre Hypotonie zu vermeiden.
+- Intraoperativ ausgeprägte Labilität: Hypotonie nach Einleitung, Hypertonie bei Laryngoskopie und Schnitt.
+- Ziel ist ein MAP über 65 mmHg und Abweichungen von höchstens 20 % vom Ausgangswert.
+</Kurz>
+
+<IcuScale
+  nr="66.3"
+  title="Blutdruck vor elektiven Eingriffen"
+  legend="Einteilung der Praxisblutdruckwerte. Erst ab Grad 3 wird ein Aufschub erwogen, besonders wenn Endorganschäden neu sind oder der Blutdruck nicht bekannt war."
+  source="Zwißler, Kap. 92; ESC 2022"
+  min={100}
+  max={200}
+  ticks={[100, 140, 160, 180, 200]}
+  unit="systolischer Blutdruck [mmHg]"
+  bands={[
+    { from: 100, to: 140, label: 'normal bis hochnormal', tone: 'neutral' },
+    { from: 140, to: 160, label: 'Grad 1: operabel', tone: 'ven' },
+    { from: 160, to: 180, label: 'Grad 2: operabel', tone: 'cond' },
+    { from: 180, to: 200, label: 'Grad 3: Aufschub prüfen', tone: 'art' },
+  ]}
+/>
+
+<Lang>
+
+Die arterielle Hypertonie ist die häufigste Begleiterkrankung überhaupt. Der chronisch erhöhte Druck führt zu linksventrikulärer
+Hypertrophie, diastolischer Funktionsstörung, Arteriosklerose und einer Rechtsverschiebung der zerebralen und renalen Autoregulation. Die
+Gefäße des hypertensiven Patienten sind steifer, das intravasale Volumen oft kleiner; Vasodilatation durch Anästhetika und der Wegfall des
+Sympathikotonus führen deshalb zu stärkeren Blutdruckabfällen als beim Normotoniker, während Laryngoskopie und Schmerz überschießende Anstiege
+auslösen.
+
+Ein präoperativ erhöhter Blutdruck allein rechtfertigt den Aufschub eines Eingriffs selten. Werte bis 180/110 mmHg gehen nicht mit einem
+relevant erhöhten Risiko einher; darüber wird abgewogen, ob ein Aufschub zur Einstellung über einige Wochen dem Patienten mehr nützt als
+schadet, besonders bei neu entdeckter Hypertonie mit Endorganschäden. Eine rasche Senkung am Operationstag ist nicht sinnvoll, weil sie
+Hypoperfusion verursacht.
+
+| Substanzgruppe | Vorgehen am Operationstag |
+| --- | --- |
+| Betablocker | fortführen |
+| Calciumantagonisten | fortführen |
+| ACE-Hemmer, Sartane | meist 24 h pausieren, bei Herzinsuffizienz individuell; Wiederbeginn nach Stabilisierung |
+| Diuretika | am Operationstag meist pausieren, Elektrolyte prüfen |
+| Clonidin | fortführen, sonst Rebound-Hypertonie |
+
+<Klinik>
+Bei der hypertensiven Entgleisung ohne Organschaden genügt eine langsame orale Senkung über Stunden bis Tage. Beim hypertensiven Notfall mit
+akutem Organschaden (Enzephalopathie, Lungenödem, Aortendissektion, Präeklampsie) wird intravenös mit gut steuerbaren Substanzen gesenkt,
+in der ersten Stunde um höchstens 25 % des MAP; Ausnahme ist die Aortendissektion mit einem systolischen Ziel unter 120 mmHg.
+</Klinik>
+
+</Lang>
+
+## Herzklappenerkrankungen und hypertrophe Kardiomyopathie
+
+<Kurz>
+- Aortenstenose: hochgradig bei Öffnungsfläche unter 1 cm², mittlerem Gradienten ab 40 mmHg oder Vmax ab 4 m/s; Symptome Angina, Synkope, Dyspnoe.
+- Stenosen: Frequenz niedrig, Sinusrhythmus, Vorlast und Nachlast erhalten. Insuffizienzen: Frequenz hoch-normal, Nachlast senken.
+- Symptomatische hochgradige Aortenstenose vor elektiven Eingriffen mit erhöhtem Risiko zuerst behandeln (TAVI oder Klappenersatz).
+- Rückenmarknahe Verfahren bei Aortenstenose nicht kontraindiziert, aber nur titriert (Katheterverfahren), nie als Single-Shot-Spinalanästhesie mit hoher Dosis.
+- Hypertrophe obstruktive Kardiomyopathie: Obstruktion nimmt zu bei Hypovolämie, Tachykardie, Vasodilatation und Inotropika; Therapie mit Volumen, Phenylephrin, Betablocker.
+</Kurz>
+
+<InAorticStenosis
+  nr="66.4"
+  legend="Einstufung der Aortenstenose aus der maximalen Flussgeschwindigkeit, dem daraus berechneten Gradienten und der Öffnungsfläche. Bei eingeschränkter Pumpfunktion unterschätzt der Gradient den Schweregrad."
+  source="Zwißler, Kap. 96; Morgan & Mikhail, Kap. 21"
+/>
+
+<Lang>
+
+Die Aortenstenose ist das wichtigste Klappenvitium in der nichtkardialen Chirurgie. Die fixierte Obstruktion begrenzt das Schlagvolumen, der
+konzentrisch hypertrophierte Ventrikel ist steif und auf eine hohe Füllung und die Vorhofkontraktion angewiesen, und sein Sauerstoffbedarf ist
+erhöht, während der Perfusionsdruck vom diastolischen Aortendruck abhängt. Ein Blutdruckabfall verringert die Koronarperfusion, die Ischämie
+verschlechtert die Pumpfunktion, und es entsteht eine Spirale, die rasch zum Kreislaufstillstand führt; Thoraxkompressionen sind bei
+hochgradiger Stenose wenig wirksam. Hypotonie wird deshalb früh mit einem α-Agonisten behandelt.
+
+<CsValveGoals
+  nr="66.5"
+  legend="Hämodynamische Ziele bei den vier wichtigsten Klappenvitien mit schematischen Druckkurven eines Herzzyklus."
+  source="Zwißler, Kap. 96; Morgan & Mikhail, Kap. 21"
+/>
+
+| Vitium | Herzfrequenz | Vorlast | Nachlast | Kernaussage |
+| --- | --- | --- | --- | --- |
+| Aortenstenose | 50–70/min, Sinusrhythmus | hoch | hoch halten | Hypotonie sofort mit Vasopressor behandeln |
+| Mitralstenose | niedrig, Sinusrhythmus oder frequenzkontrolliert | ausreichend, Überladung vermeiden | normal | Tachykardie verkürzt die Füllungszeit, pulmonale Hypertonie vermeiden |
+| Aorteninsuffizienz | 80–100/min | hoch-normal | niedrig | Bradykardie verlängert die Regurgitation |
+| Mitralinsuffizienz | normal bis hoch | normal | niedrig | Nachlastanstieg vergrößert die Regurgitationsfraktion |
+
+Die hypertrophe obstruktive Kardiomyopathie ähnelt hämodynamisch der Aortenstenose, mit einem wichtigen Unterschied: Die Obstruktion im
+linksventrikulären Ausflusstrakt ist dynamisch. Sie entsteht durch das hypertrophierte Septum und die systolische Vorwärtsbewegung des
+vorderen Mitralsegels und nimmt zu, wenn der Ventrikel kleiner wird oder stärker kontrahiert. Hypovolämie, Vasodilatation, Tachykardie und
+Inotropika verschlechtern sie; Volumen, Phenylephrin und Betablocker verbessern sie.
+
+<Merke>
+Stenosen brauchen Zeit und Druck: niedrige Frequenz, Sinusrhythmus, volle Füllung und erhaltene Nachlast. Insuffizienzen brauchen Vorwärtsfluss:
+hoch-normale Frequenz und niedrige Nachlast.
+</Merke>
+
+<Pruefung>
+Bei der hypertrophen obstruktiven Kardiomyopathie sind Dobutamin, Adrenalin, Nitrate und Volumenmangel schädlich. Ein systolisches Geräusch,
+das bei Valsalva-Manöver lauter wird, spricht für die dynamische Obstruktion, nicht für eine valvuläre Stenose.
+</Pruefung>
+
+<Vertiefung title="Low-Flow-Low-Gradient-Aortenstenose">
+Der Gradient hängt vom Fluss ab. Bei eingeschränkter Ejektionsfraktion oder kleinem, hypertrophem Ventrikel mit kleinem Schlagvolumen kann
+eine hochgradige Stenose mit einem mittleren Gradienten unter 40 mmHg einhergehen. Die Stressechokardiographie mit niedrig dosiertem Dobutamin
+unterscheidet die echte von der pseudoschweren Stenose: Steigt mit dem Fluss auch der Gradient bei gleichbleibend kleiner Öffnungsfläche, liegt
+eine echte Stenose vor.
+</Vertiefung>
+
+</Lang>
+
+## Herzrhythmus- und Leitungsstörungen
+
+<Kurz>
+- Vorhofflimmern: Frequenzkontrolle unter 110/min in Ruhe, Antikoagulation nach CHA₂DS₂-VA-Score; DOAK nach Nierenfunktion und Blutungsrisiko pausieren, Bridging meist nicht nötig.
+- Neu aufgetretenes perioperatives Vorhofflimmern: Auslöser suchen (Hypovolämie, Elektrolyte, Hypoxie, Sepsis); bei Instabilität elektrische Kardioversion.
+- AV-Block II. Grades Typ Mobitz II und III. Grades: Schrittmacherindikation; vor Elektiveingriffen Abklärung, bei Notfall transkutane Stimulation bereit.
+- Präexzitiertes Vorhofflimmern bei WPW: keine AV-Knoten-Blocker (Verapamil, Digitalis, Adenosin), sondern Kardioversion oder Ibutilid bzw. Procainamid.
+- Long-QT-Syndrom: QT-verlängernde Substanzen meiden, Kalium und Magnesium hochnormal; Torsade de pointes mit Magnesium und Defibrillation behandeln.
+</Kurz>
+
+<IcuColumns
+  nr="66.6"
+  title="Rhythmusstörungen mit besonderem anästhesiologischem Vorgehen"
+  legend="Vier häufig geprüfte Rhythmusstörungen und die jeweils zu vermeidenden Fehler."
+  source="Zwißler, Kap. 95; Morgan & Mikhail, Kap. 21"
+  cols={[
+    { head: 'Vorhofflimmern', tone: 'ven', items: ['Frequenzkontrolle mit Betablocker, ggf. Amiodaron', 'Antikoagulation nach Score', 'Kardioversion nach über 48 h nur nach TEE oder Antikoagulation'] },
+    { head: 'AV-Block', tone: 'cond', items: ['Mobitz II und III. Grades: Schrittmacher', 'Atropin wirkt bei infranodalem Block nicht', 'transkutane Stimulation bereit'] },
+    { head: 'WPW-Syndrom', tone: 'art', items: ['akzessorische Bahn leitet antegrad', 'bei Vorhofflimmern keine AV-Knoten-Blocker', 'Kardioversion bei Instabilität'] },
+    { head: 'Long-QT-Syndrom', tone: 'neutral', items: ['Sympathikusstimulation vermeiden', 'keine QT-verlängernden Antiemetika', 'Torsade: Magnesium 2 g i. v.'] },
+  ]}
+/>
+
+<Lang>
+
+Vorhofflimmern ist die häufigste Rhythmusstörung. Bei bekanntem Vorhofflimmern wird die Frequenzkontrolle fortgeführt und die Antikoagulation
+nach Thromboembolie- und Blutungsrisiko pausiert: Direkte orale Antikoagulanzien werden je nach Substanz, Nierenfunktion und Blutungsrisiko des
+Eingriffs 24–72 h vorher abgesetzt, ein Bridging mit Heparin ist dabei nicht vorgesehen. Bei Vitamin-K-Antagonisten wird ein Bridging nur bei
+sehr hohem Thromboembolierisiko erwogen, etwa bei mechanischer Mitralklappe. Neu aufgetretenes postoperatives Vorhofflimmern ist ein Marker für
+erhöhte Letalität und späteren Schlaganfall und wird nach Korrektur der Auslöser frequenz- oder rhythmuskontrolliert.
+
+Bradykarde Rhythmusstörungen werden nach dem Ort der Blockierung beurteilt. Sinusbradykardie und AV-Block I. Grades sowie Mobitz I (Wenckebach)
+liegen meist im AV-Knoten und sprechen auf Atropin an. Mobitz II und der totale AV-Block liegen meist infranodal; sie bergen das Risiko einer
+Asystolie und sprechen nicht auf Atropin an. Ein asymptomatischer bifaszikulärer Block erfordert präoperativ keinen temporären Schrittmacher.
+
+Beim Wolff-Parkinson-White-Syndrom verbindet eine akzessorische Bahn Vorhof und Kammer unter Umgehung des AV-Knotens. Bei Vorhofflimmern
+können die Flimmerwellen ungefiltert auf die Kammer übergeleitet werden; Substanzen, die nur den AV-Knoten blockieren, verstärken diesen Weg
+und können Kammerflimmern auslösen. Beim kongenitalen und erworbenen Long-QT-Syndrom wird jede weitere QT-Verlängerung vermieden, etwa durch
+Ondansetron in hoher Dosis, Droperidol, Haloperidol, Makrolide oder Hypokaliämie.
+
+<Merke>
+Atropin wirkt bei Bradykardien auf Höhe des Sinus- und AV-Knotens. Bei Mobitz II und AV-Block III. Grades mit breitem Ersatzrhythmus ist es
+unwirksam; dort helfen Adrenalin, Isoprenalin und Schrittmacherstimulation.
+</Merke>
+
+</Lang>
+
+## Angeborene Herzfehler beim Erwachsenen und Endokarditisprophylaxe
+
+<Kurz>
+- Links-rechts-Shunt (ASD, VSD, offener Ductus): Lungenüberflutung; eine Senkung des Lungengefäßwiderstands verstärkt den Shunt.
+- Eisenmenger-Reaktion: fixierte pulmonale Hypertonie mit Shuntumkehr; jede Senkung des Systemwiderstands verstärkt die Zyanose.
+- Fontan-Kreislauf: passive Lungenperfusion ohne subpulmonalen Ventrikel; Spontanatmung, niedriger intrathorakaler Druck und ausreichende Vorlast.
+- Paradoxe Embolie bei jedem Shunt: Luftfilter und Entlüften aller Infusionen.
+- Endokarditisprophylaxe nur bei Hochrisikopatienten (Klappenersatz, frühere Endokarditis, zyanotische Vitien) und nur bei Eingriffen an der Gingiva.
+</Kurz>
+
+<IcuColumns
+  nr="66.7"
+  title="Steuerung der Shuntrichtung über die Widerstände"
+  legend="Die Shuntrichtung folgt dem Verhältnis von pulmonalem zu systemischem Widerstand. Die Spalten nennen die Faktoren, die jeden Widerstand verändern."
+  source="Zwißler, Kap. 97; Morgan & Mikhail, Kap. 21"
+  cols={[
+    { head: 'PVR steigt', tone: 'art', items: ['Hypoxie, Hyperkapnie, Azidose', 'hoher PEEP, Überblähung, Atelektasen', 'Schmerz, Kälte, flache Narkose'] },
+    { head: 'PVR sinkt', tone: 'ven', items: ['Sauerstoff, Hyperventilation, Alkalose', 'inhalatives NO, Prostazykline', 'tiefe Narkose'] },
+    { head: 'SVR steigt oder sinkt', tone: 'cond', items: ['Anstieg: Phenylephrin, Noradrenalin', 'Abfall: Volatile, Propofol, rückenmarknahe Blockade', 'bei Rechts-links-Shunt SVR hoch halten'] },
+  ]}
+/>
+
+<Lang>
+
+Immer mehr Erwachsene leben mit operierten oder unoperierten angeborenen Herzfehlern. Bei einem Links-rechts-Shunt fließt oxygeniertes Blut in
+den Lungenkreislauf zurück; die Lunge wird überflutet, der linke Ventrikel volumenbelastet. Senkt eine Hyperoxie den Lungengefäßwiderstand,
+nimmt die Lungenüberflutung zu, und der Systemkreislauf verliert Fluss. Unbehandelt führt die Volumenbelastung über Jahre zu einer
+fixierten pulmonalen Hypertonie; übersteigt der Lungengefäßwiderstand den Systemwiderstand, kehrt der Shunt um (Eisenmenger-Reaktion), und
+der Patient wird zyanotisch. Diese Patienten haben ein sehr hohes perioperatives Risiko; jeder Abfall des Systemwiderstands vergrößert den
+Rechts-links-Shunt.
+
+Der Fontan-Kreislauf ist die Palliation bei univentrikulärem Herzen: Die Hohlvenen sind direkt mit den Pulmonalarterien verbunden, und die
+Lunge wird passiv durch den Druckgradienten zwischen zentralvenösem Druck und Vorhof durchströmt. Positiver Beatmungsdruck, Hypovolämie,
+Hyperkapnie und erhöhter Lungengefäßwiderstand senken das Herzzeitvolumen unmittelbar. Spontanatmung, niedrige Beatmungsdrücke, ausreichende
+Füllung und frühe Extubation sind die Ziele.
+
+<Klinik>
+Bei Patienten mit Shunt wird jede Infusionsleitung sorgfältig entlüftet und mit Luftfiltern versehen, weil schon kleine Luftmengen über eine
+paradoxe Embolie einen Schlaganfall auslösen können. Bei Rechts-links-Shunt fluten intravenöse Anästhetika schneller, inhalative langsamer an.
+</Klinik>
+
+Die Endokarditisprophylaxe wurde auf Hochrisikopatienten beschränkt: Patienten mit Klappenersatz oder klappenrekonstruierender Operation mit
+Fremdmaterial, mit früherer Endokarditis und mit zyanotischen oder mit Fremdmaterial korrigierten angeborenen Herzfehlern in den ersten sechs
+Monaten. Indiziert ist sie bei zahnärztlichen Eingriffen mit Manipulation der Gingiva oder der periapikalen Region, etwa mit 2 g Amoxicillin
+30–60 min vorher; bei Eingriffen an Atemwegen, Gastrointestinal- und Urogenitaltrakt wird sie nicht mehr routinemäßig empfohlen.
+
+<Pruefung>
+Rechts-links-Shunt: Inhalationsanästhetika fluten langsamer an, weil ein Teil des Blutes die Lunge umgeht; intravenöse Substanzen erreichen das
+Gehirn schneller. Beim Links-rechts-Shunt ändert sich die Anflutung kaum.
+</Pruefung>
+
+</Lang>

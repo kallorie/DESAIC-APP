@@ -59,6 +59,7 @@ export const SYLLABUS: SyllabusNode[] = [
     paper: 'B',
     children: [
       { id: 'anaes.preop', title: 'Präoperative Evaluation und Prämedikation' },
+      { id: 'anaes.investigations', title: 'Befundinterpretation: Lungenfunktion, Röntgen, EKG, Echo, Labor' },
       { id: 'anaes.airway', title: 'Atemwegsmanagement' },
       { id: 'anaes.general', title: 'Allgemeinanästhesie' },
       { id: 'anaes.regional', title: 'Regionalanästhesie' },
@@ -94,6 +95,7 @@ export const SYLLABUS: SyllabusNode[] = [
       { id: 'icu.renal', title: 'Akutes Nierenversagen und Nierenersatzverfahren' },
       { id: 'icu.neuro', title: 'Neurointensivmedizin' },
       { id: 'icu.other', title: 'Ernährung, Sedierung, Organversagen' },
+      { id: 'icu.ethics', title: 'Ethik, Therapiebegrenzung und Palliativmedizin' },
     ],
   },
   {
@@ -102,6 +104,7 @@ export const SYLLABUS: SyllabusNode[] = [
     paper: 'B',
     children: [
       { id: 'emergency.cpr', title: 'Reanimation' },
+      { id: 'emergency.newborn', title: 'Reanimation von Neugeborenen und Kindern' },
       { id: 'emergency.other', title: 'Präklinische und innerklinische Notfälle' },
     ],
   },

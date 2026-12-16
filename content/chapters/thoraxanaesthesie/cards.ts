@@ -156,6 +156,10 @@ const cards: Flashcard[] = [
     front: 'Massive Hämoptyse?',
     back: 'Über 500–600 ml in 24 h, Tod meist durch Asphyxie. Blutende Seite nach unten, RSI, Doppellumentubus oder Blocker, notfalls Einlumentubus in den gesunden Hauptbronchus.',
   },
+  { id: 'an-trachea-masse', front: 'Maße von Trachea und Hauptbronchien beim Erwachsenen?', back: 'Trachea 10–13 cm, Ø 15–20 mm, Carina Th4/5\nRechter Hauptbronchus etwa 2,5 cm, 20–25°\nLinker Hauptbronchus etwa 5 cm, 40–45°' },
+  { id: 'an-rul', front: 'Abgang des rechten Oberlappenbronchus?', back: '1,5–2 cm nach der Carina, selten direkt aus der Trachea; Grund für linksseitige Doppellumentuben.' },
+  { id: 'an-interkostal', front: 'Lage des interkostalen Gefäß-Nerven-Bündels?', back: 'Im Sulcus costae am Unterrand der Rippe, von kranial Vene, Arterie, Nerv; Punktion am Oberrand der unteren Rippe.' },
+  { id: 'an-phrenicus', front: 'Ursprung des N. phrenicus?', back: 'C3–C5; verläuft auf dem M. scalenus anterior; beim Interskalenusblock fast immer mitbetroffen.' },
 ]
 
 export default cards

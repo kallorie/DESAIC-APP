@@ -106,6 +106,9 @@ const cards: Flashcard[] = [
     front: 'Warum wirkt ein Vasopressor auf den venösen Rückstrom?',
     back: 'Venokonstriktion verschiebt ungespanntes in gespanntes Volumen und hebt den mittleren systemischen Füllungsdruck.\nDas wirkt wie eine Volumengabe aus dem eigenen Reservoir — zusätzlich zur Erhöhung des arteriellen Widerstands.',
   },
+  { id: 'an-koronar-gebiete', front: 'Koronargefäß und EKG-Ableitungen?', back: 'RIVA: V1–V4\nRCX: I, aVL, V5–V6\nRCA: II, III, aVF, rechtsventrikulär V4R' },
+  { id: 'an-versorgungstyp', front: 'Wonach richtet sich der koronare Versorgungstyp?', back: 'Nach dem Ursprung des R. interventricularis posterior; Rechtsversorgung bei etwa 80 %.' },
+  { id: 'an-knoten', front: 'Blutversorgung von Sinus- und AV-Knoten?', back: 'Sinusknoten: RCA bei etwa 60 %\nAV-Knoten: dominante Arterie, meist RCA (etwa 85 %)' },
 ]
 
 export default cards

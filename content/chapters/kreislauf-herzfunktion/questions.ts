@@ -190,6 +190,27 @@ const questions: Question[] = [
     explanation:
       'Der PEEP hebt den Druck um das Herz herum und verschiebt damit die Herzfunktionskurve nach rechts: Bei gleichem gemessenem Druck steht weniger transmuraler Füllungsdruck zur Verfügung. Der Arbeitspunkt wandert auf der Rückstromkurve nach rechts unten, der Fluss fällt. Dieselbe Richtung zeigt auch die Kontraktilitätsstörung, weshalb der ZVD allein nicht unterscheidet; hier macht der zeitliche Zusammenhang mit der PEEP-Erhöhung die Deutung.',
   },
+  {
+    id: 'an-mtf-koronar',
+    type: 'mtf',
+    stem: 'Zur Koronaranatomie:',
+    items: [
+      { text: 'Beim Rechtsversorgungstyp entspringt der R. interventricularis posterior aus der RCA.', correct: true, explanation: 'Der Versorgungstyp wird nach dem Ursprung dieses Asts benannt; etwa 80 % sind rechtsversorgt.' },
+      { text: 'Der AV-Knoten wird meist aus dem RIVA versorgt.', correct: false, explanation: 'Meist aus der RCA (etwa 85 %); daher AV-Blockierungen beim Hinterwandinfarkt.' },
+      { text: 'Der linke Ventrikel wird überwiegend in der Diastole perfundiert.', correct: true, explanation: 'In der Systole übersteigt der intramurale Druck den Perfusionsdruck.' },
+      { text: 'Eine Ischämie im RIVA-Gebiet zeigt sich in V1–V4.', correct: true, explanation: 'Anteroseptal; mit Diagonalästen auch lateral.' },
+      { text: 'Der Sinus coronarius mündet in den linken Vorhof.', correct: false, explanation: 'Er mündet in den rechten Vorhof nahe dem AV-Knoten.' },
+    ],
+  },
+  {
+    id: 'an-sba-hinterwand',
+    type: 'sba',
+    stem: 'Ein Patient entwickelt intraoperativ ST-Hebungen in II, III und aVF mit neu aufgetretenem AV-Block II. Grades. Welches Gefäß ist am wahrscheinlichsten betroffen?',
+    options: ['Linker Hauptstamm', 'RIVA proximal', 'R. circumflexus beim Rechtsversorgungstyp', 'Rechte Koronararterie', 'Erster Diagonalast'],
+    answer: 3,
+    explanation:
+      'Inferiore Ableitungen und AV-Block sprechen für die RCA, die bei etwa 85 % den AV-Knoten versorgt. Der RCX versorgt die Hinterwand nur beim Linksversorgungstyp. RIVA und Diagonalast zeigen sich in den Brustwandableitungen.',
+  },
 ]
 
 export default questions

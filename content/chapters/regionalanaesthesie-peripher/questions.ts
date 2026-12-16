@@ -258,6 +258,45 @@ const questions: Question[] = [
     explanation:
       'Tiefe, nicht komprimierbare Blockaden wie der Paravertebralblock unterliegen denselben Zeitintervallen wie rückenmarknahe Verfahren.',
   },
+  {
+    id: 'an-mtf-plexus',
+    type: 'mtf',
+    stem: 'Zum Plexus brachialis:',
+    items: [
+      { text: 'Er entsteht aus den Wurzeln C5 bis Th1.', correct: true, explanation: 'Rami anteriores C5–Th1, gelegentlich mit Beiträgen aus C4 oder Th2.' },
+      { text: 'Die Faszikel sind nach ihrer Lage zur A. axillaris benannt.', correct: true, explanation: 'Lateral, medial und posterior.' },
+      { text: 'Der N. radialis entstammt dem medialen Faszikel.', correct: false, explanation: 'Er entstammt dem hinteren Faszikel, ebenso der N. axillaris.' },
+      { text: 'Der interskalenäre Block erfasst den N. ulnaris zuverlässig.', correct: false, explanation: 'C8 und Th1 werden oft ausgespart.' },
+      { text: 'Die Wurzeln treten zwischen M. scalenus anterior und medius aus.', correct: true, explanation: 'In der Skalenuslücke, wo der Interskalenusblock gesetzt wird.' },
+    ],
+  },
+  {
+    id: 'an-mtf-dermatome',
+    type: 'mtf',
+    stem: 'Zuordnung von Dermatomen und Landmarken:',
+    items: [
+      { text: 'Th4 entspricht der Mamillenhöhe.', correct: true, explanation: 'Zielhöhe der Spinalanästhesie zur Sectio caesarea.' },
+      { text: 'Th10 entspricht der Höhe des Processus xiphoideus.', correct: false, explanation: 'Th10 ist der Nabel; Xiphoid entspricht Th6.' },
+      { text: 'L1 entspricht der Leiste.', correct: true, explanation: 'Leistenband und Leistenhernie.' },
+      { text: 'S1 versorgt den lateralen Fußrand.', correct: true, explanation: 'Lateraler Fußrand und Ferse.' },
+      { text: 'C4 versorgt die Daumenkuppe.', correct: false, explanation: 'Der Daumen gehört zu C6; C4 versorgt die Schulterhöhe.' },
+    ],
+  },
+  {
+    id: 'an-sba-horner',
+    type: 'sba',
+    stem: 'Nach einem Interskalenusblock zeigt die Patientin Miosis und Ptosis auf der blockierten Seite. Was ist die Ursache?',
+    options: [
+      'Intrathekale Ausbreitung',
+      'Blockade des N. phrenicus',
+      'Mitbetäubung des zervikalen Sympathikus mit Ganglion stellatum',
+      'Blockade des N. laryngeus recurrens',
+      'Intravasale Injektion in die A. vertebralis',
+    ],
+    answer: 2,
+    explanation:
+      'Ausbreitung zum zervikalen Grenzstrang erzeugt ein Horner-Syndrom; es ist harmlos und klingt mit dem Block ab. Phrenicus- und Recurrensbeteiligung zeigen sich als Zwerchfellhochstand bzw. Heiserkeit.',
+  },
 ]
 
 export default questions

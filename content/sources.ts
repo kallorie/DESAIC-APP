@@ -173,4 +173,44 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'Konsensus Kinsella 2018',
     url: 'https://pubmed.ncbi.nlm.nih.gov/29090733/',
   },
+  esc_ncs2022: {
+    title:
+      'Halvorsen, Mehilli, Cassese et al.: 2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. Eur Heart J 2022;43:3826–3924',
+    short: 'ESC 2022 nichtkardiale Chirurgie',
+    url: 'https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/non-cardiac-surgery/',
+  },
+  erc_nls2025: {
+    title:
+      'Hogeveen, Monnelly, Binkhorst et al.: European Resuscitation Council Guidelines 2025 Newborn Resuscitation and Support of Transition of Infants at Birth. Resuscitation 2025;215 Suppl 1:110766',
+    short: 'ERC 2025 NLS',
+    url: 'https://www.resus.org.uk/node/36506',
+  },
+  erc_pls2025: {
+    title:
+      'Djakow, Turner, Skellett et al.: European Resuscitation Council Guidelines 2025 Paediatric Life Support. Resuscitation 2025;215 Suppl 1:110767',
+    short: 'ERC 2025 PLS',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/41117571/',
+  },
+  erc_ethics2025: {
+    title: 'European Resuscitation Council Guidelines 2025 Ethics in Resuscitation. Resuscitation 2025;215 Suppl 1:110734',
+    short: 'ERC 2025 Ethik',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/41117566/',
+  },
+  s3_palliativ: {
+    title:
+      'Leitlinienprogramm Onkologie (DKG, DKH, AWMF): S3-Leitlinie Palliativmedizin für Patientinnen und Patienten mit einer nicht-heilbaren Krebserkrankung, AWMF-Register 128/001OL, Fassung 2026',
+    short: 'S3-Leitlinie Palliativmedizin',
+    url: 'https://register.awmf.org/assets/guidelines/128-001OLk_S3_Palliativmedizin-PatientInnen-nicht-heilbaren-Krebserkrankung_2026-07.pdf',
+  },
+  divi_ethik2016: {
+    title:
+      'Neitzke, Burchardi, Duttge et al.: Grenzen der Sinnhaftigkeit von Intensivmedizin. Positionspapier der Sektion Ethik der DIVI. Med Klin Intensivmed Notfmed 2016;111:486–492',
+    short: 'DIVI Ethik 2016',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/27457820/',
+  },
+  gold2026: {
+    title: 'Global Initiative for Chronic Obstructive Lung Disease: Global Strategy for the Diagnosis, Management and Prevention of COPD, Pocket Guide 2026',
+    short: 'GOLD 2026',
+    url: 'https://goldcopd.org/wp-content/uploads/2025/11/GOLD-Pocket-Guide-2026-v1.1-20Nov2025_WMV.pdf',
+  },
 }

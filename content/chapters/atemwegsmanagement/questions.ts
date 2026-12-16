@@ -243,6 +243,39 @@ const questions: Question[] = [
     explanation:
       'Die DAS-Leitlinie nennt 9 mg/kg Lidocain bezogen auf das Magermasse-Gewicht als Obergrenze, nicht als Zielwert. Die Sedierung ist optional und ersetzt niemals eine geprüfte Topikalisierung. Nach 3 + 1 erfolglosen Versuchen ist der Regelweg das Verschieben, nicht die Allgemeinanästhesie. Die Ablehnung durch den Patienten ist die einzige absolute Gegenanzeige.',
   },
+  {
+    id: 'an-mtf-larynx',
+    type: 'mtf',
+    stem: 'Zur Innervation des Larynx:',
+    items: [
+      { text: 'Der M. cricothyroideus wird vom N. laryngeus recurrens innerviert.', correct: false, explanation: 'Er wird vom R. externus des N. laryngeus superior innerviert und ist der einzige so versorgte Kehlkopfmuskel.' },
+      { text: 'Die Schleimhaut oberhalb der Stimmlippen wird vom R. internus des N. laryngeus superior sensibel versorgt.', correct: true, explanation: 'Der R. internus tritt durch die Membrana thyrohyoidea und versorgt die supraglottische Schleimhaut.' },
+      { text: 'Der M. cricoarytaenoideus posterior ist der einzige Öffner der Stimmritze.', correct: true, explanation: 'Fällt er beidseits aus, stehen die Stimmlippen paramedian und es entsteht inspiratorischer Stridor.' },
+      { text: 'Die Vorderseite der Epiglottis wird vom N. glossopharyngeus versorgt.', correct: true, explanation: 'Hinteres Zungendrittel, Vallecula und Vorderseite der Epiglottis gehören zum Gebiet des IX. Hirnnervs.' },
+      { text: 'Der linke N. laryngeus recurrens schlingt sich um die A. subclavia.', correct: false, explanation: 'Links um den Aortenbogen, rechts um die A. subclavia; deshalb ist der linke Nerv länger und häufiger betroffen.' },
+    ],
+  },
+  {
+    id: 'an-mtf-recurrens',
+    type: 'mtf',
+    stem: 'Nach einer Thyreoidektomie zeigt ein Patient im Aufwachraum inspiratorischen Stridor. Zutreffend ist:',
+    items: [
+      { text: 'Eine beidseitige Recurrensparese ist eine mögliche Ursache.', correct: true, explanation: 'Beidseitiger Ausfall der Abduktoren lässt die Stimmlippen paramedian stehen.' },
+      { text: 'Eine einseitige Recurrensparese führt typischerweise zur Atemwegsverlegung.', correct: false, explanation: 'Einseitig führt sie meist zu Heiserkeit; Verlegung ist typisch für den beidseitigen Ausfall.' },
+      { text: 'Ein Halshämatom muss ausgeschlossen werden.', correct: true, explanation: 'Ein Hämatom komprimiert Atemweg und Venen; Entlastung durch Eröffnen der Wunde.' },
+      { text: 'Eine Hypokalzämie kommt als Ursache in Frage.', correct: true, explanation: 'Nach Entfernung oder Schädigung der Nebenschilddrüsen kann ein Laryngospasmus durch Hypokalzämie auftreten, meist erst nach 24–72 h.' },
+      { text: 'Eine Läsion des R. externus des N. laryngeus superior verursacht Stridor.', correct: false, explanation: 'Sie verursacht eine monotone, leise Stimme durch Ausfall des Stimmlippenspanners, keinen Stridor.' },
+    ],
+  },
+  {
+    id: 'an-sba-wachintubation',
+    type: 'sba',
+    stem: 'Welche Struktur wird bei der transtrachealen Injektion von Lokalanästhetikum zur Wachintubation durchstochen?',
+    options: ['Membrana thyrohyoidea', 'Lig. cricothyroideum', 'Lig. hyoepiglotticum', 'Pars membranacea der Trachea', 'Lig. vocale'],
+    answer: 1,
+    explanation:
+      'Die Nadel wird durch das Lig. cricothyroideum in die Trachea vorgeschoben; der Hustenstoß verteilt das Lokalanästhetikum unter und über die Stimmlippen. Die Membrana thyrohyoidea ist der Ort des Blocks des R. internus des N. laryngeus superior.',
+  },
 ]
 
 export default questions

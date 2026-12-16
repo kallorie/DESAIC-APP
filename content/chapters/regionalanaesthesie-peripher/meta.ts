@@ -8,6 +8,7 @@ const meta: ChapterMeta = {
   syllabus: ['anaes.regional'],
   sources: [
     { book: 'morgan', chapter: 'Kap. 46 Peripheral Nerve Blocks' },
+    { book: 'zwissler', chapter: 'Kap. 55–58 Periphere Regionalanästhesie: Plexus cervicalis, Plexus brachialis, untere Extremität' },
     { book: 'esaic_esra_antithrombotic', chapter: 'Gesamtwerk', url: 'https://pubmed.ncbi.nlm.nih.gov/34980845/' },
     {
       book: 'asra_last',

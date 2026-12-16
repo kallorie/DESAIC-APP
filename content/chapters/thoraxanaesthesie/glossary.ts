@@ -107,6 +107,20 @@ const entries: GlossaryEntry[] = [
     section: 'besondere-eingriffe-und-komplikationen',
     short: 'Blutverlust aus dem Bronchialsystem über 500–600 ml in 24 h; Tod meist durch Asphyxie.',
   },
+  {
+    term: 'Carina',
+    aliases: ['Carina tracheae', 'Bifurkation der Trachea'],
+    chapter: 'thoraxanaesthesie',
+    section: 'trachea-bronchialbaum-pleura-und-zwerchfell',
+    short: 'Teilungsstelle der Trachea in Höhe Th4/5, etwa 22–26 cm hinter der Zahnreihe.',
+  },
+  {
+    term: 'N. phrenicus',
+    aliases: ['Nervus phrenicus', 'phrenic nerve', 'Phrenicusparese'],
+    chapter: 'thoraxanaesthesie',
+    section: 'trachea-bronchialbaum-pleura-und-zwerchfell',
+    short: 'Motorischer Nerv des Zwerchfells aus C3–C5; regelmäßig beim Interskalenusblock mitbetäubt.',
+  },
 ]
 
 export default entries

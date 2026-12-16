@@ -91,6 +91,7 @@ const cards: Flashcard[] = [
     front: 'Epiduraler Abszess: Risikofaktoren und Zeichen?',
     back: 'Lange Katheterliegedauer, Diabetes, Immunsuppression, mangelnde Asepsis; meist Staphylococcus aureus.\nRötung/Sekret an der Einstichstelle, Rückenschmerz, Fieber, Infektparameter; Defizite spät.\nMRT, Antibiose, ggf. Entlastung.',
   },
+  { id: 'an-landmarken', front: 'Wirbelhöhen wichtiger Landmarken?', back: 'Krikoid C6, Vertebra prominens C7, Carina Th4/5, Skapulaspitze Th7, Tuffier-Linie L4/5\nKonus L1/2 (Neugeborene L3), Duralsack S2' },
 ]
 
 export default cards

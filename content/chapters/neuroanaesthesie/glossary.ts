@@ -113,6 +113,13 @@ const entries: GlossaryEntry[] = [
     section: 'hypophysenchirurgie-und-natriumstörungen',
     short: 'Hyponatriämie mit Natriurese und Hypovolämie nach SAB oder Trauma.',
   },
+  {
+    term: 'Circulus arteriosus Willisii',
+    aliases: ['Circulus Willisii', 'circle of Willis'],
+    chapter: 'neuroanaesthesie',
+    section: 'schädelbasis-hirnnerven-und-hirngefäße',
+    short: 'Arterienring an der Hirnbasis, der Karotis- und Vertebralisstromgebiet verbindet; oft unvollständig.',
+  },
 ]
 
 export default entries
