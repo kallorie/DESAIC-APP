@@ -42,7 +42,7 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 | 3 | notfaelle | 2.196 | 5 | 20 | 32 | Metabolische Notfälle (Hypoglykämie, diabetische Ketoazidose, hyperosmolares Syndrom), Intra- und Interhospitaltransport, hypertensiver Notfall | vertieft 16.12.2026, #80, 4.065 Wörter |
 | 4 | icu-sedierung-ernaehrung | 2.380 | 5 | 20 | 32 | Akute Pankreatitis, Stressulkusprophylaxe und GI-Blutung, Scores (SOFA, APACHE II, SAPS), Frühmobilisation und Post-Intensive-Care-Syndrom | vertieft 16.12.2026, #80, 4.010 Wörter |
 | 5 | pharm-weitere | 1.521 | 7 | 9 | 22 | Pharmaka der Inneren Medizin: Psychopharmaka, Antiepileptika, Diuretika, Glukokortikoide und Immunsuppressiva, Interaktionen (Serotoninsyndrom, MAO-Hemmer); zu wenige Fragen | vertieft 16.12.2026, #80, 3.937 Wörter |
-| 6 | begleiterkrankungen | 2.015 | 5 | 20 | 32 | Nach Merge von PR 79 (Innere: Herz-Kreislauf, Lunge, endokrin) ohne Doppelung vertiefen: Niere und Leber, Hämatologie (Anämie, Polyzythämie, Methämoglobinämie), Transplantierte, Myopathien, Parkinson und MS | offen |
+| 6 | begleiterkrankungen | 2.015 | 5 | 20 | 32 | PR 79 ist gemergt; ohne Doppelung zu den Innere-Kapiteln vertiefen: Niere und Leber, Hämatologie (Anämie, Polyzythämie, Methämoglobinämie), Transplantierte, Myopathien, Parkinson und MS | offen |
 | 7 | pharm-gerinnung | 2.067 | 8 | 9 | 30 | Heparininduzierte Thrombozytopenie, Bridging, Dosierungstabellen DOAK bei Niereninsuffizienz, P2Y12-Hemmer und Stents; zu wenige Fragen | offen |
 | 8 | physik-gase-fluss | 2.011 | 8 | 9 | 22 | SI-Einheiten und Druckumrechnung, Befeuchtung und Wärme-Feuchte-Tauscher, Henry, Graham und Fick, Poynting-Effekt; zu wenige Fragen | offen |
 | 9 | pharm-vegetativ | 2.249 | 10 | 9 | 38 | Pharmakologie der Sympathomimetika und Sympatholytika knapp, Alpha2-Agonisten, Ganglienblocker, Organophosphatvergiftung; zu wenige Fragen | offen |
@@ -90,6 +90,13 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 | 51 | pharm-pk-pd | 5.184 | 11 | 12 | 32 | Abgleich mit Zwißler Kap. 13 | prüfen |
 | 52 | atmung-sauerstofftransport | 5.362 | 10 | 11 | 25 | Atemmechanik (Compliance, Resistance, Surfactant, Atemarbeit) und Atemregulation (CO₂-Antwortkurve) laut Abgleichsbericht nur gestreift | prüfen |
 | 53 | narkosetiefe-eeg | 5.949 | 7 | 9 | 29 | Abgleich mit Zwißler Kap. 28; zu wenige Fragen | prüfen |
+| 54 | innere-lunge | 2.559 | 6 | 11 | 19 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 24, Zwißler); Schlafapnoe, pulmonale Hypertonie, Lungenfunktion präoperativ vertiefen; zu wenige Fragen und Karten | offen |
+| 55 | innere-herz-kreislauf | 2.589 | 5 | 14 | 21 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 21, ESC/ESAIC-Leitlinie 2022); Klappenvitien, Herzinsuffizienz, Schrittmacher und ICD | offen |
+| 56 | innere-endokrin-neuromuskulaer | 2.642 | 6 | 13 | 20 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 34–35, Zwißler Kap. 85, 106); Schilddrüse, Phäochromozytom, Myasthenie | offen |
+| 57 | befundinterpretation | 2.851 | 6 | 14 | 21 | Neu aus PR 79: Abgleich mit EDAIC-Teil-2-Format; Blutgase, Gerinnung, Echo vertiefen | offen |
+| 58 | ethik-palliativmedizin | 3.135 | 6 | 12 | 22 | Neu aus PR 79: Lehrbuchabgleich (Zwißler, Morgan Kap. 58); Abbildungen ergänzen | offen |
+| 59 | reanimation-neugeborene-kinder | 3.206 | 6 | 12 | 21 | Neu aus PR 79: Abgleich mit ERC 2025 und Zwißler; Kinderdosierungen, Neugeborenenversorgung | offen |
+| 60 | allgemeinanaesthesie | 4.183 | 8 | 15 | 24 | Neu aus PR 79: Länge erreicht; Lehrbuchabgleich, Karten ergänzen | prüfen |
 
-Kapitel aus PR 79 (Anatomie, Allgemeinanästhesie, Innere Medizin, Befundinterpretation, Kinderreanimation, Ethik) und
-spätere neue Kapitel werden nach ihrem Merge bewertet und hier angehängt, bevor die Liste als abgeschlossen gilt.
+Die Kapitel aus PR 79 sind seit dem 16.12.2026 als Zeilen 54–60 aufgenommen. Spätere neue Kapitel werden nach ihrem Merge
+bewertet und hier angehängt, bevor die Liste als abgeschlossen gilt.
