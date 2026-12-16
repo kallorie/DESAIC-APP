@@ -24,7 +24,6 @@ import herzgefaess from './chapters/herz-gefaesschirurgie/glossary.ts'
 import geriatrie from './chapters/geriatrische-patienten/glossary.ts'
 import narkosetiefe from './chapters/narkosetiefe-eeg/glossary.ts'
 import atemweg from './chapters/atemwegsmanagement/glossary.ts'
-import anatomie from './chapters/anatomie-anaesthesie/glossary.ts'
 import allgemein from './chapters/allgemeinanaesthesie/glossary.ts'
 import herz from './chapters/innere-herz-kreislauf/glossary.ts'
 import lunge from './chapters/innere-lunge/glossary.ts'
@@ -68,7 +67,6 @@ export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   ...geriatrie,
   ...narkosetiefe,
   ...atemweg,
-  ...anatomie,
   ...allgemein,
   ...herz,
   ...lunge,

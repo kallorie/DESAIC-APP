@@ -8,18 +8,6 @@ import type { SyllabusNode } from '../src/content/types'
  */
 export const SYLLABUS: SyllabusNode[] = [
   {
-    id: 'anatomy',
-    title: 'Anatomie',
-    paper: 'A',
-    children: [
-      { id: 'anatomy.airway', title: 'Kopf, Hals, oberer Atemweg und Larynx' },
-      { id: 'anatomy.thorax', title: 'Thorax, Herz, Koronarien und Bronchialbaum' },
-      { id: 'anatomy.vessels', title: 'Gefäße und Oberflächenanatomie für Zugänge' },
-      { id: 'anatomy.nerves', title: 'Plexus, periphere Nerven und Dermatome' },
-      { id: 'anatomy.head', title: 'Schädelbasis, Hirnnerven und Hirngefäße' },
-    ],
-  },
-  {
     id: 'physio',
     title: 'Physiologie',
     paper: 'A',

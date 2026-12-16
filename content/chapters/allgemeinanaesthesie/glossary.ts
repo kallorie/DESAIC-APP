@@ -73,6 +73,13 @@ const entries: GlossaryEntry[] = [
     section: 'ambulante-anästhesie-und-anästhesie-außerhalb-des-operationssaals',
     short: 'Anästhesie in Endoskopie, Radiologie, Kardiologie oder MRT; gleiche Standards wie im Operationssaal.',
   },
+  {
+    term: 'Femoralisdreieck',
+    aliases: ['Trigonum femorale', 'femoral triangle'],
+    chapter: CHAPTER,
+    section: 'gefäße-für-zentrale-und-arterielle-zugänge',
+    short: 'Von lateral nach medial Nerv, Arterie, Vene; Punktion unterhalb des Leistenbands.',
+  },
 ]
 
 export default entries

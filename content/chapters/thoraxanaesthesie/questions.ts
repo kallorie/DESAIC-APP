@@ -545,6 +545,45 @@ const questions: Question[] = [
     answer: 0,
     explanation: 'Permeabilitätsödem der Restlunge 1–3 Tage postoperativ mit dem Bild eines ARDS und hoher Letalität.',
   },
+  {
+    id: 'an-mtf-trachea',
+    type: 'mtf',
+    stem: 'Zur Anatomie von Trachea und Bronchialbaum beim Erwachsenen:',
+    items: [
+      { text: 'Die Carina liegt in Höhe des Angulus sterni.', correct: true, explanation: 'Angulus sterni, zweite Rippe, Th4/5 und Carina liegen auf einer Höhe.' },
+      { text: 'Der rechte Hauptbronchus ist länger als der linke.', correct: false, explanation: 'Rechts etwa 2,5 cm, links etwa 5 cm.' },
+      { text: 'Der rechte Oberlappenbronchus geht 1,5–2 cm nach der Carina ab.', correct: true, explanation: 'Deshalb ist ein rechtsseitiger Doppellumentubus schwer zu platzieren, ohne den Oberlappen zu verlegen.' },
+      { text: 'Kopfbeugung verschiebt die Tubusspitze nach kaudal.', correct: true, explanation: 'Etwa 2 cm; Kopfstreckung zieht sie nach kranial.' },
+      { text: 'Die Pars membranacea liegt ventral.', correct: false, explanation: 'Sie verschließt die Knorpelspangen dorsal und grenzt an den Ösophagus.' },
+    ],
+  },
+  {
+    id: 'an-mtf-pleura',
+    type: 'mtf',
+    stem: 'Zu Thoraxwand, Pleura und Zwerchfell:',
+    items: [
+      { text: 'Das interkostale Gefäß-Nerven-Bündel verläuft am Unterrand der Rippe.', correct: true, explanation: 'Im Sulcus costae, von kranial Vene, Arterie, Nerv.' },
+      { text: 'Pleurapunktionen erfolgen am Unterrand der oberen Rippe.', correct: false, explanation: 'Am Oberrand der unteren Rippe, um das Bündel zu schonen.' },
+      { text: 'Die Pleurakuppel überragt die Klavikula.', correct: true, explanation: 'Um 2–3 cm; Grundlage des Pneumothoraxrisikos supraklavikulärer Punktionen.' },
+      { text: 'Der N. phrenicus stammt aus C3–C5.', correct: true, explanation: 'Merksatz: C3, 4 und 5 halten das Zwerchfell am Leben.' },
+      { text: 'Die Pleura visceralis ist schmerzempfindlich.', correct: false, explanation: 'Nur die Pleura parietalis ist sensibel innerviert.' },
+    ],
+  },
+  {
+    id: 'an-sba-dlt',
+    type: 'sba',
+    stem: 'Warum wird für die meisten thoraxchirurgischen Eingriffe ein linksseitiger Doppellumentubus bevorzugt?',
+    options: [
+      'Der linke Hauptbronchus ist weiter als der rechte.',
+      'Der rechte Oberlappenbronchus geht so früh ab, dass ein rechtsseitiger Tubus ihn leicht verlegt.',
+      'Die linke Lunge ist größer als die rechte.',
+      'Der linke Hauptbronchus verläuft steiler.',
+      'Der Aortenbogen schützt die linksseitige Tubusspitze.',
+    ],
+    answer: 1,
+    explanation:
+      'Der rechte Oberlappenbronchus geht 1,5–2 cm nach der Carina ab, der linke Hauptbronchus ist etwa 5 cm lang. Ein linksseitiger Tubus hat daher einen größeren Sicherheitsabstand. Der rechte Bronchus ist weiter und steiler, die rechte Lunge größer.',
+  },
 ]
 
 export default questions

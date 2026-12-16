@@ -278,6 +278,18 @@ const questions: Question[] = [
       },
     ],
   },
+  {
+    id: 'an-mtf-landmarken',
+    type: 'mtf',
+    stem: 'Zur Oberflächenanatomie:',
+    items: [
+      { text: 'Der Ringknorpel liegt in Höhe C6.', correct: true, explanation: 'Ebenso das Tuberculum caroticum am Querfortsatz C6.' },
+      { text: 'Der untere Skapulawinkel liegt in Höhe Th7.', correct: true, explanation: 'Orientierung für thorakale Epiduralkatheter.' },
+      { text: 'Das Rückenmark endet beim Neugeborenen höher als beim Erwachsenen.', correct: false, explanation: 'Beim Neugeborenen tiefer, etwa L3; beim Erwachsenen L1/2.' },
+      { text: 'Die Tuffier-Linie liegt meist in Höhe L4/5.', correct: true, explanation: 'Sie wird palpatorisch oft zu tief eingeschätzt; tatsächlich liegt die Punktion häufig ein Segment höher.' },
+      { text: 'Der Duralsack endet beim Erwachsenen in Höhe L5.', correct: false, explanation: 'Er reicht bis S2.' },
+    ],
+  },
 ]
 
 export default questions

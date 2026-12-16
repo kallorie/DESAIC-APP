@@ -235,6 +235,27 @@ const entries: GlossaryEntry[] = [
     section: S7,
     short: 'Messung des Leckvolumens bei entblocktem Cuff; über etwa 110 ml spricht gegen einen Post-Extubationsstridor.',
   },
+  {
+    term: 'N. laryngeus recurrens',
+    aliases: ['Nervus laryngeus recurrens', 'Recurrensparese', 'recurrent laryngeal nerve'],
+    chapter: 'atemwegsmanagement',
+    section: 'oberer-atemweg-und-larynx',
+    short: 'Ast des N. vagus; motorisch für alle inneren Kehlkopfmuskeln außer dem M. cricothyroideus, sensibel unterhalb der Stimmlippen.',
+  },
+  {
+    term: 'N. laryngeus superior',
+    aliases: ['Nervus laryngeus superior', 'superior laryngeal nerve'],
+    chapter: 'atemwegsmanagement',
+    section: 'oberer-atemweg-und-larynx',
+    short: 'Vagusast; R. internus sensibel oberhalb der Stimmlippen, R. externus motorisch für den M. cricothyroideus.',
+  },
+  {
+    term: 'M. cricoarytaenoideus posterior',
+    aliases: ['Posticus'],
+    chapter: 'atemwegsmanagement',
+    section: 'oberer-atemweg-und-larynx',
+    short: 'Einziger Öffner der Stimmritze, innerviert vom N. laryngeus recurrens.',
+  },
 ]
 
 export default entries

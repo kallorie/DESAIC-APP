@@ -167,6 +167,18 @@ const questions: Question[] = [
     answer: 1,
     explanation: 'Die Summe beträgt 8 Punkte; erforderlich sind mindestens 9. Nach Behandlung der Übelkeit und erneuter Beurteilung kann die Entlassung erfolgen.',
   },
+  {
+    id: 'an-mtf-zugang',
+    type: 'mtf',
+    stem: 'Zur Anatomie zentralvenöser und arterieller Zugänge:',
+    items: [
+      { text: 'Die V. jugularis interna liegt meist lateral der A. carotis communis.', correct: true, explanation: 'Lateral und oberflächlich; bei starker Kopfdrehung kann sie die Arterie überlagern.' },
+      { text: 'Die V. subclavia ist bei Blutung gut komprimierbar.', correct: false, explanation: 'Sie liegt unter der Klavikula und ist nicht komprimierbar.' },
+      { text: 'Im Femoralisdreieck liegt die Vene medial der Arterie.', correct: true, explanation: 'Von lateral: Nerv, Arterie, Vene.' },
+      { text: 'Eine Punktion der A. femoralis oberhalb des Leistenbands ist sicherer.', correct: false, explanation: 'Oberhalb droht eine nicht komprimierbare retroperitoneale Blutung.' },
+      { text: 'Die linke V. jugularis interna ist wegen des geraderen Verlaufs zur V. cava superior bevorzugt.', correct: false, explanation: 'Rechts ist der Weg gerade; links liegen Ductus thoracicus und eine höher stehende Pleurakuppel.' },
+    ],
+  },
 ]
 
 export default questions

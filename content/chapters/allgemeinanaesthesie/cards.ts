@@ -23,6 +23,8 @@ const cards: Flashcard[] = [
   { id: 'ga-beach', front: 'Blutdruck in Beach-Chair-Position?', back: 'Auf Höhe des äußeren Gehörgangs beziehen; 0,75 mmHg weniger pro cm über dem Messort.' },
   { id: 'ga-padss', front: 'PADSS-Kriterien?', back: 'Vitalparameter, Gehfähigkeit, Übelkeit/Erbrechen, Schmerz, Wundblutung; je 0–2 Punkte, Entlassung ab 9 ohne ein Kriterium mit 0.' },
   { id: 'ga-sedierung', front: 'Stufen der Sedierung?', back: 'Minimal (Anxiolyse), moderat (Reaktion auf Ansprache), tief (Reaktion auf Schmerz, Atmung evtl. unzureichend), Allgemeinanästhesie.' },
+  { id: 'an-ijv', front: 'Lage der V. jugularis interna im Ultraschall?', back: 'Lateral und oberflächlich der A. carotis communis, unter dem M. sternocleidomastoideus; komprimierbar, atemvariabel.' },
+  { id: 'an-femoral', front: 'Femoralisdreieck von lateral nach medial?', back: 'Nerv, Arterie, Vene (NAV), dann Lymphknoten; Punktion unterhalb des Leistenbands.' },
 ]
 
 export default cards

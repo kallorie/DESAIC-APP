@@ -190,6 +190,13 @@ const entries: GlossaryEntry[] = [
     section: 'lokalanästhetika-adjuvanzien-und-katheter',
     short: 'Katheter zur kontinuierlichen Gabe von Lokalanästhetikum an einen Nerv.',
   },
+  {
+    term: 'Ganglion stellatum',
+    aliases: ['Ganglion cervicothoracicum', 'stellate ganglion'],
+    chapter: 'regionalanaesthesie-peripher',
+    section: 'plexus-periphere-nerven-und-dermatome',
+    short: 'Sympathisches Ganglion vor dem Querfortsatz C7; seine Blockade verursacht ein Horner-Syndrom.',
+  },
 ]
 
 export default entries
