@@ -92,6 +92,41 @@ const entries: GlossaryEntry[] = [
     section: 'irreversibler-hirnfunktionsausfall',
     short: 'Prüfung des Atemantriebs bei einem paCO₂ von mindestens 60 mmHg im Rahmen der Hirntoddiagnostik.',
   },
+  {
+    term: 'Lindegaard-Index',
+    aliases: ['Lindegaard ratio'],
+    chapter: 'neurointensivmedizin',
+    section: 'subarachnoidalblutung-auf-der-intensivstation',
+    short: 'Verhältnis der Flussgeschwindigkeit in der A. cerebri media zu der in der extrakraniellen A. carotis interna; über 3 spricht für Vasospasmus, unter 3 für Hyperämie.',
+  },
+  {
+    term: 'Herpes-simplex-Enzephalitis',
+    aliases: ['HSV-Enzephalitis', 'herpes simplex encephalitis'],
+    chapter: 'neurointensivmedizin',
+    section: 'infektionen-des-zentralnervensystems',
+    short: 'Hämorrhagisch-nekrotisierende Entzündung der Temporallappen; Aciclovir wird schon bei Verdacht gegeben.',
+  },
+  {
+    term: 'Waterhouse-Friderichsen-Syndrom',
+    aliases: [],
+    chapter: 'neurointensivmedizin',
+    section: 'infektionen-des-zentralnervensystems',
+    short: 'Fulminante Meningokokkensepsis mit Purpura, Verbrauchskoagulopathie und Nebennierenblutung.',
+  },
+  {
+    term: 'Druckreaktivitätsindex',
+    aliases: ['PRx', 'pressure reactivity index'],
+    chapter: 'neurointensivmedizin',
+    section: 'neuromonitoring-und-stufentherapie-des-hirndrucks',
+    short: 'Gleitende Korrelation zwischen arteriellem Mitteldruck und ICP; positive Werte zeigen eine gestörte zerebrale Autoregulation.',
+  },
+  {
+    term: 'Lundberg-Wellen',
+    aliases: ['Plateauwellen', 'Lundberg A waves'],
+    chapter: 'neurointensivmedizin',
+    section: 'neuromonitoring-und-stufentherapie-des-hirndrucks',
+    short: 'Muster im ICP-Verlauf; A-Wellen sind minutenlange Plateaus auf 50–100 mmHg und kündigen eine Dekompensation an.',
+  },
 ]
 
 export default entries

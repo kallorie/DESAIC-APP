@@ -482,6 +482,104 @@ const questions: Question[] = [
     ],
   },
   {
+    id: 'ni-mtf-sab',
+    type: 'mtf',
+    stem: 'Zur Intensivtherapie nach aneurysmatischer Subarachnoidalblutung:',
+    items: [
+      {
+        text: 'Die verzögerte zerebrale Ischämie tritt typischerweise zwischen Tag 4 und 14 auf.',
+        correct: true,
+        explanation: 'Sie betrifft etwa ein Drittel der Patienten und ist die wichtigste vermeidbare Ursache von Behinderung nach SAB.',
+      },
+      {
+        text: 'Nimodipin verbessert das Ergebnis vor allem, weil es den angiographischen Vasospasmus beseitigt.',
+        correct: false,
+        explanation:
+          'Nimodipin verbessert das Ergebnis, senkt aber die angiographische Spasmusrate kaum; vermutet wird eine neuroprotektive Wirkung.',
+      },
+      {
+        text: 'Eine prophylaktische Hypervolämie senkt die Rate verzögerter Ischämien.',
+        correct: false,
+        explanation:
+          'Die prophylaktische Triple-H-Therapie ist verlassen; sie verursacht Lungenödem und kardiale Dekompensation ohne Nutzen. Ziel ist Euvolämie.',
+      },
+      {
+        text: 'Bei symptomatischer verzögerter Ischämie wird eine induzierte Hypertension eingesetzt.',
+        correct: true,
+        explanation: 'Meist mit Noradrenalin, schrittweise bis zur Besserung des Defizits; refraktär folgen Spasmolyse oder Angioplastie.',
+      },
+      {
+        text: 'Eine routinemäßige Anfallsprophylaxe mit Phenytoin wird empfohlen.',
+        correct: false,
+        explanation: 'Phenytoin war in Beobachtungsstudien mit schlechterem Ergebnis verbunden; behandelt werden manifeste Anfälle.',
+      },
+    ],
+  },
+  {
+    id: 'ni-mtf-meningitis',
+    type: 'mtf',
+    stem: 'Zur akuten bakteriellen Meningitis beim Erwachsenen:',
+    items: [
+      {
+        text: 'Pneumokokken und Meningokokken sind die häufigsten Erreger.',
+        correct: true,
+        explanation: 'Listerien kommen bei Älteren, Schwangeren und Immunsupprimierten hinzu, nach Neurochirurgie Staphylokokken und Gramnegative.',
+      },
+      {
+        text: 'Cephalosporine der dritten Generation erfassen Listerien.',
+        correct: false,
+        explanation: 'Listerien sind gegen Cephalosporine resistent; bei Risiko wird Ampicillin ergänzt.',
+      },
+      {
+        text: 'Dexamethason wird kurz vor oder mit der ersten Antibiotikadosis gegeben.',
+        correct: true,
+        explanation: '10 mg alle 6 h über vier Tage senken bei Pneumokokkenmeningitis Letalität und Hörverlust; nach begonnener Antibiose ist der Nutzen unklar.',
+      },
+      {
+        text: 'Bei Bewusstseinsstörung wird die Antibiotikagabe bis nach dem CT aufgeschoben.',
+        correct: false,
+        explanation: 'Das CT vor der Lumbalpunktion ist sinnvoll, Dexamethason und Antibiotika werden aber vorher gegeben. Verzögerung verschlechtert die Prognose.',
+      },
+      {
+        text: 'Ein Liquor-Serum-Glukosequotient unter 0,4 spricht für eine bakterielle Genese.',
+        correct: true,
+        explanation: 'Typisch sind dazu über 1.000 Zellen/µl, überwiegend Granulozyten, und ein Protein über 100 mg/dl.',
+      },
+    ],
+  },
+  {
+    id: 'ni-mtf-icp-kurve',
+    type: 'mtf',
+    stem: 'Zur Interpretation des intrakraniellen Drucks:',
+    items: [
+      {
+        text: 'Überragt der zweite Gipfel der ICP-Pulswelle den ersten, ist die intrakranielle Compliance vermindert.',
+        correct: true,
+        explanation: 'P2 spiegelt die Hirnelastance; normalerweise ist P1 der höchste Gipfel.',
+      },
+      {
+        text: 'Lundberg-A-Wellen sind harmlose atemabhängige Schwankungen.',
+        correct: false,
+        explanation: 'A-Wellen sind Plateauwellen auf 50–100 mmHg über Minuten und kündigen eine Einklemmung an; C-Wellen sind harmlos.',
+      },
+      {
+        text: 'Ein positiver Druckreaktivitätsindex (PRx) spricht für gestörte Autoregulation.',
+        correct: true,
+        explanation: 'Der ICP folgt dann passiv dem arteriellen Druck; Werte über etwa 0,25 sind prognostisch ungünstig.',
+      },
+      {
+        text: 'Glukokortikoide senken den Hirndruck beim Schädel-Hirn-Trauma und verbessern das Ergebnis.',
+        correct: false,
+        explanation: 'Beim Trauma sind sie schädlich; indiziert sind sie nur beim vasogenen peritumoralen Ödem.',
+      },
+      {
+        text: 'Hyperventilation auf einen paCO₂ unter 30 mmHg ist als Dauertherapie geeignet.',
+        correct: false,
+        explanation: 'Starke Hypokapnie verursacht zerebrale Ischämie; milde Hyperventilation (32–35 mmHg) dient nur zur Überbrückung.',
+      },
+    ],
+  },
+  {
     id: 'ni-sba-1',
     type: 'sba',
     stem: 'Ein 68-jähriger Patient mit Aphasie und Hemiparese seit 2 h hat einen Verschluss der A. cerebri media; Blutdruck 205/115 mmHg, keine Antikoagulation. Was ist das nächste Vorgehen?',
@@ -542,6 +640,51 @@ const questions: Question[] = [
     answer: 3,
     explanation:
       'Bei sekundärer Hirnschädigung ab dem 3. Lebensjahr beträgt die Beobachtungszeit 72 h, sofern kein ergänzendes Verfahren die Irreversibilität belegt.',
+  },
+  {
+    id: 'ni-sba-natrium-sab',
+    type: 'sba',
+    stem: 'Am sechsten Tag nach Coiling eines Aneurysmas fällt das Serumnatrium auf 127 mmol/l. Die Patientin ist polyurisch, der Hämatokrit steigt, sie wird somnolent. Welche Maßnahme ist am ehesten richtig?',
+    options: [
+      'Flüssigkeitsrestriktion auf 800 ml/d',
+      'Isotone oder hypertone Kochsalzlösung, Euvolämie anstreben, gegebenenfalls Fludrocortison',
+      'Desmopressin',
+      'Furosemid und freie Wasserzufuhr',
+      'Nimodipin absetzen',
+    ],
+    answer: 1,
+    explanation:
+      'Polyurie und Hämokonzentration sprechen für ein zerebrales Salzverlustsyndrom mit Hypovolämie. Restriktion wäre beim SIADH richtig, verschlechtert hier aber die verzögerte Ischämie. Desmopressin verstärkt die Hyponatriämie, Nimodipin wird fortgeführt.',
+  },
+  {
+    id: 'ni-sba-tcd',
+    type: 'sba',
+    stem: 'Nach SAB misst der transkranielle Doppler in der A. cerebri media 180 cm/s, in der extrakraniellen A. carotis interna 90 cm/s. Der Patient erhält Noradrenalin und hat 38,9 °C Fieber. Wie ist der Befund einzuordnen?',
+    options: [
+      'Schwerer Vasospasmus, sofortige Angioplastie',
+      'Am ehesten Hyperämie, Lindegaard-Index 2',
+      'Normalbefund',
+      'Zerebraler Kreislaufstillstand',
+      'Leichter Vasospasmus mit Index 4',
+    ],
+    answer: 1,
+    explanation:
+      'Der Lindegaard-Index beträgt 180/90 = 2. Unter 3 spricht er für erhöhten Gesamtfluss, etwa durch Hypertension und Fieber, nicht für einen Spasmus. Ein Spasmus würde nur die intrakranielle Geschwindigkeit erhöhen.',
+  },
+  {
+    id: 'ni-sba-hsv',
+    type: 'sba',
+    stem: 'Eine 54-Jährige wird mit Fieber, Wesensänderung, Aphasie und einem fokalen Anfall aufgenommen. Das MRT zeigt eine Signalanhebung im linken Temporallappen. Was ist der dringlichste Schritt?',
+    options: [
+      'PCR-Ergebnis abwarten, dann behandeln',
+      'Aciclovir 10 mg/kg alle 8 h sofort beginnen',
+      'Hochdosiert Glukokortikoide allein',
+      'Ceftriaxon allein',
+      'Stereotaktische Biopsie vor jeder Therapie',
+    ],
+    answer: 1,
+    explanation:
+      'Das Bild entspricht einer Herpes-simplex-Enzephalitis. Unbehandelt liegt die Letalität bei etwa 70 %; Aciclovir wird bei Verdacht sofort gegeben. Bis zum Ausschluss einer bakteriellen Meningitis werden oft zusätzlich Antibiotika gegeben, Ceftriaxon allein deckt die Virusinfektion aber nicht ab.',
   },
 ]
 
