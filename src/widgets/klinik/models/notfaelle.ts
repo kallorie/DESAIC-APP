@@ -138,3 +138,37 @@ export function hypothermiaStage(i: HypoInput): HypoStage {
     }
   return { stage: 'schwer', clinic: 'bewusstlos, Arrhythmiegefahr', warming: 'schonende Rettung, Zentrum mit ECLS-Möglichkeit', ecls }
 }
+
+/** Luftdruck in kPa in der Höhe h (m) nach der internationalen Standardatmosphäre. */
+export function barometricKPa(heightM: number): number {
+  return 101.325 * Math.pow(1 - 2.25577e-5 * Math.max(heightM, 0), 5.25588)
+}
+
+/** Ausdehnung eines eingeschlossenen Gasvolumens bei Aufstieg von Meereshöhe (Boyle-Mariotte, isotherm). */
+export function gasExpansion(heightM: number): number {
+  return 101.325 / barometricKPa(heightM)
+}
+
+/** Inspiratorischer O₂-Partialdruck (kPa) bei gegebener FiO₂ in der Höhe, abzüglich Wasserdampf 6,3 kPa. */
+export function inspiredPO2(heightM: number, fio2: number): number {
+  return (barometricKPa(heightM) - 6.3) * fio2
+}
+
+export type VentDrive = 'turbine' | 'pneumatisch'
+
+/**
+ * Sauerstoffverbrauch eines Transportbeatmungsgeräts in l/min, vereinfacht:
+ * Der O₂-Anteil oberhalb der Raumluft wird aus der Flasche gedeckt; pneumatisch
+ * angetriebene Geräte verbrauchen zusätzlich etwa 1 l/min Treibgas.
+ */
+export function ventO2Consumption(minuteVolume: number, fio2: number, drive: VentDrive): number {
+  const fromCylinder = (minuteVolume * (Math.min(Math.max(fio2, 0.21), 1) - 0.21)) / 0.79
+  return fromCylinder + (drive === 'pneumatisch' ? 1 : 0)
+}
+
+/** Sauerstoffvorrat einer Flasche (l) und Reichweite (min) bei gegebenem Verbrauch. */
+export function o2Supply(cylinderL: number, pressureBar: number, consumptionLMin: number) {
+  const litres = cylinderL * pressureBar
+  const minutes = consumptionLMin > 0 ? litres / consumptionLMin : Infinity
+  return { litres, minutes }
+}

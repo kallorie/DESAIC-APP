@@ -1,14 +1,16 @@
 Notfälle außerhalb des Operationssaals verlangen ein strukturiertes Vorgehen unter Zeitdruck, oft mit unvollständiger Information und in
 einem Team, das sich erst am Patienten zusammenfindet. Dieses Kapitel ordnet die Erstuntersuchung nach ABCDE, die Organisation von
-Notfallteams und die häufigsten nichttraumatischen Notfälle: akutes Koronarsyndrom, Lungenembolie, akute Atemnot, Vergiftungen und
-Umweltnotfälle. Reanimation, Anaphylaxie, maligne Hyperthermie, Trauma und Verbrennung einschließlich Kohlenmonoxid- und
+Notfallteams, die häufigsten nichttraumatischen Notfälle (akutes Koronarsyndrom, Lungenembolie, akute Atemnot, Bewusstseinsstörung und
+metabolische Entgleisungen, Vergiftungen und Umweltnotfälle) sowie den Transport kritisch kranker Patienten. Reanimation, Anaphylaxie, maligne Hyperthermie, Trauma und Verbrennung einschließlich Kohlenmonoxid- und
 Cyanidvergiftung sind in eigenen Kapiteln dargestellt.
 
 <Englisch>
 ABCDE approach · medical emergency team · rapid response system · early warning score · crisis resource management · closed-loop
 communication · SBAR · acute coronary syndrome · STEMI · NSTE-ACS · pulmonary embolism · sPESI · right ventricular dysfunction · systemic
 thrombolysis · acute severe asthma · COPD exacerbation · non-invasive ventilation · acute cardiogenic pulmonary oedema · toxidrome ·
-gastrointestinal decontamination · activated charcoal · antidote · accidental hypothermia · afterdrop · ECLS rewarming · drowning · heat stroke
+gastrointestinal decontamination · activated charcoal · antidote · accidental hypothermia · afterdrop · ECLS rewarming · drowning · heat stroke ·
+hypoglycaemia · diabetic ketoacidosis · hyperosmolar hyperglycaemic state · hyperkalaemia · inter-hospital transfer · altitude physiology ·
+decompression illness
 </Englisch>
 
 ## Erstuntersuchung und innerklinisches Notfallteam
@@ -92,6 +94,23 @@ können helfen, größere verschlechtern die Septumverschiebung. Noradrenalin h�
 Kontraktilität stützen. Narkoseeinleitung und Überdruckbeatmung können den Kreislauf zusammenbrechen lassen und werden möglichst vermieden
 oder mit vorbereiteten Vasopressoren durchgeführt.
 
+<Vertiefung title="Troponinalgorithmus, NSTE-ACS und Lyse bei Lungenembolie">
+
+Mit hochsensitiven Troponintests lässt sich ein Myokardinfarkt nach dem 0/1-h-Algorithmus der ESC innerhalb einer Stunde ein- oder
+ausschließen: Ein sehr niedriger Ausgangswert oder ein niedriger Wert ohne Anstieg nach einer Stunde schließt ihn weitgehend aus, ein hoher
+Ausgangswert oder ein deutlicher Anstieg macht ihn wahrscheinlich, dazwischen wird nach drei Stunden erneut gemessen. Beim NSTE-ACS richtet
+sich der Zeitpunkt der Koronarangiographie nach dem Risiko. Hämodynamische Instabilität, kardiogener Schock, therapierefraktäre Angina,
+lebensbedrohliche Arrhythmien und mechanische Komplikationen verlangen eine sofortige Angiographie innerhalb von 2 h wie beim STEMI, ein
+gesicherter NSTEMI oder dynamische ST-Veränderungen eine frühe innerhalb von 24 h. Erhöhtes Troponin ohne Koronarsyndrom, etwa bei Sepsis,
+Lungenembolie oder Tachyarrhythmie, wird als Myokardschaden und nicht als Infarkt bezeichnet.
+
+Die systemische Lyse der Hochrisiko-Lungenembolie erfolgt mit Alteplase 100 mg über 2 h, beim Kreislaufstillstand mit 0,6 mg/kg (höchstens
+50 mg) über 15 min; nach einer Lyse unter Reanimation wird die Herzdruckmassage 60–90 min fortgesetzt. Unfraktioniertes Heparin wird
+während der Lyse pausiert und danach fortgeführt. Das Blutungsrisiko liegt bei schweren Blutungen um 10 %, intrakranielle Blutungen bei
+etwa 2 %. Katheterverfahren mit lokaler niedrig dosierter Lyse oder Thrombusaspiration sind Alternativen bei hohem Blutungsrisiko.
+
+</Vertiefung>
+
 </Lang>
 
 ## Akute Atemnot
@@ -140,6 +159,85 @@ senken die Atemarbeit und die linksventrikuläre Nachlast.
 
 </Lang>
 
+## Bewusstseinsstörung und metabolische Notfälle
+
+<Kurz>
+- Bei jeder Bewusstseinsstörung zuerst ABCDE und Blutzucker; Ursachen strukturell (Blutung, Infarkt, Trauma) oder metabolisch-toxisch (Glukose, Natrium, Sauerstoff, CO₂, Temperatur, Gifte, Infektion).
+- Hypoglykämie unter 70 mg/dl (3,9 mmol/l), schwer bei Fremdhilfebedarf: Glukose 10–20 g i.v. (z. B. 100–200 ml Glukose 10 %), ohne Zugang Glukagon 1 mg i.m.; bei Alkoholabusus Thiamin.
+- Diabetische Ketoazidose: Glukose über 250 mg/dl, pH unter 7,3, Bicarbonat unter 18 mmol/l, Ketone; Volumen zuerst, dann Insulin 0,1 IE/kg/h, sobald Kalium über 3,5 mmol/l.
+- Hyperglykämisches hyperosmolares Syndrom: Glukose über 600 mg/dl, Osmolalität über 320 mosmol/kg, kaum Ketose; großer Volumenbedarf, Insulin niedriger dosiert, Natrium langsam korrigieren.
+- Hyperkaliämie mit EKG-Veränderungen: Calcium i.v. zum Membranschutz, dann Insulin mit Glukose und Salbutamol zur Umverteilung, Elimination durch Diuretika oder Dialyse.
+</Kurz>
+
+<IcuColumns
+  nr="59.4"
+  title="Diabetische Ketoazidose und hyperosmolares Syndrom"
+  legend="Leitbefunde und Therapieschwerpunkte der beiden hyperglykämischen Krisen. Mischformen sind häufig; bei beiden kommt das Volumen vor dem Insulin."
+  source="Zwißler, Kap. 9 und Kap. 106; Morgan, Kap. 35"
+  cols={[
+    { head: 'Ketoazidose', tone: 'art', items: ['eher Typ 1, Tage', 'Glukose über 250 mg/dl', 'pH unter 7,3, HCO₃⁻ unter 18', 'Anionenlücke über 12', 'Kussmaul-Atmung', 'Insulin 0,1 IE/kg/h'] },
+    { head: 'Hyperosmolar', tone: 'ven', items: ['eher Typ 2, Älter', 'Glukose über 600 mg/dl', 'pH über 7,3', 'Osmolalität über 320', 'Bewusstseinsstörung', 'Volumen, Insulin 0,05 IE/kg/h'] },
+    { head: 'Gemeinsam', tone: 'cond', items: ['Defizit 5–10 l', 'Kalium vor Insulin', 'Glukose langsam senken', 'Auslöser suchen', 'Thromboseprophylaxe'] },
+  ]}
+/>
+
+<Lang>
+
+Eine Bewusstseinsstörung ist ein Leitsymptom mit breiter Differenzialdiagnose. Nach Sicherung von Atemweg, Atmung und Kreislauf werden
+die rasch behandelbaren Ursachen geklärt: Blutzucker, Sauerstoff, Kohlendioxid, Temperatur, Natrium und Intoxikationen. Die Glasgow Coma
+Scale und die Pupillen beschreiben Ausmaß und Verlauf; Seitenzeichen, Anisokorie, Meningismus und Krampfanfälle weisen auf eine strukturelle
+Ursache, die eine sofortige Bildgebung verlangt. Ein Patient mit GCS bis 8 kann seine Atemwege meist nicht mehr schützen, die Indikation zur
+Intubation richtet sich aber nach Schutzreflexen, Aspirationsgefahr, Gasaustausch und Verlauf und nicht allein nach der Zahl.
+
+Die **Hypoglykämie** ist die häufigste metabolische Ursache und wird in jeder Bewusstseinsstörung sofort gemessen. Typisch sind adrenerge
+Zeichen wie Schwitzen, Zittern und Tachykardie, gefolgt von neuroglykopenischen Zeichen bis zu Krampfanfall, Koma und Herdsymptomen, die einen
+Schlaganfall imitieren. Betablocker und eine lange Diabetesdauer verschleiern die Warnzeichen. Behandelt wird mit Glukose intravenös,
+bevorzugt 10 %, weil 40 % die Venen schädigt; ohne Zugang wirkt Glukagon 1 mg intramuskulär, nicht aber bei leeren Glykogenspeichern
+etwa nach Alkoholexzess. Nach Sulfonylharnstoffen und langwirksamen Insulinen kehrt die Hypoglykämie zurück und erfordert eine längere
+Überwachung mit Glukoseinfusion. Bei Verdacht auf Alkoholabusus oder Mangelernährung wird vor oder mit der Glukose Thiamin gegeben, um eine
+Wernicke-Enzephalopathie nicht auszulösen.
+
+Die **diabetische Ketoazidose** entsteht bei absolutem Insulinmangel: Die Lipolyse liefert Fettsäuren, aus denen die Leber Ketonkörper bildet,
+während die Glukoseverwertung ausfällt. Es folgen eine metabolische Azidose mit vergrößerter Anionenlücke, eine osmotische Diurese mit
+Defiziten von 5–10 l Wasser und erheblichen Mengen Natrium, Kalium und Phosphat, Erbrechen, Bauchschmerzen und Kussmaul-Atmung. Auslöser sind
+Infektionen, Therapiefehler, Erstmanifestation, Myokardinfarkt und SGLT2-Hemmer, die eine euglykäme Ketoazidose mit Glukose unter
+250 mg/dl verursachen können. Das **hyperglykämische hyperosmolare Syndrom** betrifft eher ältere Typ-2-Diabetiker; die Restinsulinwirkung
+verhindert die Ketose, die über Tage laufende osmotische Diurese führt zu extremer Hyperglykämie, Exsikkose und hoher Osmolalität mit
+Bewusstseinsstörung. Seine Letalität ist höher als die der Ketoazidose.
+
+Die Therapie folgt bei beiden derselben Reihenfolge. Zuerst wird Volumen gegeben, etwa 1 l isotone Kristalloidlösung in der ersten Stunde,
+danach nach Kreislauf und Diurese; das senkt bereits die Glukose. Vor dem Insulin wird das Kalium bestimmt: Insulin verschiebt Kalium in die
+Zellen und kann trotz anfangs normalen oder hohen Serumkaliums eine lebensgefährliche Hypokaliämie auslösen. Liegt es unter 3,5 mmol/l, wird
+zuerst substituiert; sonst wird mit Insulin als kontinuierliche Infusion von etwa 0,1 IE/kg/h begonnen, beim hyperosmolaren Syndrom
+niedriger, und Kalium wird parallel ersetzt. Die Glukose soll um etwa 50–75 mg/dl pro Stunde fallen; ab etwa 250 mg/dl wird Glukose
+zugeführt und das Insulin fortgesetzt, bis die Ketoazidose behoben ist, denn das Ziel ist die Azidose, nicht der Blutzucker. Bicarbonat ist
+nur bei einem pH unter etwa 6,9 vertretbar. Das gemessene Natrium ist durch den osmotischen Wasserausstrom erniedrigt und steigt mit
+fallender Glukose; Osmolalität und korrigiertes Natrium sollen langsam sinken, weil sonst, vor allem bei Kindern und Jugendlichen, ein
+Hirnödem droht.
+
+Eine **Hyperkaliämie** über 6,5 mmol/l oder mit EKG-Veränderungen wie hohen spitzen T-Wellen, PQ-Verlängerung, Verlust der P-Welle,
+breitem QRS und Sinuswellenmuster ist ein Notfall. Calcium (10 ml Calciumchlorid 10 % oder 30 ml Calciumgluconat 10 %) stabilisiert innerhalb
+von Minuten die Membran, ohne das Kalium zu senken. Insulin 10 IE mit 25 g Glukose und inhaliertes Salbutamol verschieben Kalium für einige
+Stunden in die Zellen; Natriumbicarbonat hilft vor allem bei Azidose. Die Elimination gelingt über Schleifendiuretika, Kationenaustauscher
+und bei Nierenversagen über die Dialyse. Succinylcholin ist kontraindiziert.
+
+<Pruefung>
+Häufige Falle: Insulin vor Kaliumkontrolle. In der Ketoazidose ist das Gesamtkörperkalium trotz normalem Serumwert vermindert; Insulin ohne
+Substitution löst Arrhythmien aus. Zweite Falle: Insulin wird gestoppt, wenn die Glukose normal ist, obwohl die Ketose fortbesteht.
+</Pruefung>
+
+<Vertiefung title="Korrigiertes Natrium und effektive Osmolalität">
+
+Die effektive Osmolalität lässt sich als 2 × Natrium + Glukose (beides in mmol/l) abschätzen; Harnstoff zählt nicht, weil er die
+Zellmembran frei passiert. Glukose in mg/dl wird durch 18 geteilt. Für das korrigierte Natrium wird pro 100 mg/dl Glukose über 100 mg/dl
+etwa 1,6 mmol/l (nach neueren Daten eher 2,4 mmol/l) zum gemessenen Wert addiert. Ein Patient mit Natrium 130 mmol/l und Glukose
+1.000 mg/dl hat ein korrigiertes Natrium von etwa 144–152 mmol/l und eine effektive Osmolalität von etwa 316 mosmol/kg; er ist also
+hyperton dehydriert. Fällt bei sinkender Glukose das Natrium nicht an, ist zu viel freies Wasser gegeben worden.
+
+</Vertiefung>
+
+</Lang>
+
 ## Vergiftungen
 
 <Kurz>
@@ -150,7 +248,7 @@ senken die Atemarbeit und die linksventrikuläre Nachlast.
 - Paracetamol: Spiegel ab 4 h nach Einnahme ins Nomogramm; N-Acetylcystein schützt die Leber, am besten innerhalb von 8 h.
 </Kurz>
 
-<NfTox nr="59.4" legend="Die klassischen Toxidrome nach Pupillen, Bewusstsein, Herz- und Atemfrequenz, Haut und Darmgeräuschen. Die Grafik zeigt den Anteil übereinstimmender Merkmale und das zugehörige Antidot." source="Gesamtwerk" />
+<NfTox nr="59.5" legend="Die klassischen Toxidrome nach Pupillen, Bewusstsein, Herz- und Atemfrequenz, Haut und Darmgeräuschen. Die Grafik zeigt den Anteil übereinstimmender Merkmale und das zugehörige Antidot." source="Gesamtwerk" />
 
 <Lang>
 
@@ -179,7 +277,7 @@ allen voran Lokalanästhetika, kommt Lipidemulsion zum Einsatz.
 </Lang>
 
 <IcuColumns
-  nr="59.5"
+  nr="59.6"
   title="Ausgewählte Antidote"
   legend="Häufig benötigte Antidote und ihre Indikationen. Die Dosierung erfolgt nach aktueller Fachinformation und Rücksprache mit dem Giftinformationszentrum."
   source="Gesamtwerk"
@@ -201,7 +299,7 @@ allen voran Lokalanästhetika, kommt Lipidemulsion zum Einsatz.
 - Hitzschlag: Kerntemperatur über 40 °C mit ZNS-Störung; sofortige aggressive Kühlung.
 </Kurz>
 
-<NfHypo nr="59.6" legend="Stadien der akzidentellen Hypothermie nach Kerntemperatur mit Leitsymptom, Art der Wiedererwärmung und Indikation zur Zuweisung an ein Zentrum mit extrakorporaler Kreislaufunterstützung." source="Morgan, Kap. 52; Gesamtwerk" />
+<NfHypo nr="59.7" legend="Stadien der akzidentellen Hypothermie nach Kerntemperatur mit Leitsymptom, Art der Wiedererwärmung und Indikation zur Zuweisung an ein Zentrum mit extrakorporaler Kreislaufunterstützung." source="Morgan, Kap. 52; Gesamtwerk" />
 
 <Lang>
 
@@ -225,5 +323,76 @@ beginnt mit fünf Beatmungen. Wegen der Gefahr eines verzögerten Lungenödems w
 Stunden beobachtet. Beim Hitzschlag steigt die Kerntemperatur über 40 °C mit Bewusstseinsstörung, Krampfanfällen oder Koma. Prognose
 bestimmend ist die Zeit bis zur Kühlung; am wirksamsten ist das Eintauchen in kaltes Wasser, sonst Verdunstungskühlung. Antipyretika
 wirken nicht, weil der Sollwert nicht verstellt ist.
+
+<Vertiefung title="Hitzschlag, Höhenkrankheit und Tauchunfall">
+
+Der klassische Hitzschlag betrifft Ältere und chronisch Kranke bei Hitzewellen, der Anstrengungshitzschlag junge Gesunde bei körperlicher
+Belastung. Hyperthermie über 40 °C schädigt Zellen direkt; es folgen Rhabdomyolyse, akutes Nierenversagen, Leberversagen, disseminierte
+intravasale Gerinnung und Multiorganversagen. Gekühlt wird bis etwa 38,5–39 °C, schneller als 0,15 °C/min ist mit Kaltwasserimmersion
+möglich. Dantrolen wirkt nicht. Differenzialdiagnosen sind maligne Hyperthermie, malignes neuroleptisches Syndrom, Serotoninsyndrom,
+sympathomimetische und anticholinerge Intoxikation, Thyreotoxikose und Sepsis.
+
+Höhenkrankheit entsteht ab etwa 2.500 m durch Hypoxie; das Höhenhirnödem zeigt Ataxie und Bewusstseinsstörung, das Höhenlungenödem
+Dyspnoe und Husten durch ungleichmäßige hypoxische Vasokonstriktion. Wichtigste Therapie ist der Abstieg, ergänzt durch Sauerstoff,
+Dexamethason beim Hirnödem und Nifedipin beim Lungenödem. Beim Tauchunfall bilden sich nach zu raschem Aufstieg Stickstoffblasen im
+Gewebe und Blut (Dekompressionskrankheit), oder überdehnte Alveolen rupturieren mit arterieller Gasembolie. Behandelt wird mit 100 %
+Sauerstoff, Flüssigkeit, flacher Lagerung und hyperbarer Sauerstofftherapie; beim Lufttransport muss die Flughöhe niedrig bleiben.
+
+</Vertiefung>
+
+</Lang>
+
+## Intra- und Interhospitaltransport
+
+<Kurz>
+- Jeder Transport eines Intensivpatienten ist ein Risiko: Diskonnektion, Dislokation von Tubus und Kathetern, Hypotension bei Umlagerung, Monitoringlücken; ein Großteil der Zwischenfälle ist vermeidbar.
+- Indikation als Abwägung von Nutzen und Risiko; den nicht transportfähigen Patienten gibt es so wenig wie den nicht narkosefähigen.
+- Vorbereitung: Arzt-Arzt-Gespräch, stabile Zugänge (großzügig ZVK und arterielle Kanüle), gesicherter Atemweg vor statt während des Transports, Pneumothorax entlasten.
+- Monitoring wie auf der Intensivstation fortführen: EKG, SpO₂, invasive Blutdruckmessung, Kapnographie bei Beatmung; Intensivrespirator statt Beutel.
+- Sauerstoffvorrat = Flaschenvolumen × Druck; mindestens die doppelte Transportzeit einplanen. In der Höhe dehnen sich eingeschlossene Gase aus, der inspiratorische O₂-Partialdruck sinkt.
+</Kurz>
+
+<NfTransport
+  nr="59.8"
+  legend="Reichweite des Sauerstoffvorrats für ein Transportbeatmungsgerät und Folgen der Höhe für eingeschlossene Gase und den inspiratorischen O₂-Partialdruck. Vereinfachte Rechnung ohne Leckagen."
+  source="Zwißler, Kap. 150"
+/>
+
+<Lang>
+
+Intensivpatienten werden zur Diagnostik, zu Eingriffen oder zur Verlegung in ein Zentrum transportiert. Jeder Transport erhöht Morbidität und
+Letalität, nicht durch die Bewegung selbst, sondern durch Missgeschicke, Lücken in Monitoring und Therapie, den Stress für den Patienten und den
+Spontanverlauf der Erkrankung. Bis zu einem Drittel der Transporte ist von Zwischenfällen wie Diskonnektion, abgeknickten Schläuchen,
+leerer Sauerstoffflasche oder akkuloser Spritzenpumpe begleitet, und die meisten wären vermeidbar gewesen. Spezialisierte, eingespielte
+Teams senken Zahl und Schwere der Zwischenfälle.
+
+Die Indikation ist eine Einzelfallentscheidung zwischen behandelndem und aufnehmendem Arzt. Vor einer Verlegung klärt das Arzt-Arzt-Gespräch
+Zustand, Dringlichkeit und notwendige Ausrüstung. Der Patient wird vor dem Transport so weit wie möglich stabilisiert: Volumenstatus
+optimiert, kontrollierbare Blutungen gestillt, der Atemweg im Zweifel vorher gesichert, ein Pneumothorax drainiert. Katecholamine laufen über
+einen zentralen Zugang, nicht zu hoch konzentriert und möglichst mit Trägerlösung, damit kleine Laufratenänderungen und Spritzenwechsel keine
+Blutdruckschwankungen auslösen; für Zusatzmedikamente bleibt ein separater Zugang frei. Ventrikeldrainagen werden vor Lageänderungen kurz
+abgeklemmt, Thoraxdrainagen mit Wasserschloss unter Patientenniveau transportiert. Eine aktuelle Blutgasanalyse erlaubt, den endtidalen
+CO₂-Wert unterwegs richtig einzuordnen.
+
+Unterwegs wird das Monitoring der Intensivstation fortgesetzt; die invasive Blutdruckmessung ist die sicherste Kreislaufüberwachung, und der
+Transport kann ihre Indikation begründen. Beatmet wird mit einem Intensivtransportrespirator, der auch differenzierte Formen und
+nichtinvasive Beatmung beherrscht; ein Handbeatmungsbeutel mit PEEP-Ventil ist Reserve, nicht Standard, weil er Oxygenierung und Ventilation
+unzuverlässig hält. Vor Abfahrt und nach jeder Umlagerung wird ein Cross-Check aller Messwerte, Einstellungen, Gas- und Stromreserven
+durchgeführt. Die Fußtieflagerung beim Einladen und Beschleunigung in Kopf-Fuß-Richtung können bei Hypovolämie eine Hypotension auslösen.
+
+Der Sauerstoffvorrat einer Flasche ergibt sich aus Volumen mal Fülldruck: Eine 10-l-Flasche mit 200 bar enthält etwa 2.000 l. Der
+Verbrauch eines Beatmungsgeräts entspricht bei FiO₂ 1,0 etwa dem Atemminutenvolumen, pneumatisch angetriebene Geräte verbrauchen zusätzlich
+Treibgas. Geplant wird mit mindestens der doppelten erwarteten Transportzeit. Beim Lufttransport kommen die Gasgesetze hinzu: Mit sinkendem
+Umgebungsdruck dehnen sich eingeschlossene Gasvolumina nach Boyle-Mariotte aus, bei 1.500 m etwa um den Faktor 1,2, bei einem Kabinendruck
+entsprechend 2.400 m um etwa ein Drittel. Betroffen sind der Cuff des Tubus, ein Pneumothorax, intrakranielle Luft nach Trauma oder Operation,
+Luft im Darm und in Augen nach Gastamponade. Ein Pneumothorax wird vor dem Flug drainiert, der Cuffdruck kontrolliert oder mit Kochsalz
+gefüllt. Gleichzeitig sinkt der inspiratorische Sauerstoffpartialdruck; ein Patient, der auf Meereshöhe mit einem paO₂ von 60 mmHg gerade
+90 % Sättigung erreicht, liegt auf dem steilen Teil der Bindungskurve und entsättigt in Reiseflughöhe deutlich. Bei kritischen Patienten kann
+die Flughöhe begrenzt werden.
+
+<Merke>
+Monitoring und Therapie werden während des Transports nicht reduziert, sondern im Zweifel erweitert. Was im Aufzug fehlt, lässt sich dort nicht
+mehr beschaffen.
+</Merke>
 
 </Lang>

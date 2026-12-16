@@ -531,6 +531,147 @@ const questions: Question[] = [
     answer: 2,
     explanation: 'Unter 30 °C höchstens drei Schocks und kein Adrenalin; Wiedererwärmung mit ECLS.',
   },
+  {
+    id: 'nf-mtf-dka',
+    type: 'mtf',
+    stem: 'Zur Therapie der diabetischen Ketoazidose:',
+    items: [
+      {
+        text: 'Vor Beginn der Insulininfusion wird das Serumkalium bestimmt.',
+        correct: true,
+        explanation: 'Insulin verschiebt Kalium in die Zellen; unter 3,5 mmol/l wird zuerst substituiert, sonst drohen Arrhythmien.',
+      },
+      {
+        text: 'Die Insulininfusion wird beendet, sobald die Glukose unter 200 mg/dl fällt.',
+        correct: false,
+        explanation: 'Ziel ist die Beseitigung der Ketoazidose; ab etwa 250 mg/dl wird Glukose zugeführt und Insulin fortgesetzt.',
+      },
+      {
+        text: 'Bicarbonat ist bei einem pH unter 7,2 routinemäßig indiziert.',
+        correct: false,
+        explanation: 'Bicarbonat ist allenfalls unter pH 6,9 vertretbar; die Azidose bessert sich unter Volumen und Insulin.',
+      },
+      {
+        text: 'SGLT2-Hemmer können eine Ketoazidose mit nahezu normaler Glukose auslösen.',
+        correct: true,
+        explanation: 'Euglykäme Ketoazidose, besonders perioperativ bei Nüchternheit; Ketone und Blutgase messen.',
+      },
+      {
+        text: 'Ein zu schneller Abfall der Osmolalität kann bei Kindern ein Hirnödem verursachen.',
+        correct: true,
+        explanation: 'Deshalb werden Glukose und Osmolalität langsam gesenkt und das korrigierte Natrium beobachtet.',
+      },
+    ],
+  },
+  {
+    id: 'nf-mtf-kalium',
+    type: 'mtf',
+    stem: 'Zur Notfalltherapie der Hyperkaliämie:',
+    items: [
+      {
+        text: 'Calcium senkt die Serumkaliumkonzentration.',
+        correct: false,
+        explanation: 'Calcium stabilisiert die Membran innerhalb von Minuten, das Kalium bleibt unverändert.',
+      },
+      {
+        text: 'Insulin mit Glukose verschiebt Kalium vorübergehend in die Zellen.',
+        correct: true,
+        explanation: 'Etwa 10 IE mit 25 g Glukose; Wirkung über einige Stunden, Blutzucker kontrollieren.',
+      },
+      {
+        text: 'Inhaliertes Salbutamol wirkt additiv zu Insulin.',
+        correct: true,
+        explanation: 'β₂-Stimulation aktiviert die Na⁺/K⁺-ATPase.',
+      },
+      {
+        text: 'Ein breiter QRS-Komplex ist ein Spätzeichen und verlangt sofortiges Handeln.',
+        correct: true,
+        explanation: 'Er kann in ein Sinuswellenmuster und Kammerflimmern oder Asystolie übergehen.',
+      },
+      {
+        text: 'Succinylcholin ist zur Notfallintubation geeignet.',
+        correct: false,
+        explanation: 'Succinylcholin erhöht das Kalium um etwa 0,5 mmol/l; bei Hyperkaliämie ist Rocuronium die Wahl.',
+      },
+    ],
+  },
+  {
+    id: 'nf-mtf-transport',
+    type: 'mtf',
+    stem: 'Zum Transport von Intensivpatienten:',
+    items: [
+      {
+        text: 'Die Mehrzahl der Transportzwischenfälle ist vermeidbar.',
+        correct: true,
+        explanation: 'In Analysen waren rund 90 % durch Vorbereitung, Ausrüstung und Teamqualifikation vermeidbar.',
+      },
+      {
+        text: 'Ein Handbeatmungsbeutel ist für beatmete Patienten das Standardverfahren beim Transport.',
+        correct: false,
+        explanation: 'Er hält Oxygenierung und Ventilation unzuverlässig; Standard ist ein Intensivtransportrespirator, der Beutel ist Reserve.',
+      },
+      {
+        text: 'Eine 10-l-Flasche mit 200 bar enthält etwa 2.000 l Sauerstoff.',
+        correct: true,
+        explanation: 'Vorrat = Volumen × Druck. Geplant wird mit mindestens der doppelten Transportzeit.',
+      },
+      {
+        text: 'In 1.500 m Höhe dehnt sich ein Pneumothorax etwa um den Faktor 1,2 aus.',
+        correct: true,
+        explanation: 'Boyle-Mariotte: Der Umgebungsdruck sinkt auf etwa 85 kPa; vor dem Flug wird drainiert.',
+      },
+      {
+        text: 'Der Transport selbst kann die Indikation für eine invasive Blutdruckmessung begründen.',
+        correct: true,
+        explanation: 'Die invasive Messung gilt unterwegs als sicherste Kreislaufüberwachung.',
+      },
+    ],
+  },
+  {
+    id: 'nf-sba-hhs',
+    type: 'sba',
+    stem: 'Eine 82-jährige Typ-2-Diabetikerin ist somnolent: Glukose 1.050 mg/dl, Natrium 132 mmol/l, pH 7,36, Ketone im Urin schwach positiv, Kalium 4,8 mmol/l. Was ist der erste Therapieschritt?',
+    options: [
+      'Insulinbolus 10 IE i.v.',
+      'Isotone Kristalloidlösung, etwa 1 l in der ersten Stunde, danach nach Kreislauf und Diurese',
+      'Natriumbicarbonat',
+      'Hypotone Kochsalzlösung 0,45 % rasch infundieren',
+      'Furosemid zur Diuresesteigerung',
+    ],
+    answer: 1,
+    explanation:
+      'Hyperglykämisches hyperosmolares Syndrom mit großem Volumendefizit. Zuerst Volumen; Insulin folgt niedrig dosiert. Ein Insulinbolus und hypotone Lösungen senken die Osmolalität zu schnell, Bicarbonat ist ohne Azidose sinnlos, Diuretika verschlimmern die Exsikkose.',
+  },
+  {
+    id: 'nf-sba-hypoglykaemie',
+    type: 'sba',
+    stem: 'Ein bekannter Alkoholiker wird bewusstlos aufgefunden, Blutzucker 32 mg/dl, kein venöser Zugang möglich. Welche Maßnahme ist am wenigsten zuverlässig?',
+    options: [
+      'Intraossärer Zugang und Glukose 10 %',
+      'Glukagon 1 mg i.m.',
+      'Thiamin vor oder mit der Glukose',
+      'Atemwegssicherung nach Bewusstseinslage',
+      'Wiederholte Blutzuckermessung',
+    ],
+    answer: 1,
+    explanation:
+      'Glukagon mobilisiert Leberglykogen; bei Alkoholikern und Mangelernährung sind die Speicher leer, daher wirkt es unzuverlässig. Intraossäre Glukose, Thiamin gegen die Wernicke-Enzephalopathie und Atemwegsschutz sind angemessen.',
+  },
+  {
+    id: 'nf-sba-flug',
+    type: 'sba',
+    stem: 'Ein Patient mit Schädel-Hirn-Trauma, Pneumozephalus und kleinem, nicht drainiertem Pneumothorax soll per Hubschrauber verlegt werden. Was ist vor dem Flug am wichtigsten?',
+    options: [
+      'Nichts, da die Flughöhe gering ist',
+      'Thoraxdrainage anlegen, Cuffdruck kontrollieren und eine niedrige Flughöhe absprechen',
+      'Lachgas zur Sedierung',
+      'FiO₂ auf 0,21 senken',
+      'Hyperventilation auf paCO₂ 25 mmHg',
+    ],
+    answer: 1,
+    explanation:
+      'Eingeschlossene Gase dehnen sich mit sinkendem Umgebungsdruck aus. Ein Pneumothorax wird vor dem Flug drainiert, der Cuff kontrolliert, und bei intrakranieller Luft kann die Flughöhe begrenzt werden. Lachgas würde Gasräume zusätzlich vergrößern, starke Hyperventilation verursacht Ischämie.',
+  },
 ]
 
 export default questions

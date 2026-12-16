@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hypothermiaStage, peRisk, toxidromeMatch } from '../widgets/klinik/models/notfaelle'
+import { barometricKPa, gasExpansion, hypothermiaStage, inspiredPO2, o2Supply, peRisk, toxidromeMatch, ventO2Consumption } from '../widgets/klinik/models/notfaelle'
 
 describe('Lungenembolie', () => {
   const base = { shock: false, spesi: false, rv: false, troponin: false }
@@ -33,5 +33,21 @@ describe('Hypothermie', () => {
     expect(hypothermiaStage({ temp: 31, arrest: false, unstable: true }).ecls).toBe(true)
     expect(hypothermiaStage({ temp: 25, arrest: false, unstable: false }).stage).toBe('schwer')
     expect(hypothermiaStage({ temp: 26, arrest: true, unstable: false }).warming).toContain('3 Defibrillationen')
+  })
+})
+
+describe('Transport: Höhe und Sauerstoffvorrat', () => {
+  it('berechnet Luftdruck und Gasausdehnung in der Höhe', () => {
+    expect(barometricKPa(0)).toBeCloseTo(101.3, 1)
+    expect(gasExpansion(1500)).toBeCloseTo(1.19, 2)
+    expect(gasExpansion(2400)).toBeCloseTo(1.34, 2)
+    expect(inspiredPO2(0, 0.21)).toBeCloseTo(19.9, 1)
+    expect(inspiredPO2(2400, 0.21)).toBeLessThan(16)
+  })
+  it('schätzt O₂-Verbrauch und Reichweite', () => {
+    expect(ventO2Consumption(8, 1, 'turbine')).toBeCloseTo(8)
+    expect(ventO2Consumption(8, 0.5, 'turbine')).toBeCloseTo(2.94, 2)
+    expect(ventO2Consumption(8, 1, 'pneumatisch')).toBeCloseTo(9)
+    expect(o2Supply(10, 200, 8)).toEqual({ litres: 2000, minutes: 250 })
   })
 })

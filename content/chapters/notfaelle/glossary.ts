@@ -113,6 +113,34 @@ const entries: GlossaryEntry[] = [
     section: 'umweltnotfälle',
     short: 'Respiratorische Beeinträchtigung durch Untertauchen in Flüssigkeit.',
   },
+  {
+    term: 'Hyperglykämisches hyperosmolares Syndrom',
+    aliases: ['hyperosmolares Koma', 'hyperosmolar hyperglycaemic state'],
+    chapter: 'notfaelle',
+    section: 'bewusstseinsstörung-und-metabolische-notfälle',
+    short: 'Hyperglykämische Krise mit Glukose über 600 mg/dl und Osmolalität über 320 mosmol/kg ohne wesentliche Ketose.',
+  },
+  {
+    term: 'Korrigiertes Natrium',
+    aliases: ['corrected sodium'],
+    chapter: 'notfaelle',
+    section: 'bewusstseinsstörung-und-metabolische-notfälle',
+    short: 'Um den Verdünnungseffekt der Hyperglykämie korrigiertes Serumnatrium, etwa plus 1,6–2,4 mmol/l je 100 mg/dl Glukose über 100.',
+  },
+  {
+    term: 'Interhospitaltransport',
+    aliases: ['Intensivtransport', 'inter-hospital transfer'],
+    chapter: 'notfaelle',
+    section: 'intra--und-interhospitaltransport',
+    short: 'Verlegung eines Intensivpatienten zwischen Kliniken mit fortgeführtem Monitoring und Therapie auf Intensivniveau.',
+  },
+  {
+    term: 'Dekompressionskrankheit',
+    aliases: ['decompression illness', 'Caissonkrankheit'],
+    chapter: 'notfaelle',
+    section: 'umweltnotfälle',
+    short: 'Gasblasenbildung im Gewebe nach zu raschem Druckabfall, etwa beim Tauchen; Therapie mit Sauerstoff und hyperbarer Kammer.',
+  },
 ]
 
 export default entries

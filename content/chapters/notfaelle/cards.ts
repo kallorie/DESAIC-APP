@@ -166,6 +166,71 @@ const cards: Flashcard[] = [
     front: 'Hitzschlag?',
     back: 'Kerntemperatur über 40 °C mit ZNS-Störung; sofortige Kühlung, am besten Eintauchen; Antipyretika unwirksam.',
   },
+  {
+    id: 'nf-bewusstsein',
+    front: 'Bewusstseinsstörung: rasch behandelbare Ursachen?',
+    back: 'Glukose, Sauerstoff, CO₂, Temperatur, Natrium, Intoxikation (Opioide, Benzodiazepine), Infektion.\nStrukturell: Blutung, Infarkt, Trauma; Seitenzeichen, Anisokorie, Meningismus.',
+  },
+  {
+    id: 'nf-hypoglykaemie',
+    front: 'Therapie der schweren Hypoglykämie?',
+    back: 'Glukose 10–20 g i.v. (Glukose 10 % bevorzugt); ohne Zugang Glukagon 1 mg i.m. (unwirksam bei leeren Speichern).\nThiamin bei Alkoholabusus. Sulfonylharnstoffe: lange überwachen.',
+  },
+  {
+    id: 'nf-dka-kriterien',
+    front: 'Diabetische Ketoazidose: Kriterien?',
+    back: 'Glukose über 250 mg/dl (euglykäm unter SGLT2-Hemmern möglich), pH unter 7,3, Bicarbonat unter 18 mmol/l, Ketonämie, Anionenlücke über 12.',
+  },
+  {
+    id: 'nf-dka-therapie',
+    front: 'Reihenfolge der Therapie bei DKA?',
+    back: '1. Volumen (1 l in der ersten Stunde).\n2. Kalium prüfen: unter 3,5 zuerst substituieren.\n3. Insulin 0,1 IE/kg/h.\n4. Ab 250 mg/dl Glukose zuführen, Insulin bis Ketose weg.\nBicarbonat nur pH unter 6,9.',
+  },
+  {
+    id: 'nf-hhs',
+    front: 'Hyperosmolares hyperglykämisches Syndrom?',
+    back: 'Glukose über 600 mg/dl, Osmolalität über 320 mosmol/kg, pH über 7,3, kaum Ketone.\nÄltere Typ-2-Diabetiker, hohe Letalität.\nVolumen, Insulin niedrig (0,05 IE/kg/h), Natrium langsam korrigieren.',
+  },
+  {
+    id: 'nf-osmo',
+    front: 'Effektive Osmolalität und korrigiertes Natrium?',
+    back: 'Osmolalität ≈ 2 × Na + Glukose (mmol/l; mg/dl durch 18).\nKorrigiertes Na: + 1,6 (bis 2,4) mmol/l je 100 mg/dl Glukose über 100.',
+  },
+  {
+    id: 'nf-hyperkaliaemie',
+    front: 'Notfalltherapie der Hyperkaliämie?',
+    back: 'Calcium i.v. (Membranschutz, Minuten).\nInsulin 10 IE + Glukose 25 g, Salbutamol inhalativ (Umverteilung).\nBicarbonat bei Azidose.\nElimination: Schleifendiuretika, Austauscher, Dialyse.\nKein Succinylcholin.',
+  },
+  {
+    id: 'nf-transport-risiko',
+    front: 'Warum ist der Intensivtransport riskant?',
+    back: 'Missgeschicke (Diskonnektion, Dislokation), Lücken in Monitoring und Therapie, Transportstress (Lagerung, Beschleunigung, Lärm, Kälte), Spontanverlauf. Rund 90 % der Zwischenfälle vermeidbar.',
+  },
+  {
+    id: 'nf-transport-vorbereitung',
+    front: 'Vorbereitung eines Intensivtransports?',
+    back: 'Arzt-Arzt-Gespräch, Stabilisierung, Atemweg vorher sichern, Pneumothorax drainieren, ZVK und arterielle Kanüle großzügig, Katecholamine mit Trägerlösung, EVD abklemmen, aktuelle BGA, Cross-Check.',
+  },
+  {
+    id: 'nf-o2-vorrat',
+    front: 'Sauerstoffvorrat und Planung?',
+    back: 'Vorrat = Flaschenvolumen × Druck (10 l × 200 bar = 2.000 l).\nVerbrauch bei FiO₂ 1,0 etwa AMV, pneumatisch plus Treibgas.\nMindestens doppelte Transportzeit einplanen.',
+  },
+  {
+    id: 'nf-hoehe',
+    front: 'Lufttransport: physikalische Probleme?',
+    back: 'Gasausdehnung (Boyle): 1.500 m Faktor 1,2, Kabine 2.400 m etwa 1,34; Cuff, Pneumothorax, Pneumozephalus, Darm, Gas im Auge.\nSinkender PIO₂: Entsättigung bei grenzwertigem paO₂.',
+  },
+  {
+    id: 'nf-lyse-le',
+    front: 'Lyse bei Hochrisiko-Lungenembolie?',
+    back: 'Alteplase 100 mg über 2 h; unter Reanimation 0,6 mg/kg (max. 50 mg) über 15 min, dann 60–90 min weiter reanimieren.\nHeparin während Lyse pausieren.',
+  },
+  {
+    id: 'nf-hitzschlag-kuehlung',
+    front: 'Hitzschlag: Definition und Therapie?',
+    back: 'Kerntemperatur über 40 °C mit ZNS-Störung; klassisch (Ältere) oder Anstrengung (Junge).\nSofort kühlen, am besten Kaltwasserimmersion, bis 38,5–39 °C. Antipyretika und Dantrolen wirkungslos.',
+  },
 ]
 
 export default cards
