@@ -161,6 +161,7 @@ const cards: Flashcard[] = [
     front: 'Zerebrales Salzverlustsyndrom?',
     back: 'Hyponatriämie mit Natriurese und Hypovolämie (natriuretische Peptide), v. a. nach SAB. Volumen und Natrium ersetzen, nie restringieren.',
   },
+  { id: 'an-okulokardial', front: 'Okulokardialer Reflex?', back: 'Afferenz V1 (N. trigeminus), Efferenz N. vagus; Bradykardie bis Asystolie. Zug beenden, Atropin.' },
 ]
 
 export default cards

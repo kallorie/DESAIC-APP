@@ -107,6 +107,13 @@ const entries: GlossaryEntry[] = [
     section: 'neurologische-und-infektiöse-komplikationen',
     short: 'Selbstlimitierender Rücken- und Gesäßschmerz ohne Defizit nach Spinalanästhesie, vor allem mit Lidocain.',
   },
+  {
+    term: 'Tuffier-Linie',
+    aliases: ['Intercristallinie', "Tuffier's line"],
+    chapter: 'regionalanaesthesie-rueckenmarknah',
+    section: 'oberflächenanatomie-und-landmarken',
+    short: 'Verbindungslinie der Beckenkämme, meist in Höhe L4/5.',
+  },
 ]
 
 export default entries

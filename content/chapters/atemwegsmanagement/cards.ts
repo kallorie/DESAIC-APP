@@ -131,6 +131,12 @@ const cards: Flashcard[] = [
     front: 'Was gehört nach einem schwierigen Atemweg dokumentiert?',
     back: 'Verlauf, verwendete Geräte, Grund des Scheiterns, was funktioniert hat.\nPlan für Extubation und für die nächste Narkose.\nAnästhesieausweis für den Patienten, Aufklärung über den Befund.',
   },
+  { id: 'an-larynx-nerven', front: 'Sensible Innervation von Zungengrund bis Trachea?', back: 'N. glossopharyngeus: hinteres Zungendrittel, Vallecula, Epiglottis-Vorderseite\nR. internus N. laryngeus superior: bis zu den Stimmlippen\nN. laryngeus recurrens: unterhalb der Stimmlippen' },
+  { id: 'an-larynx-motorik', front: 'Motorik des Larynx?', back: 'R. externus N. laryngeus superior: M. cricothyroideus (Spanner)\nN. laryngeus recurrens: alle übrigen inneren Muskeln, einziger Öffner M. cricoarytaenoideus posterior' },
+  { id: 'an-recurrens-verlauf', front: 'Verlauf des N. laryngeus recurrens?', back: 'Links um den Aortenbogen, rechts um die A. subclavia, dann in der Rinne zwischen Trachea und Ösophagus aufwärts.' },
+  { id: 'an-recurrens-parese', front: 'Folgen einer Recurrensparese?', back: 'Einseitig: Heiserkeit.\nBeidseitig: Paramedianstellung, inspiratorischer Stridor, mögliche Verlegung.' },
+  { id: 'an-krikoid', front: 'Besonderheit des Ringknorpels?', back: 'Einziger geschlossener Knorpelring der Atemwege, Höhe C6; Angriffspunkt des Krikoiddrucks.' },
+  { id: 'an-konio', front: 'Wo liegt der Zugang zur Notfallkoniotomie?', back: 'Lig. cricothyroideum zwischen Schild- und Ringknorpel, etwa 1 cm hoch und 2–3 cm breit.' },
 ]
 
 export default cards

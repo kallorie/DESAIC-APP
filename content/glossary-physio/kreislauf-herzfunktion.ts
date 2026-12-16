@@ -123,4 +123,32 @@ export const entries: GlossaryEntry[] = [
     section: 'der-arbeitspunkt-herzfunktion-und-venöser-rückstrom',
     short: 'Schnittpunkt von Herzfunktions- und Rückstromkurve; nur dort sind Auswurf und Rückstrom gleich groß.',
   },
+  {
+    term: 'Ramus interventricularis anterior',
+    aliases: ['RIVA', 'LAD', 'left anterior descending artery'],
+    chapter: CHAPTER,
+    section: 'herz-koronararterien-und-reizleitung',
+    short: 'Ast der linken Koronararterie für Vorderwand, Spitze und vorderes Septum; Ischämie in V1–V4.',
+  },
+  {
+    term: 'Ramus circumflexus',
+    aliases: ['RCX', 'circumflex artery'],
+    chapter: CHAPTER,
+    section: 'herz-koronararterien-und-reizleitung',
+    short: 'Ast der linken Koronararterie für die Seitenwand; Ischämie in I, aVL, V5–V6.',
+  },
+  {
+    term: 'Rechte Koronararterie',
+    aliases: ['right coronary artery', 'A. coronaria dextra'],
+    chapter: CHAPTER,
+    section: 'herz-koronararterien-und-reizleitung',
+    short: 'Versorgt rechten Ventrikel, meist Hinterwand sowie Sinus- und AV-Knoten; Ischämie in II, III, aVF.',
+  },
+  {
+    term: 'Versorgungstyp',
+    aliases: ['koronarer Versorgungstyp', 'coronary dominance'],
+    chapter: CHAPTER,
+    section: 'herz-koronararterien-und-reizleitung',
+    short: 'Benannt nach der Arterie, aus der der R. interventricularis posterior entspringt; Rechtsversorgung bei etwa 80 %.',
+  },
 ]

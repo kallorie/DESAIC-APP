@@ -121,6 +121,9 @@ const cards: Flashcard[] = [
     front: 'Periphere Blockaden unter Antithrombotika (ESAIC/ESRA 2022)?',
     back: 'Oberflächlich, komprimierbar: nach individueller Abwägung möglich.\nTief, nicht komprimierbar (z. B. Plexus lumbalis, paravertebral): wie rückenmarknahe Verfahren.',
   },
+  { id: 'an-plexus-brachialis', front: 'Aufbau des Plexus brachialis?', back: 'Wurzeln C5–Th1 → Trunci (superior, medius, inferior) → Divisionen → Faszikel (lateral, medial, posterior zur A. axillaris) → Endäste.' },
+  { id: 'an-faszikel', front: 'Endäste der Faszikel?', back: 'Lateral: N. musculocutaneus, Anteil N. medianus\nMedial: N. ulnaris, Anteil N. medianus\nPosterior: N. radialis, N. axillaris' },
+  { id: 'an-dermatome', front: 'Dermatom-Landmarken?', back: 'C4 Schulter, Th4 Mamille, Th6 Xiphoid, Th10 Nabel, L1 Leiste, S1 lateraler Fußrand' },
 ]
 
 export default cards

@@ -24,6 +24,13 @@ import herzgefaess from './chapters/herz-gefaesschirurgie/glossary.ts'
 import geriatrie from './chapters/geriatrische-patienten/glossary.ts'
 import narkosetiefe from './chapters/narkosetiefe-eeg/glossary.ts'
 import atemweg from './chapters/atemwegsmanagement/glossary.ts'
+import allgemein from './chapters/allgemeinanaesthesie/glossary.ts'
+import herz from './chapters/innere-herz-kreislauf/glossary.ts'
+import lunge from './chapters/innere-lunge/glossary.ts'
+import endokrin from './chapters/innere-endokrin-neuromuskulaer/glossary.ts'
+import befund from './chapters/befundinterpretation/glossary.ts'
+import neugeborene from './chapters/reanimation-neugeborene-kinder/glossary.ts'
+import ethik from './chapters/ethik-palliativmedizin/glossary.ts'
 
 /**
  * Fachbegriffe der klinischen Kapitel (Paper B).
@@ -60,4 +67,11 @@ export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   ...geriatrie,
   ...narkosetiefe,
   ...atemweg,
+  ...allgemein,
+  ...herz,
+  ...lunge,
+  ...endokrin,
+  ...befund,
+  ...neugeborene,
+  ...ethik,
 ]

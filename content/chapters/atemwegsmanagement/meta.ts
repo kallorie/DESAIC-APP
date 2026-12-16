@@ -38,6 +38,7 @@ const meta: ChapterMeta = {
       url: 'https://www.cochrane.org/CD008874',
     },
     { book: 'zwissler', chapter: 'Kap. 12 Atemwegsmanagement' },
+    { book: 'zwissler', chapter: 'Kap. 43 Endotracheale Intubation', pages: '707–717' },
     { book: 'striebel', chapter: 'Kap. 13 Freihalten der Atemwege und Intubation' },
     { book: 'morgan', chapter: 'Kap. 19 Airway Management' },
     {

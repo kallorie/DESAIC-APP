@@ -546,6 +546,18 @@ const questions: Question[] = [
     answer: 0,
     explanation: 'Hyponatriämie mit Hypovolämie und Natriurese spricht für Salzverlust; Restriktion verschlimmert den Vasospasmus.',
   },
+  {
+    id: 'an-mtf-reflexe',
+    type: 'mtf',
+    stem: 'Zu Reflexen mit Hirnnervenbeteiligung:',
+    items: [
+      { text: 'Die Afferenz des okulokardialen Reflexes verläuft über den N. trigeminus.', correct: true, explanation: 'Über V1 zum sensiblen Trigeminuskern.' },
+      { text: 'Die Efferenz des okulokardialen Reflexes verläuft über den N. facialis.', correct: false, explanation: 'Die Efferenz ist der N. vagus.' },
+      { text: 'Der Karotissinusreflex hat seine Afferenz im N. glossopharyngeus.', correct: true, explanation: 'Über den Sinusnerv (Hering) zum IX. Hirnnerv.' },
+      { text: 'Der Laryngospasmus wird afferent über den N. laryngeus superior ausgelöst.', correct: true, explanation: 'Reize an der supraglottischen Schleimhaut bei flacher Narkose.' },
+      { text: 'Der okulokardiale Reflex verstärkt sich bei wiederholter Auslösung.', correct: false, explanation: 'Er ermüdet typischerweise bei wiederholtem Zug.' },
+    ],
+  },
 ]
 
 export default questions
