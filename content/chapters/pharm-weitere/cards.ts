@@ -111,6 +111,76 @@ const cards: Flashcard[] = [
     front: 'Wann wird intraoperativ nachdosiert?',
     back: 'Nach etwa zwei Halbwertszeiten (Cefazolin ≈ alle 4 h).\nZusätzlich bei großem Blutverlust.\nVancomycin und Metronidazol: meist keine Nachdosierung nötig.',
   },
+  {
+    id: 'weitere-c24',
+    front: 'Prophylaxedosen der Antiemetika beim Erwachsenen?',
+    back: 'Dexamethason 4–8 mg nach Einleitung.\nOndansetron 4 mg vor OP-Ende, Granisetron 1 mg.\nDroperidol 0,625–1,25 mg, Dimenhydrinat 62 mg, Haloperidol 1 mg.',
+  },
+  {
+    id: 'weitere-c25',
+    front: 'Kontraindikationen von Droperidol und Metoclopramid?',
+    back: 'Morbus Parkinson (D₂-Blockade), relevante QT-Verlängerung.\nMetoclopramid zusätzlich: mechanischer Ileus, Epilepsie, Kinder unter 2 Jahren.',
+  },
+  {
+    id: 'weitere-c26',
+    front: 'PONV trotz Prophylaxe: was geben?',
+    back: 'Substanz aus einer noch nicht genutzten Klasse.\nWiederholung derselben Substanz erst nach mehr als 6 h sinnvoll (nicht Dexamethason, Scopolamin).',
+  },
+  {
+    id: 'weitere-c27',
+    front: 'Natriumcitrat: Dosis, Zeitpunkt, Wirkdauer?',
+    back: '30 ml 0,3-molar oral.\nHöchstens 20 min vor Einleitung.\nWirkt etwa 1 h, nicht partikulär.',
+  },
+  {
+    id: 'weitere-c28',
+    front: 'Cefazolin-Dosis zur Prophylaxe?',
+    back: '2 g i.v., ab 120 kg 3 g, Kinder 30 mg/kg.\nNachdosierung nach 4 h oder bei Blutverlust über 1500 ml.',
+  },
+  {
+    id: 'weitere-c29',
+    front: 'Cefazolin bei Penicillinallergie?',
+    back: 'Erlaubt bei Allergie ohne schwere Sofortreaktion (eigene Seitenkette, geringe Kreuzreaktivität).\nNach Anaphylaxie, Angioödem oder SJS: Clindamycin oder Vancomycin.',
+  },
+  {
+    id: 'weitere-c30',
+    front: 'Serotoninsyndrom: Auslöser und Leitsymptome?',
+    back: 'SSRI/SNRI/MAO-Hemmer plus Pethidin, Tramadol, Methadon, Dextromethorphan, Methylenblau, Linezolid.\nKlonus, Hyperreflexie, Hyperthermie, Tachykardie, Agitation.\nTherapie: absetzen, Benzodiazepine, Kühlung, Cyproheptadin.',
+  },
+  {
+    id: 'weitere-c31',
+    front: 'Hypotonie unter irreversiblem MAO-Hemmer?',
+    back: 'Direkt wirkende Vasopressoren (Phenylephrin, Noradrenalin) in kleiner Dosis.\nKein Ephedrin, kein Akrinor; Pethidin und Tramadol kontraindiziert.',
+  },
+  {
+    id: 'weitere-c32',
+    front: 'Lithium: perioperative Probleme?',
+    back: 'Enge Breite (0,6–1,2 mmol/l).\nSpiegelanstieg durch NSAR, Thiazide, ACE-Hemmer, Volumenmangel.\nVerlängert Relaxanzienwirkung; nephrogener Diabetes insipidus.',
+  },
+  {
+    id: 'weitere-c33',
+    front: 'Antiepileptika und Muskelrelaxanzien?',
+    back: 'Dauertherapie mit Carbamazepin oder Phenytoin (Enzyminduktion): Rocuronium und Vecuronium kürzer wirksam, höherer Opioidbedarf.\nAkut gegebenes Phenytoin verstärkt die Blockade.\nCisatracurium unabhängig.',
+  },
+  {
+    id: 'weitere-c34',
+    front: 'Parkinson perioperativ?',
+    back: 'Levodopa ohne Pause (HWZ 1–3 h), ggf. über Magensonde.\nErsatz: Rotigotin-Pflaster, Apomorphin s.c.\nKeine D₂-Antagonisten; Antiemetika: Ondansetron, Domperidon.',
+  },
+  {
+    id: 'weitere-c35',
+    front: 'Glukokortikoid-Äquivalenzdosen?',
+    back: '20 mg Hydrocortison = 5 mg Prednisolon = 4 mg Methylprednisolon = 0,75 mg Dexamethason.',
+  },
+  {
+    id: 'weitere-c36',
+    front: 'Stressdosis bei Steroid-Dauertherapie (großer Eingriff)?',
+    back: 'Morgendosis einnehmen.\n100 mg Hydrocortison zur Einleitung, dann 200 mg/24 h bis zur enteralen Einnahme.\nGefährdet: ≥ 5 mg Prednisolonäquivalent > 4 Wochen (bis 3 Monate nach Absetzen).',
+  },
+  {
+    id: 'weitere-c37',
+    front: 'Calcineurinhemmer: Nebenwirkungen und Interaktionen?',
+    back: 'Nephrotoxisch, Hypertonie, Hyperkaliämie, Hypomagnesiämie, Neurotoxizität.\nCYP3A4: Makrolide, Azole, Diltiazem erhöhen; Rifampicin, Carbamazepin senken den Spiegel.',
+  },
 ]
 
 export default cards
