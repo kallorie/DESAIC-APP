@@ -30,6 +30,7 @@ import herz from './chapters/innere-herz-kreislauf/glossary.ts'
 import lunge from './chapters/innere-lunge/glossary.ts'
 import endokrin from './chapters/innere-endokrin-neuromuskulaer/glossary.ts'
 import befund from './chapters/befundinterpretation/glossary.ts'
+import neugeborene from './chapters/reanimation-neugeborene-kinder/glossary.ts'
 
 /**
  * Fachbegriffe der klinischen Kapitel (Paper B).
@@ -72,4 +73,5 @@ export const GLOSSARY_KLINIK: GlossaryEntry[] = [
   ...lunge,
   ...endokrin,
   ...befund,
+  ...neugeborene,
 ]
