@@ -18,13 +18,6 @@ const entries: GlossaryEntry[] = [
     short: 'Vagusast; R. internus sensibel oberhalb der Stimmlippen, R. externus motorisch für den M. cricothyroideus.',
   },
   {
-    term: 'Lig. cricothyroideum',
-    aliases: ['Ligamentum cricothyroideum', 'cricothyroid membrane', 'Membrana cricothyroidea'],
-    chapter: CHAPTER,
-    section: 'oberer-atemweg-und-larynx',
-    short: 'Band zwischen Schild- und Ringknorpel; Zugang für Koniotomie und transtracheale Lokalanästhesie.',
-  },
-  {
     term: 'M. cricoarytaenoideus posterior',
     aliases: ['Posticus'],
     chapter: CHAPTER,
@@ -61,7 +54,7 @@ const entries: GlossaryEntry[] = [
   },
   {
     term: 'Rechte Koronararterie',
-    aliases: ['RCA', 'right coronary artery', 'A. coronaria dextra'],
+    aliases: ['right coronary artery', 'A. coronaria dextra'],
     chapter: CHAPTER,
     section: 'herz-koronararterien-und-reizleitung',
     short: 'Versorgt rechten Ventrikel, meist Hinterwand sowie Sinus- und AV-Knoten; Ischämie in II, III, aVF.',
@@ -86,20 +79,6 @@ const entries: GlossaryEntry[] = [
     chapter: CHAPTER,
     section: 'plexus-periphere-nerven-und-dermatome',
     short: 'Sympathisches Ganglion vor dem Querfortsatz C7; seine Blockade verursacht ein Horner-Syndrom.',
-  },
-  {
-    term: 'Dermatom',
-    aliases: ['Dermatome', 'dermatome'],
-    chapter: CHAPTER,
-    section: 'plexus-periphere-nerven-und-dermatome',
-    short: 'Hautareal, das von einer Spinalnervenwurzel sensibel versorgt wird; Landmarken Th4 Mamille, Th10 Nabel.',
-  },
-  {
-    term: 'Okulokardialer Reflex',
-    aliases: ['oculocardiac reflex', 'Aschner-Reflex'],
-    chapter: CHAPTER,
-    section: 'schädelbasis-hirnnerven-und-hirngefäße',
-    short: 'Bradykardie bei Zug an den Augenmuskeln oder Druck auf den Bulbus; Afferenz V1, Efferenz N. vagus.',
   },
   {
     term: 'Circulus arteriosus Willisii',

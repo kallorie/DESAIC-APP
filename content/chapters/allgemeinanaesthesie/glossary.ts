@@ -60,25 +60,11 @@ const entries: GlossaryEntry[] = [
     short: 'Infektion durch einen Gefäßkatheter; Prävention durch Bündel aus Barrieremaßnahmen, Chlorhexidin und täglicher Indikationsprüfung.',
   },
   {
-    term: 'Beach-Chair-Position',
-    aliases: ['beach chair position', 'Beach-Chair-Lagerung'],
-    chapter: CHAPTER,
-    section: 'lagerung-und-lagerungsschäden',
-    short: 'Halbsitzende Lagerung für Schulterchirurgie; der Perfusionsdruck des Gehirns liegt unter dem am Arm gemessenen Druck.',
-  },
-  {
     term: 'Postoperativer Visusverlust',
-    aliases: ['postoperative visual loss', 'POVL', 'ischämische Optikusneuropathie'],
+    aliases: ['postoperative visual loss', 'POVL'],
     chapter: CHAPTER,
     section: 'lagerung-und-lagerungsschäden',
     short: 'Seltener, meist bleibender Sehverlust nach langen Eingriffen in Bauchlage, meist durch ischämische Optikusneuropathie.',
-  },
-  {
-    term: 'PADSS',
-    aliases: ['Post-Anesthetic Discharge Scoring System'],
-    chapter: CHAPTER,
-    section: 'ambulante-anästhesie-und-anästhesie-außerhalb-des-operationssaals',
-    short: 'Entlassungsscore nach ambulanter Anästhesie; fünf Kriterien, entlassungsfähig ab 9 von 10 Punkten.',
   },
   {
     term: 'Anästhesie außerhalb des OP',

@@ -5,24 +5,10 @@ const CHAPTER = 'innere-herz-kreislauf'
 const entries: GlossaryEntry[] = [
   {
     term: 'Myokardschaden nach nichtkardialer Operation',
-    aliases: ['MINS', 'myocardial injury after non-cardiac surgery'],
+    aliases: ['myocardial injury after non-cardiac surgery'],
     chapter: CHAPTER,
     section: 'koronare-herzkrankheit',
     short: 'Postoperativer Troponinanstieg ischämischer Ursache, meist ohne Symptome, mit erhöhter 30-Tages-Letalität.',
-  },
-  {
-    term: 'Duale Plättchenhemmung',
-    aliases: ['DAPT', 'dual antiplatelet therapy'],
-    chapter: CHAPTER,
-    section: 'koronare-herzkrankheit',
-    short: 'ASS plus P2Y₁₂-Hemmer nach Stentimplantation; vorzeitiges Absetzen birgt das Risiko der Stentthrombose.',
-  },
-  {
-    term: 'Stentthrombose',
-    aliases: ['stent thrombosis'],
-    chapter: CHAPTER,
-    section: 'koronare-herzkrankheit',
-    short: 'Thrombotischer Verschluss eines Koronarstents, meist nach Unterbrechung der Plättchenhemmung; hohe Letalität.',
   },
   {
     term: 'Hypertensiver Notfall',

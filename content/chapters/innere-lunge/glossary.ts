@@ -4,32 +4,11 @@ const CHAPTER = 'innere-lunge'
 
 const entries: GlossaryEntry[] = [
   {
-    term: 'Intrinsischer PEEP',
-    aliases: ['Auto-PEEP', 'intrinsic PEEP', 'PEEPi'],
-    chapter: CHAPTER,
-    section: 'chronisch-obstruktive-lungenerkrankung-copd',
-    short: 'Endexspiratorischer Alveolardruck über dem eingestellten PEEP durch unvollständige Exspiration bei Obstruktion.',
-  },
-  {
-    term: 'Dynamische Überblähung',
-    aliases: ['dynamic hyperinflation', 'air trapping'],
-    chapter: CHAPTER,
-    section: 'asthma-bronchiale',
-    short: 'Zunahme des endexspiratorischen Lungenvolumens, weil die Exspiration vor dem nächsten Atemzug nicht beendet ist.',
-  },
-  {
     term: 'GOLD-Einteilung',
     aliases: ['GOLD-Stadium', 'GOLD-Grad'],
     chapter: CHAPTER,
     section: 'chronisch-obstruktive-lungenerkrankung-copd',
     short: 'Schweregrad der Obstruktion bei COPD nach FEV₁ in Prozent des Solls: GOLD 1 bis 4.',
-  },
-  {
-    term: 'Stille Lunge',
-    aliases: ['silent chest'],
-    chapter: CHAPTER,
-    section: 'asthma-bronchiale',
-    short: 'Fehlendes Atemgeräusch bei schwerster Obstruktion, weil kaum Luft fließt; Alarmzeichen.',
   },
   {
     term: 'Lungenfibrose',

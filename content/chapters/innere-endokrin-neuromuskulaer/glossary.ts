@@ -18,27 +18,6 @@ const entries: GlossaryEntry[] = [
     short: 'Vier Risikofaktoren für Nachbeatmung bei Myasthenie; ab 34 Punkten hohes Risiko.',
   },
   {
-    term: 'Myasthene Krise',
-    aliases: ['myasthenic crisis'],
-    chapter: CHAPTER,
-    section: 'myasthenia-gravis',
-    short: 'Akute Verschlechterung der Myasthenie bis zur Ateminsuffizienz, ausgelöst durch Infekt, Operation oder Medikamente.',
-  },
-  {
-    term: 'Lambert-Eaton-Syndrom',
-    aliases: ['LEMS', 'Lambert-Eaton myasthenic syndrome'],
-    chapter: CHAPTER,
-    section: 'lambert-eaton-syndrom-und-denervierte-muskulatur',
-    short: 'Antikörper gegen präsynaptische Calciumkanäle, oft paraneoplastisch; empfindlich gegen alle Relaxanzien.',
-  },
-  {
-    term: 'Extrajunktionale Rezeptoren',
-    aliases: ['Hochregulation von Acetylcholinrezeptoren', 'upregulation of acetylcholine receptors'],
-    chapter: CHAPTER,
-    section: 'lambert-eaton-syndrom-und-denervierte-muskulatur',
-    short: 'Über die Muskelmembran verteilte unreife Rezeptoren nach Denervierung, Verbrennung oder Immobilisation; Ursache der Succinylcholin-Hyperkaliämie.',
-  },
-  {
     term: 'Muskeldystrophie Duchenne',
     aliases: ['Duchenne', 'Duchenne muscular dystrophy', 'Dystrophinopathie'],
     chapter: CHAPTER,
