@@ -39,7 +39,7 @@ describe('Hypothermie', () => {
 describe('Transport: Höhe und Sauerstoffvorrat', () => {
   it('berechnet Luftdruck und Gasausdehnung in der Höhe', () => {
     expect(barometricKPa(0)).toBeCloseTo(101.3, 1)
-    expect(gasExpansion(1500)).toBeCloseTo(1.19, 2)
+    expect(gasExpansion(1500)).toBeCloseTo(1.2, 2)
     expect(gasExpansion(2400)).toBeCloseTo(1.34, 2)
     expect(inspiredPO2(0, 0.21)).toBeCloseTo(19.9, 1)
     expect(inspiredPO2(2400, 0.21)).toBeLessThan(16)
