@@ -4,11 +4,12 @@ const meta: ChapterMeta = {
   id: 'niere-wasser-elektrolyte',
   title: 'Niere, Wasser- und Elektrolythaushalt',
   summary:
-    'Flüssigkeitsräume, Nephron und Autoregulation, Filtration und Clearance, Harnkonzentrierung, Harnstoff und Glukose, Natrium- und Kaliumhaushalt, akute Nierenschädigung',
+    'Flüssigkeitsräume, Nephron und Autoregulation, Filtration und Clearance, Harnkonzentrierung, Harnstoff und Glukose, Natrium- und Kaliumhaushalt, Kalzium, Magnesium und Phosphat, akute Nierenschädigung',
   syllabus: ['physio.renal'],
   sources: [
     { book: 'zwissler', chapter: 'Kap. 7 Anästhesiologische Beurteilung des Patienten: Urogenitalsystem', pages: '153–162' },
     { book: 'morgan', chapter: 'Kap. 29–31 Renal Physiology, Anesthesia for Patients with Kidney Disease, Fluid Management' },
+    { book: 'zwissler', chapter: 'Kap. 8 Anästhesiologische Beurteilung des Patienten: Wasser- und Elektrolythaushalt', pages: '163–178' },
     { book: 'striebel', chapter: 'Kap. 9 Wasser- und Elektrolythaushalt, Kap. 10 Infusionstherapie' },
     {
       book: 'deranged',
@@ -21,8 +22,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/renal-system/Chapter-006/counter-current-mechanisms-kidney',
     },
   ],
-  minutes: 70,
-  version: 2,
+  minutes: 100,
+  version: 3,
 }
 
 export default meta

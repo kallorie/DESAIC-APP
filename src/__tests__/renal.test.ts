@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   akiStage,
+  DIVALENT_IONS,
+  divalentHandling,
   clearance,
   cockcroftGault,
   correctedSodium,
@@ -191,5 +193,47 @@ describe('Harnstoff', () => {
   it('lässt an der Papillenspitze etwa die Hälfte auf Harnstoff entfallen', () => {
     const m = medullaryOsmolality(1)
     expect(m.urea / m.total).toBeCloseTo(0.5, 1)
+  })
+})
+
+describe('Kalzium, Magnesium und Phosphat', () => {
+  const kalzium = DIVALENT_IONS[0]
+  const magnesium = DIVALENT_IONS[1]
+  const phosphat = DIVALENT_IONS[2]
+
+  it('scheidet unter Normalbedingungen nur wenig Kalzium und Magnesium aus', () => {
+    expect(divalentHandling(kalzium).excreted).toBeLessThan(0.05)
+    expect(divalentHandling(magnesium).excreted).toBeLessThan(0.06)
+  })
+
+  it('scheidet Phosphat zu einem deutlich größeren Anteil aus', () => {
+    expect(divalentHandling(phosphat).excreted).toBeGreaterThan(0.1)
+  })
+
+  it('resorbiert Magnesium überwiegend im aufsteigenden Schenkel, Phosphat im proximalen Tubulus', () => {
+    expect(magnesium.thickAscending).toBeGreaterThan(magnesium.proximal)
+    expect(phosphat.proximal).toBeGreaterThan(0.7)
+  })
+
+  it('steigert unter Schleifendiuretikum die Kalzium- und Magnesiumausscheidung', () => {
+    expect(divalentHandling(kalzium, { loopDiuretic: true }).excreted).toBeGreaterThan(divalentHandling(kalzium).excreted)
+    expect(divalentHandling(magnesium, { loopDiuretic: true }).excreted).toBeGreaterThan(0.4)
+  })
+
+  it('lässt die Phosphatausscheidung vom Schleifendiuretikum unberührt', () => {
+    expect(divalentHandling(phosphat, { loopDiuretic: true }).excreted).toBeCloseTo(divalentHandling(phosphat).excreted, 6)
+  })
+
+  it('steigert bei hohem Parathormon die Phosphat- und senkt die Kalziumausscheidung', () => {
+    expect(divalentHandling(phosphat, { pth: 2 }).excreted).toBeGreaterThan(0.3)
+    expect(divalentHandling(kalzium, { pth: 2 }).excreted).toBeLessThan(divalentHandling(kalzium).excreted)
+  })
+
+  it('hält bei fehlendem Parathormon das Phosphat zurück', () => {
+    expect(divalentHandling(phosphat, { pth: 0 }).excreted).toBeLessThan(divalentHandling(phosphat).excreted)
+  })
+
+  it('gibt nur den freien Anteil in die Filtration', () => {
+    expect(kalzium.filterable).toBeLessThan(phosphat.filterable)
   })
 })
