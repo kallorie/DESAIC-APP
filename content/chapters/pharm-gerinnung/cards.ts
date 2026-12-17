@@ -151,6 +151,76 @@ const cards: Flashcard[] = [
     front: 'Warum eignet sich UFH für die Herz-Lungen-Maschine und Niereninsuffizienz?',
     back: 'Kurze Halbwertszeit, Steuerbarkeit über aPTT/ACT, kaum renal abhängig und vollständig durch Protamin antagonisierbar.',
   },
+  {
+    id: 'gerinnung-c31',
+    front: 'HIT: Pathomechanismus und Leitbefund?',
+    back: 'IgG gegen PF4/Heparin-Komplex aktiviert Thrombozyten (Fcγ).\nThrombozytenabfall > 50 %, Nadir meist > 20/nl, Tag 5–10.\nGefahr: Thrombosen, nicht Blutung.',
+  },
+  {
+    id: 'gerinnung-c32',
+    front: '4T-Score: Kriterien und Auswertung?',
+    back: 'Thrombozytopenie, Timing, Thrombose, andere Ursachen (je 0–2).\n0–3 niedrig, 4–5 mittel, 6–8 hoch.',
+  },
+  {
+    id: 'gerinnung-c33',
+    front: 'HIT-Verdacht mit mittlerem oder hohem 4T-Score: Vorgehen?',
+    back: 'Jedes Heparin stoppen (auch Spülungen).\nHeparinfrei therapeutisch: Argatroban, Bivalirudin, Danaparoid, Fondaparinux.\nAntikörper- und Funktionstest; keine Thrombozyten außer bei Blutung.',
+  },
+  {
+    id: 'gerinnung-c34',
+    front: 'Warum kein Vitamin-K-Antagonist in der HIT-Akutphase?',
+    back: 'Früher Protein-C-Abfall: venöse Gliedmaßengangrän.\nErst ab Thrombozyten > 150/nl, überlappend.',
+  },
+  {
+    id: 'gerinnung-c35',
+    front: 'DOAK-Pause nach EHRA 2021 (normale Niere)?',
+    back: 'Xa-Hemmer: 24 h (niedriges), 48 h (hohes Blutungsrisiko).\nDabigatran CrCl ≥ 80: 24/48 h; 50–79: 36/72 h; 30–49: 48/96 h.\nKein Bridging.',
+  },
+  {
+    id: 'gerinnung-c36',
+    front: 'DOAK vor rückenmarknaher Punktion (therapeutische Dosis)?',
+    back: 'Xa-Hemmer: 72 h.\nDabigatran: 72 h (CrCl ≥ 80), 96 h (50–79), 120 h (30–49).\nAlternativ Spiegel < 30 ng/ml.',
+  },
+  {
+    id: 'gerinnung-c37',
+    front: 'Labor bei DOAK?',
+    back: 'Dabigatran: verdünnte Thrombinzeit, Ecarin-Zeit; normale TZ schließt Wirkung aus.\nXa-Hemmer: kalibrierte Anti-Xa-Aktivität.\n< 30 ng/ml: unbedenklich, > 50 ng/ml bei Blutung behandeln.',
+  },
+  {
+    id: 'gerinnung-c38',
+    front: 'Elektive Eingriffe nach Koronarstent (ESC 2022)?',
+    back: 'Elektiver Stent: frühestens nach 6 Monaten.\nNach ACS: nach 12 Monaten.\nZeitkritisch: frühestens nach 1 Monat DAPT.\nASS fortführen.',
+  },
+  {
+    id: 'gerinnung-c39',
+    front: 'Pause der P2Y₁₂-Hemmer vor Eingriffen mit hohem Blutungsrisiko?',
+    back: 'Ticagrelor 3–5 Tage.\nClopidogrel 5 Tage.\nPrasugrel 7 Tage.\nWiederbeginn möglichst innerhalb von 48 h.',
+  },
+  {
+    id: 'gerinnung-c40',
+    front: 'Wer braucht Bridging unter Vitamin-K-Antagonisten?',
+    back: 'Hohes Thromboserisiko: mechanische Mitralklappe, Schlaganfall oder VTE < 3 Monate, schwere Thrombophilie.\nSonst kein Bridging (BRIDGE-Studie).',
+  },
+  {
+    id: 'gerinnung-c41',
+    front: 'Rasche Aufhebung eines Vitamin-K-Antagonisten?',
+    back: 'PPSB 25–50 IE/kg nach INR.\nPlus Vitamin K 5–10 mg langsam i.v.\nFFP nur zweite Wahl.',
+  },
+  {
+    id: 'gerinnung-c42',
+    front: 'Dosierung der DOAK-Antidote?',
+    back: 'Idarucizumab 5 g i.v. (2 × 2,5 g).\nAndexanet alfa: Bolus + 2-h-Infusion, niedrige oder hohe Dosis.\nAlternativ PPSB 25–50 IE/kg.',
+  },
+  {
+    id: 'gerinnung-c43',
+    front: 'Tranexamsäure beim Trauma?',
+    back: 'Innerhalb von 3 h: 1 g über 10 min, dann 1 g über 8 h (CRASH-2).\nSpätere Gabe erhöht die Blutungsletalität.\nHohe Dosen: Krampfanfälle.',
+  },
+  {
+    id: 'gerinnung-c44',
+    front: 'Alteplase: Dosierungen?',
+    back: 'Lungenembolie: 100 mg über 2 h.\nReanimation bei Lungenembolie: 50 mg Bolus.\nIschämischer Schlaganfall: 0,9 mg/kg (max. 90 mg), 10 % Bolus, < 4,5 h.',
+  },
 ]
 
 export default cards
