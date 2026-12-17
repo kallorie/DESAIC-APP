@@ -104,3 +104,51 @@ export function tofRatio(twitches: number[]) {
 export function tofCount(twitches: number[]) {
   return twitches.filter((t) => t >= 0.1).length
 }
+
+/**
+ * Räumliche und zeitliche Summation postsynaptischer Potenziale.
+ * Jedes exzitatorische Potenzial klingt mit einer Zeitkonstante von etwa
+ * 15 ms ab; erreicht die Summe die Schwelle, entsteht ein Aktionspotenzial.
+ */
+export const EPSP_TAU_MS = 15
+export const EPSP_AMPLITUDE_MV = 1.8
+export const IPSP_AMPLITUDE_MV = -1.4
+
+export interface SummationResult {
+  /** Membranpotenzial am Axonhügel, mV */
+  potential: number
+  fires: boolean
+}
+
+export function summation(
+  inputs: number,
+  intervalMs: number,
+  inhibitory: number,
+  restMv = -70,
+  thresholdMv = -55,
+): SummationResult {
+  let sum = 0
+  for (let i = 0; i < inputs; i++) sum += EPSP_AMPLITUDE_MV * Math.exp((-i * intervalMs) / EPSP_TAU_MS)
+  sum += inhibitory * IPSP_AMPLITUDE_MV
+  const potential = restMv + sum
+  return { potential, fires: potential >= thresholdMv }
+}
+
+export interface FiberClass {
+  name: string
+  diameterUm: string
+  velocity: string
+  myelin: boolean
+  funktion: string
+  blockOrder: number
+}
+
+/** Fasertypen nach Erlanger und Gasser mit der Reihenfolge der Blockade durch Lokalanästhetika. */
+export const FIBER_CLASSES: FiberClass[] = [
+  { name: 'Aα', diameterUm: '12–20', velocity: '70–120 m/s', myelin: true, funktion: 'Motorik, Propriozeption', blockOrder: 5 },
+  { name: 'Aβ', diameterUm: '5–12', velocity: '30–70 m/s', myelin: true, funktion: 'Berührung, Druck', blockOrder: 4 },
+  { name: 'Aγ', diameterUm: '3–6', velocity: '15–30 m/s', myelin: true, funktion: 'Muskelspindeltonus', blockOrder: 3 },
+  { name: 'Aδ', diameterUm: '2–5', velocity: '12–30 m/s', myelin: true, funktion: 'erster Schmerz, Kälte', blockOrder: 2 },
+  { name: 'B', diameterUm: '< 3', velocity: '3–15 m/s', myelin: true, funktion: 'präganglionär sympathisch', blockOrder: 1 },
+  { name: 'C', diameterUm: '0,4–1,2', velocity: '0,5–2 m/s', myelin: false, funktion: 'zweiter Schmerz, Wärme, postganglionär', blockOrder: 2 },
+]

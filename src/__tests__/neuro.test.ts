@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { conductionVelocity, goldman, IONS, nernst, REST_PERM, tofCount, tofRatio, trainOfFour, twitchHeight } from '../widgets/physio/models/neuro'
+import {
+  conductionVelocity,
+  FIBER_CLASSES,
+  goldman,
+  IONS,
+  nernst,
+  REST_PERM,
+  summation,
+  tofCount,
+  tofRatio,
+  trainOfFour,
+  twitchHeight,
+} from '../widgets/physio/models/neuro'
 
 describe('Gleichgewichtspotenziale', () => {
   it('Kalium liegt bei etwa −90 mV', () => {
@@ -109,5 +121,33 @@ describe('Neuromuskuläre Blockade', () => {
     expect(tofCount(trainOfFour(0.6))).toBe(4)
     expect(tofCount(trainOfFour(0.9))).toBeLessThan(4)
     expect(tofCount(trainOfFour(0.97))).toBe(0)
+  })
+})
+
+describe('Summation postsynaptischer Potenziale', () => {
+  it('bleibt bei einem Eingang unterschwellig', () => {
+    expect(summation(1, 5, 0).fires).toBe(false)
+  })
+  it('erreicht die Schwelle bei vielen schnellen Eingängen', () => {
+    expect(summation(12, 1, 0).fires).toBe(true)
+  })
+  it('summiert nicht bei großen Abständen', () => {
+    expect(summation(8, 60, 0).potential).toBeLessThan(summation(8, 2, 0).potential)
+  })
+  it('wird durch hemmende Eingänge zurückgedrängt', () => {
+    const ohne = summation(12, 2, 0)
+    const mit = summation(12, 2, 4)
+    expect(mit.potential).toBeLessThan(ohne.potential)
+  })
+})
+
+describe('Fasertypen', () => {
+  it('ordnet die Blockade von präganglionär nach motorisch', () => {
+    const b = FIBER_CLASSES.find((f) => f.name === 'B')
+    const aa = FIBER_CLASSES.find((f) => f.name === 'Aα')
+    expect(b && aa && b.blockOrder).toBeLessThan(aa!.blockOrder)
+  })
+  it('führt C-Fasern als marklos', () => {
+    expect(FIBER_CLASSES.find((f) => f.name === 'C')?.myelin).toBe(false)
   })
 })
