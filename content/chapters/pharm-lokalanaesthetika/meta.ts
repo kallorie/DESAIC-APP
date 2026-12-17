@@ -7,7 +7,7 @@ const meta: ChapterMeta = {
     'Blockade des Natriumkanals und Frequenzabhängigkeit, pKa und Gewebe-pH, Differenzialblock der Fasern, die Substanzen im Vergleich, Höchstdosen und Resorption, systemische Toxizität und Lipidrescue, besondere Substanzen und Situationen',
   syllabus: ['pharm.la'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 8 Lokalanästhetika' },
+    { book: 'zwissler', chapter: 'Kap. 23 Lokalanästhetika', pages: '419–432' },
     { book: 'striebel', chapter: 'Kap. 7 Lokalanästhetika' },
     { book: 'morgan', chapter: 'Kap. 16 Local Anesthetics' },
     {

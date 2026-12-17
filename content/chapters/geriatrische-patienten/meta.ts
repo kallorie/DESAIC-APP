@@ -6,8 +6,8 @@ const meta: ChapterMeta = {
   summary: 'Altersphysiologie, Pharmakologie, Frailty, Hämodynamik, postoperatives Delir, Polypharmazie und Femurfraktur',
   syllabus: ['special.geriatric'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 90 Anästhesie bei geriatrischen Patienten', pages: '1547–1563' },
-    { book: 'zwissler', chapter: 'Kap. 86 Anästhesie bei Eingriffen am Bewegungsapparat (Schenkelhalsfraktur)', pages: '1453–1460' },
+    { book: 'zwissler', chapter: 'Kap. 90 Anästhesie bei geriatrischen Patienten', pages: '1528–1546' },
+    { book: 'zwissler', chapter: 'Kap. 86 Anästhesie bei Eingriffen am Bewegungsapparat (Schenkelhalsfraktur)', pages: '1423–1449' },
     { book: 'morgan', chapter: 'Kap. 43 Geriatric Anesthesia' },
     { book: 'dgai_preop', chapter: 'A.1.1.5 Frailty, Abschnitt neurokognitive Störungen', pages: '243–246' },
     { book: 'eeg2', chapter: 'Altersabhängige EEG-Signaturen und Burst Suppression' },

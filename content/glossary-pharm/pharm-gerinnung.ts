@@ -40,7 +40,7 @@ export const entries: GlossaryEntry[] = [
     term: 'Heparininduzierte Thrombozytopenie',
     aliases: ['HIT II', 'HIT Typ II'],
     chapter: CHAPTER,
-    section: 'heparine',
+    section: 'heparininduzierte-thrombozytopenie',
     short: 'Immunvermittelte Reaktion gegen den Heparin-PF4-Komplex mit paradoxen Thrombosen; erzwingt Umstellung auf heparinfreie Antikoagulation.',
   },
   {
@@ -161,5 +161,37 @@ export const entries: GlossaryEntry[] = [
     chapter: CHAPTER,
     section: 'fibrinolytika-und-antifibrinolytika',
     short: 'Hemmt die Fibrinolyse, indem es die Lysin-Bindungsstelle des Plasminogens blockiert (Tranexamsäure).',
+  },
+  {
+    term: '4T-Score',
+    aliases: ['4Ts score', '4T score'],
+    chapter: CHAPTER,
+    section: 'heparininduzierte-thrombozytopenie',
+    short: 'Score aus Thrombozytopenie, Zeitpunkt, Thrombose und anderen Ursachen (je 0–2 Punkte) zur Vortestwahrscheinlichkeit einer HIT; 0–3 niedrig, 4–5 mittel, 6–8 hoch.',
+  },
+  {
+    term: 'Argatroban',
+    chapter: CHAPTER,
+    section: 'heparininduzierte-thrombozytopenie',
+    short: 'Kurz wirksamer, hepatisch eliminierter direkter Thrombinhemmer zur Antikoagulation bei HIT; Steuerung über die aPTT.',
+  },
+  {
+    term: 'Bivalirudin',
+    chapter: CHAPTER,
+    section: 'heparininduzierte-thrombozytopenie',
+    short: 'Direkter Thrombinhemmer mit überwiegend enzymatischem Abbau; Alternative zu Heparin bei HIT in Herzchirurgie und Katheterintervention.',
+  },
+  {
+    term: 'Cangrelor',
+    chapter: CHAPTER,
+    section: 'thrombozytenaggregationshemmer',
+    short: 'Intravenöser, reversibler P2Y₁₂-Hemmer mit 3–6 min Halbwertszeit; Überbrückung bei Hochrisikostents.',
+  },
+  {
+    term: 'CHA₂DS₂-VASc-Score',
+    aliases: ['CHA2DS2-VASc'],
+    chapter: CHAPTER,
+    section: 'präoperative-pausen-koronare-stents-und-bridging',
+    short: 'Score des Schlaganfallrisikos bei Vorhofflimmern aus Herzinsuffizienz, Hypertonie, Alter, Diabetes, Schlaganfall, Gefäßerkrankung und Geschlecht.',
   },
 ]

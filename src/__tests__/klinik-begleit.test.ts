@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ciedPlan, pulmonaryHypertension, weightScalars } from '../widgets/klinik/models/begleit'
+import { ciedPlan, methemoglobinemia, pulmonaryHypertension, weightScalars } from '../widgets/klinik/models/begleit'
 
 describe('Pulmonale Hypertonie', () => {
   it('verstärkt die Nachlast durch auslösende Faktoren', () => {
@@ -30,5 +30,21 @@ describe('Gewichtsbezüge', () => {
     expect(s.lbw).toBeLessThan(85)
     expect(s.abw).toBeCloseTo(70.6 + 0.4 * (140 - 70.6), 1)
     expect(weightScalars(70, 165, false).lbw).toBeLessThan(50)
+  })
+})
+
+describe('Methämoglobinämie', () => {
+  it('senkt die fraktionelle Sättigung, die Pulsoxymetrie bleibt bei etwa 85 %', () => {
+    const n = methemoglobinemia(1, 14)
+    expect(n.stage).toBe('unauffällig')
+    expect(n.cao2).toBeCloseTo(1.34 * 14 * 0.9702 + 0.31, 2)
+    const s = methemoglobinemia(40, 14)
+    expect(s.fractionalO2Hb).toBeCloseTo(58.8)
+    expect(s.spo2).toBeGreaterThan(84)
+    expect(s.spo2).toBeLessThan(86)
+    expect(s.stage).toBe('Gewebehypoxie')
+    expect(s.treat).toBe(true)
+    expect(methemoglobinemia(16, 14).stage).toBe('Zyanose')
+    expect(methemoglobinemia(75, 14).stage).toBe('meist letal')
   })
 })

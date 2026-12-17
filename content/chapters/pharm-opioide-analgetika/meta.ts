@@ -7,8 +7,8 @@ const meta: ChapterMeta = {
     'Opioidrezeptoren, Atemdepression und CO₂-Antwortkurve, kontextsensitive Halbwertszeit, die gebräuchlichen μ-Agonisten, äquianalgetische Dosierung, Naloxon, COX-Hemmer und multimodale Analgesie',
   syllabus: ['pharm.opioids'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 19 Opioide', pages: 'S. 291–313' },
-    { book: 'zwissler', chapter: 'Kap. 20 Nichtopioidanalgetika', pages: 'S. 315–327' },
+    { book: 'zwissler', chapter: 'Kap. 19 Opioide', pages: '309–332' },
+    { book: 'zwissler', chapter: 'Kap. 20 Nichtopioidanalgetika', pages: '333–360' },
     { book: 'morgan', chapter: 'Kap. 10 Analgesic Agents' },
   ],
   minutes: 60,

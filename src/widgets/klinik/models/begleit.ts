@@ -116,3 +116,32 @@ export const DOSING: { drug: string; scalar: Scalar; note: string }[] = [
   { drug: 'Succinylcholin', scalar: 'TBW', note: 'Pseudocholinesterase vermehrt' },
   { drug: 'Sugammadex', scalar: 'TBW', note: 'nach Fachinformation' },
 ]
+
+export type MethbStage = 'unauffällig' | 'Zyanose' | 'Gewebehypoxie' | 'lebensbedrohlich' | 'meist letal'
+
+export interface MethbResult {
+  /** Anteil Oxyhämoglobin am Gesamthämoglobin in % (fraktionelle Sättigung) */
+  fractionalO2Hb: number
+  /** Anzeige eines konventionellen Zwei-Wellenlängen-Pulsoxymeters in %, angenähert */
+  spo2: number
+  /** arterieller Sauerstoffgehalt in ml/dl */
+  cao2: number
+  stage: MethbStage
+  /** Methylenblau angezeigt (symptomatisch oder über 20–30 %) */
+  treat: boolean
+}
+
+/**
+ * Methämoglobinämie: Methämoglobin bindet keinen Sauerstoff. Die fraktionelle Sättigung fällt
+ * proportional, die Anzeige eines konventionellen Pulsoxymeters strebt dagegen einem Plateau
+ * von etwa 85 % zu (Zwißler, Kap. 112). Die Pulsoxymeterkurve ist eine Annäherung.
+ */
+export function methemoglobinemia(methbPercent: number, hb: number, pao2mmHg = 100): MethbResult {
+  const m = Math.min(Math.max(methbPercent, 0), 100)
+  const functionalSat = 98
+  const fractionalO2Hb = ((100 - m) * functionalSat) / 100
+  const spo2 = functionalSat - (functionalSat - 85) * (1 - Math.exp(-m / 10))
+  const cao2 = 1.34 * hb * (fractionalO2Hb / 100) + 0.0031 * pao2mmHg
+  const stage: MethbStage = m < 15 ? 'unauffällig' : m < 30 ? 'Zyanose' : m < 50 ? 'Gewebehypoxie' : m <= 70 ? 'lebensbedrohlich' : 'meist letal'
+  return { fractionalO2Hb, spo2, cao2, stage, treat: m >= 20 }
+}

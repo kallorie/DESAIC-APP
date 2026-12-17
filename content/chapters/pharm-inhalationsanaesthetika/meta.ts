@@ -6,7 +6,7 @@ const meta: ChapterMeta = {
   summary: 'Dampfdruck und Verdampfer, Anflutung und Abflutung, MAC-Konzept, Organwirkungen, Metabolismus, Atemkalk und Klimawirkung',
   syllabus: ['pharm.inhal'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 21 Inhalationsanästhetika', pages: 'S. 343–369' },
+    { book: 'zwissler', chapter: 'Kap. 21 Inhalationsanästhetika', pages: '361–387' },
     { book: 'morgan', chapter: 'Kap. 8 Inhalation Anesthetics' },
     { book: 'striebel', chapter: 'Kap. 5 Inhalationsanästhetika' },
   ],

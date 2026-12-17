@@ -5,7 +5,9 @@ import {
   desaturationTime,
   estimatedWeight,
   hemoglobinPregnancy,
+  ionTrapping,
   macByAge,
+  neonatalTransition,
 } from '../widgets/physio/models/lebensphasen'
 
 describe('lebensphasen-Modell', () => {
@@ -51,5 +53,29 @@ describe('lebensphasen-Modell', () => {
 
   it('die MAC ist bei jungen Erwachsenen höher als bei 40-Jährigen', () => {
     expect(macByAge(20)).toBeGreaterThan(macByAge(40))
+  })
+})
+
+describe('neonatalTransition', () => {
+  it('senkt den Lungengefäßwiderstand nach der Geburt', () => {
+    const birth = neonatalTransition(0, 60, 7.35)
+    expect(birth.pvr).toBeCloseTo(1, 1)
+    expect(birth.state).toBe('fetal')
+    const day1 = neonatalTransition(24, 90, 7.4)
+    expect(day1.pvr).toBeLessThan(0.3)
+    expect(day1.state).toBe('adult')
+  })
+  it('hält ihn bei Hypoxie und Azidose hoch', () => {
+    const sick = neonatalTransition(12, 30, 7.1)
+    expect(sick.pvr).toBeGreaterThan(neonatalTransition(12, 90, 7.4).pvr)
+    expect(sick.ductalShunt).toBeGreaterThan(0)
+  })
+})
+
+describe('ionTrapping', () => {
+  it('reichert schwache Basen im azidotischen Feten an', () => {
+    expect(ionTrapping(8.1, 7.4, 7.4)).toBeCloseTo(1)
+    expect(ionTrapping(8.1, 7.4, 7.1)).toBeGreaterThan(1.5)
+    expect(ionTrapping(7.7, 7.4, 7.2)).toBeGreaterThan(1)
   })
 })

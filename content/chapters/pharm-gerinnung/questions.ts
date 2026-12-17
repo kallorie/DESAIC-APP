@@ -238,6 +238,81 @@ const questions: Question[] = [
     explanation:
       'Idarucizumab ist der spezifische Antikörper gegen den direkten Thrombinhemmer Dabigatran und hebt dessen Wirkung sofort auf. Andexanet alfa wirkt dagegen gegen die Faktor-Xa-Hemmer, Protamin gegen Heparin und Vitamin K gegen Vitamin-K-Antagonisten. Tranexamsäure kann ergänzend eingesetzt werden, ersetzt aber nicht das spezifische Antidot.',
   },
+  {
+    id: 'gerinnung-mtf-7',
+    type: 'mtf',
+    stem: 'Zur heparininduzierten Thrombozytopenie:',
+    items: [
+      { text: 'Die Antikörper richten sich gegen den Komplex aus Plättchenfaktor 4 und Heparin.', correct: true, explanation: 'Die IgG-Antikörper aktivieren über Fcγ-Rezeptoren Thrombozyten und lösen eine Thrombinbildung aus.' },
+      { text: 'Die Hauptgefahr ist die Blutung durch die Thrombozytopenie.', correct: false, explanation: 'Der Nadir liegt meist über 20/nl; gefährlich sind venöse und arterielle Thrombosen.' },
+      { text: 'Bei Heparinexposition in den letzten 30 Tagen kann die HIT innerhalb von 24 h auftreten.', correct: true, explanation: 'Noch zirkulierende Antikörper reagieren sofort; sonst beginnt die HIT an Tag 5–10.' },
+      { text: 'Ein niedriger 4T-Score schließt eine HIT mit hoher Sicherheit aus.', correct: true, explanation: 'Der negative prädiktive Wert liegt über 99 %; eine Labortestung ist dann nicht nötig.' },
+      { text: 'Bei gesicherter HIT wird sofort mit Phenprocoumon antikoaguliert.', correct: false, explanation: 'Vitamin-K-Antagonisten werden erst nach Erholung der Thrombozyten über 150/nl begonnen, sonst droht eine venöse Gliedmaßengangrän.' },
+    ],
+  },
+  {
+    id: 'gerinnung-mtf-8',
+    type: 'mtf',
+    stem: 'Zur präoperativen Pause der direkten oralen Antikoagulanzien:',
+    items: [
+      { text: 'Apixaban wird bei normaler Nierenfunktion vor einem Eingriff mit hohem Blutungsrisiko 48 h vorher pausiert.', correct: true, explanation: 'Nach EHRA 2021 genügen 24 h bei niedrigem und 48 h bei hohem Blutungsrisiko.' },
+      { text: 'Dabigatran benötigt bei einer Kreatinin-Clearance von 40 ml/min eine längere Pause als Apixaban.', correct: true, explanation: 'Dabigatran wird zu etwa 80 % renal eliminiert; bei 30–49 ml/min sind es bis zu 96 h vor Eingriffen mit hohem Blutungsrisiko.' },
+      { text: 'Während der DOAK-Pause wird routinemäßig mit niedermolekularem Heparin überbrückt.', correct: false, explanation: 'Wegen der kurzen Halbwertszeit ist kein Bridging nötig; es erhöht nur das Blutungsrisiko.' },
+      { text: 'Eine normale aPTT schließt eine relevante Rivaroxabanwirkung aus.', correct: false, explanation: 'Globale Tests sind für Xa-Hemmer unzuverlässig; gemessen wird die kalibrierte Anti-Xa-Aktivität.' },
+      { text: 'Dabigatran ist dialysierbar.', correct: true, explanation: 'Es hat eine geringe Proteinbindung; die Xa-Hemmer dagegen nicht.' },
+    ],
+  },
+  {
+    id: 'gerinnung-mtf-9',
+    type: 'mtf',
+    stem: 'Zu koronaren Stents und Thrombozytenhemmung:',
+    items: [
+      { text: 'Nach elektiver Stentimplantation werden elektive Eingriffe frühestens nach sechs Monaten durchgeführt.', correct: true, explanation: 'Nach akutem Koronarsyndrom nach zwölf Monaten, zeitkritische Eingriffe frühestens nach einem Monat (ESC 2022).' },
+      { text: 'Acetylsalicylsäure wird bei Stentträgern perioperativ in der Regel fortgeführt.', correct: true, explanation: 'Nur bei sehr hohem Blutungsrisiko, etwa in der Neurochirurgie, wird sie pausiert.' },
+      { text: 'Clopidogrel wird über CYP2C19 aktiviert.', correct: true, explanation: 'Funktionsverlustallele und Omeprazol vermindern die Wirkung.' },
+      { text: 'Thrombozytenkonzentrate heben die Ticagrelorwirkung in den ersten 24 h zuverlässig auf.', correct: false, explanation: 'Der frei zirkulierende Wirkstoff hemmt auch die transfundierten Thrombozyten.' },
+      { text: 'Prasugrel wird 3 Tage vor Eingriffen mit hohem Blutungsrisiko abgesetzt.', correct: false, explanation: 'Prasugrel wird 7 Tage, Clopidogrel 5 und Ticagrelor 3–5 Tage vorher pausiert.' },
+    ],
+  },
+  {
+    id: 'gerinnung-sba-4',
+    type: 'sba',
+    stem: 'Am 7. postoperativen Tag nach Hüftendoprothese unter unfraktioniertem Heparin fallen die Thrombozyten von 260 auf 90/nl, am Unterschenkel zeigt sich eine neue Thrombose. Was ist zu tun?',
+    options: [
+      'Heparin fortführen, Thrombozyten in 24 h kontrollieren',
+      'Auf Enoxaparin umstellen',
+      'Heparin stoppen und Argatroban therapeutisch beginnen',
+      'Thrombozytenkonzentrat transfundieren',
+      'Phenprocoumon beginnen und Heparin nach 5 Tagen absetzen',
+    ],
+    answer: 2,
+    explanation:
+      'Abfall über 50 % mit Nadir über 20/nl (2), Tag 5–10 (2), neue Thrombose (2) und keine andere Ursache ergeben einen hohen 4T-Score. Heparin wird in jeder Form gestoppt, auch niedermolekulares wegen Kreuzreaktivität, und heparinfrei therapeutisch antikoaguliert. Thrombozytenkonzentrate verstärken die Thrombosen, Vitamin-K-Antagonisten sind in der Akutphase kontraindiziert.',
+  },
+  {
+    id: 'gerinnung-sba-5',
+    type: 'sba',
+    stem: 'Ein Patient nimmt Apixaban wegen Vorhofflimmerns, die Kreatinin-Clearance beträgt 70 ml/min. Für eine Knieendoprothese ist eine Spinalanästhesie geplant. Wann sollte die letzte Einnahme erfolgen?',
+    options: ['12 h vorher', '24 h vorher', '48 h vorher', '72 h vorher', '7 Tage vorher'],
+    answer: 3,
+    explanation:
+      'Für rückenmarknahe Verfahren empfehlen ESAIC und ESRA 2022 bei therapeutischer Dosis der Xa-Hemmer eine Pause von 72 h. Für den Eingriff allein mit hohem Blutungsrisiko würden 48 h genügen. Ein Bridging ist nicht nötig.',
+  },
+  {
+    id: 'gerinnung-sba-6',
+    type: 'sba',
+    stem: 'Welcher Patient unter Phenprocoumon benötigt vor einer elektiven Kolonresektion ein Bridging mit therapeutischem Heparin?',
+    options: [
+      'Vorhofflimmern, CHA₂DS₂-VASc 2',
+      'Biologische Aortenklappe seit 5 Jahren',
+      'Mechanische Mitralklappe',
+      'Lungenembolie vor 2 Jahren',
+      'Tiefe Beinvenenthrombose vor 18 Monaten',
+    ],
+    answer: 2,
+    explanation:
+      'Ein Bridging ist nur bei hohem Thromboserisiko sinnvoll: mechanische Mitralklappe, Schlaganfall oder venöse Thromboembolie in den letzten drei Monaten, schwere Thrombophilie. Bei Vorhofflimmern mit niedrigem Score und länger zurückliegender Thromboembolie erhöht es nach der BRIDGE-Studie nur die Blutungen.',
+  },
 ]
 
 export default questions

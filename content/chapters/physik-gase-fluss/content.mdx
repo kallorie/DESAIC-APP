@@ -1,12 +1,14 @@
 Die Anästhesie bewegt Gase und Flüssigkeiten durch Schläuche, Ventile und Körperöffnungen, und die Gesetze dahinter sind
 überraschend wenige. Wer die Gasgesetze, das Verhalten von Gasen im Druckzylinder und die Regeln der Strömung versteht, kann das
 Narkosegerät, die Entleerung einer Lachgasflasche und den Widerstand eines Tubus aus denselben Grundgrößen herleiten. Dieses
-Kapitel entwickelt sie von den idealen Gasen über Dämpfe und Partialdrücke bis zu laminarer und turbulenter Strömung.
+Kapitel entwickelt sie von den idealen Gasen über Dämpfe und Partialdrücke bis zu laminarer und turbulenter Strömung und schließt mit
+Druckeinheiten und Druckmessung sowie mit Feuchte und Atemgasbefeuchtung.
 
 <Englisch>
 ideal gas law · Boyle's law · critical temperature · saturated vapour pressure · filling ratio · partial pressure · Dalton's law ·
 laminar and turbulent flow · Hagen-Poiseuille · Reynolds number · Bernoulli principle · Venturi effect · diffusion · Graham's law ·
-Henry's law · solubility
+Henry's law · solubility · gauge and absolute pressure · SI units · absolute and relative humidity · heat and moisture exchanger ·
+isothermic saturation boundary · Poynting effect · pseudo-critical temperature · entrainment ratio
 </Englisch>
 
 ## Die Gasgesetze
@@ -47,6 +49,18 @@ Diese Zusammenhänge sind nicht abstrakt: Die Entleerung einer Druckgasflasche, 
 und die Temperaturabhängigkeit eines Flaschendrucks folgen allesamt diesen Regeln. Wichtig ist, in Berechnungen stets die **absolute
 Temperatur** einzusetzen.
 
+<Vertiefung title="Adiabatische Zustandsänderungen und der Joule-Thomson-Effekt">
+
+Die Gasgesetze gelten für isotherme Vorgänge, bei denen Wärme mit der Umgebung ausgetauscht wird. Läuft eine Kompression so schnell ab,
+dass keine Wärme abgegeben werden kann, ist sie **adiabatisch**: Das Gas erwärmt sich. Deshalb wird eine Druckgasflasche beim raschen
+Füllen heiß, und das schlagartige Öffnen eines Flaschenventils komprimiert das Gas im Druckminderer so stark, dass Öl oder Fett in
+Gegenwart von Sauerstoff entzünden kann; Ventile werden daher langsam geöffnet und nie gefettet. Umgekehrt kühlt sich ein Gas bei
+adiabatischer Expansion ab. Beim Ausströmen durch eine Drossel tritt zusätzlich der **Joule-Thomson-Effekt** auf, weil die Moleküle Arbeit
+gegen ihre gegenseitige Anziehung leisten. Auf diesem Prinzip beruht die Verflüssigung von Luft und die Kryosonde, bei der expandierendes
+Lachgas oder Kohlendioxid an der Spitze Temperaturen bis etwa −70 °C erreicht.
+
+</Vertiefung>
+
 </Lang>
 
 ## Kritische Temperatur und Dampfdruck
@@ -76,6 +90,18 @@ Temperatur und lassen sich durch Druck verflüssigen. Im Zylinder stehen sie als
 Gleichgewicht. Der Druck dieses Dampfes ist der **Sättigungsdampfdruck**: Er hängt allein von der Temperatur ab, nicht von der
 vorhandenen Menge, und bleibt konstant, solange noch Flüssigkeit vorhanden ist. Für die Verdampfung wird **latente Verdampfungswärme**
 benötigt, weshalb sich ein stark genutzter Lachgas- oder Verdampfergehäuse abkühlt und sich dabei Reif bilden kann.
+
+<Vertiefung title="Pseudokritische Temperatur und Poynting-Effekt">
+
+Entonox ist ein Gemisch aus 50 % Lachgas und 50 % Sauerstoff in einem Zylinder bei 137 bar. Eigentlich müsste das Lachgas bei diesem
+Druck flüssig werden; gelöst im Sauerstoff bleibt es aber gasförmig. Diese gegenseitige Beeinflussung der kritischen Eigenschaften heißt
+**Poynting-Effekt**. Unterhalb der **pseudokritischen Temperatur** von etwa −5,5 °C trennt sich das Gemisch jedoch: Lachgas verflüssigt
+sich und sammelt sich am Boden. Dann wird zunächst ein sauerstoffreiches und später ein fast reines, hypoxisches Lachgasgemisch
+abgegeben. Entonox-Flaschen werden deshalb über 10 °C gelagert, bei Kälteexposition mindestens 24 h horizontal bei Raumtemperatur
+aufbewahrt und vor der Benutzung mehrfach gewendet. Bei großen Flaschen mit Steigrohr ist die Entmischung besonders gefährlich, weil
+das flüssige Lachgas zuerst entnommen wird.
+
+</Vertiefung>
 
 </Lang>
 
@@ -109,6 +135,18 @@ Beim Befüllen begrenzt das **Füllungsverhältnis** (filling ratio) die eingef�
 Klimazonen etwa 0,75. Würde die Flasche vollständig mit Flüssigkeit gefüllt, könnte deren Ausdehnung bei Erwärmung einen gefährlichen
 Druckanstieg verursachen.
 
+<Vertiefung title="Flaschengrößen, Kennzeichnung und Vorratsberechnung">
+
+Der Inhalt einer Sauerstoffflasche ergibt sich nach Boyle-Mariotte aus Wasservolumen mal Fülldruck: Eine 10-l-Flasche bei 200 bar
+enthält etwa 2.000 l Sauerstoff unter Normaldruck, eine 2-l-Transportflasche etwa 400 l. Bei 10 l/min reicht eine halb volle 10-l-Flasche
+(100 bar) damit rund 100 min. Nach DIN EN 1089-3 ist die Schulter einer Sauerstoffflasche weiß, die einer Lachgasflasche blau, einer
+Druckluftflasche schwarz-weiß, einer Kohlendioxidflasche grau und einer Heliumflasche braun. Gegen Verwechslungen sichern zusätzlich
+gasartspezifische Anschlüsse: das Pin-Index-System an kleinen Flaschen und die nicht austauschbaren Schraubverbindungen (NIST) der
+Wandanschlüsse. Ein Druckminderer reduziert den Flaschendruck auf etwa 4–5 bar, den Druck der zentralen Gasversorgung; das
+Narkosegerät senkt ihn ein weiteres Mal vor den Flowmetern.
+
+</Vertiefung>
+
 </Lang>
 
 ## Partialdrücke und das Daltonsche Gesetz
@@ -137,6 +175,18 @@ In trockener Luft auf Meereshöhe mit einem Gesamtdruck von 760 mmHg trägt der 
 die Diffusion eines Gases über eine Membran und seine Aufnahme in eine Flüssigkeit. Mit steigender Höhe sinkt der Gesamtdruck und damit
 der Sauerstoffpartialdruck, obwohl der Volumenanteil unverändert 21 % bleibt — die Ursache der Höhenhypoxie. In den Atemwegen mindert
 zudem der Wasserdampf-Partialdruck (47 mmHg bei Körpertemperatur) den für die übrigen Gase verbleibenden Druck.
+
+<Vertiefung title="Vom Partialdruck der Luft zum alveolären Sauerstoff">
+
+Die Kette des Sauerstoffpartialdrucks verläuft von 159 mmHg in trockener Luft über den inspiratorischen Wert nach Befeuchtung
+(0,21 × (760 − 47) = 150 mmHg) zum alveolären Wert. Diesen beschreibt die **Alveolargasgleichung**: pAO₂ = FiO₂ · (pB − pH₂O) −
+paCO₂ / RQ. Mit einem respiratorischen Quotienten von 0,8 und einem paCO₂ von 40 mmHg ergibt sich unter Raumluft ein pAO₂ von etwa
+100 mmHg. Die Gleichung zeigt drei Ursachen der Hypoxämie bei gesunder Lunge: niedrige inspiratorische Fraktion, niedriger Luftdruck in
+der Höhe und Hypoventilation. In kPa gerechnet sind es auf Meereshöhe 21,2 kPa für trockene Luft und rund 13,3 kPa alveolär. Auch die
+Konzentration von Narkosegasen ist physikalisch ein Partialdruck: 1 Vol.-% Sevofluran auf Meereshöhe entspricht etwa 1 kPa, und der
+MAC-Wert ist deshalb eigentlich ein Partialdruck, der in der Höhe bei gleicher Volumenprozentangabe sinkt.
+
+</Vertiefung>
 
 </Lang>
 
@@ -180,6 +230,18 @@ Venenkanüle ein Vielfaches des Flusses eines langen dünnen Katheters, und eine
 Atemweg steigert den Widerstand enorm. **Turbulente Strömung** dagegen ist ungeordnet, hat ein flaches Profil und einen höheren
 Widerstand; ihr Fluss steigt nur mit der **Wurzel der Druckdifferenz**.
 
+<Vertiefung title="Infusionskanülen, Tuben und Flowmeter">
+
+Die Durchflussraten peripherer Venenkanülen zeigen die vierte Potenz eindrucksvoll: Eine 22-G-Kanüle liefert etwa 35 ml/min, 20 G
+etwa 60 ml/min, 18 G etwa 100 ml/min, 16 G etwa 200 ml/min und 14 G etwa 300 ml/min mit Wasser unter Standardbedingungen. Ein
+zentralvenöser Katheter mit 20 cm Länge erreicht trotz vergleichbaren Lumens deutlich weniger, eine großlumige Schleuse (8,5 F) dagegen
+über 500 ml/min. Blut ist viskoser als Wasser, sein Fluss ist entsprechend geringer und steigt mit Erwärmung und Verdünnung. Beim
+Tubus bedeutet ein Wechsel von 8,0 auf 7,0 mm Innendurchmesser bei laminarer Strömung eine Widerstandszunahme um etwa 70 %. Das
+**Rotameter** nutzt beide Strömungsformen: Im engen unteren Teil des konischen Rohrs ist die Strömung um den Schwebekörper laminar und
+viskositätsabhängig, im weiten oberen Teil turbulent und dichteabhängig. Jedes Rotameter ist deshalb nur für sein Gas kalibriert.
+
+</Vertiefung>
+
 </Lang>
 
 ## Die Reynolds-Zahl
@@ -213,6 +275,18 @@ Klinisch folgt daraus die Wirkung von **Heliox**, einem Gemisch aus Helium und S
 Reynolds-Zahl und hält die Strömung auch bei einer Atemwegsobstruktion eher laminar, was den Atemwegswiderstand verringert. Umgekehrt
 begünstigen Verzweigungen, Knicke und Stenosen den Umschlag in Turbulenz, wo der Widerstand überproportional steigt.
 
+<Vertiefung title="Rechenbeispiel und Heliox">
+
+In der Trachea eines Erwachsenen mit 18 mm Durchmesser liegt die Strömungsgeschwindigkeit bei einem Inspirationsfluss von 60 l/min bei
+etwa 4 m/s. Mit der Dichte von Luft (1,2 kg/m³) und ihrer Viskosität (1,8 · 10⁻⁵ Pa·s) ergibt sich Re = 1,2 · 4 · 0,018 / 1,8 · 10⁻⁵ ≈ 4.800:
+Die Strömung in der Trachea ist bei hohem Fluss turbulent, in den kleinen Atemwegen mit geringer Geschwindigkeit laminar. Heliox 79/21
+hat etwa ein Drittel der Dichte von Luft bei ähnlicher Viskosität; die Reynolds-Zahl sinkt entsprechend, und turbulente Abschnitte vor
+Stenosen werden laminar. Der Nutzen ist bei oberer Atemwegsstenose, Postextubationsstridor und schwerem Asthma beschrieben, wird aber
+durch den geringen Sauerstoffanteil begrenzt; eine Mischung mit 30 % oder mehr Sauerstoff verliert einen Großteil des Effekts. Rotameter
+für Luft zeigen bei Heliox falsche Werte an.
+
+</Vertiefung>
+
 </Lang>
 
 ## Bernoulli-Prinzip und Venturi-Effekt
@@ -243,6 +317,17 @@ definierte, von der Atmung unabhängige Sauerstoffkonzentration liefern, sowie d
 einer Strömung an eine benachbarte Wand — erklärt die ungleiche Verteilung an Verzweigungen, etwa in der Bronchialaufteilung oder in
 fluidischen Beatmungsventilen.
 
+<Vertiefung title="Mitreißverhältnis der Venturi-Maske">
+
+Die Sauerstoffkonzentration einer Venturi-Maske ergibt sich aus dem Verhältnis von angesaugter Luft zu Sauerstofffluss, dem
+Mitreißverhältnis. Für eine Ziel-FiO₂ gilt: Luft/O₂ = (1 − FiO₂) / (FiO₂ − 0,21). Für 24 % beträgt es etwa 25:1, für 28 % etwa 10:1, für
+35 % etwa 4,6:1, für 40 % etwa 3:1 und für 60 % etwa 1:1. Bei 4 l/min Sauerstoff und 28 % liefert die Maske also rund 45 l/min, mehr als
+der inspiratorische Spitzenfluss der meisten Patienten, sodass keine Raumluft zusätzlich eingeatmet wird und die FiO₂ fest bleibt. Bei
+hohen Konzentrationen sinkt der Gesamtfluss unter den Spitzenfluss eines dyspnoischen Patienten, und die tatsächliche FiO₂ fällt
+niedriger aus. Deshalb sind Venturi-Masken vor allem für niedrige, genau einzustellende Konzentrationen bei Hyperkapnieneigung geeignet.
+
+</Vertiefung>
+
 </Lang>
 
 ## Diffusion und Löslichkeit
@@ -272,5 +357,120 @@ Das **Gesetz von Henry** schließlich beschreibt die **Löslichkeit**: Die in ei
 Partialdruck des Gases über der Flüssigkeit. Es erklärt die Aufnahme der Inhalationsanästhetika ins Blut, deren Ausmaß über den
 Blut-Gas-Verteilungskoeffizienten die Anschlagzeit bestimmt, sowie das Entweichen gelöster Gase bei fallendem Druck — vom Öffnen einer
 kohlensäurehaltigen Flasche bis zur Dekompressionskrankheit.
+
+<Vertiefung title="Lachgas in luftgefüllten Räumen, Diffusionshypoxie und Second-Gas-Effekt">
+
+Lachgas ist im Blut etwa 34-mal besser löslich als Stickstoff. In einen luftgefüllten Hohlraum strömt es deshalb viel schneller ein, als
+Stickstoff ihn verlassen kann. Ein dehnbarer Raum wie Pneumothorax, Darm oder Luftembolie vergrößert sein Volumen bei 50 % Lachgas auf
+das Doppelte, bei 75 % auf das Vierfache; in einem starren Raum wie Mittelohr, Auge nach Gasinjektion oder Tubuscuff steigt der Druck.
+Am Ende der Narkose kehrt sich der Strom um: Große Mengen Lachgas strömen aus dem Blut in die Alveolen und verdünnen dort Sauerstoff
+und Kohlendioxid, die **Diffusionshypoxie**, der mit 100 % Sauerstoff in den ersten Minuten begegnet wird. Zu Beginn der Narkose
+konzentriert die rasche Aufnahme großer Lachgasvolumina umgekehrt das gleichzeitig gegebene Gas und beschleunigt dessen Aufnahme, der
+**Second-Gas-Effekt**.
+
+</Vertiefung>
+
+</Lang>
+
+## Druck: Einheiten und Messung
+
+<Kurz>
+- Druck ist Kraft pro Fläche; die SI-Einheit ist das Pascal (1 Pa = 1 N/m²), klinisch meist kPa.
+- Umrechnung: 1 kPa ≈ 7,5 mmHg ≈ 10,2 cmH₂O; 1 bar = 100 kPa; 1 atm = 101,325 kPa = 760 mmHg.
+- Manometer zeigen meist den Überdruck gegenüber der Atmosphäre; Gasgesetze und Partialdrücke verlangen den Absolutdruck.
+- Flüssigkeitssäulen messen Druck über die Höhe (p = ρ · g · h); Quecksilber ist 13,6-mal dichter als Wasser.
+- Bourdon-Manometer an Flaschen, Membranmanometer in Druckminderern und Dehnungsmessstreifen in Druckaufnehmern nutzen die Verformung unter Druck.
+</Kurz>
+
+<PressureUnits
+  nr="40.11"
+  legend="Ein Druckwert in allen gebräuchlichen Einheiten der Anästhesie mit klinischen Ankerwerten zur Orientierung."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia; Zwißler, Kap. 26"
+/>
+
+<Lang>
+
+**Druck** ist Kraft pro Fläche. Die SI-Einheit ist das **Pascal**, der Druck von einem Newton auf einen Quadratmeter, eine sehr kleine
+Größe; klinisch werden daher Kilopascal verwendet. Daneben haben sich historische Einheiten gehalten: Blutdruck und Blutgase in
+**mmHg**, Beatmungsdrücke und zentraler Venendruck in **cmH₂O**, Flaschendrücke in **bar** und in englischsprachigen Ländern in
+**psi**. Die Umrechnung folgt aus der hydrostatischen Gleichung p = ρ · g · h: Eine Wassersäule von 10,2 cm übt etwa 1 kPa aus, eine
+Quecksilbersäule wegen der 13,6-fach höheren Dichte schon bei 7,5 mm. Eine Atmosphäre entspricht 101,3 kPa, 760 mmHg oder etwa
+1.033 cmH₂O, also einer Wassersäule von gut 10 m; daher steigt der Umgebungsdruck beim Tauchen alle 10 m um eine Atmosphäre.
+
+Wichtig ist der Unterschied zwischen **Absolutdruck** und **Überdruck**. Fast alle klinischen Manometer messen gegenüber dem
+Umgebungsdruck: Eine Sauerstoffflasche mit „200 bar“ hat einen Absolutdruck von 201 bar, ein PEEP von 5 cmH₂O liegt 5 cmH₂O über dem
+Atmosphärendruck. Für Rechnungen mit den Gasgesetzen und für Partialdrücke wird der Absolutdruck eingesetzt. Der Blutdruck dagegen ist
+ein Überdruck gegenüber der Atmosphäre, und invasive Druckaufnehmer werden deshalb zur Atmosphäre hin auf null abgeglichen und auf
+Herzhöhe (phlebostatische Achse) ausgerichtet; ein Aufnehmer 10 cm unterhalb des Herzens zeigt etwa 7,5 mmHg zu viel an.
+
+Gemessen wird Druck über die Verformung eines Bauteils. Das **Bourdon-Manometer** an Gasflaschen enthält ein gebogenes, flaches Rohr,
+das sich unter Druck streckt und einen Zeiger bewegt; es benötigt keine Energie. Druckminderer und viele Ventile nutzen eine **Membran**,
+deren Auslenkung einer Federkraft gegenübersteht. In elektronischen Druckaufnehmern verändert die Dehnung eines Messstreifens dessen
+Widerstand, was eine Wheatstone-Brücke in ein elektrisches Signal umwandelt.
+
+<Vertiefung title="Druck, Kraft und Fläche: Spritzen, Cuffs und Laplace">
+
+Da Druck Kraft pro Fläche ist, erzeugt dieselbe Daumenkraft in einer kleinen Spritze einen viel höheren Druck als in einer großen: Eine
+Kraft von 20 N erzeugt in einer 2-ml-Spritze mit 0,6 cm² Kolbenfläche etwa 330 kPa, in einer 50-ml-Spritze mit 5,7 cm² nur 35 kPa.
+Deshalb lassen sich Okklusionen bei Regionalanästhesie mit kleinen Spritzen schlecht ertasten, und Injektionsdruckmonitore setzen eine
+Grenze von etwa 100 kPa (15 psi). Der Cuffdruck eines Tubus soll 20–30 cmH₂O betragen, unterhalb des kapillären Perfusionsdrucks der
+Trachealschleimhaut. Das **Gesetz von Laplace** verknüpft Druck, Wandspannung und Radius: Für eine Kugel gilt p = 2T/r. Kleine Alveolen
+bräuchten daher bei gleicher Oberflächenspannung einen höheren Druck, um offen zu bleiben, was ohne Surfactant zum Kollaps in größere
+Alveolen führen würde; derselbe Zusammenhang erklärt, warum ein Ballon beim Aufblasen anfangs am schwersten zu füllen ist.
+
+</Vertiefung>
+
+</Lang>
+
+## Feuchte und Befeuchtung der Atemgase
+
+<Kurz>
+- Die absolute Feuchte ist die Wassermasse pro Gasvolumen (mg/l), die relative Feuchte das Verhältnis zur maximal möglichen Menge bei dieser Temperatur.
+- Gesättigtes Gas enthält bei 37 °C 44 mg/l Wasser, bei 21 °C nur 18 mg/l; Gas aus der Wandversorgung ist nahezu trocken.
+- Die isotherme Sättigungsgrenze liegt normalerweise etwa 5 cm unter der Carina; Intubation verschiebt sie nach distal.
+- Wärme-Feuchte-Tauscher (HME) speichern Wärme und Wasser der Exspiration und liefern etwa 25–35 mg/l; aktive Befeuchter erreichen 33–44 mg/l.
+- Trockenes Atemgas schädigt Zilien und Schleimhaut, dickt Sekret ein und kostet Wärme über Verdunstung.
+</Kurz>
+
+<HumidityCurve
+  nr="40.12"
+  legend="Sättigungskurve von Wasserdampf mit der absoluten Feuchte bei gewählter Temperatur und relativer Feuchte sowie den Zielbereichen passiver und aktiver Befeuchtung."
+  source="Morgan, Kap. 4; Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Die **absolute Feuchte** gibt die Masse an Wasserdampf in einem Volumen Gas an, meist in mg/l. Wie viel Wasser ein Gas maximal aufnehmen
+kann, hängt allein von der Temperatur ab und folgt dem Sättigungsdampfdruck des Wassers, der mit der Temperatur steil ansteigt. Die
+**relative Feuchte** ist das Verhältnis der tatsächlichen zur maximal möglichen Wassermenge. Gesättigtes Gas enthält bei 37 °C 44 mg/l
+Wasser, entsprechend einem Dampfdruck von 47 mmHg oder 6,3 kPa, bei Raumtemperatur dagegen nur etwa 18 mg/l. Wird gesättigtes Gas
+abgekühlt, kondensiert der Überschuss: der Taupunkt. Daraus erklärt sich das Kondenswasser in Beatmungsschläuchen.
+
+Normalerweise erwärmen und befeuchten Nase und obere Atemwege die eingeatmete Luft so effektiv, dass sie etwa 5 cm unterhalb der Carina
+Körpertemperatur und volle Sättigung erreicht hat, die **isotherme Sättigungsgrenze**. Bei der Intubation fällt diese Strecke weg, und
+trockenes Gas aus der zentralen Versorgung mit unter 1 mg/l Wasser gelangt in die Bronchien. Die Schleimhaut gibt Wasser und Wärme ab;
+die mukoziliäre Clearance leidet nach wenigen Stunden, Sekret dickt ein, und Atelektasen und Tubusverlegungen werden wahrscheinlicher.
+Für die Verdunstung von 1 g Wasser werden etwa 2,4 kJ benötigt; dieser Wärmeverlust trägt 5–10 % zum intraoperativen Wärmeverlust bei,
+bei Kindern mehr. Niedrige Frischgasflüsse im Kreissystem halten Feuchte und Wärme zusätzlich zurück, weil das ausgeatmete Gas
+rückgeatmet wird und die Reaktion im CO₂-Absorber Wasser und Wärme erzeugt.
+
+Ein **Wärme-Feuchte-Tauscher** (HME, „künstliche Nase“) enthält ein hygroskopisches Material, das bei der Exspiration Wärme und Wasser
+aufnimmt und bei der nächsten Inspiration wieder abgibt. Er liefert etwa 25–35 mg/l, filtert in vielen Ausführungen Bakterien und Viren
+und benötigt keine Energie. Nachteile sind zusätzlicher Totraum von 30–90 ml, ein Widerstand, der bei Sekret oder Nässe stark ansteigt,
+und bei Kindern relevante Rückatmung. **Aktive Befeuchter** leiten das Gas über eine beheizte Wasserkammer und erreichen 33–44 mg/l; sie
+werden bei Langzeitbeatmung, zähem Sekret und kleinen Kindern eingesetzt. Ihre Risiken sind Überwärmung über 41 °C mit
+Schleimhautschäden, Kondenswasser im Schlauch und Kontamination.
+
+<Vertiefung title="Vernebler, Tropfengröße und Kombination mit HME">
+
+Vernebler erzeugen Aerosole aus Flüssigkeitströpfchen, nicht Dampf. Die Tropfengröße bestimmt den Ablagerungsort: Partikel über 10 µm
+bleiben im Nasen-Rachen-Raum, 5–10 µm in den großen Atemwegen, 1–5 µm erreichen die kleinen Atemwege und Alveolen. Düsenvernebler nutzen
+den Venturi-Effekt, Ultraschallvernebler einen schwingenden Piezokristall, Membranvernebler ein vibrierendes Netz mit feinen Poren, das
+sehr gleichmäßige, kleine Tropfen und kaum Restvolumen liefert. Bei beatmeten Patienten wird der Vernebler im Inspirationsschenkel vor
+dem Y-Stück platziert; ein HME zwischen Vernebler und Patient fängt das Aerosol ab und muss für die Inhalation entfernt oder umgangen
+werden. Aktive Befeuchtung und HME dürfen nie kombiniert werden, weil der durchnässte Filter den Atemwiderstand bis zur Verlegung
+erhöhen kann.
+
+</Vertiefung>
 
 </Lang>

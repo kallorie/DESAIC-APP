@@ -122,3 +122,50 @@ export const NEURAXIAL_INTERVALS = [
   { wirkstoff: 'ASS (allein)', vorher: 'keine Karenz', nachher: 'keine Karenz' },
   { wirkstoff: 'Clopidogrel', vorher: '7 Tage', nachher: 'nach Katheterentfernung' },
 ] as const
+
+// --- Heparininduzierte Thrombozytopenie: 4T-Score ---------------------------
+
+export interface FourTItem {
+  id: 'thrombocytopenia' | 'timing' | 'thrombosis' | 'other'
+  label: string
+  /** Beschreibung für 0, 1 und 2 Punkte */
+  options: [string, string, string]
+}
+
+export const FOUR_T: FourTItem[] = [
+  { id: 'thrombocytopenia', label: 'Thrombozytopenie', options: ['Abfall < 30 % oder Nadir < 10/nl', 'Abfall 30–50 % oder Nadir 10–19/nl', 'Abfall > 50 % und Nadir ≥ 20/nl'] },
+  { id: 'timing', label: 'Zeitpunkt', options: ['< 4 Tage ohne frühere Exposition', 'unklar, > 10 Tage oder ≤ 1 Tag nach Exposition vor 30–100 Tagen', 'Tag 5–10 oder ≤ 1 Tag nach Exposition in den letzten 30 Tagen'] },
+  { id: 'thrombosis', label: 'Thrombose', options: ['keine', 'progrediente oder rezidivierende Thrombose, Verdacht', 'neue gesicherte Thrombose, Hautnekrose, Reaktion nach Bolus'] },
+  { id: 'other', label: 'Andere Ursachen', options: ['sicher vorhanden', 'möglich', 'keine erkennbar'] },
+]
+
+export type FourTRisk = 'niedrig' | 'mittel' | 'hoch'
+
+/** 4T-Score nach Lo und Warkentin: 0–3 niedrige, 4–5 mittlere, 6–8 hohe Wahrscheinlichkeit einer HIT. */
+export function fourT(points: number[]): { score: number; risk: FourTRisk } {
+  const score = points.reduce((a, b) => a + Math.min(Math.max(b, 0), 2), 0)
+  return { score, risk: score <= 3 ? 'niedrig' : score <= 5 ? 'mittel' : 'hoch' }
+}
+
+// --- Präoperative Pause der DOAK nach Nierenfunktion -------------------------
+
+export type DoakId = 'dabigatran' | 'xa'
+export type BleedRisk = 'niedrig' | 'hoch' | 'neuraxial'
+
+/**
+ * Letzte Einnahme vor dem Eingriff in Stunden, nach EHRA 2021 (niedriges und hohes Blutungsrisiko)
+ * und ESAIC/ESRA 2022 (rückenmarknahe Verfahren bei therapeutischer Dosis). null: nicht indiziert.
+ */
+export function doakPause(drug: DoakId, crcl: number, risk: BleedRisk): number | null {
+  if (drug === 'dabigatran') {
+    if (crcl < 30) return null
+    if (risk === 'neuraxial') return crcl >= 80 ? 72 : crcl >= 50 ? 96 : 120
+    if (crcl >= 80) return risk === 'niedrig' ? 24 : 48
+    if (crcl >= 50) return risk === 'niedrig' ? 36 : 72
+    return risk === 'niedrig' ? 48 : 96
+  }
+  if (crcl < 15) return null
+  if (risk === 'neuraxial') return 72
+  if (crcl >= 30) return risk === 'niedrig' ? 24 : 48
+  return risk === 'niedrig' ? 36 : 48
+}

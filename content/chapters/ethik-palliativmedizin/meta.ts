@@ -22,7 +22,7 @@ const meta: ChapterMeta = {
       chapter: 'S3-Leitlinie Palliativmedizin für Patientinnen und Patienten mit einer nicht-heilbaren Krebserkrankung',
       url: 'https://register.awmf.org/assets/guidelines/128-001OLk_S3_Palliativmedizin-PatientInnen-nicht-heilbaren-Krebserkrankung_2026-07.pdf',
     },
-    { book: 'zwissler', chapter: 'Kap. 155 Patientenverfügungsgesetz', pages: '2203–2207' },
+    { book: 'zwissler', chapter: 'Kap. 155 Patientenverfügungsgesetz', pages: '2140–2144' },
   ],
   minutes: 45,
   version: 1,

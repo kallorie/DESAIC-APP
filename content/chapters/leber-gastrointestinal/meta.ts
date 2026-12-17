@@ -7,7 +7,7 @@ const meta: ChapterMeta = {
     'Doppelte Blutversorgung und hepatische arterielle Pufferantwort, metabolische Zonierung des Leberläppchens, Synthese- und Stoffwechselleistung, Biotransformation in zwei Phasen und das Cytochrom-P450-System, hepatische Clearance und Extraktionsrate, Bilirubinstoffwechsel und Ikterusformen, enterohepatischer Kreislauf, Splanchnikuskreislauf sowie die Leberfunktionsdiagnostik mit Child-Pugh- und MELD-Score und das anästhesiologische Vorgehen bei Leberinsuffizienz',
   syllabus: ['physio.liver'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 3 Physiologie: Leber und Gastrointestinaltrakt' },
+    { book: 'zwissler', chapter: 'Kap. 6 Anästhesiologische Beurteilung des Patienten: Leber', pages: '140–152' },
     { book: 'morgan', chapter: 'Kap. 33 Anesthesia for Patients with Liver Disease' },
     { book: 'striebel', chapter: 'Kap. 20 Lebererkrankungen und Anästhesie' },
     {

@@ -7,7 +7,7 @@ const meta: ChapterMeta = {
     'Depolarisierende und nichtdepolarisierende Blockade, Succinylcholin und die Plasmacholinesterase, die nichtdepolarisierenden Substanzen im Vergleich, Monitoring, Antagonisierung mit Neostigmin und Sugammadex, besondere Situationen und die Restblockade',
   syllabus: ['pharm.nmb'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 7 Muskelrelaxanzien' },
+    { book: 'zwissler', chapter: 'Kap. 22 Muskelrelaxanzien und ihre Antagonisten', pages: '388–418' },
     { book: 'striebel', chapter: 'Kap. 6 Muskelrelaxanzien und Kap. 15 Neuromuskuläres Monitoring' },
     { book: 'morgan', chapter: 'Kap. 11 Neuromuscular Blocking Agents' },
     {

@@ -124,3 +124,54 @@ export const AUTONOMIC_REFLEXES = [
   { reflex: 'Barorezeptorreflex', ausloeser: 'Blutdruckänderung', weg: 'Karotissinus, Aortenbogen → Hirnstamm', folge: 'gegenläufige Herzfrequenz', therapie: 'physiologisch, Grundregulation' },
   { reflex: 'Bainbridge-Reflex', ausloeser: 'Dehnung des rechten Vorhofs', weg: 'Vagusafferenzen', folge: 'Herzfrequenz ↑ bei Volumenbelastung', therapie: 'physiologisch' },
 ] as const
+
+// --- α₂-Agonisten -----------------------------------------------------------
+
+export const ALPHA2_SUBTYPES = [
+  { subtype: 'α₂A', ort: 'ZNS (Locus caeruleus, Rückenmark), präsynaptisch', wirkung: 'Sedierung, Analgesie, Sympathikolyse, Bradykardie' },
+  { subtype: 'α₂B', ort: 'periphere Gefäßmuskulatur', wirkung: 'Vasokonstriktion, initialer Blutdruckanstieg' },
+  { subtype: 'α₂C', ort: 'ZNS, Nebenniere, Thrombozyten', wirkung: 'Modulation von Katecholaminfreisetzung und Aggregation' },
+] as const
+
+export const ALPHA2_AGONISTS = [
+  {
+    name: 'Clonidin',
+    selektivitaet: '220:1 (α₂:α₁)',
+    hwz: '9–20 h (bis 40 h bei Niereninsuffizienz)',
+    elimination: 'je zur Hälfte hepatisch und unverändert renal',
+    dosis: 'Bolus 1–2 µg/kg langsam, Infusion 0,2–2,5 µg/kg/h',
+  },
+  {
+    name: 'Dexmedetomidin',
+    selektivitaet: '1620:1 (α₂:α₁)',
+    hwz: '1,5–3 h',
+    elimination: 'hepatisch zu unwirksamen Metaboliten',
+    dosis: 'Infusion 0,2–1,4 µg/kg/h, Ladedosis nicht empfohlen',
+  },
+] as const
+
+export interface Alpha2Response {
+  /** mittlerer arterieller Druck in mmHg im Verlauf */
+  map: number
+  /** Herzfrequenz in 1/min */
+  hr: number
+  phase: 'peripher (α₂B)' | 'Übergang' | 'zentral (α₂A)'
+}
+
+/**
+ * Biphasischer Verlauf nach einem α₂-Agonisten-Bolus: zunächst periphere
+ * Vasokonstriktion über α₂B mit Blutdruckanstieg, dann zentrale Sympathikolyse
+ * mit Blutdruck- und Frequenzabfall. Stark vereinfachtes Modell für die Lehre,
+ * Ausgangswerte 85 mmHg und 75/min.
+ */
+export function alpha2Response(doseUgPerKg: number, minutes: number, fast: boolean): Alpha2Response {
+  const d = Math.max(doseUgPerKg, 0)
+  const peakAmp = fast ? 22 * d : 4 * d
+  const peakTime = fast ? 3 : 8
+  const peripheral = peakAmp * Math.exp(-Math.pow((minutes - peakTime) / (fast ? 4 : 8), 2))
+  const central = 20 * d * (1 - Math.exp(-minutes / 12))
+  const map = 85 + peripheral - central
+  const hr = 75 - 14 * d * (1 - Math.exp(-minutes / 10)) - (fast ? 6 * d * Math.exp(-Math.pow((minutes - peakTime) / 4, 2)) : 0)
+  const phase = peripheral > central + 3 ? 'peripher (α₂B)' : Math.abs(peripheral - central) <= 3 ? 'Übergang' : 'zentral (α₂A)'
+  return { map, hr, phase }
+}

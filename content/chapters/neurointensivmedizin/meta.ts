@@ -10,19 +10,19 @@ const meta: ChapterMeta = {
     {
       book: 'zwissler',
       chapter: 'Kap. 151 Feststellung des irreversiblen Hirnfunktionsausfalls',
-      pages: '2175 ff.',
+      pages: '2115–2122',
     },
     {
       book: 'zwissler',
       chapter: 'Kap. 73 Anästhesie in der Neurochirurgie',
-      pages: '1115–1158',
+      pages: '1105–1148',
     },
     {
       book: 'zwissler',
       chapter: 'Kap. 147 Intensivmedizinisch relevante Infektionskrankheiten, Abschn. Meningitis und Hirnabszess',
-      pages: '2133–2135',
+      pages: '2062–2080',
     },
-    { book: 'zwissler', chapter: 'Kap. 28 Zerebrales und spinales Monitoring', pages: '595–610' },
+    { book: 'zwissler', chapter: 'Kap. 28 Zerebrales und spinales Monitoring', pages: '535–550' },
     { book: 'morgan', chapter: 'Kap. 27 Anesthesia for Neurosurgery' },
     {
       book: 'morgan',

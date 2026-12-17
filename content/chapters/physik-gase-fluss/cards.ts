@@ -111,6 +111,66 @@ const cards: Flashcard[] = [
     front: 'Gesetz von Henry?',
     back: 'Gelöste Gasmenge ∝ Partialdruck über der Flüssigkeit.\nErklärt Aufnahme der Inhalationsanästhetika (Blut-Gas-Koeffizient) und Dekompressionskrankheit.',
   },
+  {
+    id: 'gasfluss-c23',
+    front: 'Druckumrechnung: 1 kPa, 1 atm?',
+    back: '1 kPa ≈ 7,5 mmHg ≈ 10,2 cmH₂O.\n1 atm = 101,3 kPa = 760 mmHg ≈ 1.033 cmH₂O.\n1 bar = 100 kPa.',
+  },
+  {
+    id: 'gasfluss-c24',
+    front: 'Absolutdruck und Überdruck?',
+    back: 'Manometer zeigen meist Überdruck.\nAbsolutdruck = Überdruck + Atmosphärendruck (≈ 101 kPa).\nGasgesetze und Partialdrücke: Absolutdruck.',
+  },
+  {
+    id: 'gasfluss-c25',
+    front: 'Wie messen Bourdon-Manometer und Druckaufnehmer?',
+    back: 'Bourdon: gebogenes Rohr streckt sich, mechanisch.\nDruckaufnehmer: Dehnungsmessstreifen, Wheatstone-Brücke.\nNullabgleich zur Atmosphäre, auf Herzhöhe.',
+  },
+  {
+    id: 'gasfluss-c26',
+    front: 'Absolute Feuchte gesättigten Gases?',
+    back: '37 °C: 44 mg/l (pH₂O 47 mmHg).\n21 °C: 18 mg/l.\nWandgas: < 1 mg/l.',
+  },
+  {
+    id: 'gasfluss-c27',
+    front: 'Isotherme Sättigungsgrenze?',
+    back: 'Etwa 5 cm unterhalb der Carina: 37 °C, 100 % relative Feuchte.\nNach Intubation weiter distal.',
+  },
+  {
+    id: 'gasfluss-c28',
+    front: 'HME gegen aktiven Befeuchter?',
+    back: 'HME: 25–35 mg/l, Filter, kein Strom; Totraum 30–90 ml, Widerstand bei Nässe.\nAktiv: 33–44 mg/l; Gefahr Überwärmung > 41 °C, Kondenswasser.\nNie kombinieren.',
+  },
+  {
+    id: 'gasfluss-c29',
+    front: 'Entonox: Poynting-Effekt und Entmischung?',
+    back: '50 % N₂O / 50 % O₂ bei 137 bar bleibt gasförmig (Poynting).\nUnter −5,5 °C Entmischung: erst O₂-reich, dann hypoxisch.\nWarm lagern, mehrfach wenden.',
+  },
+  {
+    id: 'gasfluss-c30',
+    front: 'Sauerstoffvorrat einer Flasche?',
+    back: 'Wasservolumen × Überdruck: 10 l × 200 bar ≈ 2.000 l.\nDauer = Vorrat / Fluss.',
+  },
+  {
+    id: 'gasfluss-c31',
+    front: 'Mitreißverhältnis der Venturi-Maske?',
+    back: 'Luft/O₂ = (1 − FiO₂)/(FiO₂ − 0,21).\n24 %: 25:1, 28 %: 10:1, 40 %: 3:1, 60 %: 1:1.\nBei hoher FiO₂ sinkt der Gesamtfluss.',
+  },
+  {
+    id: 'gasfluss-c32',
+    front: 'Rotameter: Strömung am Schwebekörper?',
+    back: 'Unten (eng): laminar, viskositätsabhängig.\nOben (weit): turbulent, dichteabhängig.\nGasspezifisch kalibriert.',
+  },
+  {
+    id: 'gasfluss-c33',
+    front: 'Lachgas und luftgefüllte Räume?',
+    back: '34-mal löslicher als N₂.\nDehnbar: Volumen ×2 bei 50 %, ×4 bei 75 % N₂O.\nStarr: Druckanstieg (Mittelohr, Auge, Cuff).',
+  },
+  {
+    id: 'gasfluss-c34',
+    front: 'Reynolds-Zahl in der Trachea?',
+    back: 'Bei 60 l/min: v ≈ 4 m/s, d 18 mm → Re ≈ 4.800, turbulent.\nKleine Atemwege: laminar.\nHeliox senkt Re durch geringe Dichte.',
+  },
 ]
 
 export default cards

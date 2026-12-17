@@ -9,7 +9,7 @@ const meta: ChapterMeta = {
   sources: [
     { book: 'eeg1', chapter: 'Teil 1: Grundlagen und Signaturen der Anästhetika', pages: '937–960' },
     { book: 'eeg2', chapter: 'Teil 2: Physiologische Signaturen und aktive Steuerung', pages: '1595–1618' },
-    { book: 'zwissler', chapter: 'Kap. 20 Neuromonitoring' },
+    { book: 'zwissler', chapter: 'Kap. 28 Zerebrales und spinales Monitoring', pages: '535–550' },
     { book: 'striebel', chapter: 'Kap. 20 Überwachung des Patienten' },
     { book: 'morgan', chapter: 'Kap. 6 Noncardiovascular Monitoring' },
     {

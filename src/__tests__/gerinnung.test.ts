@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { factorActivity, protamineDose, VKA_FACTORS } from '../widgets/pharm/models/gerinnung'
+import { doakPause, factorActivity, fourT, protamineDose, VKA_FACTORS } from '../widgets/pharm/models/gerinnung'
 
 describe('factorActivity', () => {
   it('beginnt bei voller Aktivität', () => {
@@ -41,5 +41,28 @@ describe('protamineDose', () => {
   it('ist bei null oder negativer Heparinmenge null', () => {
     expect(protamineDose(0)).toBe(0)
     expect(protamineDose(-100)).toBe(0)
+  })
+})
+
+describe('4T-Score', () => {
+  it('summiert und klassifiziert', () => {
+    expect(fourT([2, 2, 2, 2])).toEqual({ score: 8, risk: 'hoch' })
+    expect(fourT([1, 2, 0, 1]).risk).toBe('mittel')
+    expect(fourT([1, 0, 0, 2]).risk).toBe('niedrig')
+    expect(fourT([3, 3, 0, 0]).score).toBe(4)
+  })
+})
+
+describe('DOAK-Pause', () => {
+  it('folgt Nierenfunktion und Blutungsrisiko', () => {
+    expect(doakPause('dabigatran', 90, 'niedrig')).toBe(24)
+    expect(doakPause('dabigatran', 60, 'hoch')).toBe(72)
+    expect(doakPause('dabigatran', 40, 'hoch')).toBe(96)
+    expect(doakPause('dabigatran', 25, 'niedrig')).toBeNull()
+    expect(doakPause('dabigatran', 40, 'neuraxial')).toBe(120)
+    expect(doakPause('xa', 60, 'niedrig')).toBe(24)
+    expect(doakPause('xa', 20, 'niedrig')).toBe(36)
+    expect(doakPause('xa', 20, 'neuraxial')).toBe(72)
+    expect(doakPause('xa', 10, 'hoch')).toBeNull()
   })
 })
