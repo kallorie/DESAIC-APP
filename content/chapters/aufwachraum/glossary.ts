@@ -85,6 +85,41 @@ const entries: GlossaryEntry[] = [
     section: 'verlegung-und-entlassung',
     short: 'Visite 24–48 h nach der Anästhesie zur Erfassung von Spätkomplikationen und Patientenzufriedenheit.',
   },
+  {
+    term: 'Opioidtitration',
+    aliases: ['Titration eines Opioids', 'titrierte Opioidgabe'],
+    chapter: 'aufwachraum',
+    section: 'analgesie-im-aufwachraum',
+    short: 'Wiederholte kleine intravenöse Boli, bei denen vor jeder Nachinjektion das Wirkmaximum abgewartet wird.',
+  },
+  {
+    term: 'Pethidin',
+    aliases: ['Meperidin', 'pethidine'],
+    chapter: 'aufwachraum',
+    section: 'hypothermie-shivering-und-harnverhalt',
+    short: 'Opioid mit zusätzlicher Wirkung am κ-Rezeptor; senkt die Zitterschwelle stärker als äquianalgetische Dosen anderer Opioide.',
+  },
+  {
+    term: 'Remuskularisierung',
+    aliases: ['erneute Relaxierung nach Sugammadex'],
+    chapter: 'aufwachraum',
+    section: 'relaxanzien--und-opioidüberhang',
+    short: 'Erneute Blockade nach Sugammadex; für etwa 24 Stunden sind deutlich höhere Rocuroniumdosen nötig oder ein Benzylisochinolin.',
+  },
+  {
+    term: 'PAED-Skala',
+    aliases: ['PAED-Score', 'Pediatric Anesthesia Emergence Delirium Scale'],
+    chapter: 'aufwachraum',
+    section: 'kinder-im-aufwachraum',
+    short: 'Fünf Beobachtungen zur Erfassung des Emergence Delirium beim Kind; ab 10 von 20 Punkten wahrscheinlich.',
+  },
+  {
+    term: 'Zitterschwelle',
+    aliases: ['Schwelle für Shivering'],
+    chapter: 'aufwachraum',
+    section: 'hypothermie-shivering-und-harnverhalt',
+    short: 'Kerntemperatur, ab der die Wärmeproduktion einsetzt; unter Narkose auf etwa 34,5 °C gesenkt und beim Erwachen schlagartig normalisiert.',
+  },
 ]
 
 export default entries
