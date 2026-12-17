@@ -6,6 +6,8 @@ import type { GlossaryEntry } from '../glossary.ts'
  */
 
 const CHAPTER = 'physik-narkosegeraet'
+const SL = 'niedrigflussnarkose-gasbilanz-und-rückatmung'
+const SB = 'beatmungsgeräte-antrieb-kompression-und-modi'
 
 export const entries: GlossaryEntry[] = [
   {
@@ -143,5 +145,47 @@ export const entries: GlossaryEntry[] = [
     section: 'sicherheitseinrichtungen-und-gerätecheck',
     short:
       'Mechanische oder pneumatische Kopplung von Lachgas- und Sauerstofffluss, die im Frischgas einen Sauerstoffanteil von mindestens 25 % sichert.',
+  },
+  {
+    term: 'Brody-Formel',
+    aliases: ['Brody-Gleichung'],
+    chapter: CHAPTER,
+    section: SL,
+    short: 'Sauerstoffaufnahme in ml/min als 10 · kg^0,75; beim Erwachsenen rund 250 ml/min und damit die untere Grenze des Frischgasflusses.',
+  },
+  {
+    term: 'Rückatmungsanteil',
+    aliases: ['Rückatmung'],
+    chapter: CHAPTER,
+    section: SL,
+    short: 'Anteil des eingeatmeten Volumens, der aus dem Kreissystem stammt; bei 1 l/min Frischgas und 6 l/min Minutenvolumen fünf Sechstel.',
+  },
+  {
+    term: 'Minimal-Flow-Anästhesie',
+    aliases: ['Minimal Flow', 'Metabolic Flow'],
+    chapter: CHAPTER,
+    section: SL,
+    short: 'Frischgasfluss um 0,5 l/min; Zeitkonstante des Systems über 20 min, Sauerstoffanteil im Frischgas etwa 70 %.',
+  },
+  {
+    term: 'Kompressionsvolumen',
+    aliases: ['Kompressionsverlust'],
+    chapter: CHAPTER,
+    section: SB,
+    short: 'Anteil des Hubvolumens, der Schläuche dehnt und im System komprimiert wird: etwa 2–4 ml je cmH₂O Beatmungsdruck.',
+  },
+  {
+    term: 'Frischgasentkopplung',
+    aliases: ['fresh gas decoupling'],
+    chapter: CHAPTER,
+    section: SB,
+    short: 'Konstruktion, die verhindert, dass eine Änderung des Frischgasflusses das Atemzugvolumen verändert.',
+  },
+  {
+    term: 'Aufsteigender Blasebalg',
+    aliases: ['ascending bellows'],
+    chapter: CHAPTER,
+    section: SB,
+    short: 'Bauform, die sich in der Exspiration vom Patientengas füllt und bei Leckage sichtbar zusammenfällt.',
   },
 ]
