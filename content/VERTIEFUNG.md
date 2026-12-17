@@ -47,11 +47,11 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 | 8 | physik-gase-fluss | 2.011 | 8 | 9 | 22 | SI-Einheiten und Druckumrechnung, Befeuchtung und Wärme-Feuchte-Tauscher, Henry, Graham und Fick, Poynting-Effekt; zu wenige Fragen | vertieft 17.12.2026, #81, 4.195 Wörter |
 | 9 | pharm-vegetativ | 2.249 | 10 | 9 | 38 | Pharmakologie der Sympathomimetika und Sympatholytika knapp, Alpha2-Agonisten, Ganglienblocker, Organophosphatvergiftung; zu wenige Fragen | vertieft 17.12.2026, #81, 3.756 Wörter |
 | 10 | physio-lebensphasen | 2.406 | 10 | 9 | 38 | Neugeborenenkreislauf und Umstellung, Pharmakokinetik in der Schwangerschaft und Stillzeit, Uteroplazentarer Blutfluss; zu wenige Fragen | vertieft 17.12.2026, #81, 3.958 Wörter |
-| 11 | uro-ortho-laparoskopie | 2.510 | 5 | 20 | 32 | Viszeral- und bariatrische Chirurgie, Fast-Track/ERAS, Nierenchirurgie und Zystektomie, Endoprothetik und Gelenkersatz im Detail | offen |
-| 12 | hno-auge-mkg | 2.571 | 5 | 20 | 32 | Tonsillektomie bei Kindern, Tracheotomie, Strabismus und PONV, Zahnheilkunde und Sedierung, Mittelohr und N2O | offen |
-| 13 | physik-monitoring | 2.589 | 8 | 9 | 24 | Ultraschall- und Dopplerphysik, Messprinzipien des Herzzeitvolumens (Fick, Thermodilution, Pulskontur), Fiberoptik; zu wenige Fragen | offen |
-| 14 | thermoregulation | 2.591 | 10 | 9 | 38 | Hitzschlag und Hypothermie in der Intensivmedizin, gezieltes Temperaturmanagement, Dantrolen-Pharmakologie; zu wenige Fragen | offen |
-| 15 | neuro-erregung-endplatte | 2.603 | 6 | 7 | 18 | Synapsen und Neurotransmitter, Schmerzleitung, Rückenmark, autonome Reflexbögen, Kanalerkrankungen; zu wenige Fragen und Karten | offen |
+| 11 | uro-ortho-laparoskopie | 2.510 | 5 | 20 | 32 | Viszeral- und bariatrische Chirurgie, Fast-Track/ERAS, Nierenchirurgie und Zystektomie, Endoprothetik und Gelenkersatz im Detail | vertieft 17.12.2026, #82, 4.374 Wörter |
+| 12 | hno-auge-mkg | 2.571 | 5 | 20 | 32 | Tonsillektomie bei Kindern, Tracheotomie, Strabismus und PONV, Zahnheilkunde und Sedierung, Mittelohr und N2O | vertieft 17.12.2026, #82, 4.085 Wörter |
+| 13 | physik-monitoring | 2.589 | 8 | 9 | 24 | Ultraschall- und Dopplerphysik, Messprinzipien des Herzzeitvolumens (Fick, Thermodilution, Pulskontur), Fiberoptik; zu wenige Fragen | vertieft 17.12.2026, #82, 4.005 Wörter |
+| 14 | thermoregulation | 2.591 | 10 | 9 | 38 | Hitzschlag und Hypothermie in der Intensivmedizin, gezieltes Temperaturmanagement, Dantrolen-Pharmakologie; zu wenige Fragen | vertieft 17.12.2026, #82, 4.034 Wörter |
+| 15 | neuro-erregung-endplatte | 2.603 | 6 | 7 | 18 | Synapsen und Neurotransmitter, Schmerzleitung, Rückenmark, autonome Reflexbögen, Kanalerkrankungen; zu wenige Fragen und Karten | vertieft 17.12.2026, #82, 3.951 Wörter |
 | 16 | akutschmerztherapie | 2.636 | 7 | 10 | 24 | Dosierungstabellen Nichtopioide und Opioide, Ketamin und Lidocain i.v., Schmerztherapie bei Kindern und Opioidgewöhnten, Regionale Katheterverfahren | offen |
 | 17 | pharm-lokalanaesthetika | 2.689 | 7 | 9 | 24 | Strukturklassen und Metabolismus (Ester, Amide), Pharmakokinetik nach Applikationsort, Methämoglobinämie, Lipidtherapie im Detail; zu wenige Fragen | offen |
 | 18 | endokrinium-stoffwechsel | 2.769 | 10 | 9 | 38 | Diabetische Ketoazidose und hyperosmolares Syndrom, Karzinoid, Akromegalie, Glukokortikoid-Substitution mit Dosen; zu wenige Fragen | offen |
