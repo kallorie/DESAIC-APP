@@ -8,14 +8,16 @@ const meta: ChapterMeta = {
   syllabus: ['special.other'],
   sources: [
     { book: 'zwissler', chapter: 'Kap. 80 Anästhesie bei laparoskopischen Eingriffen', pages: '1314–1324' },
+    { book: 'zwissler', chapter: 'Kap. 81 Anästhesie in der Viszeralchirurgie', pages: '1325–1352' },
     { book: 'zwissler', chapter: 'Kap. 82 Anästhesie bei urologischen Eingriffen', pages: '1353–1368' },
     { book: 'zwissler', chapter: 'Kap. 86 Anästhesie bei Eingriffen am Bewegungsapparat', pages: '1423–1449' },
     { book: 'morgan', chapter: 'Kap. 32 Anesthesia for Genitourinary Surgery' },
     { book: 'morgan', chapter: 'Kap. 38 Anesthesia for Orthopedic Surgery' },
     { book: 'morgan', chapter: 'Kap. 27 Anesthesia for Neurosurgery' },
+    { book: 'morgan', chapter: 'Kap. 48 Enhanced Recovery Protocols & Optimization of Perioperative Outcomes' },
   ],
-  minutes: 50,
-  version: 1,
+  minutes: 80,
+  version: 2,
 }
 
 export default meta
