@@ -290,6 +290,125 @@ const questions: Question[] = [
       { text: 'Der Duralsack endet beim Erwachsenen in Höhe L5.', correct: false, explanation: 'Er reicht bis S2.' },
     ],
   },
+  {
+    id: 'an-mtf-kaudal',
+    type: 'mtf',
+    stem: 'Zur Kaudalanästhesie:',
+    items: [
+      {
+        text: 'Die Höhe der Blockade wird vor allem durch das injizierte Volumen bestimmt.',
+        correct: true,
+        explanation: 'Der Sakralkanal ist nach kranial offen; nach Armitage 0,5 / 1,0 / 1,25 ml/kg.',
+      },
+      {
+        text: 'Der Durasack endet beim Neugeborenen höher als beim Erwachsenen.',
+        correct: false,
+        explanation: 'Tiefer: bei S3 bis S4, und steigt erst bis zum zweiten Lebensjahr auf S2.',
+      },
+      {
+        text: '0,8 ml/kg Bupivacain 0,25 % entsprechen der Höchstdosis von 2 mg/kg.',
+        correct: true,
+        explanation: 'Für größere Volumina wird auf 0,2 % oder 0,125 % verdünnt.',
+      },
+      {
+        text: 'Nach dem Durchtritt durch das Band wird die Nadel mehrere Zentimeter im Sakralkanal vorgeschoben.',
+        correct: false,
+        explanation: 'Nur wenige Millimeter; weiteres Vorschieben erhöht die Gefahr für Dura und Gefäße.',
+      },
+      {
+        text: 'Kinder unter etwa sechs Jahren reagieren kaum mit einem Blutdruckabfall.',
+        correct: true,
+        explanation: 'Der Gefäßtonus der unteren Körperhälfte trägt wenig zum Gesamtwiderstand bei; keine prophylaktische Volumengabe nötig.',
+      },
+    ],
+  },
+  {
+    id: 'an-mtf-sono',
+    type: 'mtf',
+    stem: 'Zur Sonographie vor rückenmarknaher Punktion:',
+    items: [
+      {
+        text: 'Die Höhe wird durch Auszählen vom Kreuzbein aufwärts bestimmt.',
+        correct: true,
+        explanation: 'Im paramedian sagittalen Schnitt; die palpatorische Schätzung liegt häufig zu hoch.',
+      },
+      {
+        text: 'Die sonographisch gemessene Tiefe des Epiduralraums stimmt mit der tatsächlichen gut überein.',
+        correct: true,
+        explanation: 'Sie erleichtert die Punktion besonders bei schwieriger Anatomie.',
+      },
+      {
+        text: 'Die Sonographie ersetzt die Prüfung des Widerstandsverlusts.',
+        correct: false,
+        explanation: 'Sie plant die Punktion, ersetzt aber weder das Gefühl noch die Prüfung der Ausbreitung.',
+      },
+      {
+        text: 'Chlorhexidin darf nicht in den Spinalraum verschleppt werden.',
+        correct: true,
+        explanation: 'Es ist neurotoxisch; die Lösung wird trocknen gelassen.',
+      },
+      {
+        text: 'Die Tuffier-Linie liegt bei allen Patienten zuverlässig auf Höhe L4.',
+        correct: false,
+        explanation: 'Bei einem erheblichen Teil liegt sie ein bis zwei Segmente höher.',
+      },
+    ],
+  },
+  {
+    id: 'an-mtf-sedierung',
+    type: 'mtf',
+    stem: 'Zur Punktion unter Sedierung oder Allgemeinanästhesie:',
+    items: [
+      {
+        text: 'Ein elektrisierender Schmerz in ein Dermatom warnt vor Kontakt mit Rückenmark oder Wurzel.',
+        correct: true,
+        explanation: 'Unter Allgemeinanästhesie fällt dieses Warnzeichen aus.',
+      },
+      {
+        text: 'Thorakale Epiduralpunktionen am anästhesierten Erwachsenen sind Standard.',
+        correct: false,
+        explanation: 'Fachgesellschaften raten davon ab; die beschriebenen Rückenmarkverletzungen betreffen fast nur anästhesierte Erwachsene.',
+      },
+      {
+        text: 'Beim Kind werden rückenmarknahe Blockaden in Allgemeinanästhesie angelegt.',
+        correct: true,
+        explanation: 'Bewegungen beim wachen Kind sind die größere Gefahr; Registerstudien zeigen keine erhöhte Komplikationsrate.',
+      },
+      {
+        text: 'Beim ehemaligen Frühgeborenen wird die Spinalanästhesie bewusst am wachen Kind angelegt.',
+        correct: true,
+        explanation: 'Gerade um die Allgemeinanästhesie und damit das Apnoerisiko zu vermeiden.',
+      },
+      {
+        text: 'Eine leichte Anxiolyse mit erhaltener Ansprechbarkeit ist ebenso problematisch wie eine Allgemeinanästhesie.',
+        correct: false,
+        explanation: 'Solange der Patient Missempfindungen äußern kann, bleiben die Warnzeichen erhalten.',
+      },
+    ],
+  },
+  {
+    id: 'an-sba-kaudal-volumen',
+    type: 'sba',
+    stem: 'Ein 14 kg schwerer Junge soll eine Leistenhernienoperation erhalten. Welches Volumen Bupivacain 0,2 % ist für eine Kaudalanästhesie am geeignetsten?',
+    options: ['etwa 14 ml', 'etwa 7 ml', 'etwa 20 ml', 'etwa 25 ml', 'etwa 4 ml'],
+    answer: 0,
+    explanation: '1,0 ml/kg reicht nach Armitage bis etwa L1 und deckt die Leiste; 14 ml bei 0,2 % entsprechen 2 mg/kg.',
+  },
+  {
+    id: 'an-sba-kaudal-grenze',
+    type: 'sba',
+    stem: 'Für einen 28 kg schweren Jungen wird eine Blockade bis Th10 gewünscht. Was folgt daraus für die Kaudalanästhesie?',
+    options: [
+      'Das nötige Volumen überschreitet die sinnvolle Obergrenze; ein anderes Verfahren ist geeigneter',
+      '35 ml Bupivacain 0,25 % werden gegeben',
+      'Das Volumen wird auf 1,25 ml/kg gesteigert und die Konzentration verdoppelt',
+      'Der Hiatus sacralis ist in diesem Alter besonders gut tastbar',
+      'Die Blockade ist mit 10 ml zu erreichen',
+    ],
+    answer: 0,
+    explanation:
+      'Über etwa 25 ml wird nicht gesteigert, und der Hiatus verknöchert mit dem Alter. Beim größeren Kind wird epidural oder peripher blockiert.',
+  },
 ]
 
 export default questions

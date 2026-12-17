@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { chargeNc, LOCAL_ANAESTHETICS, lipidRescue, maxDose, segmentName, spinalLevel, stimulationThreshold } from '../widgets/klinik/models/ra'
+import {
+  CAUDAL_MAX_ML_PER_KG,
+  CAUDAL_TARGETS,
+  LOCAL_ANAESTHETICS,
+  caudalTopSegment,
+  caudalVolume,
+  chargeNc,
+  lipidRescue,
+  maxDose,
+  segmentName,
+  spinalLevel,
+  stimulationThreshold,
+} from '../widgets/klinik/models/ra'
 
 describe('Segmentnamen', () => {
   it('ordnet Indizes zu', () => {
@@ -59,5 +71,35 @@ describe('Nervenstimulation', () => {
   })
   it('0,5 mA bei 0,1 ms entsprechen 50 nC', () => {
     expect(chargeNc(0.5, 0.1)).toBeCloseTo(50)
+  })
+})
+
+describe('Kaudalanästhesie', () => {
+  const [sakral, lumbal, thorakal] = CAUDAL_TARGETS
+
+  it('rechnet das Volumen nach Armitage', () => {
+    expect(caudalVolume(sakral, 14).volume).toBeCloseTo(7, 1)
+    expect(caudalVolume(lumbal, 14).volume).toBeCloseTo(14, 1)
+    expect(caudalVolume(thorakal, 14).volume).toBeCloseTo(17.5, 1)
+  })
+
+  it('begrenzt das Volumen auf 25 ml', () => {
+    const { volume, capped } = caudalVolume(thorakal, 28)
+    expect(volume).toBe(25)
+    expect(capped).toBe(true)
+  })
+
+  it('erreicht bei gedeckeltem Volumen eine geringere Höhe', () => {
+    expect(segmentName(caudalTopSegment(thorakal, 14))).toBe('Th10')
+    expect(caudalTopSegment(thorakal, 28)).toBeGreaterThan(thorakal.topSegment)
+  })
+
+  it('mehr Volumen reicht weiter nach kranial', () => {
+    expect(caudalTopSegment(lumbal, 10)).toBeLessThan(caudalTopSegment(sakral, 10))
+  })
+
+  it('die Höchstdosis begrenzt das Volumen der 0,25-prozentigen Lösung', () => {
+    expect(CAUDAL_MAX_ML_PER_KG).toBeCloseTo(0.8, 2)
+    expect(caudalVolume(lumbal, 10).volume / 10).toBeGreaterThan(CAUDAL_MAX_ML_PER_KG)
   })
 })
