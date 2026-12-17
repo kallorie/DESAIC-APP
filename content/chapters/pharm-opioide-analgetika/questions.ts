@@ -221,6 +221,173 @@ const questions: Question[] = [
     explanation:
       'Nach hoch dosiertem Remifentanil treten akute Toleranz und opioidinduzierte Hyperalgesie früh auf. Die Hyperalgesie senkt die Schmerzschwelle und spricht nicht auf eine Dosissteigerung an, sondern auf Dosisreduktion, Ketamin und Regionalverfahren. Remifentanil kumuliert nicht, hat als voller Agonist kein Ceiling, und sein Metabolit Remifentanilsäure ist praktisch unwirksam.',
   },
+  {
+    id: 'mtf-metaboliten',
+    type: 'mtf',
+    stem: 'Zu Metaboliten der Opioide:',
+    items: [
+      {
+        text: 'Morphin-6-Glucuronid bindet mit höherer Affinität an den µ-Rezeptor als Morphin selbst.',
+        correct: true,
+        explanation: 'Bei wiederholter Gabe trägt es erheblich zur Wirkung bei und wird fast vollständig renal eliminiert.',
+      },
+      {
+        text: 'Morphin-3-Glucuronid ist der analgetisch wirksame Hauptmetabolit.',
+        correct: false,
+        explanation: 'Es wirkt nicht analgetisch, sondern neuroexzitatorisch.',
+      },
+      {
+        text: 'Bei Niereninsuffizienz verlängert sich vor allem die Halbwertszeit des Morphins selbst.',
+        correct: false,
+        explanation: 'Die ändert sich kaum; es kumulieren die Glucuronide, was die Fehleinschätzung begünstigt.',
+      },
+      {
+        text: 'Hydromorphon-3-Glucuronid wirkt neuroexzitatorisch mit Myoklonien.',
+        correct: true,
+        explanation: 'Analgetisch ist es nicht wirksam; auch Hydromorphon wird deshalb bei Niereninsuffizienz zurückhaltend eingesetzt.',
+      },
+      {
+        text: 'Remifentanil ist von Leber- und Nierenfunktion unabhängig.',
+        correct: true,
+        explanation: 'Abbau durch unspezifische Gewebe- und Plasmaesterasen; Norfentanyl beziehungsweise die Säure sind unwirksam.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-prodrug',
+    type: 'mtf',
+    stem: 'Zu Codein und Tramadol:',
+    items: [
+      {
+        text: 'Codein wird über CYP2D6 zu Morphin demethyliert.',
+        correct: true,
+        explanation: 'Etwa 10 % der Dosis; Codein selbst ist praktisch unwirksam.',
+      },
+      {
+        text: 'Langsame Metabolisierer erfahren kaum Analgesie, behalten aber die Nebenwirkungen.',
+        correct: true,
+        explanation: 'Etwa 7 bis 10 % der Mitteleuropäer.',
+      },
+      {
+        text: 'Codein ist für Kinder unter zwölf Jahren zugelassen.',
+        correct: false,
+        explanation: 'Nach Todesfällen nach Adenotonsillektomie kontraindiziert, ebenso in der Stillzeit.',
+      },
+      {
+        text: 'Paroxetin und Fluoxetin schwächen die Wirkung von Tramadol ab.',
+        correct: true,
+        explanation: 'Starke CYP2D6-Hemmer verhindern die Bildung des wirksamen O-Desmethyltramadols.',
+      },
+      {
+        text: 'Tramadol senkt die Krampfschwelle nicht.',
+        correct: false,
+        explanation: 'Es senkt sie und kann mit serotonergen Substanzen ein Serotoninsyndrom auslösen.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-toleranz-substitution',
+    type: 'mtf',
+    stem: 'Zu Toleranz und Substitution:',
+    items: [
+      {
+        text: 'Für Obstipation und Miosis entwickelt sich kaum Toleranz.',
+        correct: true,
+        explanation: 'Eine enge Pupille schließt bei Dauermedikation eine Atemdepression nicht aus.',
+      },
+      {
+        text: 'Bei opioidinduzierter Hyperalgesie hilft eine Dosiserhöhung.',
+        correct: false,
+        explanation: 'Sie verschlimmert das Bild; typisch sind diffuser Schmerz und Allodynie.',
+      },
+      {
+        text: 'Die Substitutionsdosis deckt den perioperativen Schmerz mit ab.',
+        correct: false,
+        explanation: 'Sie ist Erhaltungsbedarf; der akute Bedarf liegt oft beim Zwei- bis Vierfachen des üblichen.',
+      },
+      {
+        text: 'Buprenorphin wird vor elektiven Eingriffen heute in der Regel fortgeführt.',
+        correct: true,
+        explanation: 'Entzug und Rückfallrisiko wiegen schwerer als die erschwerte Analgesie.',
+      },
+      {
+        text: 'Methadon verlängert das QT-Intervall.',
+        correct: true,
+        explanation: 'Dazu kommt eine lange und stark schwankende Halbwertszeit.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-nebenwirkungen-weitere',
+    type: 'mtf',
+    stem: 'Zu weniger bekannten Nebenwirkungen der Opioide:',
+    items: [
+      {
+        text: 'Der opioidbedingte Juckreiz ist histaminvermittelt.',
+        correct: false,
+        explanation: 'Er ist eine zentrale µ-Wirkung; Antihistaminika wirken allenfalls über ihre Sedierung.',
+      },
+      {
+        text: 'Niedrig dosiertes Naloxon mindert den Juckreiz stärker als die Analgesie.',
+        correct: true,
+        explanation: 'Ebenso wirksam sind Partialagonisten wie Nalbuphin.',
+      },
+      {
+        text: 'Der Harnverhalt beruht auf Detrusorrelaxation und erhöhtem Blasenhalstonus.',
+        correct: true,
+        explanation: 'Nach rückenmarknaher Gabe besonders häufig.',
+      },
+      {
+        text: 'Ein Nachteil von Opioiden für das tumorbezogene Überleben ist belegt.',
+        correct: false,
+        explanation: 'Die randomisierten Studien zeigen keinen Unterschied, trotz nachweisbarer Immunwirkungen.',
+      },
+      {
+        text: 'Gegen die Obstipation helfen peripher wirkende Antagonisten wie Naloxegol.',
+        correct: true,
+        explanation: 'Basis bleiben Macrogol oder ein stimulierendes Laxans von Beginn an, da keine Toleranz entsteht.',
+      },
+    ],
+  },
+  {
+    id: 'sba-niere-opioid',
+    type: 'sba',
+    stem: 'Eine Patientin mit einer glomerulären Filtrationsrate von 18 ml/min benötigt nach einer Hüftoperation eine intravenöse Analgesie. Welche Substanz ist am geeignetsten?',
+    options: ['Fentanyl', 'Morphin', 'Hydromorphon', 'Codein', 'Tramadol'],
+    answer: 0,
+    explanation:
+      'Fentanyl hat keine wirksamen Metaboliten. Morphin und Hydromorphon reichern renal eliminierte Metaboliten an; Codein und Tramadol sind zusätzlich vom Genotyp abhängig.',
+  },
+  {
+    id: 'sba-codein-kind',
+    type: 'sba',
+    stem: 'Ein sechsjähriges Kind soll nach Adenotonsillektomie eine häusliche Schmerztherapie erhalten. Welche Aussage trifft zu?',
+    options: [
+      'Codein ist kontraindiziert; gegeben werden Paracetamol und Ibuprofen',
+      'Codein ist in halber Dosis vertretbar',
+      'Tramadol ist in dieser Situation das Mittel der Wahl',
+      'Morphin oral ist wegen der Metaboliten unproblematisch',
+      'Eine Schmerztherapie ist nach diesem Eingriff nicht erforderlich',
+    ],
+    answer: 0,
+    explanation:
+      'Nach Todesfällen bei ultraschnellen Metabolisierern ist Codein unter zwölf Jahren kontraindiziert. Basis sind Nichtopioide, bei Bedarf ein titriertes Opioid unter Überwachung.',
+  },
+  {
+    id: 'sba-buprenorphin-op',
+    type: 'sba',
+    stem: 'Ein Patient unter 16 mg Buprenorphin täglich kommt zur Kolonresektion. Wie wird vorgegangen?',
+    options: [
+      'Buprenorphin fortführen, Regionalverfahren und Nichtopioide nutzen, volle Agonisten höher dosieren',
+      'Buprenorphin drei Tage vorher absetzen',
+      'Buprenorphin absetzen und durch Naltrexon ersetzen',
+      'Allein mit Nichtopioiden behandeln',
+      'Buprenorphindosis halbieren und keine weiteren Opioide geben',
+    ],
+    answer: 0,
+    explanation:
+      'Das Absetzen löst Entzug und Rückfallrisiko aus. Volle Agonisten konkurrieren um einen fest besetzten Rezeptor und werden unter engmaschiger Überwachung höher dosiert.',
+  },
 ]
 
 export default questions

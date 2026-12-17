@@ -263,3 +263,52 @@ export const NON_OPIOIDS: NonOpioid[] = [
 ]
 
 export const nonOpioidById = (id: string) => NON_OPIOIDS.find((n) => n.id === id)!
+
+/* ---------------------------------------------------------------------------
+ * Aktive Metaboliten und Niereninsuffizienz
+ * ------------------------------------------------------------------------ */
+
+export interface MetaboliteProfile {
+  id: 'morphin' | 'hydromorphon' | 'piritramid' | 'fentanyl' | 'oxycodon'
+  name: string
+  /** Anteil der Dosis, der als wirksamer oder toxischer Metabolit anfällt. */
+  activeFraction: number
+  /** Anteil der Elimination des Metaboliten, der von der Niere abhängt. */
+  renalShare: number
+  metabolite: string
+  note: string
+}
+
+export const METABOLITES: MetaboliteProfile[] = [
+  {
+    id: 'morphin',
+    name: 'Morphin',
+    activeFraction: 0.55,
+    renalShare: 0.95,
+    metabolite: 'Morphin-6-Glucuronid',
+    note: 'wirksamer als Morphin selbst, kumuliert bei Niereninsuffizienz',
+  },
+  {
+    id: 'hydromorphon',
+    name: 'Hydromorphon',
+    activeFraction: 0.35,
+    renalShare: 0.9,
+    metabolite: 'Hydromorphon-3-Glucuronid',
+    note: 'nicht analgetisch, aber neuroexzitatorisch',
+  },
+  { id: 'oxycodon', name: 'Oxycodon', activeFraction: 0.15, renalShare: 0.8, metabolite: 'Oxymorphon', note: 'geringer Anteil, Wirkung über CYP2D6' },
+  { id: 'piritramid', name: 'Piritramid', activeFraction: 0.05, renalShare: 0.4, metabolite: 'keine relevanten', note: 'überwiegend hepatisch abgebaut' },
+  { id: 'fentanyl', name: 'Fentanyl', activeFraction: 0, renalShare: 0, metabolite: 'keine wirksamen', note: 'Norfentanyl ist unwirksam' },
+]
+
+/** Faktor, um den sich der Metabolit gegenüber normaler Nierenfunktion anreichert. */
+export function metaboliteAccumulation(drug: MetaboliteProfile, gfr: number): number {
+  const renalCapacity = Math.max(0.05, Math.min(1, gfr / 90))
+  const clearance = (1 - drug.renalShare) + drug.renalShare * renalCapacity
+  return drug.activeFraction === 0 ? 1 : 1 / clearance
+}
+
+/** Wirksamer Anteil des Metaboliten nach wiederholter Gabe, bezogen auf die Muttersubstanz. */
+export function metaboliteBurden(drug: MetaboliteProfile, gfr: number): number {
+  return drug.activeFraction * metaboliteAccumulation(drug, gfr)
+}

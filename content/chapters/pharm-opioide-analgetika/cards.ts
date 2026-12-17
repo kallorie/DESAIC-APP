@@ -171,6 +171,91 @@ const cards: Flashcard[] = [
     front: 'Warum keine Basalrate in der PCA bei opioidnaiven Patienten?',
     back: 'Der Schutzmechanismus des Verfahrens ist, dass ein sedierter Patient keinen Bolus mehr anfordert.\nEine laufende Basalrate hebt ihn auf und erhöht das Risiko einer Atemdepression.',
   },
+  {
+    id: 'op-m6g',
+    front: 'Metaboliten des Morphins?',
+    back: 'Etwa 55 % glucuronidiert: überwiegend M3G (neuroexzitatorisch, nicht analgetisch), etwa ein Zehntel M6G (stärker µ-affin als Morphin).\nBeide fast vollständig renal eliminiert.',
+  },
+  {
+    id: 'op-niere-wahl',
+    front: 'Opioide bei Niereninsuffizienz?',
+    back: 'Sicher: Fentanyl, Sufentanil, Remifentanil.\nBrauchbar: Piritramid.\nMeiden oder stark reduzieren: Morphin, Hydromorphon, Codein, Tramadol.',
+  },
+  {
+    id: 'op-hydromorphon-metabolit',
+    front: 'Hydromorphon bei Niereninsuffizienz?',
+    back: 'H3G kumuliert: nicht analgetisch, aber neuroexzitatorisch mit Myoklonien und Hyperalgesie.\nDeshalb zurückhaltend einsetzen.',
+  },
+  {
+    id: 'op-leber',
+    front: 'Opioide bei Leberinsuffizienz?',
+    back: 'Enzymaktivität sinkt, First-Pass sinkt (Morphin 30 → über 60 % Bioverfügbarkeit), Verteilungsvolumen steigt.\nEinzeldosis beibehalten, Abstände verlängern.\nRemifentanil ist unabhängig.',
+  },
+  {
+    id: 'op-codein-prodrug',
+    front: 'Codein als Prodrug?',
+    back: 'Selbst praktisch unwirksam; etwa 10 % werden über CYP2D6 zu Morphin.\nUnter zwölf Jahren und in der Stillzeit kontraindiziert.',
+  },
+  {
+    id: 'op-cyp2d6-genotyp',
+    front: 'CYP2D6-Genotypen und ihre Folgen?',
+    back: 'Langsame Metabolisierer (7–10 %): kaum Analgesie, Nebenwirkungen bleiben.\nUltraschnelle (1–2 %): toxische Morphinspiegel aus üblichen Dosen.\nParoxetin, Fluoxetin, Bupropion hemmen das Enzym.',
+  },
+  {
+    id: 'op-tramadol-monoamin',
+    front: 'Zweite Wirkkomponente des Tramadols?',
+    back: 'Hemmung der Wiederaufnahme von Serotonin und Noradrenalin.\nSerotoninsyndrom mit SSRI, MAO-Hemmern, Linezolid; senkt die Krampfschwelle.',
+  },
+  {
+    id: 'op-pruritus',
+    front: 'Opioidbedingter Juckreiz: Mechanismus und Therapie?',
+    back: 'Zentral über µ-Rezeptoren im Hinterhorn und Trigeminuskern, nicht histaminvermittelt.\nWirksam: niedrig dosiertes Naloxon oder Naltrexon, Nalbuphin. Antihistaminika wirken nur über Sedierung.',
+  },
+  {
+    id: 'op-harnverhalt',
+    front: 'Opioidbedingter Harnverhalt?',
+    back: 'Detrusorrelaxation und erhöhter Blasenhalstonus, nach rückenmarknaher Gabe besonders häufig.\nBei jedem unruhigen oder hypertensiven Patienten suchen.',
+  },
+  {
+    id: 'op-endokrin-immun',
+    front: 'Langzeitwirkungen der Opioide auf Hormone und Immunsystem?',
+    back: 'Hemmung der Gonadotropine: Hypogonadismus, Libidoverlust, Zyklusstörungen, Osteoporose.\nDämpfung natürlicher Killerzellen; ein Nachteil für das Tumorüberleben ist nicht belegt.',
+  },
+  {
+    id: 'op-obstipation-therapie',
+    front: 'Therapie der opioidbedingten Obstipation?',
+    back: 'Keine Toleranz: von Beginn an mitbehandeln.\nMacrogol oder stimulierendes Laxans, bei Versagen peripher wirkende Antagonisten (Methylnaltrexon, Naloxegol).',
+  },
+  {
+    id: 'op-toleranz-selektiv',
+    front: 'Für welche Wirkungen entsteht Toleranz?',
+    back: 'Analgesie, Sedierung, Euphorie, Atemdepression nehmen ab.\nObstipation und Miosis bleiben nahezu unverändert.',
+  },
+  {
+    id: 'op-toleranz-vs-hyperalgesie',
+    front: 'Toleranz oder Hyperalgesie unterscheiden?',
+    back: 'Toleranz: Dosiserhöhung hilft.\nHyperalgesie: diffuser Schmerz über das Operationsgebiet hinaus, Allodynie, Verschlechterung nach jeder Steigerung.',
+  },
+  {
+    id: 'op-buprenorphin-perioperativ',
+    front: 'Buprenorphin perioperativ?',
+    back: 'Fortführen: Absetzen löst Entzug und Rückfallrisiko aus.\nHohe Affinität und langsame Dissoziation schwächen volle Agonisten ab → höhere Dosen unter Überwachung, Regionalverfahren und Ketamin nutzen.',
+  },
+  {
+    id: 'op-methadon-qt',
+    front: 'Besonderheiten von Methadon?',
+    back: 'Lange, stark schwankende Halbwertszeit und QT-Verlängerung.\nSubstitutionsdosis perioperativ fortführen, akuten Bedarf zusätzlich decken.',
+  },
+  {
+    id: 'op-naltrexon',
+    front: 'Naltrexon vor einer Operation?',
+    back: 'Vollständige Blockade; Depotpräparate wirken Wochen.\nElektiv nach Rücksprache rechtzeitig absetzen; danach besteht erhöhte Opioidempfindlichkeit.',
+  },
+  {
+    id: 'op-substitutionsbedarf',
+    front: 'Akuter Opioidbedarf bei Substitution?',
+    back: 'Häufig das Zwei- bis Vierfache des Üblichen, nach Wirkung titriert.\nDie Substitutionsdosis ist Erhaltungsbedarf, keine Analgesie.',
+  },
 ]
 
 export default cards
