@@ -12,6 +12,7 @@ const S7 = 'viskoelastische-diagnostik-am-behandlungsort'
 const S8 = 'störungen-der-hämostase'
 const S9 = 'blutgruppen-transfusion-und-transfusionsreaktionen'
 const S10 = 'perioperative-anaphylaxie'
+const S11 = 'leukozyten-immunsystem-und-die-perioperative-immunreaktion'
 
 export const entries: GlossaryEntry[] = [
   {
@@ -274,5 +275,61 @@ export const entries: GlossaryEntry[] = [
     chapter: CHAPTER,
     section: S10,
     short: 'Vier Schweregrade der anaphylaktischen Reaktion: I Haut, II messbare Organbeteiligung, III bedrohliche Organbeteiligung, IV Kreislaufstillstand.',
+  },
+  {
+    term: 'Interleukin 6',
+    aliases: ['IL-6', 'Interleukin-6'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Zytokin, das binnen Stunden nach dem Schnitt ansteigt und das Ausmaß des Gewebetraumas am besten abbildet.',
+  },
+  {
+    term: 'Akute-Phase-Antwort',
+    aliases: ['Akutphasereaktion', 'acute phase response'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Durch Interleukin 6 ausgelöste Umstellung der Lebersynthese mit Anstieg von C-reaktivem Protein, Fibrinogen und Ferritin.',
+  },
+  {
+    term: 'Kompensatorische antiinflammatorische Reaktion',
+    aliases: ['CARS', 'antiinflammatorische Gegenregulation'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Phase nach der Entzündungsantwort mit Lymphopenie und verminderter Antigenpräsentation; erklärt Infektionen am zweiten bis fünften Tag.',
+  },
+  {
+    term: 'Transfusionsassoziierte Immunmodulation',
+    aliases: ['TRIM', 'Immunmodulation durch Transfusion'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Dämpfung der Abwehr durch Spenderleukozyten und Lagerungsprodukte; durch die vorgeschriebene Leukozytendepletion weitgehend entschärft.',
+  },
+  {
+    term: 'Leukozytendepletion',
+    aliases: ['Leukozytenfilter', 'leukozytendepletiert'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Entfernung der Spenderleukozyten aus Blutprodukten; in Deutschland seit 2001 vorgeschrieben.',
+  },
+  {
+    term: 'Komplementsystem',
+    aliases: ['Komplementkaskade', 'Komplement'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Etwa 30 Plasmaproteine mit klassischem, Lektin- und alternativem Weg; mündet über C5 in den Membranangriffskomplex.',
+  },
+  {
+    term: 'Anaphylatoxine',
+    aliases: ['C3a', 'C5a'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Spaltprodukte des Komplements, die Histamin freisetzen, Granulozyten anlocken und die Gefäßpermeabilität erhöhen.',
+  },
+  {
+    term: 'Nicht allergische Überempfindlichkeitsreaktion',
+    aliases: ['anaphylaktoide Reaktion', 'nicht IgE-vermittelte Reaktion'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Reaktion ohne IgE-Beteiligung, schon beim Erstkontakt möglich, ohne Tryptaseanstieg; Behandlung wie bei Anaphylaxie.',
   },
 ]

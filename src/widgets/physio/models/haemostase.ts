@@ -585,3 +585,48 @@ export const ANAPHYLAXIS_TRIGGERS = [
 export function tryptaseThreshold(baseline: number) {
   return 1.2 * baseline + 2
 }
+
+/* ---------------------------------------------------------------------------
+ * Perioperative Immunreaktion
+ * ------------------------------------------------------------------------ */
+
+export interface SurgicalInsult {
+  id: 'klein' | 'mittel' | 'gross' | 'herzlungenmaschine'
+  label: string
+  /** Relative Schwere des Gewebetraumas. */
+  magnitude: number
+  example: string
+}
+
+export const SURGICAL_INSULTS: SurgicalInsult[] = [
+  { id: 'klein', label: 'kleiner Eingriff', magnitude: 0.3, example: 'Leistenhernie, Arthroskopie' },
+  { id: 'mittel', label: 'mittlerer Eingriff', magnitude: 0.7, example: 'Kolonresektion, Hüftendoprothese' },
+  { id: 'gross', label: 'großer Eingriff', magnitude: 1.2, example: 'Ösophagusresektion, Polytrauma' },
+  { id: 'herzlungenmaschine', label: 'Herz-Lungen-Maschine', magnitude: 1.6, example: 'Bypassoperation mit Kreislauf über die Maschine' },
+]
+
+/** Interleukin-6 in ng/l über die Zeit nach Schnitt; Gipfel nach etwa 6 Stunden. */
+export function il6Course(insult: SurgicalInsult, hours: number): number {
+  if (hours <= 0) return 5
+  const rise = 1 - Math.exp(-hours / 2)
+  const fall = Math.exp(-hours / 30)
+  return 5 + insult.magnitude * 420 * rise * fall
+}
+
+/** C-reaktives Protein in mg/l; folgt dem Interleukin mit Verzögerung. */
+export function crpCourse(insult: SurgicalInsult, hours: number): number {
+  if (hours <= 0) return 3
+  const rise = 1 - Math.exp(-hours / 14)
+  const fall = Math.exp(-hours / 110)
+  return 3 + insult.magnitude * 150 * rise * fall
+}
+
+/** Lymphozyten als Anteil des Ausgangswerts: Abfall in der kompensatorischen Phase. */
+export function lymphocyteCourse(insult: SurgicalInsult, hours: number): number {
+  if (hours <= 0) return 1
+  const drop = insult.magnitude * 0.45 * Math.exp(-((Math.log(Math.max(hours, 0.5) / 20)) ** 2) / 1.6)
+  return Math.max(0.25, 1 - drop)
+}
+
+/** Zeitpunkt des tiefsten Lymphozytenwerts in Stunden. */
+export const LYMPHOCYTE_NADIR_HOURS = 20
