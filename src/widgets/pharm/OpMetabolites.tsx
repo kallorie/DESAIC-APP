@@ -9,16 +9,16 @@ import { METABOLITES, metaboliteAccumulation, metaboliteBurden } from './models/
  */
 
 const X0 = 120
-const BAR = 300
+const BAR = 220
 const ROW = 42
-const PX_PER_UNIT = 80
+const PX_PER_UNIT = 55
 
 const de = (v: number, d = 2) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d })
 
 export default function OpMetabolites(props: FigureProps) {
   const [gfr, setGfr] = useState(90)
   const rows = METABOLITES.map((d) => ({ drug: d, burden: metaboliteBurden(d, gfr), factor: metaboliteAccumulation(d, gfr) }))
-  const H = 44 + rows.length * ROW + 40
+  const H = 44 + rows.length * ROW + 52
 
   return (
     <Figure title="Aktive Metaboliten bei eingeschränkter Nierenfunktion" interactive {...props}>
@@ -61,9 +61,11 @@ export default function OpMetabolites(props: FigureProps) {
             </g>
           )
         })}
-        <text x={20} y={H - 20} className="fig-note">
-          Glomeruläre Filtrationsrate {gfr} ml/min · Werte über 1 bedeuten, dass der Metabolit die Muttersubstanz an Wirkmenge übertrifft ·
-          die gestrichelte Linie markiert diesen Punkt
+        <text x={20} y={H - 28} className="fig-note">
+          Glomeruläre Filtrationsrate {gfr} ml/min
+        </text>
+        <text x={20} y={H - 10} className="fig-note">
+          Werte über 1 – gestrichelte Linie – bedeuten, dass der Metabolit die Muttersubstanz an Wirkmenge übertrifft.
         </text>
       </svg>
       <div className="controls">

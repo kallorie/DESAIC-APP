@@ -11,7 +11,7 @@ import { diameterErrorEffect, echoCardiacIndex, echoCardiacOutput, echoStrokeVol
  */
 
 const W = 720
-const H = 300
+const H = 320
 const BSA = 1.9
 
 const de = (v: number, d = 1) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d })
@@ -53,8 +53,8 @@ export default function IcuEchoOutput(props: FigureProps) {
         <text x={cx + radius + 24 + length / 2} y={cy - radius - 10} textAnchor="middle" className="fig-note">
           VTI {de(vti, 0)} cm
         </text>
-        <text x={cx + radius + 24 + length / 2} y={cy + 5} textAnchor="middle" className="fig-value" style={{ fontSize: 14 }}>
-          {de(sv, 0)} ml
+        <text x={cx + radius + 24 + length / 2} y={cy + radius + 20} textAnchor="middle" className="fig-value" style={{ fontSize: 13 }}>
+          Schlagvolumen {de(sv, 0)} ml
         </text>
 
         {/* Zahlenspalte */}
@@ -78,8 +78,10 @@ export default function IcuEchoOutput(props: FigureProps) {
           ))}
         </g>
 
+        <text x={40} y={H - 28} className="fig-note">
+          Ein um 0,2 cm zu groß gemessener Durchmesser hebt das Ergebnis um {de(diameterErrorEffect(diameter, diameter + 0.2) * 100, 0)} %.
+        </text>
         <text x={40} y={H - 10} className="fig-note">
-          Ein um 0,2 cm zu groß gemessener Durchmesser hebt das Ergebnis um {de(diameterErrorEffect(diameter, diameter + 0.2) * 100, 0)} %:
           Der Durchmesser geht quadratisch ein, das Geschwindigkeits-Zeit-Integral nur einfach.
         </text>
       </svg>

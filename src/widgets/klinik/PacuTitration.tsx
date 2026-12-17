@@ -10,8 +10,8 @@ import { PACU_OPIOIDS, type PacuOpioid, peakTime, stacksDoses, titrationCourse }
  */
 
 const W = 640
-const H = 320
-const PAD = { l: 50, r: 18, t: 18, b: 52 }
+const H = 370
+const PAD = { l: 50, r: 18, t: 18, b: 92 }
 const MINUTES = 60
 const Y_MAX = 14
 const ANALGESIE = 2.5
@@ -50,7 +50,7 @@ export default function PacuTitration(props: FigureProps) {
             {t}
           </text>
         ))}
-        <text x={(PAD.l + W - PAD.r) / 2} y={H - 10} textAnchor="middle" className="axis-label">
+        <text x={(PAD.l + W - PAD.r) / 2} y={H - PAD.b + 40} textAnchor="middle" className="axis-label">
           Zeit nach dem ersten Bolus [min]
         </text>
         <text className="axis-label" transform={`translate(14 ${(PAD.t + H - PAD.b) / 2}) rotate(-90)`} textAnchor="middle">
@@ -77,10 +77,13 @@ export default function PacuTitration(props: FigureProps) {
         <path d={path} className="fig-art" />
         <circle cx={x(peakAt)} cy={y(peak)} r={4} fill={tooHigh ? 'var(--bad)' : 'var(--brand)'} />
 
-        <text x={PAD.l} y={H - 30} className="fig-note" style={{ fill: tooHigh ? 'var(--bad)' : 'var(--text)' }}>
-          {boluses} × {de(drug.bolusMg, drug.bolusMg < 1 ? 2 : 0)} mg {drug.label} alle {interval} min · Wirkmaximum eines Bolus nach{' '}
-          {de(peakTime(drug), 0)} min · Spitze {de(peak, 1)} Einheiten nach {peakAt} min
-          {stacking ? ' · vor dem Wirkmaximum nachinjiziert: die Spitzen addieren sich' : ''}
+        <text x={PAD.l} y={H - 26} className="fig-note" style={{ fill: tooHigh ? 'var(--bad)' : 'var(--text)' }}>
+          {boluses} × {de(drug.bolusMg, drug.bolusMg < 1 ? 2 : 0)} mg {drug.label} alle {interval} min · Spitze {de(peak, 1)} Einheiten
+          nach {peakAt} min
+        </text>
+        <text x={PAD.l} y={H - 8} className="fig-note">
+          Wirkmaximum eines einzelnen Bolus nach {de(peakTime(drug), 0)} min
+          {stacking ? ' · davor nachinjiziert: die Spitzen addieren sich' : ''}
         </text>
       </svg>
       <div className="controls">

@@ -165,3 +165,8 @@ export function caudalTopSegment(target: CaudalTarget, weightKg: number): number
 
 /** Höchstdosis Bupivacain 0,25 % in ml/kg; 2 mg/kg entsprechen 0,8 ml/kg. */
 export const CAUDAL_MAX_ML_PER_KG = 0.8
+
+/** Höchste Bupivacainkonzentration in Prozent, die bei diesem Volumen 2 mg/kg einhält. */
+export function caudalMaxPercent(mlPerKg: number): number {
+  return Math.min(0.25, 0.2 / mlPerKg)
+}

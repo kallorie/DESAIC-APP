@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Figure, { type FigureProps } from '../../components/Figure'
 import Slider from '../Slider'
-import { CAUDAL_MAX_ML_PER_KG, CAUDAL_TARGETS, type CaudalTarget, caudalTopSegment, caudalVolume, segmentName } from './models/ra'
+import { CAUDAL_TARGETS, type CaudalTarget, caudalMaxPercent, caudalTopSegment, caudalVolume, segmentName } from './models/ra'
 
 /**
  * Ausbreitung der Kaudalanästhesie nach Volumen (Armitage). Mit dem Gewicht
@@ -25,7 +25,7 @@ export default function RaCaudalSpread(props: FigureProps) {
   const { volume, capped } = caudalVolume(target, weight)
   const top = caudalTopSegment(target, weight)
   const mlPerKg = volume / weight
-  const overDose = mlPerKg > CAUDAL_MAX_ML_PER_KG
+  const percent = caudalMaxPercent(mlPerKg)
   const H = TOP + SEGMENTS.length * ROW + 68
 
   return (
@@ -61,23 +61,25 @@ export default function RaCaudalSpread(props: FigureProps) {
           oberstes Segment {segmentName(top)}
         </text>
         <text x={COL + 340} y={TOP + 34} className="fig-note">
-          {de(volume)} ml Bupivacain 0,25 % {capped ? '(auf 25 ml begrenzt)' : ''}
+          {de(volume)} ml · {de(mlPerKg, 2)} ml/kg
+          {capped ? ' (auf 25 ml begrenzt)' : ''}
         </text>
-        <text x={COL + 340} y={TOP + 54} className="fig-note" style={{ fill: overDose ? 'var(--bad)' : 'var(--muted)' }}>
-          {de(mlPerKg, 2)} ml/kg · Höchstdosis {de(CAUDAL_MAX_ML_PER_KG, 1)} ml/kg
-          {overDose ? ' überschritten' : ''}
+        <text x={COL + 340} y={TOP + 54} className="fig-note">
+          höchstens {de(percent, 2)} % Bupivacain
         </text>
-        <text x={COL + 340} y={TOP + 78} className="fig-note">
+        <text x={COL + 340} y={TOP + 72} className="fig-note">
+          sonst über 2 mg/kg
+        </text>
+        <text x={COL + 340} y={TOP + 96} className="fig-note">
           Beispiel: {target.example}
         </text>
         <text x={40} y={H - 34} className="fig-note">
           {capped
-            ? 'Das nötige Volumen übersteigt die Obergrenze: Die Blockade reicht nicht mehr so weit nach kranial. Beim größeren Kind wird statt dessen epidural oder peripher blockiert.'
+            ? 'Das nötige Volumen übersteigt die Obergrenze von 25 ml: Die Blockade reicht nicht mehr so weit nach kranial.'
             : 'Nach Armitage: 0,5 ml/kg sakral, 1,0 ml/kg bis etwa L1, 1,25 ml/kg bis etwa Th10.'}
         </text>
         <text x={40} y={H - 14} className="fig-note">
-          Die Dosis begrenzt das Volumen: 0,8 ml/kg Bupivacain 0,25 % entsprechen 2 mg/kg. Für größere Volumina wird auf 0,2 % oder
-          0,125 % verdünnt.
+          Die Dosis begrenzt die Konzentration: Je größer das Volumen je Kilogramm, desto dünner muss die Lösung sein.
         </text>
       </svg>
       <div className="controls">

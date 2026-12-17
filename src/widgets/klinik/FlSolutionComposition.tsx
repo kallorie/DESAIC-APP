@@ -17,7 +17,7 @@ const SCALE = W / 170
 export default function FlSolutionComposition(props: FigureProps) {
   const [id, setId] = useState('nacl')
   const sel = INFUSION_SOLUTIONS.find((s) => s.id === id)!
-  const H = 44 + INFUSION_SOLUTIONS.length * ROW + 52
+  const H = 44 + INFUSION_SOLUTIONS.length * ROW + 72
   return (
     <Figure title="Zusammensetzung der Infusionslösungen" interactive {...props}>
       <svg viewBox={`0 0 720 ${H}`} className="chart" role="img" aria-label={`${sel.name}: SID ${de(strongIonDifference(sel), 0)} mmol/l`}>
@@ -27,14 +27,6 @@ export default function FlSolutionComposition(props: FigureProps) {
         <text x={X0 + W + 30} y={20} className="fig-label">
           SID und metabolisierbare Anionen
         </text>
-        <line
-          x1={X0 + NEUTRAL_SID * SCALE}
-          y1={26}
-          x2={X0 + NEUTRAL_SID * SCALE}
-          y2={H - 48}
-          stroke="var(--fig-line)"
-          strokeWidth={1}
-        />
         {INFUSION_SOLUTIONS.map((s, i) => {
           const y = 34 + i * ROW
           const on = s.id === id
@@ -48,7 +40,16 @@ export default function FlSolutionComposition(props: FigureProps) {
               </text>
               <rect x={X0} y={y + 6} width={cations * SCALE} height={16} rx={3} fill="var(--fig-art)" opacity={on ? 0.85 : 0.35} />
               <rect x={X0} y={y + 6} width={s.cl * SCALE} height={16} rx={3} fill="var(--fig-ven)" opacity={on ? 0.9 : 0.4} />
-              <text x={X0 + W + 30} y={y + 19} className="fig-value" style={{ fontSize: 13, fill: on ? 'var(--text)' : 'var(--muted)' }}>
+              <line
+                x1={X0 + (s.cl + NEUTRAL_SID) * SCALE}
+                y1={y + 2}
+                x2={X0 + (s.cl + NEUTRAL_SID) * SCALE}
+                y2={y + 26}
+                stroke="var(--fig-line)"
+                strokeWidth={1.2}
+                strokeDasharray="3 2"
+              />
+              <text x={X0 + W + 30} y={y + 19} className="fig-value" style={{ fontSize: 13, fill: isPlasma ? 'var(--text)' : acidBaseEffect(s) === 'neutral' ? 'var(--brand)' : 'var(--bad)' }}>
                 SID {de(sid, 0)}
               </text>
               <text x={X0 + W + 110} y={y + 19} className="fig-note">
@@ -58,8 +59,11 @@ export default function FlSolutionComposition(props: FigureProps) {
             </g>
           )
         })}
-        <text x={X0} y={H - 30} className="fig-note">
-          blau Chlorid, rot der Überhang der starken Kationen · senkrechte Linie: SID {NEUTRAL_SID} mmol/l, säure-basen-neutral
+        <text x={X0} y={H - 50} className="fig-note">
+          Blau: Chlorid. Rosa: Überhang der starken Kationen, also die SID.
+        </text>
+        <text x={X0} y={H - 32} className="fig-note">
+          Gestrichelt: neutrale SID von {NEUTRAL_SID} mmol/l – rosa Teil davor azidotisch, dahinter alkalotisch.
         </text>
         <text x={X0} y={H - 10} className="fig-note" style={{ fill: 'var(--text)' }}>
           {sel.name}: {sel.note}
