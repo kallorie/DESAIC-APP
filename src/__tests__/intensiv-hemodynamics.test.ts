@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import {
+  SUPPORT_DEVICES,
   co2Gap,
   co2GapCriticalCo,
   CO2_GAP_THRESHOLD,
+  diameterErrorEffect,
   do2,
+  echoCardiacIndex,
+  echoCardiacOutput,
+  echoStrokeVolume,
+  lvotArea,
   meanArterialPressure,
   oxygenExtraction,
   PERFUSION_CASES,
@@ -78,5 +84,39 @@ describe('Perfusionsmarker', () => {
     // Anämie: Sättigung fällt, der Fluss ist nicht das Problem.
     expect(svo2('anaemia')).toBeLessThan(0.65)
     expect(co2Gap(byKey.anaemia.co)).toBeLessThan(CO2_GAP_THRESHOLD)
+  })
+})
+
+describe('Herzzeitvolumen aus dem Ausflusstrakt', () => {
+  it('rechnet Fläche, Schlagvolumen und Herzzeitvolumen plausibel', () => {
+    expect(lvotArea(2)).toBeCloseTo(3.14, 2)
+    expect(echoStrokeVolume(2, 14)).toBeCloseTo(44, 0)
+    expect(echoCardiacOutput(2, 14, 100)).toBeCloseTo(4.4, 1)
+    expect(echoCardiacIndex(2, 14, 100, 1.9)).toBeCloseTo(2.3, 1)
+  })
+
+  it('verdoppelt den relativen Fehler des Durchmessers', () => {
+    const effect = diameterErrorEffect(2, 2.2)
+    expect(effect).toBeGreaterThan(0.19)
+    expect(effect).toBeLessThan(0.22)
+  })
+
+  it('normale Werte ergeben ein Schlagvolumen im erwarteten Bereich', () => {
+    const sv = echoStrokeVolume(2, 20)
+    expect(sv).toBeGreaterThan(60)
+    expect(sv).toBeLessThan(100)
+  })
+})
+
+describe('Mechanische Kreislaufunterstützung', () => {
+  it('nur die veno-arterielle ECMO erhöht die linksventrikuläre Nachlast', () => {
+    const raising = SUPPORT_DEVICES.filter((d) => d.afterload > 0)
+    expect(raising.map((d) => d.id)).toEqual(['va-ecmo'])
+  })
+
+  it('die Ballonpumpe liefert den geringsten Fluss', () => {
+    const least = [...SUPPORT_DEVICES].sort((a, b) => a.flow - b.flow)[0]
+    expect(least.id).toBe('iabp')
+    expect(least.flow).toBeLessThan(1)
   })
 })

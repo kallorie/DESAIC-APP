@@ -32,6 +32,23 @@ const cards: Flashcard[] = [
     front: 'Venoarterielle CO₂-Differenz: Bedeutung und Schwelle?',
     back: 'ΔPCO₂ ≈ k · VCO₂/HZV, also umgekehrt proportional zum Fluss.\nÜber 6 mmHg (0,8 kPa): Hinweis auf zu niedriges Herzzeitvolumen.\nUnabhängig von der Verwertung, deshalb aussagekräftig auch bei hoher SvO₂.',
   },
+  { id: 'echo-fragen', front: 'Vier Fragen der fokussierten Echokardiographie im Schock?', back: 'Pumpfunktion, Füllung, rechter Ventrikel, Perikarderguss.\nSie zeigt die Schockform unmittelbar statt sie aus Zahlen zu erschließen.' },
+  { id: 'echo-sv', front: 'Schlagvolumen aus dem Ausflusstrakt?', back: 'SV = VTI × π × (d/2)²; HZV = SV × HF.\nDurchmesser parasternal lang, VTI apikal im Fünfkammerblick.' },
+  { id: 'echo-fehler', front: 'Größte Fehlerquelle der echokardiographischen HZV-Messung?', back: 'Der Durchmesser des Ausflusstrakts: Er geht quadratisch ein, 10 % Fehler ergeben etwa 20 %.\nIm Verlauf nur das VTI messen.' },
+  { id: 'echo-vti-werte', front: 'Orientierungswerte des Geschwindigkeits-Zeit-Integrals?', back: 'Normal etwa 18–22 cm.\nUnter 15 cm: niedriges Schlagvolumen.\nÜber 22 cm: hyperdynamer Kreislauf.' },
+  { id: 'cava-richtung', front: 'Atemabhängigkeit der V. cava inferior?', back: 'Kontrollierte Beatmung: Inspiration weitet die Vene, Distensibilität über 18 %.\nSpontanatmung: Inspiration lässt sie kollabieren, Kollapsindex über 40 %.' },
+  { id: 'cava-grenzen', front: 'Grenzen des Cava-Index?', back: 'Erhöhter Bauchdruck täuscht Volumenbedarf vor; Rechtsherzversagen, Trikuspidalinsuffizienz und pulmonale Hypertonie halten die Vene weit.\nVerwertbar nur die Extreme.' },
+  { id: 'echo-tee', front: 'Wann transösophageale statt transthorakaler Untersuchung?', back: 'Schlechte Schallfenster: Beatmung, nach Thorakotomie, Adipositas, Emphysem.\nUnter Reanimation die einzige Methode ohne Unterbrechung der Kompressionen.' },
+  { id: 'echo-fehldeutung', front: 'Zwei typische Fehldeutungen in der Notfallechokardiographie?', back: 'Auswurffraktion mit Kontraktilität verwechseln: Bei niedriger Nachlast sieht ein schwacher Ventrikel gut aus.\nRechten Ventrikel aus nur einem Schnitt beurteilen.' },
+  { id: 'indikator-prinzip', front: 'Prinzip der Indikatorverdünnung?', back: 'Bekannte Indikatormenge injizieren, stromabwärts die Konzentration über die Zeit messen.\nDer Fluss ist umgekehrt proportional zur Fläche unter der Kurve.' },
+  { id: 'thermo-fehler', front: 'Fehlerquellen der Thermodilution?', back: 'Zu hoch: langsame Injektion, warmes Injektat, Links-rechts-Shunt (Fläche zu klein).\nZu niedrig: Trikuspidal- und Aortenklappeninsuffizienz (Bolus pendelt).\nUnbrauchbar unter ECMO.' },
+  { id: 'pulskontur-drift', front: 'Warum driftet die unkalibrierte Pulskonturanalyse?', back: 'Sie rechnet mit einer angenommenen Gefäßcompliance; diese ändert sich unter Vasopressoren und bei Aortensklerose.\nKalibrierte Systeme gleichen per Thermodilution aus.' },
+  { id: 'iabp-wirkung', front: 'Wirkung der intraaortalen Ballonpumpe?', back: 'Füllung in der Diastole, Entleerung vor der Systole.\nDiastolischer Druck und Koronarperfusion steigen, Nachlast sinkt, HZV nur etwa +0,5 l/min.\nKein Überlebensvorteil im Infarktschock.' },
+  { id: 'impella', front: 'Mikroaxialpumpe?', back: 'Über die Aortenklappe in den linken Ventrikel eingelegt, fördert bis etwa 5 l/min in die Aorta und entlastet ihn.\nProbleme: Hämolyse, Lageverschiebung; Klappe muss passierbar sein.' },
+  { id: 'va-ecmo-nachlast', front: 'Warum belastet die femorale VA-ECMO den linken Ventrikel?', back: 'Der retrograde Fluss erhöht die Nachlast; die Klappe öffnet nicht mehr, enddiastolischer Druck steigt, Lungenödem und Thromben drohen.\nZeichen: flache Druckkurve.' },
+  { id: 'harlekin', front: 'Harlekin-Phänomen?', back: 'Oberkörper wird vom schlecht oxygenierten Eigenblut versorgt, untere Körperhälfte von der Maschine.\nErkennung an der rechten Hand; Therapie: bessere Beatmung oder VAV-Umstellung.' },
+  { id: 'lvad-messung', front: 'Blutdruckmessung bei kontinuierlichem LVAD?', back: 'Kein tastbarer Puls, Pulsoxymetrie und NIBP unzuverlässig.\nInvasiv messen oder Doppler über der A. brachialis; dieser Wert entspricht etwa dem MAP.' },
+  { id: 'mcs-ziel', front: 'Voraussetzung jeder mechanischen Kreislaufunterstützung?', back: 'Ein definiertes Ziel: Überbrückung bis zur Erholung, zur Entscheidung, zu einem definitiven Verfahren oder zur Transplantation.' },
 ]
 
 export default cards

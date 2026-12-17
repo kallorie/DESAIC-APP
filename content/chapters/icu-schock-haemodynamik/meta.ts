@@ -3,7 +3,7 @@ import type { ChapterMeta } from '../../../src/content/types'
 const meta: ChapterMeta = {
   id: 'icu-schock-haemodynamik',
   title: 'Schock und hämodynamisches Monitoring',
-  summary: 'Schockformen, Sauerstoffangebot und Laktat, venöse Sättigung und CO₂-Differenz, Monitoring, Volumenreagibilität, Vasopressoren, kardiogener Schock und Anaphylaxie',
+  summary: 'Schockformen, Sauerstoffangebot und Laktat, venöse Sättigung und CO₂-Differenz, Monitoring, Volumenreagibilität, Vasopressoren, kardiogener Schock und Anaphylaxie; Indikatorverdünnung und ihre Fehlerquellen; fokussierte Echokardiographie mit Herzzeitvolumen aus dem Ausflusstrakt; mechanische Kreislaufunterstützung von der Ballonpumpe bis zur veno-arteriellen ECMO',
   syllabus: ['icu.shock'],
   sources: [
     { book: 'zwissler', chapter: 'Kap. 137–141 Kreislaufinsuffizienz', pages: '1957–1987' },
@@ -21,8 +21,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/core-topics-intensive-care/arterial-blood-gas-interpretation/Chapter%208.0.1/relationship-venous-oxygenation-and-cellular-metabolism',
     },
   ],
-  minutes: 60,
-  version: 2,
+  minutes: 95,
+  version: 3,
 }
 
 export default meta

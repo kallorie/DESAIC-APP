@@ -137,6 +137,140 @@ const questions: Question[] = [
     explanation:
       'Bei Sepsis sind Mikrozirkulation und mitochondriale Verwertung gestört: Der Sauerstoff erreicht das Gewebe, wird aber nicht genutzt, und die venöse Sättigung steigt. Ein niedriges Herzzeitvolumen, eine Anämie und eine Hypoxämie würden die Sättigung senken, nicht anheben.',
   },
+  {
+    id: 'mtf-echo-hzv',
+    type: 'mtf',
+    stem: 'Zur echokardiographischen Bestimmung des Herzzeitvolumens:',
+    items: [
+      {
+        text: 'Das Schlagvolumen ergibt sich aus dem Geschwindigkeits-Zeit-Integral mal dem Querschnitt des Ausflusstrakts.',
+        correct: true,
+        explanation: 'Das Integral ist die Strecke, die das Blut je Schlag zurücklegt; mal Fläche ergibt sich ein Volumen.',
+      },
+      {
+        text: 'Ein Messfehler des Durchmessers von 10 % erzeugt einen Fehler des Herzzeitvolumens von etwa 20 %.',
+        correct: true,
+        explanation: 'Der Durchmesser geht quadratisch ein, das Integral nur einfach.',
+      },
+      {
+        text: 'Im Verlauf muss der Durchmesser bei jeder Messung neu bestimmt werden.',
+        correct: false,
+        explanation: 'Der Querschnitt ändert sich kaum; im Verlauf genügt das Geschwindigkeits-Zeit-Integral.',
+      },
+      {
+        text: 'Das Integral wird im apikalen Fünfkammerblick mit gepulstem Doppler gemessen.',
+        correct: true,
+        explanation: 'Der Durchmesser dagegen in der parasternal langen Achse unterhalb der Aortenklappe.',
+      },
+      {
+        text: 'Die Echokardiographie eignet sich zur kontinuierlichen Überwachung des Herzzeitvolumens.',
+        correct: false,
+        explanation: 'Sie ist untersucherabhängig und nicht kontinuierlich; sie stellt die Diagnose, ersetzt aber die Verlaufsüberwachung nicht.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-thermodilution',
+    type: 'mtf',
+    stem: 'Zur Messung des Herzzeitvolumens mit Indikatorverdünnung:',
+    items: [
+      {
+        text: 'Der Fluss ist umgekehrt proportional zur Fläche unter der Verdünnungskurve.',
+        correct: true,
+        explanation: 'Hoher Fluss verdünnt den Indikator rasch und erzeugt eine kleine, schmale Kurve.',
+      },
+      {
+        text: 'Ein zu warmes Injektat führt zu einem zu niedrig gemessenen Herzzeitvolumen.',
+        correct: false,
+        explanation: 'Die Fläche wird zu klein, der Wert damit zu hoch.',
+      },
+      {
+        text: 'Eine Trikuspidalinsuffizienz verfälscht die Thermodilution.',
+        correct: true,
+        explanation: 'Ein Teil des Bolus pendelt, die Kurve wird breit und flach, der Wert zu niedrig.',
+      },
+      {
+        text: 'Eine laufende veno-arterielle ECMO beeinträchtigt die transpulmonale Thermodilution nicht.',
+        correct: false,
+        explanation: 'Die Maschine entzieht dem Kreislauf einen Teil des Indikators; beide Thermodilutionsverfahren werden unbrauchbar.',
+      },
+      {
+        text: 'Die unkalibrierte Pulskonturanalyse driftet bei wechselndem Vasopressorbedarf.',
+        correct: true,
+        explanation: 'Sie nimmt eine Gefäßcompliance an, die sich dabei ändert; kalibrierte Systeme gleichen dies per Thermodilution aus.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-mcs',
+    type: 'mtf',
+    stem: 'Zur mechanischen Kreislaufunterstützung:',
+    items: [
+      {
+        text: 'Die intraaortale Ballonpumpe steigert das Herzzeitvolumen um etwa 0,5 l/min.',
+        correct: true,
+        explanation: 'Ihr Hauptnutzen liegt im höheren diastolischen Koronardruck und der niedrigeren Nachlast.',
+      },
+      {
+        text: 'Die veno-arterielle ECMO senkt die Nachlast des linken Ventrikels.',
+        correct: false,
+        explanation: 'Bei femoralem Zugang strömt das Blut retrograd und erhöht die Nachlast; der Ventrikel kann überdehnen.',
+      },
+      {
+        text: 'Beim Harlekin-Phänomen wird die Sättigung an der rechten Hand gemessen.',
+        correct: true,
+        explanation: 'Dort erscheint das schlecht oxygenierte Eigenblut aus dem linken Ventrikel zuerst.',
+      },
+      {
+        text: 'Die Mikroaxialpumpe setzt eine passierbare Aortenklappe voraus.',
+        correct: true,
+        explanation: 'Sie wird über die Klappe in den linken Ventrikel eingelegt; eine mechanische Prothese ist eine Kontraindikation.',
+      },
+      {
+        text: 'Bei kontinuierlich arbeitendem Linksherzunterstützungssystem ist die Pulsoxymetrie zuverlässig.',
+        correct: false,
+        explanation: 'Ohne Pulsation versagen Pulsoxymetrie und nichtinvasive Blutdruckmessung; gemessen wird invasiv oder mit Doppler.',
+      },
+    ],
+  },
+  {
+    id: 'sba-vti',
+    type: 'sba',
+    stem: 'Bei einer Patientin mit septischem Schock wird echokardiographisch ein Ausflusstrakt von 2,0 cm Durchmesser und ein Geschwindigkeits-Zeit-Integral von 14 cm bei einer Herzfrequenz von 100/min gemessen. Wie hoch ist das Herzzeitvolumen etwa?',
+    options: ['etwa 4,4 l/min', 'etwa 2,2 l/min', 'etwa 6,6 l/min', 'etwa 8,8 l/min', 'etwa 1,4 l/min'],
+    answer: 0,
+    explanation: 'Fläche π × 1² ≈ 3,14 cm²; SV = 3,14 × 14 ≈ 44 ml; HZV = 44 × 100 = 4,4 l/min.',
+  },
+  {
+    id: 'sba-ecmo-lv',
+    type: 'sba',
+    stem: 'Ein Patient wird wegen kardiogenem Schock mit femoraler veno-arterieller ECMO behandelt. Nach einigen Stunden ist die arterielle Druckkurve nahezu flach, im Röntgenbild zeigt sich ein zunehmendes Lungenödem. Was liegt vor?',
+    options: [
+      'Überdehnung des linken Ventrikels durch die erhöhte Nachlast',
+      'Harlekin-Phänomen',
+      'Beinischämie der Kanülenseite',
+      'Zu niedriger Pumpenfluss',
+      'Hämolyse im Oxygenator',
+    ],
+    answer: 0,
+    explanation:
+      'Der Ventrikel öffnet die Aortenklappe nicht mehr; der enddiastolische Druck steigt. Behandelt wird mit Entlastung, etwa Inotropika, geringerem Fluss oder einer zusätzlichen Mikroaxialpumpe.',
+  },
+  {
+    id: 'sba-cava',
+    type: 'sba',
+    stem: 'Bei einem spontan atmenden Patienten mit Peritonitis und einem intraabdominellen Druck von 18 mmHg zeigt die V. cava inferior einen Kollapsindex von 55 %. Wie ist der Befund zu bewerten?',
+    options: [
+      'Nicht verwertbar, weil der erhöhte Bauchdruck die Vene komprimiert',
+      'Sicherer Nachweis einer Hypovolämie',
+      'Sicherer Ausschluss einer Hypovolämie',
+      'Hinweis auf ein Rechtsherzversagen',
+      'Indikation zur sofortigen Gabe von 2000 ml Kristalloid',
+    ],
+    answer: 0,
+    explanation:
+      'Ein erhöhter intraabdomineller Druck täuscht Volumenbedarf vor. Entschieden wird mit einem dynamischen Test, etwa passivem Beinanheben mit Messung des Herzzeitvolumens.',
+  },
 ]
 
 export default questions

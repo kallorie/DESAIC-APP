@@ -114,6 +114,41 @@ const entries: GlossaryEntry[] = [
     section: 'oberflächenanatomie-und-landmarken',
     short: 'Verbindungslinie der Beckenkämme, meist in Höhe L4/5.',
   },
+  {
+    term: 'Armitage-Schema',
+    aliases: ['Armitage-Regel', 'Armitage'],
+    chapter: 'regionalanaesthesie-rueckenmarknah',
+    section: 'kaudalanästhesie',
+    short: 'Volumenregel der Kaudalanästhesie: 0,5 ml/kg sakral, 1,0 ml/kg bis etwa L1, 1,25 ml/kg bis etwa Th10.',
+  },
+  {
+    term: 'Ligamentum sacrococcygeum',
+    aliases: ['Sakrokokzygealband'],
+    chapter: 'regionalanaesthesie-rueckenmarknah',
+    section: 'kaudalanästhesie',
+    short: 'Membran über dem Hiatus sacralis; ihr Durchtritt ist beim kaudalen Zugang spürbar.',
+  },
+  {
+    term: 'Cornua sacralia',
+    aliases: ['Sakralhörner'],
+    chapter: 'regionalanaesthesie-rueckenmarknah',
+    section: 'kaudalanästhesie',
+    short: 'Knöcherne Begrenzung des Hiatus sacralis; mit der Steißbeinspitze bilden sie ein gleichseitiges Dreieck.',
+  },
+  {
+    term: 'Paramedian sagittale Anlotung',
+    aliases: ['paramedian sagittal', 'paramediane Längsachse'],
+    chapter: 'regionalanaesthesie-rueckenmarknah',
+    section: 'vorbereitung-sonographie-und-sedierung',
+    short: 'Sonographischer Längsschnitt neben der Mittellinie; erlaubt das Auszählen der Segmente und die Tiefenmessung des Epiduralraums.',
+  },
+  {
+    term: 'Neurotoxizität von Chlorhexidin',
+    aliases: ['Chlorhexidin und Spinalraum'],
+    chapter: 'regionalanaesthesie-rueckenmarknah',
+    section: 'vorbereitung-sonographie-und-sedierung',
+    short: 'Grund, das Desinfektionsmittel trocknen zu lassen und es nicht mit der Nadel in den Spinalraum zu verschleppen.',
+  },
 ]
 
 export default entries

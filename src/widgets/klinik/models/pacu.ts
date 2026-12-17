@@ -131,3 +131,50 @@ export const BROMAGE = [
 export function bromageReady(grade: number): boolean {
   return grade < 2
 }
+
+/* ---------------------------------------------------------------------------
+ * Titration von Opioiden im Aufwachraum
+ * ------------------------------------------------------------------------ */
+
+export interface PacuOpioid {
+  id: 'piritramid' | 'morphin' | 'fentanyl'
+  label: string
+  /** Übliche Bolusgröße beim Erwachsenen in mg. */
+  bolusMg: number
+  /** Eliminationskonstante des Plasmas in 1/min. */
+  k: number
+  /** Übertrittskonstante zum Wirkort in 1/min. */
+  ke0: number
+  /** Wirkstärke je mg, bezogen auf Piritramid. */
+  potency: number
+}
+
+export const PACU_OPIOIDS: PacuOpioid[] = [
+  { id: 'piritramid', label: 'Piritramid', bolusMg: 3, k: 0.0029, ke0: 0.35, potency: 1 },
+  { id: 'morphin', label: 'Morphin', bolusMg: 2, k: 0.0058, ke0: 0.18, potency: 1.4 },
+  { id: 'fentanyl', label: 'Fentanyl', bolusMg: 0.05, k: 0.0035, ke0: 1.0, potency: 60 },
+]
+
+/** Zeit bis zum Wirkmaximum eines Bolus in Minuten. */
+export function peakTime(drug: PacuOpioid): number {
+  return Math.log(drug.ke0 / drug.k) / (drug.ke0 - drug.k)
+}
+
+/** Wirkspiegel am Wirkort nach einem Bolus, in willkürlichen Einheiten. */
+export function effectAfterBolus(drug: PacuOpioid, doseMg: number, minutes: number): number {
+  if (minutes <= 0) return 0
+  const scale = drug.ke0 / (drug.ke0 - drug.k)
+  const raw = Math.exp(-drug.k * minutes) - Math.exp(-drug.ke0 * minutes)
+  return drug.potency * doseMg * scale * raw
+}
+
+/** Wirkverlauf bei wiederholten Boli; gibt für jede Minute den Summenspiegel. */
+export function titrationCourse(drug: PacuOpioid, doseMg: number, intervalMin: number, boluses: number, minutes = 60): number[] {
+  const times = Array.from({ length: boluses }, (_, i) => i * intervalMin)
+  return Array.from({ length: minutes + 1 }, (_, t) => times.reduce((sum, start) => sum + effectAfterBolus(drug, doseMg, t - start), 0))
+}
+
+/** Wird vor dem Wirkmaximum nachinjiziert, staffelt sich die Wirkung. */
+export function stacksDoses(drug: PacuOpioid, intervalMin: number): boolean {
+  return intervalMin < peakTime(drug)
+}

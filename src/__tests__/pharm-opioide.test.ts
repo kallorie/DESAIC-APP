@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  METABOLITES,
   agonistEffect,
   CO2_AWAKE,
   co2Response,
@@ -7,6 +8,8 @@ import {
   CSHT,
   doseRatio,
   equianalgesicDose,
+  metaboliteAccumulation,
+  metaboliteBurden,
   minuteVentilation,
   morphineEquivalent,
   NON_OPIOIDS,
@@ -156,5 +159,34 @@ describe('Nichtopioidanalgetika', () => {
   it('führt die Agranulozytose bei Metamizol und die Hepatotoxizität bei Paracetamol', () => {
     expect(nonOpioidById('metamizol').risks.join(' ')).toMatch(/Agranulozytose/)
     expect(nonOpioidById('paracetamol').risks.join(' ')).toMatch(/Hepatotox/)
+  })
+})
+
+describe('Aktive Metaboliten und Nierenfunktion', () => {
+  const byId = (id: string) => {
+    const d = METABOLITES.find((m) => m.id === id)
+    if (!d) throw new Error(`unbekannt: ${id}`)
+    return d
+  }
+
+  it('Fentanyl reichert keine wirksamen Metaboliten an', () => {
+    expect(metaboliteBurden(byId('fentanyl'), 10)).toBe(0)
+    expect(metaboliteAccumulation(byId('fentanyl'), 10)).toBe(1)
+  })
+
+  it('Morphin trägt die höchste Metabolitenlast, Piritramid eine geringe', () => {
+    const sorted = [...METABOLITES].sort((a, b) => metaboliteBurden(b, 20) - metaboliteBurden(a, 20))
+    expect(sorted[0].id).toBe('morphin')
+    expect(metaboliteBurden(byId('piritramid'), 20)).toBeLessThan(0.2)
+  })
+
+  it('die Last steigt mit fallender Filtrationsrate', () => {
+    const morphin = byId('morphin')
+    expect(metaboliteBurden(morphin, 20)).toBeGreaterThan(metaboliteBurden(morphin, 90))
+    expect(metaboliteBurden(morphin, 20)).toBeGreaterThan(1)
+  })
+
+  it('bei normaler Nierenfunktion gibt es keine Anreicherung', () => {
+    for (const drug of METABOLITES) expect(metaboliteAccumulation(drug, 90)).toBeCloseTo(1, 5)
   })
 })

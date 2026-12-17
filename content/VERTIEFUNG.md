@@ -1,7 +1,8 @@
 # Vertiefung auf EDAIC-Niveau: priorisierte Liste und Status
 
-Diese Datei steuert die tägliche Vertiefung der Kapitel. Jeden Tag werden die nächsten fünf Kapitel mit Status
-**offen** oder **prüfen** bearbeitet, von oben nach unten. Nach der Bearbeitung steht dort **vertieft** mit Datum und
+Diese Datei steuert die tägliche Vertiefung der Kapitel. Jeden Tag werden fünf Kapitel bearbeitet. Auf Wunsch des
+Nutzers werden zuerst alle Kapitel mit Status **prüfen** abgearbeitet, von oben nach unten, und erst danach die
+Kapitel mit Status **offen**. Nach der Bearbeitung steht dort **vertieft** mit Datum und
 Pull Request. Sind alle Zeilen vertieft, ist die Aufgabe beendet.
 
 ## Maßstab „EDAIC-Tiefe“
@@ -74,11 +75,11 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 | 35 | anaesthesie-geburtshilfe | 3.493 | 7 | 10 | 24 | Neugeborenenversorgung, Uterotonika und Tokolytika, Fetales Monitoring | offen |
 | 36 | trauma-verbrennungen | 3.496 | 7 | 20 | 37 | Kinder- und Alterstrauma, Damage Control Surgery | offen |
 | 37 | herz-gefaesschirurgie | 3.572 | 8 | 11 | 22 | Herztransplantation und Assist-Systeme, angeborene Herzfehler bei Erwachsenen, TAVI und Hybrid-OP, endovaskuläre Aortenchirurgie | offen |
-| 38 | fluessigkeit-transfusion | 3.730 | 7 | 14 | 30 | Albumin, balancierte Lösungen im Detail, Transfusionstrigger nach Leitlinie | prüfen |
-| 39 | icu-schock-haemodynamik | 3.784 | 7 | 10 | 23 | Messprinzipien des Herzzeitvolumens, Echokardiographie auf der Intensivstation, mechanische Kreislaufunterstützung | prüfen |
-| 40 | aufwachraum | 4.191 | 8 | 15 | 29 | Abgleich mit Zwißler Kap. 71 | prüfen |
-| 41 | regionalanaesthesie-rueckenmarknah | 4.315 | 8 | 12 | 18 | Abgleich mit Zwißler Kap. 51–53; zu wenige Karten | prüfen |
-| 42 | pharm-opioide-analgetika | 4.320 | 8 | 9 | 34 | Abgleich mit Zwißler Kap. 19–20; zu wenige Fragen | prüfen |
+| 38 | fluessigkeit-transfusion | 3.730 | 7 | 14 | 30 | Albumin, balancierte Lösungen im Detail, Transfusionstrigger nach Leitlinie | vertieft 17.12.2026, #84, 4.332 Wörter |
+| 39 | icu-schock-haemodynamik | 3.784 | 7 | 10 | 23 | Messprinzipien des Herzzeitvolumens, Echokardiographie auf der Intensivstation, mechanische Kreislaufunterstützung | vertieft 17.12.2026, #84, 4.434 Wörter |
+| 40 | aufwachraum | 4.191 | 8 | 15 | 29 | Abgleich mit Zwißler Kap. 71 | vertieft 17.12.2026, #84, 5.101 Wörter |
+| 41 | regionalanaesthesie-rueckenmarknah | 4.315 | 8 | 12 | 18 | Abgleich mit Zwißler Kap. 51–53; zu wenige Karten | vertieft 17.12.2026, #84, 5.219 Wörter |
+| 42 | pharm-opioide-analgetika | 4.320 | 8 | 9 | 34 | Abgleich mit Zwißler Kap. 19–20; zu wenige Fragen | vertieft 17.12.2026, #84, 5.140 Wörter |
 | 43 | icu-beatmung-ards | 4.468 | 7 | 10 | 19 | Atemmechanik, ECMO, Bauchlage im Detail; zu wenige Karten | prüfen |
 | 44 | atemwegsmanagement | 4.675 | 7 | 9 | 26 | Abgleich mit Zwißler Kap. 41–47; zu wenige Fragen | prüfen |
 | 45 | blut-gerinnung | 4.715 | 10 | 9 | 38 | Immunsystem und perioperative Immunreaktion (Zwißler Kap. 65); zu wenige Fragen | prüfen |

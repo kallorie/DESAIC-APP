@@ -146,6 +146,101 @@ const cards: Flashcard[] = [
     front: 'Postanästhesiologische Visite?',
     back: 'Nach 24–48 h. Erfasst Spätkomplikationen (Halsschmerz, Zahnschaden, PDPH, Nervenschaden, Awareness), Qualität und Zufriedenheit.',
   },
+  {
+    id: 'awr-titration',
+    front: 'Wie wird im Aufwachraum mit Opioiden titriert?',
+    back: 'Kleine i.v. Boli: Piritramid 2–3 mg, Morphin 1–2 mg, Fentanyl 0,025–0,05 mg.\nNach jedem Bolus das Wirkmaximum abwarten, dann Schmerz, Atemfrequenz und Sedierung dokumentieren.',
+  },
+  {
+    id: 'awr-wirkmaximum',
+    front: 'Zeit bis zum Wirkmaximum im Aufwachraum?',
+    back: 'Fentanyl wenige Minuten, Piritramid etwa 15 min, Morphin etwa 20 min.\nFrüher nachinjiziert addieren sich die Spitzen.',
+  },
+  {
+    id: 'awr-nichtopioide',
+    front: 'Stellenwert der Nichtopioide im Aufwachraum?',
+    back: 'Metamizol 1 g, Paracetamol 1 g oder ein NSAR nach festem Schema, nicht bei Bedarf.\nSparen etwa ein Drittel des Opioidbedarfs.',
+  },
+  {
+    id: 'awr-refraktaer',
+    front: 'Schmerz spricht auf übliche Opioiddosen nicht an – woran denken?',
+    back: 'Volle Blase, Fehllagerung, zu enger Verband, Ischämie, Kompartmentsyndrom, chirurgische Komplikation.\nAußerdem Opioidgewöhnung, Hyperalgesie nach Remifentanil, Angst.',
+  },
+  {
+    id: 'awr-kompartment',
+    front: 'Zeichen des Kompartmentsyndroms im Aufwachraum?',
+    back: 'Unverhältnismäßig starker Schmerz, Zunahme bei passiver Dehnung.\nEine durchgehende Blockade verschleiert das Leitsymptom.',
+  },
+  {
+    id: 'awr-rebound',
+    front: 'Rebound-Schmerz nach Blockade?',
+    back: 'Schlagartiger, heftiger Schmerz beim Abklingen, besonders nach Schulter- und Fußeingriffen.\nVorbeugen: Nichtopioid früh beginnen, orales Opioid vor dem erwarteten Abklingen ansetzen.',
+  },
+  {
+    id: 'awr-ra-ueberwachung',
+    front: 'Rückenmarknahe Blockade im Aufwachraum: Warnzeichen?',
+    back: 'Blockade geht nicht zurück oder steigt erneut auf → spinales raumforderndes Geschehen, sofortige Bildgebung.\nMotorische Erholung mit dem Bromage-Score dokumentieren.',
+  },
+  {
+    id: 'awr-tof-grenze',
+    front: 'Grenze der neuromuskulären Erholung?',
+    back: 'Vier-Fach-Quotient 0,9.\nDarunter Schluckakt und Atemwegsschutz gestört, auch wenn Kopfheben gelingt.',
+  },
+  {
+    id: 'awr-neostigmin',
+    front: 'Neostigmin: Prinzip, Dosis, Grenzen?',
+    back: 'Hemmt die Acetylcholinesterase, braucht freie Rezeptoren, Wirkobergrenze.\n0,04 mg/kg ab zählbarer vierter Reizantwort, immer mit Atropin oder Glycopyrronium.',
+  },
+  {
+    id: 'awr-sugammadex-dosis',
+    front: 'Sugammadex-Dosierung nach Blockadetiefe?',
+    back: '2 mg/kg bei zählbaren Reizantworten, 4 mg/kg bei posttetanischer Zählung, 16 mg/kg direkt nach der Einleitungsdosis.\nUnwirksam gegen Succinylcholin und Benzylisochinoline.',
+  },
+  {
+    id: 'awr-remuskularisierung',
+    front: 'Erneute Relaxierung nach Sugammadex?',
+    back: 'Für etwa 24 h deutlich höhere Rocuroniumdosen nötig oder Wechsel auf ein Benzylisochinolin.\nHormonelle Kontrazeptiva gelten für sieben Tage als unterbrochen.',
+  },
+  {
+    id: 'awr-apfel-absolut',
+    front: 'Warum wird die PONV-Prophylaxe nach Risiko gestaffelt?',
+    back: 'Jede Substanz senkt das Risiko relativ um etwa 25 %; der absolute Nutzen hängt vom Ausgangsrisiko ab.\nBei 10 % drei von hundert, bei 80 % zwanzig von hundert verhinderte Episoden.',
+  },
+  {
+    id: 'awr-ponv-therapie',
+    front: 'Therapie bei PONV trotz Prophylaxe?',
+    back: 'Substanz aus einer anderen Klasse; eine Wiederholung innerhalb von sechs Stunden ist wirkungslos.\nZuerst Hypotonie, Hypoxie, Schmerz und Magendehnung ausschließen.',
+  },
+  {
+    id: 'awr-shivering-mechanismus',
+    front: 'Mechanismus des Shivering?',
+    back: 'Narkose senkt die Zitterschwelle auf etwa 34,5 °C; beim Erwachen kehrt sie schlagartig zurück.\nDer Körper registriert ein großes Defizit und reagiert mit maximaler Wärmeproduktion.',
+  },
+  {
+    id: 'awr-shivering-folgen',
+    front: 'Folgen und Therapie des Shivering?',
+    back: 'Sauerstoffverbrauch zwei- bis dreifach, Anstieg von HZV, intraokulärem und intrakraniellem Druck, Wundschmerz.\nKonvektive Wärme plus Clonidin 0,15 mg, Pethidin 12,5–25 mg oder Physostigmin.',
+  },
+  {
+    id: 'awr-kind-atemweg',
+    front: 'Atemwegsrisiken beim Kind im Aufwachraum?',
+    back: 'Laryngospasmus, Sekret, Blut, Atelektasen.\nErhöht nach Atemwegsinfekt, bei Frühgeborenen, bei Schlafapnoe und nach Adenotonsillektomie; dort Seitenlage und auf häufiges Schlucken achten.',
+  },
+  {
+    id: 'awr-paed',
+    front: 'PAED-Skala?',
+    back: 'Blickkontakt, zielgerichtetes Handeln, Wahrnehmung der Umgebung, Unruhe, Untröstbarkeit.\nAb 10 von 20 Punkten ist ein Emergence Delirium wahrscheinlich.',
+  },
+  {
+    id: 'awr-delir-vs-schmerz',
+    front: 'Delir oder Schmerz beim Kind unterscheiden?',
+    back: 'Delir: kein Blickkontakt, nimmt Bezugsperson nicht wahr, untröstbar.\nSchmerz: gezielte Abwehr, Schonhaltung, tröstbar, spricht auf Analgetika an.\nIm Zweifel zuerst analgesieren.',
+  },
+  {
+    id: 'awr-fruehgeborene',
+    front: 'Überwachung ehemaliger Frühgeborener?',
+    back: 'Bis etwa 60 Wochen postkonzeptionell mindestens zwölf Stunden Pulsoxymetrie wegen Apnoerisiko.\nKeine ambulante Operation.',
+  },
 ]
 
 export default cards

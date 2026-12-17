@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
+  INFUSION_SOLUTIONS,
+  NEUTRAL_SID,
+  acidBaseEffect,
   allowableLoss,
   allowableLossLinear,
   bloodVolume,
@@ -8,7 +11,9 @@ import {
   distribute,
   fibrinogenDose,
   hbAfterLoss,
+  metabolisableAnions,
   oxygenDelivery,
+  strongIonDifference,
   transfusionIndication,
 } from '../widgets/klinik/models/fluid'
 
@@ -84,5 +89,35 @@ describe('Verdünnungskoagulopathie', () => {
   it('dosiert Fibrinogen nach Gewicht', () => {
     expect(fibrinogenDose(75, 1)).toBe(3)
     expect(fibrinogenDose(75, -1)).toBe(0)
+  })
+})
+
+describe('Differenz der starken Ionen', () => {
+  const byId = (id: string) => {
+    const s = INFUSION_SOLUTIONS.find((x) => x.id === id)
+    if (!s) throw new Error(`unbekannte Lösung: ${id}`)
+    return s
+  }
+
+  it('Kochsalzlösung hat eine SID von null', () => {
+    expect(strongIonDifference(byId('nacl'))).toBe(0)
+    expect(acidBaseEffect(byId('nacl'))).toBe('azidotisch')
+  })
+
+  it('Plasma liegt deutlich über dem neutralen Wert', () => {
+    expect(strongIonDifference(byId('plasma'))).toBeGreaterThan(40)
+  })
+
+  it('balancierte Lösungen liegen nahe am neutralen Wert', () => {
+    for (const id of ['ringer-acetat', 'balanciert-malat']) {
+      expect(Math.abs(strongIonDifference(byId(id)) - NEUTRAL_SID)).toBeLessThanOrEqual(3)
+      expect(acidBaseEffect(byId(id))).toBe('neutral')
+    }
+  })
+
+  it('metabolisierbare Anionen fehlen in Kochsalzlösung und tragen die SID der balancierten Lösungen', () => {
+    expect(metabolisableAnions(byId('nacl'))).toBe(0)
+    expect(metabolisableAnions(byId('ringer-laktat'))).toBeGreaterThan(0)
+    expect(metabolisableAnions(byId('balanciert-malat'))).toBeGreaterThan(0)
   })
 })

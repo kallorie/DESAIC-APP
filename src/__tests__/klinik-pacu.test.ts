@@ -5,12 +5,16 @@ import {
   bromageReady,
   DISCHARGE_SCORES,
   koivurantaRisk,
+  PACU_OPIOIDS,
   PADSS,
+  peakTime,
   pressureDeviation,
   pressureState,
   scoreMax,
   scoreReady,
   scoreTotal,
+  stacksDoses,
+  titrationCourse,
 } from '../widgets/klinik/models/pacu'
 
 describe('Koivuranta-Score', () => {
@@ -71,5 +75,34 @@ describe('Bromage-Score', () => {
     expect(bromageReady(1)).toBe(true)
     expect(bromageReady(2)).toBe(false)
     expect(bromageReady(3)).toBe(false)
+  })
+})
+
+describe('Titration von Opioiden', () => {
+  const piritramid = PACU_OPIOIDS[0]
+
+  it('das Wirkmaximum liegt für Piritramid bei etwa einer Viertelstunde', () => {
+    expect(peakTime(piritramid)).toBeGreaterThan(12)
+    expect(peakTime(piritramid)).toBeLessThan(16)
+  })
+
+  it('Fentanyl flutet deutlich schneller an als Morphin', () => {
+    const [, morphin, fentanyl] = PACU_OPIOIDS
+    expect(peakTime(fentanyl)).toBeLessThan(peakTime(morphin) / 2)
+  })
+
+  it('Nachinjektion vor dem Wirkmaximum staffelt die Wirkung', () => {
+    expect(stacksDoses(piritramid, 5)).toBe(true)
+    expect(stacksDoses(piritramid, 20)).toBe(false)
+    const früh = Math.max(...titrationCourse(piritramid, 3, 5, 3))
+    const spät = Math.max(...titrationCourse(piritramid, 3, 20, 3))
+    expect(früh).toBeGreaterThan(spät)
+  })
+
+  it('ein einzelner Bolus steigt an und fällt wieder ab', () => {
+    const course = titrationCourse(piritramid, 3, 10, 1)
+    const peakIndex = course.indexOf(Math.max(...course))
+    expect(peakIndex).toBeGreaterThan(5)
+    expect(course[60]).toBeLessThan(course[peakIndex])
   })
 })

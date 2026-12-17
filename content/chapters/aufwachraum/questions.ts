@@ -393,6 +393,147 @@ const questions: Question[] = [
     answer: 0,
     explanation: 'Ein Halshämatom komprimiert die Trachea; die sofortige Eröffnung der Wunde entlastet den Atemweg.',
   },
+  {
+    id: 'pacu-mtf-11',
+    type: 'mtf',
+    stem: 'Zur Opioidtitration im Aufwachraum:',
+    items: [
+      {
+        text: 'Piritramid erreicht sein Wirkmaximum nach etwa 15 Minuten.',
+        correct: true,
+        explanation: 'Deshalb wird nach jedem Bolus abgewartet; Morphin braucht etwa 20 Minuten.',
+      },
+      {
+        text: 'Eine Nachinjektion alle fünf Minuten beschleunigt den Wirkeintritt.',
+        correct: false,
+        explanation: 'Sie staffelt die Wirkung: Die Spitzen addieren sich, und der Patient wird später sediert.',
+      },
+      {
+        text: 'Nichtopioide nach festem Schema sparen etwa ein Drittel des Opioidbedarfs.',
+        correct: true,
+        explanation: 'Metamizol, Paracetamol oder ein nichtsteroidales Antirheumatikum; nicht als Bedarfsmedikation.',
+      },
+      {
+        text: 'Schmerz, der auf übliche Dosen nicht anspricht, erfordert zuerst eine höhere Dosis.',
+        correct: false,
+        explanation: 'Zuerst wird nach einer Ursache gesucht: volle Blase, Lagerung, Ischämie, Kompartmentsyndrom, chirurgische Komplikation.',
+      },
+      {
+        text: 'Nach jedem Bolus werden Schmerzstärke, Atemfrequenz und Sedierungsgrad dokumentiert.',
+        correct: true,
+        explanation: 'Die Sedierung geht der Atemdepression voraus und ist das empfindlichere Zeichen.',
+      },
+    ],
+  },
+  {
+    id: 'pacu-mtf-12',
+    type: 'mtf',
+    stem: 'Zur Antagonisierung einer neuromuskulären Blockade:',
+    items: [
+      {
+        text: 'Eine sichere Erholung ist erst ab einem Vier-Fach-Quotienten von 0,9 anzunehmen.',
+        correct: true,
+        explanation: 'Darunter sind Schluckakt und Atemwegsschutz gestört, auch bei unauffälliger Klinik.',
+      },
+      {
+        text: 'Neostigmin wirkt auch bei tiefer Blockade zuverlässig.',
+        correct: false,
+        explanation: 'Es braucht freie Rezeptoren und hat eine Wirkobergrenze; gegeben wird es ab zählbarer vierter Reizantwort.',
+      },
+      {
+        text: 'Sugammadex hebt eine Blockade durch Atracurium nicht auf.',
+        correct: true,
+        explanation: 'Es bindet Steroidmuskelrelaxanzien, nicht Benzylisochinoline oder Succinylcholin.',
+      },
+      {
+        text: 'Nach Sugammadex wirkt eine erneute Gabe von Rocuronium in üblicher Dosis unverändert.',
+        correct: false,
+        explanation: 'Für etwa 24 Stunden sind deutlich höhere Dosen nötig, oder es wird auf ein Benzylisochinolin ausgewichen.',
+      },
+      {
+        text: 'Neostigmin wird mit einem Anticholinergikum kombiniert.',
+        correct: true,
+        explanation: 'Sonst drohen Bradykardie, Bronchokonstriktion und Speichelfluss.',
+      },
+    ],
+  },
+  {
+    id: 'pacu-mtf-13',
+    type: 'mtf',
+    stem: 'Zum Aufwachraum bei Kindern:',
+    items: [
+      {
+        text: 'Atemwegskomplikationen sind die häufigste Ursache kritischer Ereignisse.',
+        correct: true,
+        explanation: 'Laryngospasmus, Sekret, Blut, Atelektasen; erhöht nach Atemwegsinfekt und Adenotonsillektomie.',
+      },
+      {
+        text: 'Beim Emergence Delirium nimmt das Kind die Bezugsperson wahr und lässt sich trösten.',
+        correct: false,
+        explanation: 'Gerade das Gegenteil unterscheidet es vom Schmerz: fehlender Blickkontakt, Untröstbarkeit.',
+      },
+      {
+        text: 'Die PAED-Skala umfasst fünf Beobachtungen; ab 10 von 20 Punkten gilt ein Delir als wahrscheinlich.',
+        correct: true,
+        explanation: 'Blickkontakt, zielgerichtetes Handeln, Wahrnehmung der Umgebung, Unruhe, Untröstbarkeit.',
+      },
+      {
+        text: 'Trinken ist eine Voraussetzung für die Entlassung nach einem ambulanten Eingriff.',
+        correct: false,
+        explanation: 'Erzwungenes Trinken erhöht die Erbrechensrate; es ist keine Voraussetzung mehr.',
+      },
+      {
+        text: 'Ehemalige Frühgeborene werden bis etwa 60 Wochen postkonzeptionell stationär überwacht.',
+        correct: true,
+        explanation: 'Wegen des Apnoerisikos mindestens zwölf Stunden mit Pulsoxymetrie; keine ambulante Operation.',
+      },
+    ],
+  },
+  {
+    id: 'pacu-sba-6',
+    type: 'sba',
+    stem: 'Eine Patientin gibt 20 min nach Ankunft im Aufwachraum starke Schmerzen an und hat bereits 6 mg Piritramid in zwei Boli erhalten, der letzte vor 4 min. Was ist der nächste Schritt?',
+    options: [
+      'Das Wirkmaximum abwarten und begleitend ein Nichtopioid geben',
+      'Sofort weitere 5 mg Piritramid',
+      'Naloxon vorbereiten und auf weitere Analgesie verzichten',
+      'Auf orale Medikation umstellen',
+      'Umgehende Verlegung auf die Station',
+    ],
+    answer: 0,
+    explanation:
+      'Piritramid wirkt erst nach etwa 15 min maximal. Weitere Boli vor diesem Zeitpunkt staffeln die Wirkung; ein Nichtopioid wirkt ergänzend.',
+  },
+  {
+    id: 'pacu-sba-7',
+    type: 'sba',
+    stem: 'Ein Patient klagt nach Unterschenkelosteosynthese über zunehmende, auf 15 mg Piritramid kaum ansprechende Schmerzen; die Zehen schmerzen bei passiver Dehnung stark. Was ist zu tun?',
+    options: [
+      'Umgehend die Operateurin oder den Operateur hinzuziehen und den Verband öffnen',
+      'Weitere 10 mg Piritramid',
+      'Ketamin 0,5 mg/kg',
+      'Regionalanästhesie zur Schmerzkontrolle anlegen',
+      'Beruhigung und Verlegung auf die Station',
+    ],
+    answer: 0,
+    explanation:
+      'Unverhältnismäßiger, dehnungsabhängiger Schmerz ist ein Kompartmentsyndrom bis zum Beweis des Gegenteils. Eine Blockade würde das Leitsymptom verschleiern.',
+  },
+  {
+    id: 'pacu-sba-8',
+    type: 'sba',
+    stem: 'Ein vierjähriges Kind ist 10 min nach einer Sevoflurannarkose für eine Leistenhernie unruhig, hat keinen Blickkontakt, nimmt die Mutter nicht wahr und ist untröstbar. SpO₂ 99 %, Blutzucker normal, Blase leer, Kaudalblock wirksam. Was ist am wahrscheinlichsten?',
+    options: [
+      'Emergence Delirium',
+      'Unzureichende Analgesie',
+      'Zentrales anticholinerges Syndrom',
+      'Hypoxie',
+      'Lokalanästhetikaintoxikation',
+    ],
+    answer: 0,
+    explanation:
+      'Fehlender Blickkontakt und Untröstbarkeit bei wirksamer Analgesie sprechen für das Delir nach Sevofluran. Therapie: Reizabschirmung, bei Bedarf Propofol 0,5–1 mg/kg.',
+  },
 ]
 
 export default questions

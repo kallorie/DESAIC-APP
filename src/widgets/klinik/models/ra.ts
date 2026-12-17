@@ -127,3 +127,46 @@ export function stimulationThreshold(pulseMs: number, chronaxieMs: number, rheob
 
 /** Ladung in Nanocoulomb: mA · ms = µC; ×1000 für nC. */
 export const chargeNc = (currentMa: number, pulseMs: number) => currentMa * pulseMs * 1000
+
+/* ---------------------------------------------------------------------------
+ * Kaudalanästhesie beim Kind
+ * ------------------------------------------------------------------------ */
+
+export interface CaudalTarget {
+  id: 'sakral' | 'lumbal' | 'thorakal'
+  label: string
+  /** Volumen je Kilogramm nach Armitage. */
+  mlPerKg: number
+  /** Oberstes erreichtes Segment als Index (18 = S1, 13 = L1, 10 = Th10). */
+  topSegment: number
+  example: string
+}
+
+export const CAUDAL_TARGETS: CaudalTarget[] = [
+  { id: 'sakral', label: 'sakrale Blockade', mlPerKg: 0.5, topSegment: 18, example: 'Zirkumzision, Analatresie' },
+  { id: 'lumbal', label: 'untere thorakale bis lumbale Blockade', mlPerKg: 1, topSegment: 13, example: 'Leistenhernie, Hodenhochstand' },
+  { id: 'thorakal', label: 'mittlere thorakale Blockade', mlPerKg: 1.25, topSegment: 10, example: 'Unterbaucheingriffe' },
+]
+
+/** Volumen in ml für ein Kind von weightKg Kilogramm; über 25 ml wird nicht gegeben. */
+export function caudalVolume(target: CaudalTarget, weightKg: number): { volume: number; capped: boolean } {
+  const raw = target.mlPerKg * weightKg
+  return { volume: Math.min(raw, 25), capped: raw > 25 }
+}
+
+/** Erreichtes oberstes Segment; bei gedeckeltem Volumen entsprechend tiefer. */
+export function caudalTopSegment(target: CaudalTarget, weightKg: number): number {
+  const { volume } = caudalVolume(target, weightKg)
+  const needed = target.mlPerKg * weightKg
+  if (volume >= needed) return target.topSegment
+  // Je 1,3 ml fehlendem Volumen ein Segment weniger.
+  return Math.min(22, target.topSegment + (needed - volume) / 1.3)
+}
+
+/** Höchstdosis Bupivacain 0,25 % in ml/kg; 2 mg/kg entsprechen 0,8 ml/kg. */
+export const CAUDAL_MAX_ML_PER_KG = 0.8
+
+/** Höchste Bupivacainkonzentration in Prozent, die bei diesem Volumen 2 mg/kg einhält. */
+export function caudalMaxPercent(mlPerKg: number): number {
+  return Math.min(0.25, 0.2 / mlPerKg)
+}

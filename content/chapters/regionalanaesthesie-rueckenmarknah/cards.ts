@@ -92,6 +92,86 @@ const cards: Flashcard[] = [
     back: 'Lange Katheterliegedauer, Diabetes, Immunsuppression, mangelnde Asepsis; meist Staphylococcus aureus.\nRötung/Sekret an der Einstichstelle, Rückenschmerz, Fieber, Infektparameter; Defizite spät.\nMRT, Antibiose, ggf. Entlastung.',
   },
   { id: 'an-landmarken', front: 'Wirbelhöhen wichtiger Landmarken?', back: 'Krikoid C6, Vertebra prominens C7, Carina Th4/5, Skapulaspitze Th7, Tuffier-Linie L4/5\nKonus L1/2 (Neugeborene L3), Duralsack S2' },
+  {
+    id: 'ra-aufklaerung',
+    front: 'Häufigkeiten für die Aufklärung rückenmarknaher Verfahren?',
+    back: 'Postpunktioneller Kopfschmerz etwa 1 % mit dünnen atraumatischen Nadeln.\nBleibende Nervenschädigung 1 : 20.000 bis 1 : 50.000.\nSpinales Hämatom etwa 1 : 150.000 spinal, 1 : 20.000 epidural.',
+  },
+  {
+    id: 'ra-vorbereitung',
+    front: 'Was muss vor jeder rückenmarknahen Punktion bereitstehen?',
+    back: 'Monitoring, laufender venöser Zugang, Vasopressor, Atemwegsausrüstung.\nDazu Gerinnungsanamnese, Einverständnis und aseptische Bedingungen.',
+  },
+  {
+    id: 'ra-asepsis',
+    front: 'Aseptische Bedingungen bei rückenmarknaher Punktion?',
+    back: 'Hautdesinfektion mit Einwirkzeit, Mundschutz, Haube, sterile Handschuhe; bei Kathetern Kittel und Abdeckung.\nChlorhexidin ist neurotoxisch: trocknen lassen, nicht verschleppen.',
+  },
+  {
+    id: 'ra-sono-nutzen',
+    front: 'Was leistet die Sonographie vor der Punktion?',
+    back: 'Vier Angaben: tatsächliche Höhe, Mittellinie, Einstichwinkel, Tiefe des Epiduralraums.\nSenkt die Zahl der Versuche, ersetzt aber Widerstandsverlust und Ausbreitungsprüfung nicht.',
+  },
+  {
+    id: 'ra-sono-schnitte',
+    front: 'Schnittebenen der Wirbelsäulensonographie?',
+    back: 'Transversal für Mittellinie und Winkel.\nParamedian sagittal zum Auszählen der Segmente vom Kreuzbein aufwärts und zur Tiefenmessung.',
+  },
+  {
+    id: 'ra-sediert-punktieren',
+    front: 'Warum nicht am anästhesierten Erwachsenen punktieren?',
+    back: 'Elektrisierender Schmerz und Injektionsschmerz als Warnzeichen fallen aus.\nBeschriebene Rückenmarkverletzungen betreffen fast nur anästhesierte Erwachsene.',
+  },
+  {
+    id: 'ra-kind-narkose',
+    front: 'Warum beim Kind in Allgemeinanästhesie punktieren?',
+    back: 'Bewegungen beim wachen Kind sind die größere Gefahr; Registerstudien zeigen keine erhöhte Komplikationsrate.\nAusnahme: Spinalanästhesie beim ehemaligen Frühgeborenen bewusst am wachen Kind.',
+  },
+  {
+    id: 'ra-kaudal-zugang',
+    front: 'Zugang der Kaudalanästhesie?',
+    back: 'Durch das Ligamentum sacrococcygeum im Hiatus sacralis, begrenzt von den Cornua sacralia.\nEinstich etwa 60°, nach Durchtritt abflachen und nur wenige Millimeter vorschieben.',
+  },
+  {
+    id: 'ra-kaudal-armitage',
+    front: 'Armitage-Schema?',
+    back: '0,5 ml/kg: sakral.\n1,0 ml/kg: bis etwa L1.\n1,25 ml/kg: bis etwa Th10.\nObergrenze praktisch etwa 25 ml.',
+  },
+  {
+    id: 'ra-kaudal-dosis',
+    front: 'Dosisgrenze bei der Kaudalanästhesie?',
+    back: 'Bupivacain 2 mg/kg entspricht 0,8 ml/kg der 0,25-prozentigen Lösung.\nFür mehr Volumen auf 0,2 % oder 0,125 % verdünnen.',
+  },
+  {
+    id: 'ra-kaudal-zusaetze',
+    front: 'Zusätze bei der Kaudalanästhesie?',
+    back: 'Clonidin 1–2 µg/kg oder Dexmedetomidin verlängern um mehrere Stunden.\nAdrenalin 1 : 200.000 zeigt zugleich eine intravasale Lage an.',
+  },
+  {
+    id: 'ra-kind-anatomie',
+    front: 'Anatomische Besonderheiten beim Kind?',
+    back: 'Durasack: Neugeborenes S3–S4, ab 2. Lebensjahr S2.\nRückenmark: Neugeborenes L3, Erwachsener L1/2.\nEpiduralraum lockerer: gleichmäßigere Ausbreitung, Katheter kaudal bis thorakal vorschiebbar.',
+  },
+  {
+    id: 'ra-kind-kreislauf',
+    front: 'Warum fällt der Blutdruck beim kleinen Kind kaum ab?',
+    back: 'Der Gefäßtonus der unteren Körperhälfte trägt wenig zum Gesamtwiderstand bei, das Blutvolumen ist anteilig größer.\nUnter etwa sechs Jahren keine prophylaktische Volumengabe nötig.',
+  },
+  {
+    id: 'ra-kaudal-erwachsen',
+    front: 'Kaudalanästhesie beim Erwachsenen?',
+    back: 'Unzuverlässig: Hiatus oft verknöchert, lange Ausbreitungsstrecke.\nEinsatz bei anorektalen und bestimmten urologischen Eingriffen sowie in der Schmerztherapie, 20–25 ml.',
+  },
+  {
+    id: 'ra-tuffier-fehler',
+    front: 'Wie verlässlich ist die palpatorische Höhenbestimmung?',
+    back: 'Bei etwa jedem dritten Patienten wird die Höhe um mindestens ein Segment zu hoch geschätzt.\nDie Tuffier-Linie liegt oft ein bis zwei Segmente höher als angenommen.',
+  },
+  {
+    id: 'ra-hiatus-alter',
+    front: 'Bis wann ist der Hiatus sacralis sicher tastbar?',
+    back: 'Etwa bis zum sechsten Lebensjahr.\nDanach verknöchert er zunehmend, und die erreichbare Blockadehöhe nimmt ab.',
+  },
 ]
 
 export default cards
