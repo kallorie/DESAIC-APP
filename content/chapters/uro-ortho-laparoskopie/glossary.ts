@@ -120,6 +120,62 @@ const entries: GlossaryEntry[] = [
     section: 'wirbelsäulenchirurgie-und-neuromonitoring',
     short: 'Intraoperatives Erwecken zur Prüfung der Beinmotorik nach Wirbelsäulenkorrektur.',
   },
+  {
+    term: 'Fast-Track-Chirurgie',
+    aliases: ['ERAS', 'Enhanced Recovery after Surgery'],
+    chapter: 'uro-ortho-laparoskopie',
+    section: 'viszeralchirurgie-adipositaschirurgie-und-fast-track',
+    short: 'Multimodales Konzept aus Periduralanalgesie, restriktiver Volumengabe, frühem Kostaufbau und früher Mobilisation.',
+  },
+  {
+    term: 'Eventerationssyndrom',
+    aliases: ['mesenteric traction syndrome', 'Mesenterialzugsyndrom'],
+    chapter: 'uro-ortho-laparoskopie',
+    section: 'viszeralchirurgie-adipositaschirurgie-und-fast-track',
+    short: 'Blutdruckabfall mit Gesichtsrötung durch Prostazyklinfreisetzung beim Zug am Mesenterium.',
+  },
+  {
+    term: 'Schlauchmagen',
+    aliases: ['sleeve gastrectomy', 'Sleeve-Gastrektomie'],
+    chapter: 'uro-ortho-laparoskopie',
+    section: 'viszeralchirurgie-adipositaschirurgie-und-fast-track',
+    short: 'Restriktives Verfahren der Adipositaschirurgie mit Verkleinerung des Magens zu einem Schlauch.',
+  },
+  {
+    term: 'Roux-Y-Magenbypass',
+    aliases: ['RYMB', 'Roux-en-Y gastric bypass'],
+    chapter: 'uro-ortho-laparoskopie',
+    section: 'viszeralchirurgie-adipositaschirurgie-und-fast-track',
+    short: 'Kombiniert restriktiv-malabsorptives Verfahren mit Magenverkleinerung und Ausschaltung von Dünndarm.',
+  },
+  {
+    term: 'Staehler-Klassifikation',
+    aliases: ['Tumorzapfen nach Staehler'],
+    chapter: 'uro-ortho-laparoskopie',
+    section: 'nierenchirurgie-zystektomie-und-steintherapie',
+    short: 'Einteilung der Ausdehnung eines Nierentumorzapfens in der V. cava in vier Stadien.',
+  },
+  {
+    term: 'Extrakorporale Stoßwellenlithotripsie',
+    aliases: ['ESWL', 'Stoßwellenlithotripsie'],
+    chapter: 'uro-ortho-laparoskopie',
+    section: 'nierenchirurgie-zystektomie-und-steintherapie',
+    short: 'Zertrümmerung von Harnsteinen durch gebündelte Stoßwellen, meist in Analgosedierung.',
+  },
+  {
+    term: 'Perkutane Nephrolitholapaxie',
+    aliases: ['PCNL', 'Nephrolitholapaxie'],
+    chapter: 'uro-ortho-laparoskopie',
+    section: 'nierenchirurgie-zystektomie-und-steintherapie',
+    short: 'Endoskopische Steinentfernung über einen perkutanen Zugang zum Nierenbecken.',
+  },
+  {
+    term: 'Ileumconduit',
+    aliases: ['Neoblase', 'ileal conduit'],
+    chapter: 'uro-ortho-laparoskopie',
+    section: 'nierenchirurgie-zystektomie-und-steintherapie',
+    short: 'Harnableitung aus einem ausgeschalteten Darmsegment nach Zystektomie.',
+  },
 ]
 
 export default entries

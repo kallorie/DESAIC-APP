@@ -238,6 +238,136 @@ const questions: Question[] = [
     explanation:
       'Nur das Vorwärmen der Peripherie für 10 bis 20 min vor Einleitung verkleinert den Kern-Schale-Gradienten und damit die Umverteilung. Alle anderen Maßnahmen wirken erst nach der Einleitung und können den frühen Sturz nicht verhindern.',
   },
+  {
+    id: 'thermo-mtf-7',
+    type: 'mtf',
+    stem: 'Zum postoperativen Kältezittern:',
+    items: [
+      {
+        text: 'Der Sauerstoffverbrauch steigt auf das Zwei- bis Vierfache.',
+        correct: true,
+        explanation: 'Die unwillkürliche Muskelarbeit erzeugt Wärme auf Kosten des Stoffwechsels; die Kohlendioxidproduktion steigt entsprechend und kann bei eingeschränkter Atemreserve zur Hyperkapnie führen.',
+      },
+      {
+        text: 'Jedes Zittern nach einer Narkose beruht auf einer Hypothermie.',
+        correct: false,
+        explanation: 'Schmerz, Pyrogene, eine beginnende Transfusionsreaktion und die Enthemmung spinaler Reflexe nach volatilen Anästhetika lösen es auch bei normaler Kerntemperatur aus.',
+      },
+      {
+        text: 'Pethidin 0,35 mg/kg ist die wirksamste medikamentöse Einzelmaßnahme.',
+        correct: true,
+        explanation: 'Die Wirkung wird dem κ-Opioidrezeptor zugeschrieben; die Kombination mit Monoaminoxidasehemmern ist verboten.',
+      },
+      {
+        text: 'Die Hautaufwärmung wirkt innerhalb weniger Sekunden auf die Zitterschwelle.',
+        correct: false,
+        explanation: 'Die Haut trägt etwa zwanzig Prozent zur Regelgröße bei und verbessert den Komfort rasch, die eigentliche Erwärmung des Kerns dauert jedoch Stunden.',
+      },
+      {
+        text: 'Eine Vorwärmung vor der Einleitung schwächt den Umverteilungsabfall ab.',
+        correct: true,
+        explanation: 'Sie verkleinert den Kern-Schale-Gradienten, sodass beim Wegfall des Gefäßtonus weniger Wärme vom Kern in die Peripherie abfließt.',
+      },
+    ],
+  },
+  {
+    id: 'thermo-mtf-8',
+    type: 'mtf',
+    stem: 'Zur Abklärung der Veranlagung zur malignen Hyperthermie:',
+    items: [
+      {
+        text: 'Der In-vitro-Kontrakturtest ist nahezu hundertprozentig sensitiv.',
+        correct: true,
+        explanation: 'Deshalb dient er dem Ausschluss; seine Spezifität liegt mit etwa 80 bis 94 Prozent niedriger, sodass falsch positive Befunde vorkommen.',
+      },
+      {
+        text: 'Ein unauffälliger Gentest schließt die Veranlagung aus.',
+        correct: false,
+        explanation: 'Nicht alle ursächlichen Varianten sind bekannt; der Gentest sichert die Diagnose nur bei Nachweis einer bereits als ursächlich belegten Variante in RYR1 oder CACNA1S.',
+      },
+      {
+        text: 'Lachgas gilt bei Veranlagung als sicher.',
+        correct: true,
+        explanation: 'Trigger sind allein volatile Anästhetika und Succinylcholin; Lachgas, intravenöse Anästhetika, Opioide, nicht depolarisierende Relaxanzien und alle Regionalverfahren sind unbedenklich.',
+      },
+      {
+        text: 'Die Duchenne-Muskeldystrophie ist eine Form der malignen Hyperthermie.',
+        correct: false,
+        explanation: 'Sie beruht auf einem Dystrophinmangel; Succinylcholin löst dort eine Rhabdomyolyse mit Hyperkaliämie aus, die klinisch ähnlich aussieht, aber nicht auf dem Ryanodinrezeptor beruht.',
+      },
+      {
+        text: 'Aktivkohlefilter verkürzen die Vorbereitung des Narkosegeräts auf wenige Minuten.',
+        correct: true,
+        explanation: 'Sie binden Volatile im In- und Exspirationsschenkel, sodass die sonst langwierige Spülung moderner Geräte mit viel Kunststoffmaterial entfällt.',
+      },
+    ],
+  },
+  {
+    id: 'thermo-mtf-9',
+    type: 'mtf',
+    stem: 'Zur Therapie der malignen Hyperthermie mit Dantrolen:',
+    items: [
+      {
+        text: 'Die Initialdosis beträgt 2,5 mg/kg und wird bis zum Sistieren wiederholt.',
+        correct: true,
+        explanation: 'Üblich sind kumulativ bis 10 mg/kg alle fünf bis zehn Minuten; in Einzelfällen ist mehr nötig.',
+      },
+      {
+        text: 'Kalziumantagonisten ergänzen die Therapie sinnvoll.',
+        correct: false,
+        explanation: 'Zusammen mit Dantrolen können sie schwere Hyperkaliämien und eine Kreislaufdepression auslösen; Rhythmusstörungen werden stattdessen mit Amiodaron behandelt.',
+      },
+      {
+        text: 'Die klassische Zubereitung wird mit je 60 ml Aqua je 20-mg-Flasche gelöst.',
+        correct: true,
+        explanation: 'Bei einem Erwachsenen sind rasch mehr als dreißig Flaschen nötig, sodass mehrere Helfer allein mit dem Auflösen beschäftigt sind.',
+      },
+      {
+        text: 'Nach erfolgreicher Behandlung kann der Patient direkt auf die Normalstation verlegt werden.',
+        correct: false,
+        explanation: 'In bis zu einem Viertel der Fälle tritt ein Rezidiv auf, weshalb mindestens 24 Stunden intensivmedizinisch überwacht wird.',
+      },
+      {
+        text: 'Gekühlt wird bis etwa 38,5 °C.',
+        correct: true,
+        explanation: 'Darunter wird die Kühlung beendet, um ein Überschießen in die Hypothermie mit Gerinnungsstörungen und Rhythmusstörungen zu vermeiden.',
+      },
+    ],
+  },
+  {
+    id: 'thermo-sba-4',
+    type: 'sba',
+    stem: 'Ein Patient zittert 15 Minuten nach einer Allgemeinanästhesie heftig; die Kerntemperatur beträgt 35,2 °C, der Blutdruck ist stabil. Welche Maßnahme ist am ehesten richtig?',
+    options: [
+      'Nur abwarten, bis sich der Patient von selbst erwärmt',
+      'Pethidin 0,35 mg/kg intravenös und gleichzeitig Konvektionswärmer',
+      'Paracetamol intravenös',
+      'Succinylcholin zur Unterbrechung der Muskelaktivität',
+    ],
+    answer: 1,
+    explanation: 'Pethidin senkt die Zitterschwelle innerhalb von Minuten, der Wärmer beseitigt die Ursache. Abwarten verlängert die Belastung für Herz und Atmung, Paracetamol wirkt nur beim Fieber mit erhöhtem Sollwert, und ein Relaxans ohne Narkose ist grob fehlerhaft.',
+  },
+  {
+    id: 'thermo-sba-5',
+    type: 'sba',
+    stem: 'Für einen 80 kg schweren Patienten mit maligner Hyperthermie wird die kumulative Höchstdosis Dantrolen in der klassischen Zubereitung benötigt. Wie viele Durchstechflaschen zu 20 mg sind dafür etwa aufzulösen?',
+    options: ['8', '20', '40', '100'],
+    answer: 2,
+    explanation: '10 mg/kg mal 80 kg ergeben 800 mg, also 40 Flaschen zu 20 mg und insgesamt 2,4 Liter Aqua. Das erklärt, warum das Auflösen mehrere Helfer bindet und die nanokristalline Zubereitung mit 250 mg je Flasche erhebliche Zeit spart.',
+  },
+  {
+    id: 'thermo-sba-6',
+    type: 'sba',
+    stem: 'Bei einem Kind mit bekannter Central-Core-Erkrankung steht eine Leistenhernienoperation an. Welches Vorgehen ist am ehesten richtig?',
+    options: [
+      'Sevofluran-Einleitung, danach triggerfreie Aufrechterhaltung',
+      'Triggerfreie Narkose mit Propofol und Remifentanil, Gerät mit Aktivkohlefiltern vorbereitet, Dantrolen verfügbar',
+      'Succinylcholin nur zur Intubation, da die Exposition kurz ist',
+      'Regionalanästhesie ist bei dieser Erkrankung kontraindiziert',
+    ],
+    answer: 1,
+    explanation: 'Die Central-Core-Erkrankung beruht auf RYR1-Varianten und gilt als Veranlagung; schon eine kurze Triggerexposition kann eine Krise auslösen, auch bei der Einleitung. Regionalverfahren einschließlich adrenalinhaltiger Lokalanästhetika sind dagegen unbedenklich und hier sogar vorteilhaft.',
+  },
 ]
 
 export default questions

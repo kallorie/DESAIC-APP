@@ -74,3 +74,33 @@ export function bubbleExpansion(n2oFraction: number): number {
   const f = Math.min(Math.max(n2oFraction, 0), 0.75)
   return f / (1 - f)
 }
+
+/**
+ * Mitteldruck im Mesotympanon unter und nach Lachgas, didaktisch vereinfacht.
+ * Unter Lachgas steigt der Druck exponentiell gegen etwa 375 mmHg mit einer
+ * Zeitkonstante von rund 15 Minuten; passive Entlüftung über die Tuba Eustachii
+ * begrenzt ihn ab 200 bis 300 mmHg. Nach dem Abstellen fällt er innerhalb von
+ * etwa 75 Minuten auf bis zu −285 mmHg.
+ */
+export interface MiddleEarResult {
+  pressure: number
+  vented: boolean
+  risk: 'gering' | 'erhöht' | 'hoch'
+}
+
+export function middleEarPressure(minutes: number, n2oFraction: number, tubeOpen: boolean, stopAt?: number): MiddleEarResult {
+  const peak = 375 * Math.min(Math.max(n2oFraction, 0), 0.7) / 0.7
+  const t = stopAt !== undefined ? Math.min(minutes, stopAt) : minutes
+  let p = peak * (1 - Math.exp(-t / 15))
+  let vented = false
+  if (tubeOpen && p > 250) {
+    p = 250
+    vented = true
+  }
+  if (stopAt !== undefined && minutes > stopAt) {
+    const after = minutes - stopAt
+    p = p - (p + 285) * Math.min(after / 75, 1)
+  }
+  const risk = Math.abs(p) > 250 ? 'hoch' : Math.abs(p) > 100 ? 'erhöht' : 'gering'
+  return { pressure: p, vented, risk }
+}

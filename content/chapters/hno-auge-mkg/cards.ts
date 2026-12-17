@@ -166,6 +166,66 @@ const cards: Flashcard[] = [
     front: 'Offene Augenverletzung: Einleitung?',
     back: 'Ileuseinleitung mit Rocuronium hoch dosiert und Propofol, kein Druck auf das Auge, kein Etomidat.',
   },
+  {
+    id: 'ha-mundsperrer',
+    front: 'Gefahr beim Einsetzen des Mundsperrers?',
+    back: 'Tubus rutscht endobronchial oder heraus; nach jeder Bewegung am Spatel Lage kontrollieren.',
+  },
+  {
+    id: 'ha-tonsillotomie',
+    front: 'Warum Tonsillotomie statt Tonsillektomie bei kleinen Kindern?',
+    back: 'Kapsel bleibt erhalten, deutlich weniger Nachblutungen, die zu Hause letal verlaufen können.',
+  },
+  {
+    id: 'ha-tonsil-ponv',
+    front: 'PONV nach Adenotonsillektomie?',
+    back: 'Bis 81 %; Ondansetron 0,1 mg/kg besser als Metoclopramid; Dexamethason bei Kindern wegen Nachblutung umstritten.',
+  },
+  {
+    id: 'ha-tonsil-analgesie',
+    front: 'Analgesie nach Adenotomie beim Kind?',
+    back: 'Eiskrawatte, Paracetamol rektal initial 40–60 mg/kg (max. 100 mg/kg je Tag); NSAR erst nach sicherer Blutstillung, kein Codein.',
+  },
+  {
+    id: 'ha-osa-kind',
+    front: 'Kind mit OSAS: perioperative Konsequenz?',
+    back: 'Opioide reduziert titrieren, kein Codein, stationäre Überwachung mit Pulsoxymetrie bei Alter unter 3 Jahren, schwerer OSA, Adipositas, Komorbidität.',
+  },
+  {
+    id: 'ha-nachblutung-einleitung',
+    front: 'Einleitung bei Tonsillennachblutung?',
+    back: 'Erst Volumen über zwei großlumige Zugänge, Blutprodukte bereit; RSI mit reduzierter Hypnotikadosis, zwei Absaugungen, kleinerer Tubus.',
+  },
+  {
+    id: 'ha-n2o-mittelohr',
+    front: 'Lachgas und Mittelohrdruck?',
+    back: 'Anstieg auf etwa 375 mmHg in 30 min, nach Abstellen Unterdruck bis −285 mmHg in 75 min; Plastik kann sich lösen.',
+  },
+  {
+    id: 'ha-n2o-regel',
+    front: 'Regel für Lachgas bei Ohreingriffen?',
+    back: 'Verzichten oder höchstens 50 Vol.-% und 15 min vor Verschluss abstellen; auch bei Folgenarkose binnen 4 Wochen meiden.',
+  },
+  {
+    id: 'ha-fazialis',
+    front: 'Fazialismonitoring: Narkoseführung?',
+    back: 'Keine Nachrelaxierung nach Intubation; Bewegungsfreiheit über ausreichende Narkosetiefe verhindern.',
+  },
+  {
+    id: 'ha-bera',
+    front: 'BERA beim Säugling: Anästhesie?',
+    back: 'Bis 60 min absolute Ruhe nötig; Allgemeinanästhesie liefert bessere Ergebnisse als Sedierung, sonst Propofol 2–3 mg/kg Bolus, 3–5 mg/kg/h.',
+  },
+  {
+    id: 'ha-tracheotomie',
+    front: 'Elektive Tracheotomie: anästhesiologische Schritte?',
+    back: 'Tubus unter Sicht zurückziehen, Spitze oberhalb des Stomas im Larynx belassen; FiO₂ senken, Koagulation pausieren, Lage kapnographisch bestätigen.',
+  },
+  {
+    id: 'ha-zahnsanierung',
+    front: 'Dentalsanierung in Narkose: Punkte?',
+    back: 'Nasale Intubation, sichere Fixierung, Rachentamponade dokumentieren und vor Extubation entfernen, Adrenalindosis des Zahnarztes mitrechnen.',
+  },
 ]
 
 export default cards

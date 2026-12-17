@@ -526,6 +526,141 @@ const questions: Question[] = [
     answer: 1,
     explanation: 'Volatile und Relaxanzien dämpfen MEP.',
   },
+  {
+    id: 'uo-mtf-16',
+    type: 'mtf',
+    stem: 'Zum Fast-Track-Konzept und zur Viszeralchirurgie:',
+    items: [
+      {
+        text: 'Eine thorakale Periduralanalgesie beschleunigt die gastrointestinale Erholung.',
+        correct: true,
+        explanation: 'Die Sympathikusblockade hemmt den reflektorischen Ileus und verbessert die Analgesie, was die frühe Mobilisation und den frühen Kostaufbau erst möglich macht.',
+      },
+      {
+        text: 'Die routinemäßige präoperative Darmspülung gehört zum Fast-Track-Konzept.',
+        correct: false,
+        explanation: 'Gerade der Verzicht auf tradierte Maßnahmen wie Darmspülung und Magensonde ist Bestandteil des Konzepts; die Spülung verursacht Flüssigkeits- und Elektrolytverluste ohne belegten Nutzen.',
+      },
+      {
+        text: 'Eine Körperkerntemperatur unter 35,5 °C erhöht Blutverlust und Wundinfektionsrate.',
+        correct: true,
+        explanation: 'Schon eine milde Hypothermie stört die Thrombozytenfunktion und die Enzyme der plasmatischen Gerinnung und vermindert über Vasokonstriktion die Sauerstoffversorgung der Wunde.',
+      },
+      {
+        text: 'Das Eventerationssyndrom wird mit H1- und H2-Rezeptorantagonisten behandelt.',
+        correct: false,
+        explanation: 'Ursache ist vor allem die Freisetzung von Prostazyklin, nicht von Histamin; behandelt wird symptomatisch mit Volumen und kleinen Vasopressorboli.',
+      },
+      {
+        text: 'Anastomoseninsuffizienzen treten typischerweise zwischen dem vierten und siebten postoperativen Tag auf.',
+        correct: true,
+        explanation: 'Das entspricht dem Zeitpunkt, an dem die initiale Fibrinverklebung nachlässt und die kollagene Heilung noch nicht trägt; nach Kolonresektion liegt die Rate bei 1 bis 5 Prozent.',
+      },
+    ],
+  },
+  {
+    id: 'uo-mtf-17',
+    type: 'mtf',
+    stem: 'Zur Anästhesie bei Adipositaschirurgie:',
+    items: [
+      {
+        text: 'Die Einleitungsdosis von Propofol wird nach dem mageren Körpergewicht bemessen.',
+        correct: true,
+        explanation: 'Das initiale Verteilungsvolumen folgt dem gut durchbluteten Gewebe, nicht der Fettmasse; nach dem tatsächlichen Gewicht dosiert käme es zu einer deutlichen Überdosierung.',
+      },
+      {
+        text: 'Succinylcholin wird nach dem Idealgewicht dosiert.',
+        correct: false,
+        explanation: 'Mit der Körpermasse wachsen Extrazellulärvolumen und Pseudocholinesteraseaktivität, deshalb wird nach dem tatsächlichen Körpergewicht dosiert.',
+      },
+      {
+        text: 'Das Tidalvolumen richtet sich nach dem Idealgewicht.',
+        correct: true,
+        explanation: 'Die Lungengröße wächst mit dem Fettgewebe nicht mit; ein nach tatsächlichem Gewicht bemessenes Tidalvolumen würde die Lunge überdehnen.',
+      },
+      {
+        text: 'Ein hoher Body-Mass-Index allein sagt eine schwierige Intubation zuverlässig voraus.',
+        correct: false,
+        explanation: 'Prädiktiv sind vor allem ein Mallampati-Grad III oder IV und männliches Geschlecht; der Body-Mass-Index selbst hat kaum Vorhersagekraft, während die Maskenbeatmung häufiger erschwert ist.',
+      },
+      {
+        text: 'Patienten mit früherem Magenband haben bei Folgeeingriffen ein erhöhtes Aspirationsrisiko.',
+        correct: true,
+        explanation: 'Oberhalb des Bands staut sich Nahrung, sodass hier unstrittig eine Rapid Sequence Induction angezeigt ist.',
+      },
+    ],
+  },
+  {
+    id: 'uo-mtf-18',
+    type: 'mtf',
+    stem: 'Zu Eingriffen an Niere und Blase:',
+    items: [
+      {
+        text: 'Bei der perkutanen Nephrolitholapaxie droht eine Hyponatriämie wie beim TUR-Syndrom.',
+        correct: false,
+        explanation: 'Gespült wird mit Vollelektrolytlösung, sodass eine Überwässerung, aber keine Verdünnungshyponatriämie entsteht.',
+      },
+      {
+        text: 'Während der Stoßwellenlithotripsie treten bei 10 bis 15 Prozent der Behandlungen Rhythmusstörungen auf.',
+        correct: true,
+        explanation: 'Trotz Triggerung auf die Refraktärzeit des EKG kommt es zu Vorhofflimmern sowie supraventrikulären und ventrikulären Tachykardien, die meist nach Behandlungsende sistieren.',
+      },
+      {
+        text: 'Nach Zystektomie mit Harnableitung ist die Diurese intraoperativ ein verlässlicher Volumenparameter.',
+        correct: false,
+        explanation: 'Nach Durchtrennung der Ureteren fließt der Urin in den Bauchraum; gesteuert wird über Schlagvolumen oder Schlagvolumenvariation.',
+      },
+      {
+        text: 'Ein Tumorzapfen oberhalb der Lebervenen entspricht Stadium III nach Staehler.',
+        correct: true,
+        explanation: 'Stadium I ist infrahepatisch, Stadium II infradiaphragmal unterhalb, Stadium III oberhalb der Lebervenen und Stadium IV supradiaphragmal; ab Stadium III wird häufig die Herz-Lungen-Maschine benötigt.',
+      },
+      {
+        text: 'Vor einer Stoßwellenbehandlung wird ein implantierter Defibrillator deaktiviert.',
+        correct: true,
+        explanation: 'Liegt das Gerät im Wirkungsbereich der Stoßwelle, droht eine unerwünschte Entladung; nach der Behandlung wird es reaktiviert und kontrolliert.',
+      },
+    ],
+  },
+  {
+    id: 'uo-sba-6',
+    type: 'sba',
+    stem: 'Eine Patientin mit einem Body-Mass-Index von 37 kg/m² und einem seit Jahren bestehenden Typ-2-Diabetes hat trotz strukturierter konservativer Therapie nicht abgenommen. Wie ist die Indikation zur Adipositaschirurgie zu beurteilen?',
+    options: [
+      'Keine Indikation, da der Body-Mass-Index unter 40 kg/m² liegt',
+      'Indikation gegeben, da bei einem Body-Mass-Index ab 35 kg/m² eine schwere Begleiterkrankung vorliegt',
+      'Indikation erst nach erneuter zweijähriger konservativer Therapie',
+      'Indikation nur für rein restriktive Verfahren',
+    ],
+    answer: 1,
+    explanation: 'Ab 35 kg/m² besteht bei mindestens einer schweren adipositasassoziierten Erkrankung, etwa Typ-2-Diabetes oder koronarer Herzkrankheit, nach erfolgloser konservativer Therapie eine Indikation. Ein Body-Mass-Index ab 40 kg/m² begründet die Indikation auch ohne Begleiterkrankung. Die Wahl des Verfahrens ist davon unabhängig.',
+  },
+  {
+    id: 'uo-sba-7',
+    type: 'sba',
+    stem: 'Zwölf Stunden nach transurethraler Resektion eines Blasentumors wird ein Patient zunehmend verwirrt und atmet flach. Welche Erklärung ist am wahrscheinlichsten?',
+    options: [
+      'Ein postoperatives Delir ohne somatische Ursache',
+      'Ein verzögertes Einschwemmsyndrom durch Nachresorption aus dem Retroperitoneum',
+      'Eine Lokalanästhetikaintoxikation nach Spinalanästhesie',
+      'Eine Luftembolie über das Resektoskop',
+    ],
+    answer: 1,
+    explanation: 'Bei der Blasentumorresektion strömt Spüllösung selten direkt intravasal ein, sondern wird aus perivesikalem Gewebe und dem Retroperitoneum nachresorbiert; das Einschwemmsyndrom beginnt deshalb verzögert und verläuft protrahiert, mitunter bis 24 Stunden nach Resektionsende. Ein Delir wird erst nach Ausschluss einer Hyponatriämie angenommen, eine Lokalanästhetikaintoxikation tritt innerhalb von Minuten auf, und eine Luftembolie ist bei dieser Technik nicht typisch.',
+  },
+  {
+    id: 'uo-sba-8',
+    type: 'sba',
+    stem: 'Welche Maßnahme senkt das Risiko einer perioperativen ischämischen Optikusneuropathie bei langer Wirbelsäulenoperation in Bauchlage am ehesten?',
+    options: [
+      'Ausschließlich kristalloide Volumentherapie',
+      'Kopf neutral auf oder über Herzhöhe lagern und den Blutdruck nahe dem Ausgangswert halten',
+      'Kontrollierte Hypotonie zur Verminderung des Blutverlusts',
+      'Leichte Kopftieflage zur Verbesserung des venösen Abflusses',
+    ],
+    answer: 1,
+    explanation: 'Entscheidend sind die Höhenlage des Kopfs, ein erhaltener Perfusionsdruck und die Vermeidung von Anämie. Eine rein kristalloide Therapie in großen Mengen fördert das Ödem, kontrollierte Hypotonie vermindert den Perfusionsdruck des Sehnerven zusätzlich, und die Kopftieflage erhöht den venösen Druck im Kopf statt ihn zu senken.',
+  },
 ]
 
 export default questions

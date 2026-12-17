@@ -91,6 +91,76 @@ const cards: Flashcard[] = [
     front: 'Myasthenia gravis und Lambert-Eaton: Angriffspunkt und Relaxanzienverhalten?',
     back: 'Myasthenie: postsynaptische Rezeptorantikörper, empfindlich gegenüber nichtdepolarisierenden, relativ resistent gegenüber Succinylcholin.\nLambert-Eaton: präsynaptische Calciumkanalantikörper, empfindlich gegenüber beiden Typen, Kraftzunahme nach Betätigung.',
   },
+  {
+    id: 'synapse-quanten',
+    front: 'Quantale Transmitterfreisetzung?',
+    back: 'Ein Vesikel gleich ein Quant, an der Endplatte etwa 0,5 mV Miniaturpotenzial; Quantenzahl steil calciumabhängig.',
+  },
+  {
+    id: 'synapse-latenz',
+    front: 'Synaptische Verzögerung?',
+    back: 'Etwa 0,5 ms durch Freisetzung und Diffusion; summiert sich bei polysynaptischen Bahnen.',
+  },
+  {
+    id: 'synapse-rezeptortypen',
+    front: 'Ionotrop und metabotrop?',
+    back: 'Ionotrop: nAChR, GABA-A, Glycin, AMPA, NMDA, Wirkung in ms. Metabotrop: mAChR, adrenerg, Opioid, GABA-B über G-Proteine.',
+  },
+  {
+    id: 'synapse-anaesthetika',
+    front: 'Wo greifen Anästhetika synaptisch an?',
+    back: 'Propofol, Barbiturate, Etomidat, Benzodiazepine, Volatile verstärken GABA-A; Ketamin und Lachgas blockieren NMDA.',
+  },
+  {
+    id: 'synapse-mg-aminoglykoside',
+    front: 'Was schwächt die präsynaptische Freisetzung?',
+    back: 'Magnesium, Aminoglykoside und Calciumantagonisten; sie verstärken die Wirkung von Relaxanzien.',
+  },
+  {
+    id: 'synapse-summation',
+    front: 'Zeitliche und räumliche Summation?',
+    back: 'Zeitlich: Eingänge rascher als die Zeitkonstante von 15 ms. Räumlich: viele Synapsen gleichzeitig. Entscheidung am Axonhügel.',
+  },
+  {
+    id: 'reflex-mono-poly',
+    front: 'Dehnungsreflex und Beugereflex?',
+    back: 'Mono: Ia-Afferenz direkt auf α-Motoneuron, kurze Latenz. Poly: Interneurone, mehrere Segmente, Antagonistenhemmung, ermüdbar.',
+  },
+  {
+    id: 'reflex-mac-spinal',
+    front: 'Wo entsteht die mit der MAC gemessene Immobilität?',
+    back: 'Überwiegend im Rückenmark durch Dämpfung des nozizeptiven Beugereflexes, nicht im Kortex.',
+  },
+  {
+    id: 'reflex-gamma',
+    front: 'Aufgabe der γ-Motoneurone?',
+    back: 'Sie spannen die intrafusalen Fasern vor, sodass die Muskelspindel auch bei verkürztem Muskel messfähig bleibt.',
+  },
+  {
+    id: 'reflex-vegetativ',
+    front: 'Welche Reflexe bleiben in tiefer Narkose erhalten?',
+    back: 'Reflexe mit vegetativer Efferenz, etwa okulokardialer Reflex und Bradykardie bei Peritonealzug; Abhilfe durch Reizende oder Atropin.',
+  },
+  {
+    id: 'endplatte-extrajunktional',
+    front: 'Extrajunktionale Rezeptoren: Folgen?',
+    back: 'Nach Denervierung, Verbrennung, Immobilisation, Sepsis: Hyperkaliämie durch Succinylcholin, Resistenz gegen nicht depolarisierende Relaxanzien.',
+  },
+  {
+    id: 'endplatte-sicherheitsfaktor',
+    front: 'Sicherheitsfaktor der Endplatte?',
+    back: 'Zuckung fällt erst ab etwa 70 % Rezeptorbesetzung ab, verschwindet bei 90 %; deshalb TOF-Ratio statt Einzelzuckung.',
+  },
+  {
+    id: 'kanalerkrankung-myotonie',
+    front: 'Myotonien und Anästhesie?',
+    back: 'Succinylcholin, Kälte und Zittern lösen generalisierte Myotonie aus, die Relaxanzien nicht lösen; Normothermie entscheidend.',
+  },
+  {
+    id: 'kanalerkrankung-paralyse',
+    front: 'Periodische Paralysen: Auslöser?',
+    back: 'Hypokaliäme Form: Kohlenhydrate, Insulin, Katecholamine. Hyperkaliäme Form: Kaliumzufuhr, Fasten, Kälte.',
+  },
 ]
 
 export default cards

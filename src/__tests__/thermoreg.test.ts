@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   anesthesiaCore,
   CORE_NORMAL,
+  dantroleneDose,
   dantroleneInitialDose,
   dantroleneMaxDose,
   heatLossTotal,
@@ -9,6 +10,7 @@ import {
   interthresholdRange,
   metabolicRateFactor,
   shellTemperature,
+  SHIVERING_DRUGS,
 } from '../widgets/physio/models/thermoreg'
 
 describe('thermoreg-Modell', () => {
@@ -67,5 +69,26 @@ describe('thermoreg-Modell', () => {
 
   it('die initiale Dantrolendosis bleibt unter der maximalen', () => {
     expect(dantroleneInitialDose(80)).toBeLessThan(dantroleneMaxDose(80))
+  })
+})
+
+describe('Dantrolen: Flaschen und Lösungsvolumen', () => {
+  it('rechnet die klassische Zubereitung', () => {
+    const d = dantroleneDose(80, 10, 'klassisch')
+    expect(d.mg).toBe(800)
+    expect(d.vials).toBe(40)
+    expect(d.solventMl).toBe(2400)
+  })
+  it('braucht nanokristallin deutlich weniger Flaschen', () => {
+    const d = dantroleneDose(80, 10, 'nanokristallin')
+    expect(d.vials).toBe(4)
+    expect(d.solventMl).toBe(20)
+  })
+  it('rundet angebrochene Flaschen auf', () => {
+    expect(dantroleneDose(80, 2.5, 'klassisch').vials).toBe(10)
+    expect(dantroleneDose(30, 2.5, 'klassisch').vials).toBe(4)
+  })
+  it('nennt Pethidin als Mittel gegen Kältezittern', () => {
+    expect(SHIVERING_DRUGS.map((d) => d.name)).toContain('Pethidin')
   })
 })

@@ -161,6 +161,81 @@ const cards: Flashcard[] = [
     front: 'Signalverlust im Neuromonitoring: Vorgehen?',
     back: 'Technik, Narkosetiefe, MAP, Temperatur, Hb, Lagerung prüfen; MAP anheben; Manöver zurücknehmen; ggf. Aufwachtest.',
   },
+  {
+    id: 'uo-fasttrack',
+    front: 'Bausteine des Fast-Track-Konzepts?',
+    back: 'Aufklärung, thorakale PDA, restriktive zielgerichtete Volumengabe, keine Magensonde und keine Darmspülung, frühe Mobilisation und früher Kostaufbau.',
+  },
+  {
+    id: 'uo-eventeration',
+    front: 'Eventerationssyndrom: Zeichen und Therapie?',
+    back: 'Zug am Mesenterium: RR-Abfall, HZV-Anstieg, Gesichtsrötung, schlechterer Gasaustausch; Volumen und kleine Vasopressorboli.',
+  },
+  {
+    id: 'uo-viszeral-hypothermie',
+    front: 'Warum kühlt der Patient bei Baucheingriffen aus?',
+    back: 'Evaporation und Abstrahlung über das freiliegende Peritoneum und Spülungen; unter 35,5 °C mehr kardiale Morbidität, Blutung und Wundinfektion.',
+  },
+  {
+    id: 'uo-bariatrisch-indikation',
+    front: 'Indikation zur Adipositaschirurgie?',
+    back: 'Nach erfolgloser konservativer Therapie ab BMI 40 kg/m² oder ab 35 kg/m² mit schwerer Begleiterkrankung.',
+  },
+  {
+    id: 'uo-bariatrisch-verfahren',
+    front: 'Restriktive und kombinierte bariatrische Verfahren?',
+    back: 'Restriktiv: Magenband, Schlauchmagen. Kombiniert: Roux-Y-Bypass, biliopankreatische Teilung; Risiko steigt in dieser Reihenfolge.',
+  },
+  {
+    id: 'uo-adipos-einleitung',
+    front: 'Einleitung bei Adipositas permagna?',
+    back: 'Nicht flach lagern, Rampenlagerung, Präoxygenierung mit CPAP über 3 min, RSI großzügig, bei früherem Magenband immer.',
+  },
+  {
+    id: 'uo-adipos-dosis',
+    front: 'Dosierung bei Adipositas: welches Gewicht?',
+    back: 'Propofol-Bolus mager, Erhaltung korrigiert; Succinylcholin tatsächlich; nicht depolarisierende Relaxanzien mager; Tidalvolumen ideal.',
+  },
+  {
+    id: 'uo-nephrektomie-lagerung',
+    front: 'Risiko der Nephrektomielagerung?',
+    back: 'Halbseitenlage mit aufgeklapptem Tisch: Plexusläsion des unten liegenden Arms, Hypotonie, Kompression der abhängigen Lunge.',
+  },
+  {
+    id: 'uo-staehler',
+    front: 'Staehler-Stadien des Tumorzapfens?',
+    back: 'I infrahepatisch, II infradiaphragmal unter den Lebervenen, III darüber, IV supradiaphragmal; ab III oft Herz-Lungen-Maschine.',
+  },
+  {
+    id: 'uo-zystektomie',
+    front: 'Besonderheit der Zystektomie mit Harnableitung?',
+    back: 'Lang, hoher Blutverlust und Flüssigkeitsbedarf; Diurese nicht beurteilbar, Steuerung über Schlagvolumen und SVV.',
+  },
+  {
+    id: 'uo-eswl',
+    front: 'ESWL: anästhesiologische Punkte?',
+    back: 'Meist Analgosedierung; Rhythmusstörungen 10–15 %; Schrittmacher festfrequent, ICD deaktivieren; PDA nur mit NaCl-Widerstandsverlust.',
+  },
+  {
+    id: 'uo-pcnl',
+    front: 'Perkutane Nephrolitholapaxie: Gefahren?',
+    back: 'Überwässerung durch Vollelektrolytspülung ohne Hyponatriämie, Blutung ins Retroperitoneum, Verletzung von Pleura, Leber, Milz, Kolon.',
+  },
+  {
+    id: 'uo-turb-verzoegert',
+    front: 'Warum verzögertes TUR-Syndrom nach TURB?',
+    back: 'Nachresorption aus perivesikalem Gewebe und Retroperitoneum; Beginn protrahiert, bis 24 h nach Resektionsende.',
+  },
+  {
+    id: 'uo-txa-dosis',
+    front: 'Tranexamsäure in der Endoprothetik?',
+    back: '1 g i.v. vor Hautschnitt, ggf. zweite Gabe nach 3 h oder topisch; Blutverlust etwa ein Drittel geringer, keine Thrombosezunahme.',
+  },
+  {
+    id: 'uo-roboter',
+    front: 'Robotergestützte Prostatektomie: Was vor Umlagerung oder Reanimation?',
+    back: 'Roboterarme abdocken; vorher im Team besprechen. Außerdem Gesichts- und Larynxödem, Leckagetest vor Extubation.',
+  },
 ]
 
 export default cards

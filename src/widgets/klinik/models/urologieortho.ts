@@ -56,3 +56,34 @@ export const MMHG_PER_CM = 0.74
 export function brainPressure(mapCuff: number, heightCm: number): number {
   return mapCuff - heightCm * MMHG_PER_CM
 }
+
+export interface BariatricProcedure {
+  name: string
+  kind: 'restriktiv' | 'kombiniert'
+  /** Anteil des Übergewichts, der langfristig verloren geht, in Prozent */
+  ewl: number
+  /** Relatives Komplikationsrisiko, 1 = niedrigstes Verfahren */
+  risk: number
+  note: string
+}
+
+export const BARIATRIC_PROCEDURES: BariatricProcedure[] = [
+  { name: 'Magenband', kind: 'restriktiv', ewl: 45, risk: 1, note: 'reversibel, hohe Rate an Folgeeingriffen' },
+  { name: 'Schlauchmagen', kind: 'restriktiv', ewl: 60, risk: 2, note: 'Klammernahtinsuffizienz, Refluxzunahme' },
+  { name: 'Roux-Y-Magenbypass', kind: 'kombiniert', ewl: 70, risk: 3, note: 'Malabsorption, Dumping, Anastomosen' },
+  { name: 'Biliopankreatische Teilung', kind: 'kombiniert', ewl: 75, risk: 4, note: 'stärkste Malabsorption, Mangelzustände' },
+]
+
+export interface BariatricIndication {
+  indicated: boolean
+  text: string
+}
+
+/** Indikation zur Adipositaschirurgie nach erfolgloser konservativer Therapie. */
+export function bariatricIndication(bmi: number, comorbidity: boolean): BariatricIndication {
+  if (bmi >= 40) return { indicated: true, text: 'BMI ab 40 kg/m²: Indikation unabhängig von Begleiterkrankungen' }
+  if (bmi >= 35 && comorbidity)
+    return { indicated: true, text: 'BMI 35 bis unter 40 kg/m² mit schwerer Begleiterkrankung: Indikation gegeben' }
+  if (bmi >= 35) return { indicated: false, text: 'BMI 35 bis unter 40 kg/m² ohne Begleiterkrankung: keine Regelindikation' }
+  return { indicated: false, text: 'BMI unter 35 kg/m²: konservative Therapie' }
+}

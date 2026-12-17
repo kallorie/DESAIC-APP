@@ -141,6 +141,62 @@ const entries: GlossaryEntry[] = [
     section: 'regionalanästhesie-am-auge-und-offene-augenverletzung',
     short: 'Verletzung mit Eröffnung der Bulbuswand und Gefahr des Austritts von Augeninhalt.',
   },
+  {
+    term: 'Tonsillotomie',
+    aliases: ['Tonsillenverkleinerung'],
+    chapter: 'hno-auge-mkg',
+    section: 'adenotomie-tonsillektomie-und-das-kind-mit-schlafapnoe',
+    short: 'Teilentfernung der Tonsille unter Erhalt der Kapsel, bei kleinen Kindern wegen des geringeren Nachblutungsrisikos bevorzugt.',
+  },
+  {
+    term: 'Adenotomie',
+    aliases: ['Adenotonsillektomie', 'adenoidectomy'],
+    chapter: 'hno-auge-mkg',
+    section: 'adenotomie-tonsillektomie-und-das-kind-mit-schlafapnoe',
+    short: 'Entfernung der Rachenmandel, häufigster Eingriff bei kindlicher Atemwegsobstruktion.',
+  },
+  {
+    term: 'Lösungsblutung',
+    aliases: ['Spätblutung nach Tonsillektomie'],
+    chapter: 'hno-auge-mkg',
+    section: 'adenotomie-tonsillektomie-und-das-kind-mit-schlafapnoe',
+    short: 'Nachblutung zwischen dem fünften und siebten Tag durch Ablösung der Fibrinbeläge.',
+  },
+  {
+    term: 'Mundsperrer',
+    aliases: ['Zungenspatel nach Davis-Boyle'],
+    chapter: 'hno-auge-mkg',
+    section: 'adenotomie-tonsillektomie-und-das-kind-mit-schlafapnoe',
+    short: 'Spreizinstrument für Pharynxeingriffe, das den Tubus in beide Richtungen dislozieren kann.',
+  },
+  {
+    term: 'Mesotympanaler Druck',
+    aliases: ['Mittelohrdruck'],
+    chapter: 'hno-auge-mkg',
+    section: 'ohrchirurgie-lachgas-und-fazialismonitoring',
+    short: 'Druck im luftgefüllten Mittelohr, der unter Lachgas stark ansteigt und nach dem Abstellen negativ wird.',
+  },
+  {
+    term: 'Tympanoplastik',
+    aliases: ['Trommelfellplastik'],
+    chapter: 'hno-auge-mkg',
+    section: 'ohrchirurgie-lachgas-und-fazialismonitoring',
+    short: 'Rekonstruktion von Trommelfell und Schallleitungsapparat; durch Druckschwankungen gefährdet.',
+  },
+  {
+    term: 'Fazialismonitoring',
+    aliases: ['Nervus-facialis-Monitoring'],
+    chapter: 'hno-auge-mkg',
+    section: 'ohrchirurgie-lachgas-und-fazialismonitoring',
+    short: 'Elektrophysiologische Überwachung des N. facialis, die eine fortgesetzte Relaxierung ausschließt.',
+  },
+  {
+    term: 'Frühe akustisch evozierte Potenziale',
+    aliases: ['BERA', 'Hirnstammaudiometrie', 'FAEP'],
+    chapter: 'hno-auge-mkg',
+    section: 'ohrchirurgie-lachgas-und-fazialismonitoring',
+    short: 'Ableitung der Hörbahn zur Bestimmung der Hörschwelle bei Säuglingen, meist in Allgemeinanästhesie.',
+  },
 ]
 
 export default entries

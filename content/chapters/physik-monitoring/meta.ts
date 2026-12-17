@@ -11,9 +11,12 @@ const meta: ChapterMeta = {
       book: 'davis',
       chapter: 'Pressure, oximetry, gas analysis, temperature and flow measurement',
     },
+    { book: 'davis', chapter: 'Ultrasound, the Doppler effect and fibreoptics' },
+    { book: 'morgan', chapter: 'Kap. 5 Cardiovascular Monitoring' },
+    { book: 'morgan', chapter: 'Kap. 6 Noncardiovascular Monitoring' },
   ],
-  minutes: 60,
-  version: 1,
+  minutes: 85,
+  version: 2,
 }
 
 export default meta
