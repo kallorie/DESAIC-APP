@@ -220,6 +220,147 @@ const questions: Question[] = [
     explanation:
       'Im Mapleson-A-System liegt das Überdruckventil patientennah. Bei Spontanatmung entweicht das CO₂-haltige Alveolargas über das Ventil, während das Totraumgas wiederverwendet wird; ein Frischgasfluss etwa in Höhe des Atemminutenvolumens genügt. Mapleson D benötigt bei Spontanatmung das Zwei- bis Dreifache, E und F sind für Kinder konzipiert, C benötigt etwa das Doppelte.',
   },
+  {
+    id: 'narkosegeraet-mtf-7',
+    type: 'mtf',
+    stem: 'Zur Niedrigflussnarkose im Kreissystem:',
+    items: [
+      {
+        text: 'Die Sauerstoffaufnahme eines 75 kg schweren Erwachsenen beträgt etwa 250 ml/min.',
+        correct: true,
+        explanation: 'Nach der Brody-Formel 10 · kg^0,75.',
+      },
+      {
+        text: 'Mit sinkendem Frischgasfluss muss der Sauerstoffanteil im Frischgas gesenkt werden.',
+        correct: false,
+        explanation: 'Er muss steigen, weil die Aufnahme dem Frischgas ausschließlich Sauerstoff entzieht.',
+      },
+      {
+        text: 'Die Zeitkonstante des Systems wächst, wenn der Frischgasfluss fällt.',
+        correct: true,
+        explanation: 'Systemvolumen geteilt durch Fluss minus Aufnahme; bei 0,5 l/min über 20 min.',
+      },
+      {
+        text: 'Eine Halbierung des Frischgasflusses halbiert den Verbrauch an volatilem Anästhetikum.',
+        correct: true,
+        explanation: 'Der Verbrauch ist dem Produkt aus Fluss und Konzentration proportional.',
+      },
+      {
+        text: 'Bei niedrigem Fluss genügt die exspiratorische Gasmessung.',
+        correct: false,
+        explanation: 'Beide Messungen sind nötig, weil die Verdampfereinstellung die inspiratorische Konzentration nicht mehr abbildet.',
+      },
+    ],
+  },
+  {
+    id: 'narkosegeraet-mtf-8',
+    type: 'mtf',
+    stem: 'Zum Atemkalk und seinen unerwünschten Produkten:',
+    items: [
+      {
+        text: 'Die Absorption ist exotherm und setzt Wasser frei.',
+        correct: true,
+        explanation: 'Daher Erwärmung des Absorbers und Befeuchtung des Atemgases im Kreissystem.',
+      },
+      {
+        text: 'Kohlenmonoxid entsteht vor allem aus Desfluran an ausgetrocknetem Kalk mit starken Basen.',
+        correct: true,
+        explanation: 'Betroffen sind Substanzen mit CHF₂-Gruppe; typischerweise der erste Patient nach dem Wochenende.',
+      },
+      {
+        text: 'Compound A entsteht aus Isofluran.',
+        correct: false,
+        explanation: 'Es entsteht aus Sevofluran durch Abspaltung von Fluorwasserstoff an starken Basen.',
+      },
+      {
+        text: 'Der Farbumschlag des Indikators ist das verlässlichste Zeichen der Erschöpfung.',
+        correct: false,
+        explanation: 'Er bildet sich in Ruhe teilweise zurück; verlässlich ist der Anstieg des inspiratorischen Kohlendioxids.',
+      },
+      {
+        text: 'Ein Kilogramm modernen Atemkalks bindet etwa 120–150 Liter Kohlendioxid.',
+        correct: true,
+        explanation: 'Daraus ergibt sich die typische Standzeit eines Absorbers.',
+      },
+    ],
+  },
+  {
+    id: 'narkosegeraet-mtf-9',
+    type: 'mtf',
+    stem: 'Zu Antrieb und Eigenheiten der Narkosebeatmung:',
+    items: [
+      {
+        text: 'Ein aufsteigender Blasebalg fällt bei Diskonnektion sichtbar zusammen.',
+        correct: true,
+        explanation: 'Der absteigende sinkt durch sein Eigengewicht und verbirgt die Leckage.',
+      },
+      {
+        text: 'Der Treibgasverbrauch eines Blasebalgsystems entspricht etwa dem Atemminutenvolumen.',
+        correct: true,
+        explanation: 'Bei Flaschenbetrieb ein erheblicher Nachteil gegenüber Kolben und Turbine.',
+      },
+      {
+        text: 'Das Kompressionsvolumen beträgt etwa 2–4 ml je cmH₂O Beatmungsdruck.',
+        correct: true,
+        explanation: 'Bei 25 cmH₂O also 50–100 ml, die die Lunge nicht erreichen.',
+      },
+      {
+        text: 'Ohne Frischgasentkopplung ändert eine Erhöhung des Frischgasflusses das Atemzugvolumen nicht.',
+        correct: false,
+        explanation: 'Das während der Inspiration einströmende Frischgas addiert sich zum Hubvolumen.',
+      },
+      {
+        text: 'Im druckkontrollierten Modus fällt das Volumen, wenn die Compliance sinkt.',
+        correct: true,
+        explanation: 'Eine stille Hypoventilation, die nur das Monitoring aufdeckt.',
+      },
+    ],
+  },
+  {
+    id: 'narkosegeraet-sba-4',
+    type: 'sba',
+    stem: 'Bei einer Minimal-Flow-Anästhesie mit 0,5 l/min soll die Sevoflurankonzentration rasch erhöht werden. Was ist der wirksamste Schritt?',
+    options: [
+      'Frischgasfluss vorübergehend auf 4–6 l/min erhöhen und dabei den Verdampfer höher stellen',
+      'Nur den Verdampfer auf den Maximalwert stellen und den Fluss belassen',
+      'Das Atemminutenvolumen erhöhen',
+      'Den Absorber wechseln, weil er die Aufnahme verzögert',
+      'Auf Lachgas umstellen, weil es rascher anflutet',
+    ],
+    answer: 0,
+    explanation:
+      'Bei 0,5 l/min beträgt die Zeitkonstante des Systems über 20 Minuten; eine Änderung am Verdampfer erreicht den Patienten daher kaum. Nur ein hoher Frischgasfluss wäscht die neue Konzentration rasch ein. Nach Erreichen des Ziels wird der Fluss wieder gesenkt.',
+  },
+  {
+    id: 'narkosegeraet-sba-5',
+    type: 'sba',
+    stem: 'Eine Lachgasflasche zeigt trotz mehrstündiger Entnahme unverändert 44 bar. Was folgt daraus?',
+    options: [
+      'Solange Flüssigkeit vorhanden ist, bleibt der Druck konstant; der Inhalt lässt sich nur durch Wiegen bestimmen',
+      'Das Manometer ist defekt, weil der Druck mit dem Verbrauch linear fallen muss',
+      'Die Flasche ist noch vollständig gefüllt',
+      'Es wurde kein Gas entnommen, weil das Ventil geschlossen ist',
+      'Die Flasche ist nahezu leer, weil der Druck bereits unter 50 bar liegt',
+    ],
+    answer: 0,
+    explanation:
+      'Lachgas liegt flüssig vor, weil seine kritische Temperatur mit 36,5 °C über der Umgebungstemperatur liegt. Der Manometerdruck entspricht dem Dampfdruck über der Flüssigkeit und fällt erst, wenn die letzte Flüssigkeit verdampft ist.',
+  },
+  {
+    id: 'narkosegeraet-sba-6',
+    type: 'sba',
+    stem: 'Welcher Teil des Gerätechecks deckt eine Leckage am Verdampfersockel auf, die der Dichtigkeitsprüfung des Atemsystems entgeht?',
+    options: [
+      'Die Dichtigkeitsprüfung des Niederdrucksystems',
+      'Die Prüfung der Richtungsventile',
+      'Die Kontrolle des Absorbers',
+      'Die Prüfung des Sauerstoffmangelsignals',
+      'Die Probebeatmung gegen einen Testbeutel',
+    ],
+    answer: 0,
+    explanation:
+      'Der Verdampfer liegt im Niederdruckbereich zwischen Dosierventilen und Frischgasauslass, also stromaufwärts des Atemsystems. Eine Leckage dort entweicht Frischgas, ohne die Dichtigkeit des Atemsystems zu beeinträchtigen, und wird nur durch die gesonderte Prüfung des Niederdrucksystems gefunden.',
+  },
 ]
 
 export default questions

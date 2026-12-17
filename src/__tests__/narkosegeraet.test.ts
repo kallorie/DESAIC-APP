@@ -1,10 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import {
   AGENTS,
+  VAPOUR_PER_ML,
   chamberFraction,
   cylinderGasVolume,
   cylinderMinutes,
   drivingPressure,
+  liquidConsumptionMlPerHour,
+  oxygenUptake,
+  rebreathedFraction,
+  requiredFreshGasO2,
+  systemTimeConstant,
   pcvVolume,
   remainingFraction,
   timeConstant,
@@ -70,5 +76,46 @@ describe('Atemmechanik', () => {
   it('nähert das Volumen bei PCV asymptotisch ΔP · C an', () => {
     expect(pcvVolume(10, 50, 0.5, 100)).toBeCloseTo(500, 6)
     expect(pcvVolume(10, 50, 0.5, 0.5)).toBeCloseTo(500 * (1 - Math.exp(-1)), 6)
+  })
+})
+
+describe('Gasbilanz der Niedrigflussnarkose', () => {
+  it('berechnet die Sauerstoffaufnahme nach Brody', () => {
+    expect(oxygenUptake(75)).toBeCloseTo(255, 0)
+    expect(oxygenUptake(20)).toBeLessThan(oxygenUptake(75))
+  })
+
+  it('erhöht den Rückatmungsanteil mit sinkendem Frischgasfluss', () => {
+    expect(rebreathedFraction(1, 6)).toBeCloseTo(5 / 6)
+    expect(rebreathedFraction(6, 6)).toBe(0)
+    expect(rebreathedFraction(0.5, 6)).toBeGreaterThan(rebreathedFraction(1, 6))
+  })
+
+  it('verlängert die Zeitkonstante des Systems bei niedrigem Fluss', () => {
+    const uptake = oxygenUptake(75) / 1000
+    expect(systemTimeConstant(7, 4, uptake)).toBeLessThan(2.5)
+    expect(systemTimeConstant(7, 1, uptake)).toBeGreaterThan(8)
+    expect(systemTimeConstant(7, 0.5, uptake)).toBeGreaterThan(20)
+    expect(systemTimeConstant(7, 0.2, uptake)).toBe(Infinity)
+  })
+
+  it('verlangt bei niedrigem Fluss einen höheren Sauerstoffanteil im Frischgas', () => {
+    const uptake = 0.25
+    expect(requiredFreshGasO2(1, uptake, 0.4)).toBeCloseTo(0.55, 2)
+    expect(requiredFreshGasO2(0.5, uptake, 0.4)).toBeGreaterThan(0.65)
+    expect(requiredFreshGasO2(0.2, uptake, 0.4)).toBe(1)
+  })
+
+  it('halbiert den Verbrauch mit dem halbierten Fluss', () => {
+    const bei1 = liquidConsumptionMlPerHour('sevo', 2, 1)
+    const bei05 = liquidConsumptionMlPerHour('sevo', 2, 0.5)
+    expect(bei1).toBeCloseTo(6.6, 1)
+    expect(bei05).toBeCloseTo(bei1 / 2, 3)
+  })
+
+  it('kennt für jedes Anästhetikum das Dampfvolumen je Milliliter', () => {
+    for (const a of AGENTS) {
+      expect(VAPOUR_PER_ML[a.key]).toBeGreaterThan(150)
+    }
   })
 })

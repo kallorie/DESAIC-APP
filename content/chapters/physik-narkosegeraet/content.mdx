@@ -45,6 +45,30 @@ Verwechslungen sind die gefährlichste Fehlerquelle dieser Stufe. **Gasartspezif
 Flaschenventile kleiner Flaschen tragen ein **Pin-Index-System**, bei dem Stifte und Bohrungen für jedes Gas anders angeordnet sind, und
 die Schlauchverbindungen zur Wand sind gasartspezifisch kodiert. Hinzu kommt die Farbkennzeichnung der Flaschenschulter, in Europa für
 Sauerstoff weiß, für Lachgas blau und für Druckluft schwarz-weiß.
+<Vertiefung title="Farbkodierung, Anschlusssicherung und die Grenzen beider">
+
+Die Sicherheit der Gasversorgung beruht auf mehreren voneinander unabhängigen Schichten.
+
+Die **Farbkodierung** der Flaschenschulter folgt in Europa der Norm ISO 32 beziehungsweise EN 1089-3: Sauerstoff weiß, Lachgas blau,
+Druckluft schwarz-weiß, Kohlendioxid grau, Helium braun, Stickstoff schwarz, Gemische entsprechend geteilt. Der Flaschenkörper ist
+meist weiß, wenn es sich um ein medizinisches Gas handelt. In den Vereinigten Staaten gelten andere Farben – Sauerstoff grün,
+Lachgas blau –, weshalb die Farbe allein nie als Nachweis genügt; verbindlich ist die Beschriftung.
+
+Mechanisch wirken zwei verschiedene Systeme. Das **Pin-Index-System** an kleinen Flaschen ordnet für jedes Gas zwei Stifte am Joch in
+einer eigenen Kombination von sechs möglichen Positionen an; ein falsches Ventil lässt sich nicht aufsetzen. An den Schläuchen und
+Wandanschlüssen verhindern gasartspezifische Kupplungen – NIST in Europa, DISS in Nordamerika – die Verwechslung. Beide Systeme
+scheitern an zwei Fehlern: an einer falsch befüllten Flasche und an untergelegten Dichtringen, die das Pin-Index-System überbrücken.
+Deshalb bleibt die **inspiratorische Sauerstoffmessung** am Patienten die letzte Schicht, die unabhängig von jeder Kodierung
+funktioniert – sie misst das Gas selbst statt seiner Herkunft.
+
+Für Lachgas kommt eine physikalische Besonderheit hinzu: Es liegt in der Flasche flüssig vor, weil seine kritische Temperatur mit
+36,5 °C über der Umgebungstemperatur liegt. Der Manometerdruck entspricht dem Dampfdruck über der Flüssigkeit und bleibt konstant,
+solange Flüssigkeit vorhanden ist; er fällt erst, wenn die Flasche fast leer ist. Der Inhalt lässt sich deshalb nur durch Wiegen
+bestimmen. Während der Entnahme kühlt die Verdunstungswärme die Flasche ab, der Dampfdruck sinkt vorübergehend, und bei hohem Fluss
+kann sich außen Reif bilden.
+
+</Vertiefung>
+
 
 Für komprimierte Gase gilt das **Boyle-Mariotte-Gesetz**: Eine Flasche mit 10 Litern Wasservolumen enthält bei 200 bar rund 2000 Liter
 Sauerstoff bei Atmosphärendruck. Bei einem Flow von 2 L/min reicht das gut 16 Stunden, bei 15 L/min nur etwas mehr als zwei Stunden.
@@ -213,6 +237,77 @@ Farbe in Ruhe teilweise zurückbilden kann, ist der Anstieg des inspiratorischen
 Ausgetrockneter Atemkalk, etwa nach langem Durchströmen mit trockenem Frischgas über ein Wochenende, ist gefährlich: Mit Desfluran
 entsteht **Kohlenmonoxid**, mit Sevofluran vermehrt **Compound A**, und die Erwärmung kann extreme Werte erreichen. Moderne Absorber ohne
 starke Basen reduzieren diese Reaktionen erheblich.
+<Vertiefung title="Atemkalk: Chemie, Wärme und unerwünschte Produkte">
+
+Die Absorption verläuft in drei Schritten. Zuerst löst sich Kohlendioxid im Wasser des Kalks zu Kohlensäure; diese reagiert mit dem
+Alkalihydroxid zu Carbonat; das Carbonat reagiert schließlich mit Calciumhydroxid zu Calciumcarbonat und setzt das Hydroxid wieder
+frei. Je Mol gebundenes Kohlendioxid entsteht ein Mol Wasser, und die Reaktion gibt Wärme ab. Ein Kilogramm modernen Atemkalks bindet
+etwa 120–150 Liter Kohlendioxid; das Wasser erklärt die Befeuchtung des Atemgases im Kreissystem, die Wärme die Erwärmung des
+Absorbers auf 40 °C und mehr.
+
+Zwei unerwünschte Reaktionen hängen am Alkalianteil und am Wassergehalt. **Kohlenmonoxid** entsteht, wenn ein volatiles Anästhetikum
+mit einer CHF₂-Gruppe – Desfluran am stärksten, dann Enfluran und Isofluran – auf ausgetrockneten Kalk mit starken Basen trifft;
+betroffen ist typischerweise der erste Patient am Montagmorgen, nachdem über das Wochenende trockenes Frischgas durch das System
+geströmt ist. **Compound A** entsteht aus Sevofluran durch Abspaltung von Fluorwasserstoff an denselben Basen; es ist im Tierversuch
+nephrotoxisch, beim Menschen wurde bei üblichen Flüssen keine Nierenschädigung belegt. Sevofluran bildet zudem mit ausgetrocknetem
+Kalk so viel Wärme, dass in Einzelfällen Brände im Absorber beschrieben wurden.
+
+Daraus folgen die Schutzmaßnahmen: Frischgas abstellen, wenn das Gerät nicht gebraucht wird; den Absorber wechseln, wenn er trocken
+gelaufen sein könnte, und nicht nur, wenn der Indikator umschlägt; Absorber ohne Natrium- und Kaliumhydroxid verwenden, bei denen
+beide Reaktionen praktisch entfallen. Der Farbumschlag des pH-Indikators zeigt die Erschöpfung an, bildet sich aber in Ruhe teilweise
+zurück; verlässlich ist allein der Anstieg des inspiratorischen Kohlendioxids über null.
+
+</Vertiefung>
+
+
+</Lang>
+
+## Niedrigflussnarkose: Gasbilanz und Rückatmung
+
+<Kurz>
+- Das Kreissystem muss nur ersetzen, was der Patient verbraucht: Die Sauerstoffaufnahme beträgt nach der Brody-Formel 10 · kg^0,75, beim Erwachsenen rund 250 ml/min.
+- Low-Flow bezeichnet etwa 1 l/min Frischgas, Minimal-Flow etwa 0,5 l/min; darunter spricht man von Metabolic Flow.
+- Je niedriger der Fluss, desto höher der Rückatmungsanteil, desto größer die Differenz zwischen eingestellter und inspiratorischer Konzentration.
+- Die Zeitkonstante des Systems ist das Systemvolumen geteilt durch Fluss minus Aufnahme; bei 0,5 l/min dauert eine Änderung über 20 min.
+- Deshalb gilt: hoher Fluss zum Einwaschen und bei jeder gewollten Änderung, niedriger Fluss in der stabilen Phase.
+- Mit sinkendem Fluss muss der Sauerstoffanteil im Frischgas steigen, weil die Aufnahme dem Frischgas reinen Sauerstoff entzieht; in- und exspiratorische Gasmessung sind zwingend.
+</Kurz>
+
+<LowFlowBalance
+  nr="41.8"
+  legend="Frischgasfluss, Sauerstoffaufnahme und Rückatmung im Vergleich, mit der Zeitkonstante des Systems, dem nötigen Sauerstoffanteil im Frischgas und dem Verbrauch an flüssigem Anästhetikum."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Die Bilanz des Kreissystems ist einfach: Zugeführt wird Frischgas, entnommen wird Sauerstoff durch den Stoffwechsel, gebunden wird
+Kohlendioxid im Absorber, und abgeführt wird das überschüssige Gas über das Überdruckventil. Der **Sauerstoffverbrauch** ist dabei die
+einzige Größe, die dem System wirklich Volumen entzieht, denn das produzierte Kohlendioxid wird zwar entfernt, aber in gleicher Menge
+aus Sauerstoff gebildet. Ein Fluss, der genau der Aufnahme entspricht, hielte das Systemvolumen konstant; alles darüber verlässt das
+System ungenutzt durch das Überdruckventil.
+
+Daraus folgt der **Rückatmungsanteil**: Bei einem Atemminutenvolumen von 6 l/min und einem Frischgasfluss von 1 l/min stammen fünf
+Sechstel des eingeatmeten Gases aus dem Kreissystem. Dessen Zusammensetzung nähert sich mit sinkendem Fluss der des Exspirationsgases
+an, und die eingestellte Verdampferkonzentration sagt immer weniger über die inspiratorische aus. Gemessen werden deshalb beide,
+inspiratorisch und exspiratorisch, für Sauerstoff wie für das Anästhetikum.
+
+Die zweite Folge ist die **Trägheit**. Die Zeitkonstante des Systems ist sein Volumen – Absorber, Schläuche, Beutel, etwa 6–8 Liter –
+geteilt durch die Differenz aus Frischgasfluss und Aufnahme. Bei 4 l/min liegt sie bei etwa zwei Minuten, bei 1 l/min bei zehn, bei
+0,5 l/min bei über zwanzig. Eine Änderung am Verdampfer braucht drei Zeitkonstanten, bis sie weitgehend angekommen ist. Praktisch
+heißt das: Einwaschphase und jede gewollte Konzentrationsänderung mit hohem Fluss, stabile Phase mit niedrigem Fluss, und zum Ausleiten
+wieder hoher Fluss mit geschlossenem Verdampfer.
+
+Die dritte Folge betrifft den **Sauerstoffanteil im Frischgas**. Weil die Aufnahme dem System ausschließlich Sauerstoff entzieht,
+reichert sich alles andere an. Bei 1 l/min Fluss und 250 ml/min Aufnahme sind rund 55 % Sauerstoff im Frischgas nötig, um
+inspiratorisch 40 % zu halten, bei 0,5 l/min schon etwa 70 %. Mit Lachgas verschärft sich das Problem, weil dessen Aufnahme anfangs
+hoch ist und dann abfällt. Hinzu kommt die Anreicherung von Stickstoff, Argon und Methan aus dem Körper und von Aceton bei
+entgleistem Diabetes, die mit steigender Dauer des niedrigen Flusses zunimmt und gelegentlich eine Spülung des Systems nötig macht.
+
+<Merke>
+Niedriger Frischgasfluss spart Anästhetikum proportional: Halbierung des Flusses halbiert den Verbrauch. Bezahlt wird das mit einer
+trägeren Steuerung und mit der Notwendigkeit, Sauerstoff und Anästhetikum am Patienten zu messen statt am Verdampfer abzulesen.
+</Merke>
 
 </Lang>
 
@@ -226,7 +321,7 @@ starke Basen reduzieren diese Reaktionen erheblich.
 </Kurz>
 
 <PeakPlateau
-  nr="41.8"
+  nr="41.9"
   interactive
   legend="Atemwegsdruck bei volumenkontrollierter Beatmung mit endinspiratorischer Pause. Resistance und Compliance sind einstellbar; rechts die Zerlegung in PEEP, elastischen und resistiven Anteil."
   source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
@@ -262,7 +357,7 @@ Tidalvolumen. Die Beatmungsformen und ihre Kurven sind im Kapitel zur Beatmung i
 </Kurz>
 
 <ExhalationTimeConstant
-  nr="41.9"
+  nr="41.10"
   interactive
   legend="Exponentielle passive Exspiration mit der Zeitkonstante τ = R · C. Resistance, Compliance und Exspirationszeit sind einstellbar; der rot hinterlegte Bereich zeigt das bei Beginn der nächsten Inspiration noch nicht ausgeatmete Volumen."
   source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
@@ -287,6 +382,76 @@ Frischgaszusammensetzung; dort ist die Zeitkonstante das Systemvolumen geteilt d
 
 </Lang>
 
+## Beatmungsgeräte: Antrieb, Kompression und Modi
+
+<Kurz>
+- Narkosebeatmungsgeräte unterscheiden sich im Antrieb: Blasebalg mit Treibgas, Kolben mit Elektromotor oder Turbine.
+- Der aufsteigende Blasebalg fällt bei Diskonnektion sichtbar zusammen; der absteigende füllt sich durch sein Eigengewicht und verbirgt eine Leckage.
+- Kolben- und Turbinengeräte brauchen kein Treibgas und arbeiten mit einem Frischgasfluss unabhängig vom Atemzugvolumen.
+- Ein Teil des Hubvolumens wird in Schläuchen und Absorber komprimiert statt abgegeben: etwa 2–4 ml je cmH₂O Beatmungsdruck.
+- Die Frischgasentkopplung verhindert, dass ein geänderter Frischgasfluss das Atemzugvolumen verändert.
+- Volumen- und druckkontrollierte Modi unterscheiden sich darin, welche Größe garantiert ist und welche vom Patienten abhängt.
+</Kurz>
+
+<IcuColumns
+  nr="41.11"
+  title="Antriebsarten der Narkosebeatmung"
+  legend="Die Bauform bestimmt Treibgasverbrauch, Leistungsfähigkeit bei schlechter Compliance und das Verhalten bei Leckage."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+  cols={[
+    { head: 'Blasebalg', tone: 'ven', items: ['Treibgas komprimiert den Balg', 'aufsteigend: Leckage sichtbar', 'hoher Sauerstoffverbrauch', 'begrenzt bei steifer Lunge'] },
+    { head: 'Kolben', tone: 'art', items: ['Elektromotor, kein Treibgas', 'genaue Volumenabgabe', 'leise, geringer Verbrauch', 'Leckage nicht sichtbar'] },
+    { head: 'Turbine', tone: 'cond', items: ['erzeugt Druck direkt', 'hohe Flussleistung', 'gut für assistierte Modi', 'unabhängig von Druckluft'] },
+    { head: 'Gemeinsam', tone: 'neutral', items: ['Frischgasentkopplung', 'Kompressionsvolumen', 'Kompensation über Flussmessung am Y-Stück'] },
+  ]}
+/>
+
+<Lang>
+
+Historisch wird der Beatmungshub eines Narkosegeräts von einem **Blasebalg** in einem durchsichtigen Zylinder erzeugt: Treibgas –
+meist Sauerstoff oder Druckluft – strömt in den Zylinder, komprimiert den Balg und drückt dessen Inhalt in das Atemsystem. Die
+Bauform hat eine diagnostische Nebenwirkung. Ein **aufsteigender** Balg wird in der Exspiration vom zurückströmenden Gas gefüllt und
+fällt bei einer Diskonnektion oder Leckage sichtbar in sich zusammen; ein **absteigender** Balg sinkt durch sein Eigengewicht und
+füllt sich auch mit Raumluft, verbirgt die Leckage also. Deshalb hat sich der aufsteigende Balg durchgesetzt. Der Nachteil des
+Prinzips ist der Treibgasverbrauch, der dem Atemminutenvolumen entspricht und bei zentraler Versorgung kaum, bei Flaschenbetrieb aber
+sehr ins Gewicht fällt.
+
+Moderne Geräte arbeiten mit einem **Kolben**, den ein Elektromotor bewegt, oder mit einer **Turbine**, die den Druck unmittelbar
+erzeugt. Beide brauchen kein Treibgas, arbeiten leiser und liefern genauere Volumina; Turbinen erreichen besonders hohe Flüsse und
+eignen sich dadurch für assistierte Spontanatmungsmodi, bei denen der Patient den Atemzug triggert.
+
+<Vertiefung title="Kompressionsvolumen und Frischgasentkopplung">
+
+Zwei konstruktive Probleme begleiten jede Narkosebeatmung. Das erste ist das **Kompressionsvolumen**: Ein Teil des vom Gerät
+abgegebenen Gases erreicht die Lunge nie, sondern dehnt die Schläuche und wird im Absorber, im Balg und in den Verbindungen
+komprimiert. Die Größenordnung liegt bei 2–4 ml je cmH₂O Beatmungsdruck, bei einem Spitzendruck von 25 cmH₂O also bei 50–100 ml. Beim
+Erwachsenen mit 500 ml Hubvolumen ist das ein Verlust von 10–20 %, beim Säugling mit 50 ml Hubvolumen wäre es ein Vielfaches des
+Zielvolumens. Deshalb bestimmen moderne Geräte die Compliance des Systems im Selbsttest und rechnen den Anteil heraus, und für kleine
+Kinder werden Flussmessung am Y-Stück und Schläuche mit geringer Dehnbarkeit verwendet. Wer die Kompensation nicht kennt, erklärt sich
+den Unterschied zwischen eingestelltem und gemessenem Volumen falsch.
+
+Das zweite ist die **Frischgasentkopplung**. In einem einfachen Kreissystem addiert sich das während der Inspiration einströmende
+Frischgas zum Hubvolumen: Erhöht man den Frischgasfluss von 1 auf 6 l/min, kommen bei einem Inspiration-zu-Exspiration-Verhältnis von
+1 : 2 und 12 Atemzügen je Minute rund 140 ml je Hub hinzu. Das würde jede Änderung des Flusses zu einer Änderung der Beatmung machen.
+Moderne Geräte entkoppeln beides, indem das Frischgas während der Inspiration in einen Reservoirraum geleitet oder über eine
+Flussregelung ausgeglichen wird. Bei älteren Geräten bleibt die Regel: Nach jeder Änderung des Frischgasflusses das Atemzugvolumen
+kontrollieren.
+
+</Vertiefung>
+
+</Lang>
+
+<Lang>
+
+Die **Beatmungsmodi** unterscheiden sich darin, welche Größe das Gerät garantiert. Volumenkontrolliert wird ein festes Hubvolumen mit
+konstantem Fluss abgegeben; der Druck ergibt sich aus Compliance und Resistance und steigt, wenn die Lunge steifer wird.
+Druckkontrolliert wird ein fester Druck mit dezelerierendem Fluss aufgebaut; das Volumen ergibt sich und fällt, wenn die Compliance
+sinkt – eine stille Hypoventilation, die nur das Monitoring aufdeckt. Mischformen mit druckkontrolliertem Verlauf und
+volumengarantiertem Ziel passen den Druck von Hub zu Hub an das erreichte Volumen an und verbinden die Vorteile. Die klinische
+Auswahl und die Einstellungen bei Lungenschädigung sind im Kapitel zur Beatmung auf der Intensivstation beschrieben.
+
+</Lang>
+
 ## Sicherheitseinrichtungen und Gerätecheck
 
 <Kurz>
@@ -297,7 +462,7 @@ Frischgaszusammensetzung; dort ist die Zeitkonstante das Systemvolumen geteilt d
 </Kurz>
 
 <SafetySystems
-  nr="41.10"
+  nr="41.12"
   legend="Gegenüberstellung der Einrichtungen mit dem jeweils verhinderten Versagen und ihrem Funktionsprinzip."
   source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
 />
@@ -319,5 +484,26 @@ Füllsysteme** verhindern die Befüllung mit der falschen Substanz. Gegen **Baro
 Druckbegrenzung des Ventilators. Vor jedem Einsatz ist ein **Gerätecheck** nach Herstellervorgabe durchzuführen, der Gasversorgung,
 Dichtigkeit des Niederdrucksystems und des Atemsystems, Ventile, Absorber, Verdampfer, Monitoring und Alarme umfasst. Unabhängig davon
 muss stets eine alternative Beatmungsmöglichkeit mit Handbeutel und eigener Sauerstoffquelle verfügbar sein.
+<Vertiefung title="Der Gerätecheck Schritt für Schritt">
+
+Der Check folgt dem Gasweg und prüft jede Stufe einzeln, weil ein Fehler weiter vorn alle nachgeschalteten Prüfungen entwertet.
+
+**Erstens die Notfallausrüstung**: Handbeatmungsbeutel mit eigener Sauerstoffquelle, Absaugung, Maske und alternative Atemwegshilfen
+am Platz. Diese Prüfung steht vor allen anderen, weil sie das Gerät selbst ersetzbar macht. **Zweitens die Gasversorgung**:
+Reserveflasche vorhanden und mindestens zur Hälfte gefüllt, Wandanschlüsse eingesteckt, Versorgungsdrücke um 5 bar, Funktion des
+Sauerstoffmangelsignals und der Lachgassperre durch Trennen der Sauerstoffzufuhr. **Drittens das Niederdrucksystem**: Dichtigkeit
+hinter den Dosierventilen und Verdampfern – hier liegt die typische Leckage, etwa ein lockerer Verdampfer oder ein Riss in einem
+O-Ring, die einer späteren Dichtigkeitsprüfung des Atemsystems entgeht. **Viertens die Verdampfer**: Füllstand, fest aufgesetzt,
+Verriegelung gegen gleichzeitiges Öffnen wirksam. **Fünftens das Atemsystem**: Schläuche richtig angeschlossen, Richtungsventile
+sichtbar beweglich, Absorber nicht erschöpft und fest sitzend, Dichtigkeitsprüfung mit geschlossenem Überdruckventil und einem Druck
+von etwa 30 cmH₂O, Umschaltung zwischen Handbeatmung und Ventilator, Probebeatmung gegen einen Testbeutel. **Sechstens Monitoring und
+Alarme**: Gasmessung kalibriert, Alarmgrenzen patientengerecht eingestellt und nicht stummgeschaltet.
+
+Am Geräteanfang jedes Arbeitstages steht die vollständige Prüfung, zwischen zwei Patienten genügt eine verkürzte Version, die
+Atemsystem, Dichtigkeit, Absorber und Alarme umfasst. Nach jedem Eingriff in das System – Schlauchwechsel, Absorberwechsel, Umbau auf
+ein Kindersystem – wird die Dichtigkeitsprüfung wiederholt, weil gerade die Reparatur die häufigste Quelle einer neuen Leckage ist.
+
+</Vertiefung>
+
 
 </Lang>

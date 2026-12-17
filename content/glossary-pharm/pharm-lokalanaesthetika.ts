@@ -13,6 +13,9 @@ const S4 = 'die-substanzen-im-vergleich'
 const S5 = 'höchstdosen-resorption-und-der-adrenalinzusatz'
 const S6 = 'systemische-toxizität'
 const S7 = 'besondere-substanzen-und-situationen'
+const S8 = 'pharmakokinetik-bindung-verteilung-und-elimination'
+const S9 = 'zusätze-und-die-dauer-der-blockade'
+const S10 = 'oberflächenanästhesie-und-intravenöse-regionalanästhesie'
 
 export const entries: GlossaryEntry[] = [
   {
@@ -180,5 +183,61 @@ export const entries: GlossaryEntry[] = [
     chapter: C,
     section: S7,
     short: 'Zubereitung mit Freisetzung über bis zu 72 Stunden; der klinische Zusatznutzen ist bislang gering.',
+  },
+  {
+    term: 'Freier Anteil',
+    aliases: ['freie Fraktion', 'free fraction'],
+    chapter: C,
+    section: S8,
+    short: 'Nicht proteingebundener Anteil im Plasma; nur er wirkt am Natriumkanal und bestimmt die systemische Toxizität.',
+  },
+  {
+    term: 'Monoethylglycinxylidid',
+    aliases: ['MEGX'],
+    chapter: C,
+    section: S8,
+    short: 'Aktiver Metabolit des Lidocains, selbst krampfauslösend; kumuliert bei Niereninsuffizienz.',
+  },
+  {
+    term: 'Perineurales Dexamethason',
+    aliases: ['Dexamethason perineural'],
+    chapter: C,
+    section: S9,
+    short: 'Wirksamster Zusatz zur Blockadeverlängerung (Faktor etwa 1,8), ohne Zulassung für diesen Applikationsweg.',
+  },
+  {
+    term: 'Alkalisierung',
+    aliases: ['Alkalinisierung'],
+    chapter: C,
+    section: S9,
+    short: 'Zusatz von Natriumbikarbonat, der den Anteil der freien Base erhöht und den Anschlag verkürzt, nicht aber die Wirkdauer.',
+  },
+  {
+    term: 'Karbonisierung',
+    aliases: ['karbonisierte Lösung'],
+    chapter: C,
+    section: S9,
+    short: 'Mit Kohlendioxid gesättigte Lösung; das Kohlendioxid senkt den pH im Axon und fängt die wirksame geladene Form.',
+  },
+  {
+    term: 'Tachyphylaxie der Periduralanalgesie',
+    aliases: ['epidurale Tachyphylaxie'],
+    chapter: C,
+    section: S9,
+    short: 'Wirkungsverlust bei wiederholten Boli durch lokale Azidose, Ödem und zentrale Sensibilisierung.',
+  },
+  {
+    term: 'EMLA',
+    aliases: ['eutektische Mischung von Lokalanästhetika', 'eutectic mixture of local anaesthetics'],
+    chapter: C,
+    section: S10,
+    short: 'Creme aus Lidocain und Prilocain je 25 mg/g; nach 60 min etwa 3 mm Wirktiefe, Methämoglobinämie bei Säuglingen.',
+  },
+  {
+    term: 'Intravenöse Regionalanästhesie',
+    aliases: ['Bier-Block', 'Bier-Blockade'],
+    chapter: C,
+    section: S10,
+    short: 'Füllung des entleerten Venenraums einer Extremität unter Blutsperre mit verdünntem Prilocain; Bupivacain ist verboten.',
   },
 ]

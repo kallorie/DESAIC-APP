@@ -24,6 +24,91 @@ const cards: Flashcard[] = [
   { id: 'narkosegeraet-c21', front: 'Zeitkonstante der Exspiration?', back: 'τ = R · C.\n1τ: 63 %, 3τ: 95 %, 5τ: > 99 % ausgeatmet.\nTe < 3τ → Air Trapping, intrinsischer PEEP.' },
   { id: 'narkosegeraet-c22', front: 'Sauerstoffmangelsignal und Lachgassperre?', back: 'Akustischer Alarm bei fallendem O₂-Druck, vom O₂-Druck selbst gespeist.\nLachgassperre unterbricht N₂O bei O₂-Mangel.' },
   { id: 'narkosegeraet-c23', front: 'Hypoxieschutz?', back: 'Mechanische oder pneumatische Kopplung von N₂O- und O₂-Fluss, FiO₂ im Frischgas ≥ 0,25.\nVersagt bei drittem Gas oder Leck hinter dem Flowmeter → FiO₂-Messung bleibt nötig.' },
+  {
+    id: 'brody',
+    front: 'Sauerstoffaufnahme nach Brody?',
+    back: '10 · kg^0,75 in ml/min.\n75 kg: etwa 250 ml/min.\nDies ist die einzige Größe, die dem Kreissystem wirklich Volumen entzieht.',
+  },
+  {
+    id: 'flussstufen',
+    front: 'Stufen des Frischgasflusses?',
+    back: 'Low-Flow etwa 1 l/min, Minimal-Flow etwa 0,5 l/min, darunter Metabolic Flow.\nRückatmung bei 1 l/min und 6 l/min Minutenvolumen: fünf Sechstel.',
+  },
+  {
+    id: 'systemzeitkonstante',
+    front: 'Zeitkonstante des Kreissystems?',
+    back: 'Systemvolumen (6–8 l) geteilt durch Fluss minus Aufnahme.\n4 l/min: etwa 2 min. 1 l/min: etwa 10 min. 0,5 l/min: über 20 min.\nDrei Zeitkonstanten bis zur weitgehenden Änderung.',
+  },
+  {
+    id: 'o2-im-frischgas',
+    front: 'Sauerstoffanteil im Frischgas bei niedrigem Fluss?',
+    back: 'Bei 1 l/min und 250 ml/min Aufnahme etwa 55 % für inspiratorisch 40 %.\nBei 0,5 l/min etwa 70 %.\nGrund: Die Aufnahme entzieht nur Sauerstoff, alles andere reichert sich an.',
+  },
+  {
+    id: 'fremdgase',
+    front: 'Was reichert sich bei langem niedrigem Fluss an?',
+    back: 'Stickstoff, Argon und Methan aus dem Körper, Aceton bei entgleistem Diabetes.\nGelegentlich ist eine Spülung des Systems nötig.',
+  },
+  {
+    id: 'lachgasflasche',
+    front: 'Warum zeigt eine Lachgasflasche konstanten Druck?',
+    back: 'Kritische Temperatur 36,5 °C: Lachgas liegt flüssig vor.\nManometerdruck = Dampfdruck, konstant bis die Flüssigkeit verbraucht ist.\nInhalt nur durch Wiegen bestimmbar.',
+  },
+  {
+    id: 'farbkodierung',
+    front: 'Farbkodierung der Flaschenschulter in Europa?',
+    back: 'Sauerstoff weiß, Lachgas blau, Druckluft schwarz-weiß, Kohlendioxid grau, Helium braun, Stickstoff schwarz.\nIn den USA Sauerstoff grün: verbindlich ist die Beschriftung.',
+  },
+  {
+    id: 'pin-index-grenzen',
+    front: 'Grenzen von Pin-Index und NIST?',
+    back: 'Sie scheitern an falsch befüllten Flaschen und an untergelegten Dichtringen.\nLetzte unabhängige Schicht ist die inspiratorische Sauerstoffmessung.',
+  },
+  {
+    id: 'kalk-chemie',
+    front: 'Chemie der CO₂-Absorption?',
+    back: 'CO₂ + H₂O → Kohlensäure, neutralisiert vom Alkalihydroxid, Carbonat reagiert mit Ca(OH)₂ zu CaCO₃ und setzt Hydroxid frei.\nJe Mol CO₂ ein Mol Wasser, exotherm.\n1 kg bindet 120–150 l CO₂.',
+  },
+  {
+    id: 'kalk-co',
+    front: 'Wann entsteht Kohlenmonoxid im Absorber?',
+    back: 'Ausgetrockneter Kalk mit starken Basen plus Anästhetikum mit CHF₂-Gruppe (Desfluran > Enfluran > Isofluran).\nTypisch beim ersten Patienten nach dem Wochenende.',
+  },
+  {
+    id: 'kalk-schutz',
+    front: 'Schutz vor Austrocknen des Atemkalks?',
+    back: 'Frischgas abstellen, wenn das Gerät ruht.\nAbsorber wechseln, wenn er trocken gelaufen sein könnte.\nAbsorber ohne NaOH und KOH verwenden.',
+  },
+  {
+    id: 'blasebalg',
+    front: 'Aufsteigender gegen absteigenden Blasebalg?',
+    back: 'Aufsteigend: füllt sich vom Patientengas, fällt bei Leckage sichtbar zusammen.\nAbsteigend: sinkt durch Eigengewicht, zieht Raumluft, verbirgt die Leckage.',
+  },
+  {
+    id: 'antriebsarten',
+    front: 'Kolben und Turbine gegen Blasebalg?',
+    back: 'Kein Treibgasverbrauch, genauere Volumina, leiser.\nTurbine liefert hohe Flüsse für assistierte Modi.\nNachteil: Leckage nicht sichtbar.',
+  },
+  {
+    id: 'kompressionsvolumen',
+    front: 'Kompressionsvolumen?',
+    back: 'Etwa 2–4 ml je cmH₂O; bei 25 cmH₂O also 50–100 ml.\nBeim Erwachsenen 10–20 % Verlust, beim Säugling ein Vielfaches des Hubvolumens.\nGeräte kompensieren über die Systemcompliance.',
+  },
+  {
+    id: 'frischgasentkopplung',
+    front: 'Frischgasentkopplung?',
+    back: 'Ohne sie addiert sich das während der Inspiration einströmende Frischgas zum Hubvolumen (bei 6 l/min rund 140 ml je Hub).\nModerne Geräte leiten es in ein Reservoir oder regeln es aus.',
+  },
+  {
+    id: 'check-reihenfolge',
+    front: 'Reihenfolge des Gerätechecks?',
+    back: '1. Notfallausrüstung, 2. Gasversorgung und Alarme, 3. Niederdrucksystem, 4. Verdampfer, 5. Atemsystem und Dichtigkeit, 6. Monitoring und Alarmgrenzen.',
+  },
+  {
+    id: 'check-niederdruck',
+    front: 'Warum eine eigene Prüfung des Niederdrucksystems?',
+    back: 'Leckagen am Verdampfersockel oder an O-Ringen liegen stromaufwärts des Atemsystems.\nSie entgehen der Dichtigkeitsprüfung des Atemsystems.',
+  },
 ]
 
 export default cards

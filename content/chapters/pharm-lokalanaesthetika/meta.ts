@@ -4,7 +4,7 @@ const meta: ChapterMeta = {
   id: 'pharm-lokalanaesthetika',
   title: 'Lokalanästhetika',
   summary:
-    'Blockade des Natriumkanals und Frequenzabhängigkeit, pKa und Gewebe-pH, Differenzialblock der Fasern, die Substanzen im Vergleich, Höchstdosen und Resorption, systemische Toxizität und Lipidrescue, besondere Substanzen und Situationen',
+    'Blockade des Natriumkanals und Frequenzabhängigkeit, pKa und Gewebe-pH, Differenzialblock der Fasern, die Substanzen im Vergleich, Höchstdosen und Resorption, systemische Toxizität und Lipidrescue, besondere Substanzen und Situationen; Pharmakokinetik mit Proteinbindung, freiem Anteil und Kumulation bei Dauerinfusion; Zusätze zur Verlängerung der Blockade, Alkalisierung und Tachyphylaxie; Oberflächenanästhesie, EMLA und intravenöse Regionalanästhesie nach Bier',
   syllabus: ['pharm.la'],
   sources: [
     { book: 'zwissler', chapter: 'Kap. 23 Lokalanästhetika', pages: '419–432' },
@@ -26,8 +26,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/pharmacology/Chapter-414/local-anaesthetics',
     },
   ],
-  minutes: 50,
-  version: 1,
+  minutes: 85,
+  version: 2,
 }
 
 export default meta

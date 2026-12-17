@@ -39,6 +39,116 @@ const cards: Flashcard[] = [
   { id: 'endo-c36', front: 'Diabetes insipidus: Muster und Therapie', back: 'Fehlendes/unwirksames ADH: Hypernatriämie, Polyurie, verdünnter Urin. Zentral: Desmopressin. Renal: Flüssigkeit, Ursache behandeln.' },
   { id: 'endo-c37', front: 'Korrekturgeschwindigkeit der Hyponatriämie', back: 'Chronische Hyponatriämie langsam anheben, max. ~8–10 mmol/l je Tag, sonst osmotische Demyelinisierung des Hirnstamms.' },
   { id: 'endo-c38', front: 'Perioperative Steroidsubstitution', back: 'Hydrokortison nach Eingriffsschwere: klein ~25, mittel ~50, groß ~100 mg/Tag für 1–3 Tage. Dauermedikation fortführen. Suppression ab ~5 mg Prednisolon/Tag > 3 Wochen.' },
+  {
+    id: 'dka-schritte',
+    front: 'Reihenfolge der Ketoazidosetherapie?',
+    back: '1. Flüssigkeit (Defizit 5–7 l, erste Stunde 1000–1500 ml).\n2. Kalium (Defizit 3–5 mmol/kg, unter 3,3 mmol/l Insulin zurückstellen).\n3. Insulin 0,1 E/kg/h ohne Bolus.',
+  },
+  {
+    id: 'dka-ziel',
+    front: 'Was ist das Ziel der Insulingabe bei Ketoazidose?',
+    back: 'Nicht der Blutzucker, sondern das Ende der Ketogenese (β-Hydroxybutyrat unter 0,6 mmol/l).\nUnter 14 mmol/l Glukose 10 % zusetzen und Insulin weiterlaufen lassen.',
+  },
+  {
+    id: 'dka-bikarbonat',
+    front: 'Bikarbonat bei Ketoazidose?',
+    back: 'Allenfalls bei pH unter 6,9.\nVerschlechtert die intrazelluläre Azidose, senkt Kalium weiter, verzögert die Normalisierung der Ketose.',
+  },
+  {
+    id: 'hhs-unterschied',
+    front: 'Hyperosmolares Syndrom gegen Ketoazidose in der Therapie?',
+    back: 'HHS: größeres Defizit (8–10 l), weniger Insulin, langsamere Korrektur (Osmolalität höchstens 3 mosmol/kg/h).\nThromboseprophylaxe besonders wichtig.',
+  },
+  {
+    id: 'sglt2-ketoazidose',
+    front: 'Euglykäme Ketoazidose?',
+    back: 'Unter SGLT2-Hemmern: Ketoazidose bei Blutzucker unter 11 mmol/l.\n3 Tage vorher absetzen (Ertugliflozin 4 Tage).\nDiagnose über β-Hydroxybutyrat, nicht über den Urinstreifen.',
+  },
+  {
+    id: 'thyreotoxisch-reihenfolge',
+    front: 'Reihenfolge bei thyreotoxischer Krise?',
+    back: '1. Propranolol 1 mg i.v. fraktioniert.\n2. Thiamazol 20 mg i.v. alle 6 h.\n3. Jod frühestens 1 h später.\n4. Hydrokortison 100 mg alle 8 h.',
+  },
+  {
+    id: 'myxoedem-therapie',
+    front: 'Myxödemkoma: Zeichen und Therapie?',
+    back: 'Hypothermie ohne Kältezittern, Bradykardie, Hyperkapnie, Hyponatriämie, Hypoglykämie.\nLevothyroxin 200–500 µg i.v., Hydrokortison vor der Hormongabe, passive Erwärmung, Beatmung.',
+  },
+  {
+    id: 'steroid-wer',
+    front: 'Wer braucht eine perioperative Steroidsubstitution?',
+    back: 'Primäre Nebenniereninsuffizienz, Hypophyseninsuffizienz, mehr als 20 mg Prednisolonäquivalent über mehr als 3 Wochen (Anamnese 12 Monate).\nUnter 5 mg täglich: keine Zusatzgabe.',
+  },
+  {
+    id: 'steroid-dosis',
+    front: 'Stressdosis nach Eingriffsschwere?',
+    back: 'Klein: Morgendosis plus 25 mg Hydrokortison.\nMittel: 25 mg plus 100 mg über 24 h.\nGroß: 100 mg plus 200 mg über 24 h, dann täglich halbieren.',
+  },
+  {
+    id: 'addison-labor',
+    front: 'Laborbefund der Addison-Krise?',
+    back: 'Hyponatriämie, Hyperkaliämie, Hypoglykämie, metabolische Azidose, Eosinophilie.\nSekundär: keine Hyperkaliämie und keine Hyperpigmentierung.',
+  },
+  {
+    id: 'phaeo-vorbereitung',
+    front: 'Vorbereitung beim Phäochromozytom?',
+    back: '10–14 Tage α-Blockade (Phenoxybenzamin einschleichend bis zur Orthostase), danach erst Betablocker.\nLiberal Flüssigkeit und Salz; fallender Hämatokrit zeigt die Auffüllung.',
+  },
+  {
+    id: 'phaeo-abklemmen',
+    front: 'Was droht nach dem Abklemmen der Nebennierenvene?',
+    back: 'Schwere Hypotonie (Noradrenalin, Volumen) und Hypoglykämie, weil die β-vermittelte Hemmung der Insulinsekretion wegfällt.',
+  },
+  {
+    id: 'karzinoid-first-pass',
+    front: 'Warum entsteht ein Karzinoidsyndrom oft erst spät?',
+    back: 'Die Leber inaktiviert die Mediatoren aus dem Pfortaderstromgebiet.\nSyndrom erst bei Lebermetastasen oder bei Sitz in Bronchus, Ovar oder Rektum.',
+  },
+  {
+    id: 'karzinoid-herz',
+    front: 'Hedinger-Syndrom?',
+    back: 'Rechtsseitige Klappenfibrose mit Trikuspidalinsuffizienz und Pulmonalstenose.\nLinks geschützt, weil die Lunge Serotonin abbaut.',
+  },
+  {
+    id: 'karzinoid-krise',
+    front: 'Behandlung der Karzinoidkrise?',
+    back: 'Octreotid 20–100 µg als Bolus, Volumen, erst dann Vasopressin oder Phenylephrin.\nKatecholamine können die Mediatorfreisetzung steigern.\nHistaminliberatoren meiden.',
+  },
+  {
+    id: 'gh-diagnostik',
+    front: 'Diagnostik der Akromegalie?',
+    back: 'IGF-1 erhöht (stabiler Tagesspiegel) und Wachstumshormon im oralen Glukosetoleranztest nicht supprimierbar.\nEinzelwert des Wachstumshormons ist wertlos (pulsatile Sekretion).',
+  },
+  {
+    id: 'akromegalie-atemweg',
+    front: 'Atemweg bei Akromegalie?',
+    back: 'Makroglossie, dicke Epiglottis, enger Kehlkopfeingang, Schlafapnoe.\nKleinerer Tubusdurchmesser als nach Körpergröße erwartet, Videolaryngoskop bereithalten.',
+  },
+  {
+    id: 'prolaktin-regulation',
+    front: 'Besonderheit der Prolaktinregulation?',
+    back: 'Überwiegend hemmende Kontrolle durch Dopamin.\nStielunterbrechung: alle Vorderlappenhormone fallen, Prolaktin steigt.\nMetoclopramid und Haloperidol heben es an.',
+  },
+  {
+    id: 'hyperkalz-krise',
+    front: 'Therapie der hyperkalzämischen Krise?',
+    back: 'Zuerst Volumen (3–6 l/d isoton), Schleifendiuretikum erst nach Auffüllung.\nZoledronat 4 mg (Wirkung nach 2–4 Tagen), Calcitonin schnell und kurz, Steroide bei Myelom und Lymphom.',
+  },
+  {
+    id: 'hungry-bone',
+    front: 'Hungry-Bone-Syndrom?',
+    back: 'Nach Entfernung eines lange aktiven Nebenschilddrüsenadenoms nimmt der entkalkte Knochen Kalzium, Phosphat und Magnesium auf.\nHoher Substitutionsbedarf über Wochen.',
+  },
+  {
+    id: 'pth-vier-stunden',
+    front: 'Parathormon vier Stunden nach Thyreoidektomie?',
+    back: 'Ein normaler Wert schließt eine wesentliche Hypokalzämie weitgehend aus und erlaubt die frühe Entlassung.\nSonst Kontrolle über 24–72 h.',
+  },
+  {
+    id: 'supp-stim',
+    front: 'Suppressions- oder Stimulationstest?',
+    back: 'Überfunktion wird mit einem Suppressionstest geprüft (Glukosetoleranztest bei Akromegalie, Dexamethasonhemmtest beim Cushing-Syndrom).\nUnterfunktion mit einem Stimulationstest (ACTH-Kurztest).',
+  },
 ]
 
 export default cards

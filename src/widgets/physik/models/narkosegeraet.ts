@@ -112,3 +112,59 @@ export const SAFETY: SafetyFeature[] = [
   { name: 'Druckbegrenzung (APL, Pmax)', schutz: 'Barotrauma', prinzip: 'einstellbares Überdruckventil, Druckalarm' },
   { name: 'Gasmessung (FiO₂, etCO₂, Volatile)', schutz: 'Hypoxie, Rückatmung, Überdosierung', prinzip: 'kontinuierliche Messung mit Alarmgrenzen' },
 ]
+
+/* ---------------------------------------------------------------------------
+ * Gasbilanz der Niedrigflussnarkose
+ * ------------------------------------------------------------------------- */
+
+/**
+ * Sauerstoffaufnahme in ml/min nach der Brody-Formel: 10 · kg^0,75. Sie ist der
+ * einzige Anteil des Frischgases, der dem System tatsächlich entzogen wird, und
+ * damit die untere Grenze jedes Frischgasflusses.
+ */
+export function oxygenUptake(weightKg: number): number {
+  return 10 * weightKg ** 0.75
+}
+
+/**
+ * Rückatmungsanteil: Wie viel des eingeatmeten Volumens stammt aus dem
+ * Kreissystem und nicht aus dem Frischgas.
+ */
+export function rebreathedFraction(fgfLmin: number, minuteVolumeLmin: number): number {
+  if (minuteVolumeLmin <= 0) return 0
+  return Math.max(0, 1 - fgfLmin / minuteVolumeLmin)
+}
+
+/**
+ * Zeitkonstante des Kreissystems in Minuten: Systemvolumen geteilt durch den
+ * Frischgasfluss abzüglich der Aufnahme. Je niedriger der Fluss, desto träger
+ * folgt die Konzentration im System einer Änderung am Verdampfer.
+ */
+export function systemTimeConstant(systemVolumeL: number, fgfLmin: number, uptakeLmin: number): number {
+  const net = fgfLmin - uptakeLmin
+  if (net <= 0) return Infinity
+  return systemVolumeL / net
+}
+
+/**
+ * Notwendiger Sauerstoffanteil im Frischgas, damit die inspiratorische
+ * Konzentration im Fließgleichgewicht ein Ziel erreicht: Die Aufnahme entzieht
+ * dem Frischgas reinen Sauerstoff, sodass der Rest aufkonzentriert wird.
+ */
+export function requiredFreshGasO2(fgfLmin: number, uptakeLmin: number, targetFiO2: number): number {
+  if (fgfLmin <= uptakeLmin) return 1
+  return Math.min(1, (targetFiO2 * (fgfLmin - uptakeLmin) + uptakeLmin) / fgfLmin)
+}
+
+/** Dampfvolumen je Milliliter flüssigen Anästhetikums bei 20 °C, in Millilitern. */
+export const VAPOUR_PER_ML: Record<string, number> = { sevo: 183, iso: 195, halo: 227, des: 210 }
+
+/**
+ * Verbrauch an flüssigem Anästhetikum in ml/h aus Frischgasfluss und
+ * eingestellter Konzentration — der Zusammenhang, der den Kostenvorteil der
+ * Niedrigflussnarkose erklärt.
+ */
+export function liquidConsumptionMlPerHour(agentKey: string, percent: number, fgfLmin: number): number {
+  const vapour = VAPOUR_PER_ML[agentKey] ?? 200
+  return (fgfLmin * 1000 * (percent / 100) * 60) / vapour
+}

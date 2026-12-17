@@ -405,3 +405,68 @@ export const LA_SPECIALS = [
     detail: 'Geringere Proteinbindung durch wenig saures α1-Glykoprotein und unreifer Abbau; bei Dauerinfusion halbe Rate.',
   },
 ]
+
+/* ---------------------------------------------------------------------------
+ * Plasmaproteinbindung und freier Anteil
+ * ------------------------------------------------------------------------- */
+
+/**
+ * Relative Konzentration des α₁-sauren Glykoproteins in typischen Situationen.
+ * Nur der freie, nicht gebundene Anteil wirkt am Natriumkanal und ist für die
+ * systemische Toxizität verantwortlich.
+ */
+export const AAG_SITUATIONS = [
+  { id: 'erwachsen', label: 'gesunder Erwachsener', relative: 1, note: 'Referenz: volle Konzentration des Bindungsproteins' },
+  { id: 'neugeboren', label: 'Neugeborenes', relative: 0.4, note: 'α₁-saures Glykoprotein erst nach Monaten auf Erwachsenenniveau' },
+  { id: 'schwanger', label: 'Schwangerschaft am Termin', relative: 0.7, note: 'Verdünnung durch das erhöhte Plasmavolumen' },
+  { id: 'entzuendung', label: 'Entzündung, Trauma, Operation', relative: 1.8, note: 'Akutphaseprotein, steigt postoperativ an' },
+] as const
+
+/**
+ * Freier Anteil eines Lokalanästhetikums. Die Bindung an das α₁-saure
+ * Glykoprotein wird als Gleichgewicht beschrieben; eine Azidose schwächt die
+ * Bindung zusätzlich, weil die protonierte Form schlechter bindet.
+ */
+export function freeFraction(bindingPercent: number, aagRelative = 1, pH = 7.4): number {
+  if (bindingPercent <= 0) return 1
+  const k = (bindingPercent / (100 - bindingPercent)) * aagRelative * Math.exp(3 * (pH - 7.4))
+  return 1 / (1 + k)
+}
+
+/** Freie Plasmakonzentration in mg/l aus Gesamtkonzentration und Bindungslage. */
+export function freeConcentration(totalMgPerL: number, bindingPercent: number, aagRelative = 1, pH = 7.4): number {
+  return totalMgPerL * freeFraction(bindingPercent, aagRelative, pH)
+}
+
+/* ---------------------------------------------------------------------------
+ * Adjuvanzien zur Blockadeverlängerung
+ * ------------------------------------------------------------------------- */
+
+export interface BlockAdjuvant {
+  id: string
+  name: string
+  dose: string
+  /** Faktor auf die Dauer der Analgesie bei perineuraler Gabe. */
+  factor: number
+  route: 'perineural' | 'systemisch'
+  note: string
+}
+
+/**
+ * Wirkung gebräuchlicher Zusätze auf die Dauer einer peripheren Blockade.
+ * Die Faktoren sind gerundete Mittelwerte aus Metaanalysen und gelten für
+ * langwirksame Lokalanästhetika.
+ */
+export const BLOCK_ADJUVANTS: BlockAdjuvant[] = [
+  { id: 'adrenalin', name: 'Adrenalin', dose: '2,5–5 µg/ml', factor: 1.2, route: 'perineural', note: 'senkt zugleich den Spitzenspiegel um etwa ein Drittel' },
+  { id: 'dexamethason-pn', name: 'Dexamethason perineural', dose: '4–8 mg', factor: 1.8, route: 'perineural', note: 'stärkster Effekt, Zulassung für die perineurale Gabe fehlt' },
+  { id: 'dexamethason-iv', name: 'Dexamethason intravenös', dose: '8 mg', factor: 1.6, route: 'systemisch', note: 'fast gleichwertig und zugelassen, zugleich antiemetisch' },
+  { id: 'clonidin', name: 'Clonidin', dose: '0,5–1 µg/kg', factor: 1.4, route: 'perineural', note: 'Sedierung, Bradykardie und Hypotonie begrenzen die Dosis' },
+  { id: 'dexmedetomidin', name: 'Dexmedetomidin', dose: '0,5–1 µg/kg', factor: 1.6, route: 'perineural', note: 'ebenfalls ohne Zulassung für diesen Weg' },
+  { id: 'buprenorphin', name: 'Buprenorphin', dose: '0,3 mg', factor: 1.6, route: 'perineural', note: 'häufig Übelkeit und Erbrechen' },
+]
+
+/** Dauer der Analgesie in Minuten mit einem Zusatz; Effekte werden nicht addiert. */
+export function adjuvantDuration(baseMinutes: number, adjuvant?: BlockAdjuvant): number {
+  return Math.round(baseMinutes * (adjuvant ? adjuvant.factor : 1))
+}
