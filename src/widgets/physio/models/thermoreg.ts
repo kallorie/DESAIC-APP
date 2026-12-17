@@ -172,3 +172,37 @@ export const TEMPERATURE_SITES = [
   { ort: 'Trommelfell', typ: 'Kern', hinweis: 'infrarot, lagerungsabhängig' },
   { ort: 'Haut, Axilla', typ: 'peripher', hinweis: 'unterschätzt den Kern' },
 ] as const
+
+/**
+ * Dantrolen: Bedarf an Durchstechflaschen und Lösungsvolumen.
+ * Klassische Zubereitung: 20 mg je Flasche in 60 ml Aqua; nanokristalline
+ * Zubereitung: 250 mg je Flasche in 5 ml Aqua.
+ */
+export type DantroleneForm = 'klassisch' | 'nanokristallin'
+
+export interface DantroleneDose {
+  mg: number
+  vials: number
+  solventMl: number
+}
+
+export function dantroleneDose(weightKg: number, mgPerKg: number, form: DantroleneForm): DantroleneDose {
+  const mg = weightKg * mgPerKg
+  const perVial = form === 'klassisch' ? 20 : 250
+  const solventPerVial = form === 'klassisch' ? 60 : 5
+  const vials = Math.ceil(mg / perVial)
+  return { mg, vials, solventMl: vials * solventPerVial }
+}
+
+export interface ShiveringDrug {
+  name: string
+  dose: string
+  note: string
+}
+
+export const SHIVERING_DRUGS: ShiveringDrug[] = [
+  { name: 'Pethidin', dose: '0,35 mg/kg i.v.', note: 'wirksamste Einzelsubstanz, κ-Agonismus; Atemdepression, nicht mit MAO-Hemmern' },
+  { name: 'Clonidin', dose: '0,15 mg i.v.', note: 'senkt die Zitterschwelle zentral; Bradykardie und Hypotonie' },
+  { name: 'Tramadol', dose: '0,5–1 mg/kg i.v.', note: 'Alternative; Übelkeit, Vorsicht bei serotonerger Medikation' },
+  { name: 'Konvektionswärmer', dose: 'Hautaufwärmung', note: 'behandelt die Ursache, wirkt aber langsam' },
+]

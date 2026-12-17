@@ -10,9 +10,10 @@ const meta: ChapterMeta = {
     { book: 'zwissler', chapter: 'Kap. 66 Anästhesie und Thermoregulation', pages: '978–988' },
     { book: 'morgan', chapter: 'Kap. 52 Thermoregulation, Hypothermia, and Malignant Hyperthermia' },
     { book: 'striebel', chapter: 'Kap. 3 Wärmehaushalt und maligne Hyperthermie' },
+    { book: 'zwissler', chapter: 'Kap. 109 Maligne Hyperthermie', pages: '1679–1689' },
   ],
-  minutes: 55,
-  version: 1,
+  minutes: 80,
+  version: 2,
 }
 
 export default meta

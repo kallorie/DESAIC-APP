@@ -39,6 +39,76 @@ const cards: Flashcard[] = [
   { id: 'thermo-c36', front: 'Malignes neuroleptisches Syndrom', back: 'Dopaminblockade durch Neuroleptika, Verlauf über Tage, Rigidität. Therapie: Dantrolen/Bromocriptin, Absetzen, Kühlung.' },
   { id: 'thermo-c37', front: 'Serotonin-Syndrom', back: 'Serotonerge Überaktivität, Verlauf über Stunden, Klonus und Hyperreflexie. Therapie: Cyproheptadin, Absetzen, Kühlung.' },
   { id: 'thermo-c38', front: 'Messorte der Kerntemperatur', back: 'Kernnah: Pulmonalarterie (Goldstandard), distaler Ösophagus (intraop. Standard), Nasopharynx, Trommelfell. Träge: Blase, Rektum. Peripher: Haut, Axilla (unterschätzen den Kern).' },
+  {
+    id: 'thermo-shivering-folgen',
+    front: 'Folgen des postoperativen Kältezitterns?',
+    back: 'O₂-Verbrauch und CO₂-Produktion zwei- bis vierfach, myokardialer Sauerstoffbedarf steigt, Schmerz und Augeninnendruck nehmen zu.',
+  },
+  {
+    id: 'thermo-shivering-therapie',
+    front: 'Therapie des Kältezitterns?',
+    back: 'Pethidin 0,35 mg/kg, alternativ Clonidin 0,15 mg oder Tramadol 0,5–1 mg/kg, dazu Konvektionswärmer.',
+  },
+  {
+    id: 'thermo-shivering-nichtthermisch',
+    front: 'Zittern bei normaler Kerntemperatur: Ursachen?',
+    back: 'Schmerz, Pyrogene, Transfusionsreaktion, Enthemmung spinaler Reflexe nach Volatilen; spricht schlecht auf Wärme an.',
+  },
+  {
+    id: 'thermo-praewarming',
+    front: 'Warum Vorwärmung vor der Einleitung?',
+    back: '20–30 min Hautaufwärmung verkleinern den Kern-Schale-Gradienten und schwächen so den Umverteilungsabfall ab.',
+  },
+  {
+    id: 'thermo-ivct',
+    front: 'Goldstandard der MH-Diagnostik?',
+    back: 'In-vitro-Kontrakturtest an frischem Muskel mit Koffein und Halothan; Sensitivität nahezu 100 %, Spezifität 80–94 %.',
+  },
+  {
+    id: 'thermo-mh-genetik',
+    front: 'Genetik der malignen Hyperthermie?',
+    back: 'Meist autosomal-dominante RYR1-Varianten, seltener CACNA1S; negativer Gentest schließt die Veranlagung nicht aus.',
+  },
+  {
+    id: 'thermo-mh-myopathien',
+    front: 'Welche Myopathien gelten als MH-veranlagt?',
+    back: 'Central-Core-Erkrankung, Multi-Minicore-Myopathie, King-Denborough-Syndrom; Duchenne ist keine MH, aber triggerfrei wegen Rhabdomyolyse.',
+  },
+  {
+    id: 'thermo-triggerfrei',
+    front: 'Was ist bei Veranlagung sicher?',
+    back: 'Propofol, Barbiturate, Etomidat, Ketamin, Opioide, Benzodiazepine, nicht depolarisierende Relaxanzien, Lachgas, alle Regionalverfahren.',
+  },
+  {
+    id: 'thermo-geraetevorbereitung',
+    front: 'Narkosegerät für triggerfreie Narkose?',
+    back: 'Verdampfer entfernen, Schläuche und Beutel wechseln, mit hohem Fluss spülen; Aktivkohlefilter verkürzen das auf Minuten.',
+  },
+  {
+    id: 'thermo-dantrolen-pharm',
+    front: 'Dantrolen: Wirkung und Nebenwirkungen?',
+    back: 'Hemmt die Kalziumfreisetzung am RyR1; Muskelschwäche, Übelkeit, Thrombophlebitis; keine Kalziumantagonisten dazu.',
+  },
+  {
+    id: 'thermo-mh-nachsorge',
+    front: 'Nachsorge nach MH-Krise?',
+    back: 'Mindestens 24 h Intensivüberwachung wegen Rezidiv in bis zu 25 %; CK, Kalium, Gerinnung, Nierenfunktion, Myoglobinurie behandeln.',
+  },
+  {
+    id: 'thermo-q10',
+    front: 'Wie stark senkt Kühlung den Stoffwechsel?',
+    back: 'Etwa 8 % je Kelvin, Q10 von 2–3; bei 18 °C etwa ein Fünftel des Ausgangswerts, Kreislaufstillstand 30–40 min tolerabel.',
+  },
+  {
+    id: 'thermo-waermebilanz',
+    front: 'Wärmekapazität und Defizit?',
+    back: 'Etwa 3,5 kJ/kg·K; ein Kelvin bei 70 kg entspricht 245 kJ, also rund einer Stunde Wärmeproduktion.',
+  },
+  {
+    id: 'thermo-messfehler',
+    front: 'Typische Messfehler der Kerntemperatur?',
+    back: 'Ösophagus zu hoch platziert misst zu niedrig; Ohrthermometer unterschätzt; Blase bei Oligurie unbrauchbar; Rektum träge.',
+  },
 ]
 
 export default cards
