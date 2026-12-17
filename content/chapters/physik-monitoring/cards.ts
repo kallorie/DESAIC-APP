@@ -121,6 +121,66 @@ const cards: Flashcard[] = [
     front: 'Wright-Respirometer?',
     back: 'Mechanisches Flügelrad.\nUnterschätzt bei niedrigen, überschätzt bei hohen Flüssen.',
   },
+  {
+    id: 'monitoring-piezo',
+    front: 'Wie entsteht Ultraschall im Schallkopf?',
+    back: 'Piezoelektrische Kristalle verformen sich unter Spannung und geben bei Verformung Spannung ab; sie senden und empfangen.',
+  },
+  {
+    id: 'monitoring-frequenz-tiefe',
+    front: 'Frequenz, Auflösung und Eindringtiefe?',
+    back: 'Hohe Frequenz: bessere axiale Auflösung, geringere Tiefe. Nerven 10–15 MHz, Herz und Abdomen 2–5 MHz.',
+  },
+  {
+    id: 'monitoring-dopplergleichung',
+    front: 'Dopplergleichung?',
+    back: 'Δf = 2 · f₀ · v · cos θ / c; Faktor 2, weil der Reflektor empfängt und wieder abstrahlt.',
+  },
+  {
+    id: 'monitoring-winkelfehler',
+    front: 'Winkelfehler beim Doppler?',
+    back: 'Bis 20° unter 10 % Fehler; bei 60° wird die Geschwindigkeit halbiert; bei 90° kein Signal.',
+  },
+  {
+    id: 'monitoring-pw-cw',
+    front: 'Gepulster und kontinuierlicher Doppler?',
+    back: 'PW: ortsaufgelöst, begrenzt durch Nyquist-Grenze. CW: beliebig hohe Geschwindigkeiten, keine Tiefenzuordnung.',
+  },
+  {
+    id: 'monitoring-fick',
+    front: 'Fick-Prinzip für das Herzzeitvolumen?',
+    back: 'HZV = Sauerstoffaufnahme / arteriovenöse Sauerstoffdifferenz; 250 ml/min bei 5 ml/dl ergeben 5 l/min.',
+  },
+  {
+    id: 'monitoring-stewart-hamilton',
+    front: 'Stewart-Hamilton-Gleichung?',
+    back: 'HZV ist der Fläche unter der Indikatorkurve umgekehrt proportional; hoher Fluss gleich schmale, flache Kurve.',
+  },
+  {
+    id: 'monitoring-thermo-fehler',
+    front: 'Fehlerquellen der Thermodilution?',
+    back: 'Zu warmes oder zu wenig Injektat: HZV zu hoch. Zu kaltes oder zu viel: zu niedrig. Trikuspidalinsuffizienz und Shunts verfälschen.',
+  },
+  {
+    id: 'monitoring-pulskontur',
+    front: 'Voraussetzungen der Pulskonturanalyse?',
+    back: 'Artefaktfreie Druckkurve, regelmäßiger Rhythmus, keine Aortenklappeninsuffizienz; kalibriert über transpulmonale Thermodilution.',
+  },
+  {
+    id: 'monitoring-vti',
+    front: 'Schlagvolumen im Echo?',
+    back: 'Querschnittsfläche des LVOT mal VTI; Durchmesser geht quadratisch ein, VTI normal 18–22 cm.',
+  },
+  {
+    id: 'monitoring-svo2',
+    front: 'Gemischtvenöse und zentralvenöse Sättigung?',
+    back: 'Gemischtvenös 70–75 %; zentralvenös im Mittel 5 Punkte höher, im Schock umgekehrt. Trends zählen mehr als Einzelwerte.',
+  },
+  {
+    id: 'monitoring-fiberoptik',
+    front: 'Prinzip des Lichtleiters?',
+    back: 'Totalreflexion zwischen Kern mit hohem und Mantel mit niedrigem Brechungsindex; Akzeptanzwinkel als numerische Apertur.',
+  },
 ]
 
 export default cards

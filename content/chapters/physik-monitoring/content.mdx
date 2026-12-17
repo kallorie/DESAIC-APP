@@ -296,3 +296,136 @@ das **Volumen** durch Integration über die Zeit. Das mechanische **Wright-Respi
 angetriebenes Flügelrad; wegen der Trägheit unterschätzt es bei niedrigen Flüssen und überschätzt bei hohen.
 
 </Lang>
+
+## Ultraschall und Doppler
+
+<Kurz>
+- Piezoelektrische Kristalle wandeln Spannung in Schall und Schall in Spannung; die Schallgeschwindigkeit im Weichteilgewebe beträgt etwa 1.540 m/s.
+- Hohe Sendefrequenz bedeutet gute axiale Auflösung, aber geringe Eindringtiefe: 10 bis 15 MHz für oberflächliche Nerven, 2 bis 5 MHz für Herz und Abdomen.
+- Dopplerverschiebung Δf = 2 · f₀ · v · cos θ / c; sie ist maximal bei paralleler, null bei senkrechter Beschallung.
+- Für die Geschwindigkeitsmessung wird achsparallel beschallt, für die Abbildung senkrecht zur Struktur.
+- Gepulster Doppler misst ortsaufgelöst, ist aber durch das Nyquist-Kriterium in der Geschwindigkeit begrenzt; kontinuierlicher Doppler misst beliebig hohe Geschwindigkeiten ohne Ortsauflösung.
+</Kurz>
+
+<DopplerAngle
+  nr="42.11"
+  legend="Die Dopplerverschiebung hängt vom Kosinus des Beschallungswinkels ab. Wird der Winkel nicht berücksichtigt, wird die Geschwindigkeit unterschätzt, jenseits von 60 Grad erheblich."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Ultraschall entsteht in piezoelektrischen Kristallen, die sich unter Spannung verformen und umgekehrt bei Verformung eine Spannung abgeben.
+Derselbe Kristall sendet und empfängt deshalb. Aus der Laufzeit bis zur Rückkehr des Echos berechnet das Gerät die Tiefe, wobei es eine
+feste Schallgeschwindigkeit von 1.540 m/s annimmt. An Grenzflächen zwischen Geweben unterschiedlicher akustischer Impedanz wird ein Teil
+des Schalls reflektiert; sehr große Impedanzsprünge wie zu Luft oder Knochen reflektieren nahezu vollständig und erzeugen dahinter einen
+Schallschatten. Deshalb wird ein Koppelgel verwendet, und deshalb sind Lunge und knöcherne Strukturen für den Ultraschall undurchlässig.
+
+Zwischen Eindringtiefe und Auflösung besteht ein fester Zielkonflikt. Die Dämpfung im Gewebe steigt mit der Frequenz, sodass hochfrequenter
+Schall nur wenige Zentimeter weit reicht; zugleich verbessert eine kürzere Wellenlänge die axiale Auflösung. Für periphere Nervenblockaden
+werden deshalb Linearschallköpfe mit 10 bis 15 MHz verwendet, für die transthorakale Echokardiographie und die abdominelle Darstellung
+Sektorschallköpfe mit 2 bis 5 MHz. Die laterale Auflösung hängt zusätzlich von der Fokussierung ab und ist in der Fokuszone am besten.
+
+Bewegt sich der Reflektor, verschiebt sich die Frequenz des Echos. Weil das Blut den Schall zuerst empfängt und dann wieder abstrahlt,
+tritt der Effekt zweimal auf, und die Verschiebung ist doppelt so groß wie beim einfachen Doppler-Effekt. Sie hängt vom Kosinus des Winkels
+zwischen Schallstrahl und Flussrichtung ab: Bei paralleler Beschallung ist sie maximal, bei 90 Grad verschwindet sie. Bis etwa 20 Grad
+bleibt der Fehler unter 10 Prozent, bei 60 Grad wird die Geschwindigkeit bereits um die Hälfte unterschätzt. In der Echokardiographie wird
+deshalb möglichst achsparallel durch die Klappe gemessen, während das B-Bild senkrecht zur Struktur am besten gelingt.
+
+Der gepulste Doppler sendet kurze Pakete und wertet die Echos aus einem wählbaren Messfenster aus; er misst also ortsaufgelöst. Weil er pro
+Puls nur einen Messwert liefert, muss die Abtastrate mindestens doppelt so hoch sein wie die höchste Frequenz im Signal. Oberhalb dieser
+Nyquist-Grenze kippt das Signal um, das Aliasing. Der kontinuierliche Doppler sendet und empfängt gleichzeitig mit getrennten Kristallen; er
+misst beliebig hohe Geschwindigkeiten, kann sie aber keinem Ort zuordnen und wird deshalb für hohe Flussgeschwindigkeiten über Stenosen und
+insuffizienten Klappen eingesetzt. Der Farbdoppler codiert die mittlere Geschwindigkeit im Messfeld, wobei Rot eine Bewegung auf den
+Schallkopf zu und Blau eine Bewegung von ihm weg bedeutet, und unterliegt denselben Grenzen wie der gepulste Doppler.
+
+</Lang>
+
+<Vertiefung title="Artefakte und Sicherheit">
+
+Typische Artefakte folgen unmittelbar aus den Annahmen des Geräts. Eine Wiederholungsechoreihe zwischen zwei starken Reflektoren erzeugt
+Reverberationen, aus denen in der Lungensonographie die A- und B-Linien entstehen. Hinter stark reflektierenden Strukturen entsteht ein
+Schallschatten, hinter flüssigkeitsgefüllten eine dorsale Schallverstärkung, weil das Gerät die geringere Dämpfung überkorrigiert. Eine
+Spiegelung an der Zwerchfellgrenze bildet Strukturen scheinbar in den Thorax ab. Für die Sicherheit werden thermischer und mechanischer
+Index angegeben: Der thermische Index schätzt die Erwärmung, der mechanische das Risiko der Kavitation. Beide bleiben in der
+diagnostischen Anwendung unter den Schwellen; am empfindlichsten ist Gewebe im ersten Trimenon und das Auge, weshalb dort die Leistung
+begrenzt und die Expositionszeit kurz gehalten wird.
+
+</Vertiefung>
+
+## Messung des Herzzeitvolumens
+
+<Kurz>
+- Fick-Prinzip: Herzzeitvolumen gleich Sauerstoffaufnahme geteilt durch arteriovenöse Sauerstoffdifferenz; Referenzverfahren, aber aufwendig.
+- Thermodilution nach Stewart-Hamilton: Herzzeitvolumen umgekehrt proportional zur Fläche unter der Temperaturkurve.
+- Fehler zugunsten eines zu niedrigen Werts: zu warmes oder zu kleines Injektat; zugunsten eines zu hohen Werts: zu kaltes oder zu großes Injektat.
+- Trikuspidalinsuffizienz und intrakardiale Shunts verfälschen die Kurve; der Mittelwert aus drei Messungen wird über den Atemzyklus verteilt.
+- Pulskonturverfahren schätzen das Schlagvolumen aus der arteriellen Druckkurve; sie brauchen eine gute Kurvenqualität und versagen bei Arrhythmie und Aortenklappeninsuffizienz.
+</Kurz>
+
+<ThermodilutionCurve
+  nr="42.12"
+  legend="Die Fläche unter der Thermodilutionskurve verhält sich umgekehrt proportional zum Herzzeitvolumen. Eine Trikuspidalinsuffizienz verbreitert die Kurve und täuscht ein zu niedriges Herzzeitvolumen vor."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia; Morgan, Kap. 5"
+/>
+
+<Lang>
+
+Alle Verfahren zur Bestimmung des Herzzeitvolumens beruhen auf einem von drei Prinzipien: der Bilanz eines Stoffes, der Verdünnung eines
+Indikators oder der Analyse einer Druck- oder Flusskurve.
+
+Das Fick-Prinzip bilanziert den Sauerstoff: Was die Lunge aufnimmt, muss das Blut abtransportieren. Das Herzzeitvolumen ist deshalb die
+Sauerstoffaufnahme geteilt durch die arteriovenöse Sauerstoffdifferenz. Bei einer Aufnahme von 250 ml/min und einer Differenz von 5 ml
+Sauerstoff je 100 ml Blut ergeben sich 5 l/min. Das Verfahren gilt als Referenz, verlangt aber eine Messung der Sauerstoffaufnahme und eine
+gemischtvenöse Blutprobe aus der Pulmonalarterie. Das indirekte Fick-Prinzip mit Kohlendioxid und partieller Rückatmung umgeht die
+Blutentnahme, ist aber von einer stabilen Ventilation abhängig.
+
+Die Thermodilution nutzt Kälte als Indikator. Über das proximale Lumen des Pulmonaliskatheters wird kalte Lösung in den rechten Vorhof
+injiziert, und ein Thermistor an der Katheterspitze registriert den Temperaturverlauf in der Pulmonalarterie. Nach der Gleichung von
+Stewart und Hamilton ist das Herzzeitvolumen der Fläche unter dieser Kurve umgekehrt proportional: Ein hoher Fluss spült den Indikator
+rasch vorbei und erzeugt eine schmale, flache Kurve. Zu warmes oder zu wenig Injektat verkleinert die Fläche und täuscht ein zu hohes
+Herzzeitvolumen vor, zu kaltes oder zu viel Injektat umgekehrt ein zu niedriges. Weil der intrathorakale Druck den rechtsventrikulären
+Auswurf moduliert, schwankt der Messwert über den Atemzyklus um bis zu zehn Prozent; üblicherweise werden drei über den Zyklus verteilte
+Messungen gemittelt. Eine Trikuspidalinsuffizienz lässt den Indikator pendeln und verbreitert die Kurve, ein Links-rechts-Shunt verdünnt
+ihn zusätzlich.
+
+Pulskonturverfahren leiten das Schlagvolumen aus der Form der arteriellen Druckkurve ab, weil die Fläche unter dem systolischen Anteil mit
+dem Schlagvolumen und der arteriellen Compliance zusammenhängt. Kalibrierte Systeme eichen diesen Zusammenhang mit einer transpulmonalen
+Thermodilution, unkalibrierte schätzen die Compliance aus Alter, Geschlecht und Kurvenform. Sie liefern das Schlagvolumen kontinuierlich und
+erlauben damit dynamische Vorlastparameter wie die Schlagvolumenvariation, setzen aber eine artefaktfreie Druckkurve, einen regelmäßigen
+Rhythmus und einen geschlossenen Aortenklappenapparat voraus. Der Ösophagusdoppler misst die Flussgeschwindigkeit in der Aorta descendens
+und rechnet über einen geschätzten Querschnitt auf den Fluss hoch; die transösophageale und transthorakale Echokardiographie bestimmen das
+Schlagvolumen aus dem Geschwindigkeits-Zeit-Integral im linksventrikulären Ausflusstrakt und dessen Querschnittsfläche.
+
+</Lang>
+
+<Vertiefung title="Gemischtvenöse und zentralvenöse Sättigung">
+
+Die gemischtvenöse Sättigung aus der Pulmonalarterie beträgt normalerweise 70 bis 75 Prozent und sinkt, wenn das Angebot fällt oder der
+Verbrauch steigt; sie ist damit ein Maß für das Verhältnis von Angebot und Bedarf, nicht für das Herzzeitvolumen allein. Die zentralvenöse
+Sättigung aus der oberen Hohlvene liegt im Mittel etwa 5 Prozentpunkte darüber, weil das Blut aus dem Splanchnikusgebiet stärker
+desaturiert ist; unter Schock kehrt sich die Differenz um. Trends sind verlässlicher als Einzelwerte. Hohe Werte schließen eine
+Gewebehypoxie nicht aus, weil bei Sepsis oder Zyanidvergiftung die Sauerstoffutilisation selbst gestört ist.
+
+</Vertiefung>
+<Vertiefung title="Herzzeitvolumen aus dem Echo: VTI und Ausflusstrakt">
+
+Das Schlagvolumen ergibt sich aus der Querschnittsfläche des linksventrikulären Ausflusstrakts und dem Geschwindigkeits-Zeit-Integral des
+dortigen Flusses, also dem Weg, den eine Blutsäule je Herzschlag zurücklegt. Die Fläche wird aus dem im Längsschnitt gemessenen Durchmesser
+berechnet und geht quadratisch ein, sodass ein Messfehler von zehn Prozent im Durchmesser rund zwanzig Prozent im Schlagvolumen ausmacht.
+Das Integral wird mit gepulstem Doppler achsparallel aus dem apikalen Fünfkammerblick gewonnen; typische Werte liegen bei 18 bis 22 cm.
+Weil der Durchmesser zwischen zwei Messungen gleich bleibt, ist der Verlauf des Integrals allein ein guter Verlaufsparameter, etwa für die
+Antwort auf eine Volumengabe oder auf das passive Anheben der Beine.
+
+</Vertiefung>
+
+<Vertiefung title="Fiberoptik in der Messtechnik">
+
+Lichtleiter transportieren Licht über Totalreflexion: Der Kern hat einen höheren Brechungsindex als der Mantel, sodass Licht, das flacher
+als der Grenzwinkel einfällt, vollständig zurückgeworfen wird. Der Akzeptanzwinkel am Eintritt wird als numerische Apertur angegeben. In
+flexiblen Endoskopen bilden geordnete Faserbündel das Bild ab, während ungeordnete Bündel die Beleuchtung führen; die Auflösung ist durch
+die Zahl der Fasern begrenzt, und einzelne gebrochene Fasern erscheinen als dauerhaft schwarze Punkte. In der Messtechnik dient die
+Fiberoptik der Oxymetrie am Pulmonaliskatheter, der kontinuierlichen Druckmessung und der Temperaturmessung im Magnetfeld, wo metallische
+Sonden ausscheiden.
+
+</Vertiefung>

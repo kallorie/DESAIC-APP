@@ -1,15 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import {
   amplitudeRatio,
+  angleError,
   arterialPressure,
   capnogram,
   dampingFromRatio,
+  dopplerShift,
+  dopplerVelocity,
+  fickCardiacOutput,
   flushResponse,
   hydrostaticError,
   oscillationAmplitude,
   overshootRatio,
   spo2FromRatio,
   thermistorResistance,
+  thermodilutionCo,
+  ultrasoundDepth,
   thermocoupleVoltage,
 } from '../widgets/physik/models/monitoring'
 
@@ -69,5 +75,39 @@ describe('Oszillometrie, Pulsoxymetrie, Temperatur, Kapnographie', () => {
   it('erreicht die Basislinie nur ohne Rückatmung', () => {
     expect(capnogram(0.1, 'normal')).toBe(0)
     expect(capnogram(0.1, 'rueckatmung')).toBeGreaterThan(0)
+  })
+})
+
+describe('Doppler', () => {
+  it('verschwindet bei senkrechter Beschallung', () => {
+    expect(dopplerShift(5e6, 1, 90)).toBeCloseTo(0, 6)
+  })
+  it('ist bei paralleler Beschallung maximal', () => {
+    expect(dopplerShift(5e6, 1, 0)).toBeCloseTo((2 * 5e6 * 1) / 1540, 3)
+  })
+  it('rechnet die Geschwindigkeit zurück', () => {
+    const shift = dopplerShift(5e6, 1.2, 30)
+    expect(dopplerVelocity(5e6, shift, 30)).toBeCloseTo(1.2, 6)
+  })
+  it('unterschätzt die Geschwindigkeit bei 60 Grad um die Hälfte', () => {
+    expect(angleError(60)).toBeCloseTo(1, 6)
+    expect(angleError(0)).toBeCloseTo(0, 6)
+  })
+  it('tauscht Eindringtiefe gegen Auflösung', () => {
+    const flach = ultrasoundDepth(12)
+    const tief = ultrasoundDepth(3)
+    expect(tief.depthCm).toBeGreaterThan(flach.depthCm)
+    expect(tief.resolutionMm).toBeGreaterThan(flach.resolutionMm)
+  })
+})
+
+describe('Herzzeitvolumen', () => {
+  it('rechnet nach dem Fick-Prinzip', () => {
+    expect(fickCardiacOutput(250, 20, 15)).toBeCloseTo(5, 6)
+    expect(fickCardiacOutput(240, 20, 14)).toBeCloseTo(4, 6)
+  })
+  it('verhält sich umgekehrt zur Kurvenfläche', () => {
+    expect(thermodilutionCo(12)).toBeCloseTo(5, 6)
+    expect(thermodilutionCo(24)).toBeLessThan(thermodilutionCo(12))
   })
 })

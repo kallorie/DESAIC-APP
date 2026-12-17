@@ -143,3 +143,40 @@ export const GAS_METHODS: GasMethod[] = [
   { methode: 'Massenspektrometrie', gase: 'alle Gase', prinzip: 'Trennung ionisierter Moleküle nach Masse-Ladungs-Verhältnis' },
   { methode: 'Raman-Streuung', gase: 'O₂, N₂, CO₂, N₂O, Volatile', prinzip: 'Laserlicht wird molekülspezifisch frequenzverschoben gestreut' },
 ]
+
+/**
+ * Doppler-Gleichung für die Ultraschalldiagnostik.
+ * Die Frequenzverschiebung ist doppelt so groß wie beim einfachen Doppler-Effekt,
+ * weil der Reflektor Empfänger und Sender zugleich ist.
+ */
+export const SPEED_OF_SOUND = 1540 // m/s im Weichteilgewebe
+
+export function dopplerShift(fTransmit: number, velocity: number, angleDeg: number): number {
+  return (2 * fTransmit * velocity * Math.cos((angleDeg * Math.PI) / 180)) / SPEED_OF_SOUND
+}
+
+/** Aus der gemessenen Verschiebung zurückgerechnete Geschwindigkeit bei angenommenem Winkel. */
+export function dopplerVelocity(fTransmit: number, shift: number, angleDeg: number): number {
+  return (shift * SPEED_OF_SOUND) / (2 * fTransmit * Math.cos((angleDeg * Math.PI) / 180))
+}
+
+/** Relativer Fehler der Geschwindigkeit, wenn statt des wahren Winkels 0 Grad angenommen wird. */
+export function angleError(angleDeg: number): number {
+  return 1 / Math.cos((angleDeg * Math.PI) / 180) - 1
+}
+
+/** Eindringtiefe und axiale Auflösung hängen gegenläufig von der Sendefrequenz ab. */
+export function ultrasoundDepth(mhz: number): { depthCm: number; resolutionMm: number } {
+  return { depthCm: 60 / mhz, resolutionMm: 1.54 / mhz }
+}
+
+/** Herzzeitvolumen nach dem Fick-Prinzip: VO₂ geteilt durch die arteriovenöse Sauerstoffdifferenz. */
+export function fickCardiacOutput(vo2MlMin: number, cao2: number, cvo2: number): number {
+  const avd = cao2 - cvo2
+  return avd > 0 ? vo2MlMin / (avd * 10) : NaN
+}
+
+/** Stewart-Hamilton: Herzzeitvolumen umgekehrt proportional zur Fläche unter der Thermodilutionskurve. */
+export function thermodilutionCo(areaK: number): number {
+  return areaK > 0 ? 60 / areaK : NaN
+}
