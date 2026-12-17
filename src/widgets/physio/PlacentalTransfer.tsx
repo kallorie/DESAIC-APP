@@ -5,8 +5,8 @@ import { ionTrapping, PLACENTAL_DRUGS } from './models/lebensphasen'
 
 /** Plazentagängigkeit gebräuchlicher Substanzen und das Ion Trapping bei fetaler Azidose. */
 
-const X0 = 230
-const W = 300
+const X0 = 190
+const W = 260
 const fmt = (v: number, d = 2) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d })
 
 export default function PlacentalTransfer(props: FigureProps) {
@@ -27,8 +27,8 @@ export default function PlacentalTransfer(props: FigureProps) {
                 {d.name}
               </text>
               <rect x={X0} y={y} width={d.fm * W} height={14} rx={3} fill={d.ionised ? 'var(--fig-ven)' : 'var(--fig-art)'} />
-              <text x={X0 + W + 16} y={y + 11} className="fig-note">
-                {fmt(d.fm, 2)} · {d.mw} g/mol · {d.ionised ? 'ionisiert' : 'lipophil, nicht ionisiert'}
+              <text x={X0 + W + 14} y={y + 11} className="fig-note">
+                {fmt(d.fm, 2)} · {d.mw.toLocaleString('de-DE')} g/mol · {d.ionised ? 'ionisiert' : 'nicht ionisiert'}
               </text>
             </g>
           )
