@@ -6,10 +6,10 @@ import { middleEarPressure } from './models/hnoauge'
 /** Druck im Mittelohr unter Lachgas und nach dem Abstellen. */
 
 const W = 720
-const H = 230
+const H = 290
 const T_MAX = 150
 const px = (t: number) => 60 + (t / T_MAX) * (W - 110)
-const py = (p: number) => 120 - (p / 400) * 90
+const py = (p: number) => 130 - (p / 400) * 95
 const fmt = (v: number) => v.toLocaleString('de-DE', { maximumFractionDigits: 0 })
 
 export default function HnoMiddleEar(props: FigureProps) {
@@ -40,20 +40,20 @@ export default function HnoMiddleEar(props: FigureProps) {
             <line x1={58} y1={py(p)} x2={62} y2={py(p)} stroke="var(--fig-line)" />
           </g>
         ))}
-        <line x1={px(stop)} y1={py(400)} x2={px(stop)} y2={py(-320)} stroke="var(--fig-cond)" strokeDasharray="4 4" />
-        <text x={px(stop) + 6} y={py(390)} className="fig-note" style={{ fontSize: 10.5 }}>
+        <line x1={px(stop)} y1={py(390)} x2={px(stop)} y2={py(-310)} stroke="var(--fig-cond)" strokeDasharray="4 4" />
+        <text x={px(stop) + 6} y={py(370)} className="fig-note" style={{ fontSize: 10.5 }}>
           Lachgas aus
         </text>
         <path d={pts.map(([t, p], i) => `${i ? 'L' : 'M'} ${px(t)} ${py(p)}`).join(' ')} fill="none" stroke="var(--brand)" strokeWidth={2.5} />
         {[0, 30, 60, 90, 120, 150].map((t) => (
-          <text key={t} x={px(t)} y={H - 54} textAnchor="middle" className="fig-note" style={{ fontSize: 10.5 }}>
+          <text key={t} x={px(t)} y={H - 72} textAnchor="middle" className="fig-note" style={{ fontSize: 10.5 }}>
             {t}
           </text>
         ))}
-        <text x={W - 30} y={H - 36} textAnchor="end" className="fig-note" style={{ fontSize: 10.5 }}>
+        <text x={W - 30} y={H - 50} textAnchor="end" className="fig-note" style={{ fontSize: 10.5 }}>
           Minuten nach Beginn der Lachgaszufuhr
         </text>
-        <text x={60} y={H - 14} className="fig-value" style={{ fontSize: 15, fill: now.risk === 'hoch' ? 'var(--bad)' : 'var(--brand)' }}>
+        <text x={60} y={H - 16} className="fig-value" style={{ fontSize: 15, fill: now.risk === 'hoch' ? 'var(--bad)' : 'var(--brand)' }}>
           Spitzendruck {fmt(peak)} mmHg, 30 min nach dem Abstellen {fmt(now.pressure)} mmHg
         </text>
       </svg>

@@ -6,7 +6,7 @@ import { BARIATRIC_PROCEDURES, bariatricIndication } from './models/urologieorth
 /** Indikation und Verfahren der Adipositaschirurgie mit erwartetem Gewichtsverlust. */
 
 const X0 = 230
-const W = 250
+const W = 300
 
 export default function UoBariatric(props: FigureProps) {
   const [bmi, setBmi] = useState(42)
@@ -46,7 +46,7 @@ export default function UoBariatric(props: FigureProps) {
                 fill={p.kind === 'restriktiv' ? 'var(--fig-ven)' : 'var(--fig-art)'}
               />
               <text x={X0 + W + 14} y={y + 13} className="fig-note">
-                {p.ewl} % · {p.kind} · {p.note}
+                {p.ewl} % · {p.kind}
               </text>
             </g>
           )
@@ -57,7 +57,9 @@ export default function UoBariatric(props: FigureProps) {
         <p className="muted small">
           Operiert wird erst nach langfristig erfolgloser konservativer Therapie. Das Risiko steigt vom Magenband über den Schlauchmagen zu
           den kombiniert restriktiv-malabsorptiven Verfahren; die perioperative Letalität liegt an erfahrenen Zentren bei 0,1 bis 2 Prozent,
-          schwere Komplikationen treten bei 1 bis 4 Prozent auf. Die Werte des Gewichtsverlusts sind gerundete Mittelwerte.
+          schwere Komplikationen treten bei 1 bis 4 Prozent auf. Typische Probleme sind beim Magenband die hohe Rate an Folgeeingriffen,
+          beim Schlauchmagen die Klammernahtinsuffizienz und die Refluxzunahme, beim Bypass Dumping und Anastomosenprobleme und bei der
+          biliopankreatischen Teilung die Mangelzustände. Die Werte des Gewichtsverlusts sind gerundete Mittelwerte.
         </p>
       </div>
     </Figure>

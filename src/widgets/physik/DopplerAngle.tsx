@@ -42,10 +42,10 @@ export default function DopplerAngle(props: FigureProps) {
           f₀ = {fmt(mhz, 1)} MHz · v = {fmt(velocity, 2)} m/s · c = 1.540 m/s
         </text>
         <text x={20} y={170} className="fig-label" style={{ fill: bad ? 'var(--bad)' : undefined }}>
-          Wird der Winkel fälschlich mit 0° angenommen:
+          Ohne Winkelkorrektur angezeigte Geschwindigkeit:
         </text>
         <text x={20} y={194} className="fig-value" style={{ fontSize: 16, fill: bad ? 'var(--bad)' : 'var(--brand)' }}>
-          Geschwindigkeit um {fmt(err * 100, 0)} % unterschätzt
+          {fmt((1 / (1 + err)) * 100, 0)} % der wahren Geschwindigkeit
         </text>
       </svg>
       <div className="controls">

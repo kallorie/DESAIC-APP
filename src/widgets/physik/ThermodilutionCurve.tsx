@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import Figure, { type FigureProps } from '../../components/Figure'
 import Slider from '../Slider'
-import { thermodilutionCo } from './models/monitoring'
 
 /** Thermodilutionskurve: Fläche unter der Kurve und Herzzeitvolumen. */
 

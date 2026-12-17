@@ -20,11 +20,11 @@ export default function SynapticSummation(props: FigureProps) {
     <Figure title="Summation postsynaptischer Potenziale" interactive {...props}>
       <svg viewBox={`0 0 ${W} 210`} className="chart" role="img" aria-label={`Membranpotenzial ${fmt(r.potential)} mV, ${r.fires ? 'Aktionspotenzial' : 'unterschwellig'}`}>
         <line x1={80} y1={py(-55)} x2={W - 40} y2={py(-55)} stroke="var(--bad)" strokeDasharray="5 4" />
-        <text x={W - 36} y={py(-55) + 4} className="fig-note" style={{ fontSize: 10.5 }}>
+        <text x={W - 44} y={py(-55) - 6} textAnchor="end" className="fig-note" style={{ fontSize: 10.5 }}>
           Schwelle −55 mV
         </text>
         <line x1={80} y1={py(-70)} x2={W - 40} y2={py(-70)} stroke="var(--fig-line)" />
-        <text x={W - 36} y={py(-70) + 4} className="fig-note" style={{ fontSize: 10.5 }}>
+        <text x={W - 44} y={py(-70) - 6} textAnchor="end" className="fig-note" style={{ fontSize: 10.5 }}>
           Ruhe −70 mV
         </text>
         <path

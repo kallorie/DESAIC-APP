@@ -6,8 +6,8 @@ export default function ReflexArcs(props: FigureProps) {
   const cordX = 430
   return (
     <Figure title="Monosynaptischer und polysynaptischer Reflexbogen" {...props}>
-      <svg viewBox="0 0 720 260" className="chart" role="img" aria-label="Reflexbögen im Rückenmark">
-        <rect x={cordX} y={20} width={120} height={220} rx={50} fill="var(--fig-tissue)" opacity={0.18} />
+      <svg viewBox="0 0 720 280" className="chart" role="img" aria-label="Reflexbögen im Rückenmark">
+        <rect x={cordX} y={20} width={120} height={225} rx={50} fill="var(--fig-tissue)" opacity={0.18} />
         <text x={cordX + 60} y={16} textAnchor="middle" className="fig-label">
           Rückenmark
         </text>
@@ -21,7 +21,7 @@ export default function ReflexArcs(props: FigureProps) {
         <path d={`M 150 76 H ${cordX + 35}`} stroke="var(--fig-ven)" strokeWidth={2.5} fill="none" markerEnd="" />
         <circle cx={cordX + 45} cy={76} r={7} fill="var(--fig-ven)" />
         <path d={`M ${cordX + 52} 86 V 108 H 150`} stroke="var(--fig-art)" strokeWidth={2.5} fill="none" />
-        <text x={20} y={112} className="fig-note">
+        <text x={20} y={128} className="fig-note">
           α-Motoneuron · Kontraktion
         </text>
         <text x={cordX + 70} y={80} className="fig-note">
@@ -39,7 +39,7 @@ export default function ReflexArcs(props: FigureProps) {
           <circle key={i} cx={cordX + 30 + i * 22} cy={194} r={6} fill="var(--fig-cond)" />
         ))}
         <path d={`M ${cordX + 82} 204 V 226 H 150`} stroke="var(--fig-art)" strokeWidth={2.5} fill="none" />
-        <text x={20} y={230} className="fig-note">
+        <text x={20} y={246} className="fig-note">
           Beuger an, Strecker gehemmt
         </text>
         <text x={cordX + 20} y={178} className="fig-note">
