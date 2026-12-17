@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
+  AAG_SITUATIONS,
+  BLOCK_ADJUVANTS,
   CC_CNS_RATIO,
   FIBRE_TYPES,
   INJECTION_SITES,
@@ -20,6 +22,9 @@ import {
   unionisedFraction,
   frequencyBlock,
   volumeFor,
+  adjuvantDuration,
+  freeConcentration,
+  freeFraction,
 } from '../widgets/pharm/models/lokalanaesthetika'
 
 describe('pKa und Anschlag', () => {
@@ -168,5 +173,45 @@ describe('Lipidrescue und besondere Situationen', () => {
   it('beschreibt mehrere besondere Situationen', () => {
     expect(LA_SPECIALS.length).toBeGreaterThan(4)
     for (const s of LA_SPECIALS) expect(s.detail.length).toBeGreaterThan(20)
+  })
+})
+
+describe('Proteinbindung und freier Anteil', () => {
+  it('gibt bei fehlender Bindung alles frei', () => {
+    expect(freeFraction(0)).toBe(1)
+  })
+
+  it('lässt stark gebundene Substanzen nur zu einem kleinen Teil frei', () => {
+    expect(freeFraction(95)).toBeLessThan(0.1)
+    expect(freeFraction(65)).toBeGreaterThan(freeFraction(95))
+  })
+
+  it('erhöht den freien Anteil bei niedrigem Bindungsprotein und bei Azidose', () => {
+    const neugeboren = AAG_SITUATIONS.find((s) => s.id === 'neugeboren')!
+    const entzuendung = AAG_SITUATIONS.find((s) => s.id === 'entzuendung')!
+    expect(freeFraction(95, neugeboren.relative)).toBeGreaterThan(freeFraction(95))
+    expect(freeFraction(95, entzuendung.relative)).toBeLessThan(freeFraction(95))
+    expect(freeFraction(95, 1, 7.1)).toBeGreaterThan(freeFraction(95, 1, 7.4))
+  })
+
+  it('rechnet die freie Konzentration aus der Gesamtkonzentration', () => {
+    expect(freeConcentration(4, 95)).toBeCloseTo(4 * freeFraction(95))
+  })
+})
+
+describe('Zusätze zur Blockadeverlängerung', () => {
+  it('verlängert multiplikativ und ohne Zusatz gar nicht', () => {
+    expect(adjuvantDuration(600)).toBe(600)
+    const dexa = BLOCK_ADJUVANTS.find((a) => a.id === 'dexamethason-pn')!
+    expect(adjuvantDuration(600, dexa)).toBe(1080)
+    expect(adjuvantDuration(300, dexa)).toBe(540)
+  })
+
+  it('führt Dexamethason als stärksten Zusatz', () => {
+    const max = BLOCK_ADJUVANTS.reduce((a, b) => (b.factor > a.factor ? b : a))
+    expect(max.id).toBe('dexamethason-pn')
+    const iv = BLOCK_ADJUVANTS.find((a) => a.id === 'dexamethason-iv')!
+    expect(iv.factor).toBeGreaterThan(0.8 * max.factor)
+    expect(iv.route).toBe('systemisch')
   })
 })

@@ -121,6 +121,81 @@ const cards: Flashcard[] = [
     front: 'Wofür wird Chloroprocain verwendet?',
     back: 'Ester mit Abbau durch die Plasmacholinesterase, Halbwertszeit unter einer Minute.\nKurze Spinalanästhesie für ambulante Eingriffe.\nHöchstdosis 11 mg/kg, mit Adrenalin 14.',
   },
+  {
+    id: 'la-freier-anteil',
+    front: 'Warum zählt nur der freie Anteil?',
+    back: 'Gebundenes Lokalanästhetikum wirkt nicht am Natriumkanal.\nBupivacain 95 % gebunden, Lidocain 65 %, Procain nahezu 0 %.\nBindung überwiegend an α₁-saures Glykoprotein.',
+  },
+  {
+    id: 'la-aag',
+    front: 'Wann steigt der freie Anteil?',
+    back: 'Neugeborenes (Bindungsprotein noch niedrig), Schwangerschaft (Plasmaexpansion), Azidose.\nEs sinkt nach Operation, Trauma und Infektion: Akutphaseprotein steigt.',
+  },
+  {
+    id: 'la-clearance',
+    front: 'Elimination von Lidocain gegen Bupivacain?',
+    back: 'Lidocain: hohe hepatische Extraktion, Clearance hängt von der Leberdurchblutung ab.\nBupivacain und Ropivacain: niedrige Extraktion, Clearance hängt von der Enzymaktivität ab (CYP3A4, CYP1A2).',
+  },
+  {
+    id: 'la-megx',
+    front: 'Aktive Metaboliten des Lidocains?',
+    back: 'Monoethylglycinxylidid und Glycinxylidid.\nSelbst krampfauslösend, Kumulation bei Niereninsuffizienz.',
+  },
+  {
+    id: 'la-dauerinfusion',
+    front: 'Obergrenzen der Katheterdauerinfusion beim Erwachsenen?',
+    back: 'Bupivacain etwa 0,4 mg/kg/h, Ropivacain etwa 0,5 mg/kg/h.\nBei 70 kg rund 28 bzw. 37 mg/h. Bei zwei Kathetern addieren sich die Dosen.',
+  },
+  {
+    id: 'la-saeugling-rate',
+    front: 'Dauerinfusion beim Säugling?',
+    back: 'Etwa halbe Rate: Bupivacain 0,2 mg/kg/h statt 0,4 mg/kg/h.\nGrund: niedriges α₁-saures Glykoprotein und unreife hepatische Clearance.',
+  },
+  {
+    id: 'la-dexamethason',
+    front: 'Bester Zusatz zur Verlängerung einer peripheren Blockade?',
+    back: 'Dexamethason: perineural Faktor etwa 1,8, intravenös 8 mg Faktor etwa 1,6.\nIntravenös zugelassen und zugleich antiemetisch, deshalb bevorzugt.',
+  },
+  {
+    id: 'la-adjuvans-opioid',
+    front: 'Warum wirken Opioide perineural kaum?',
+    back: 'Periphere Nerven tragen kaum Opioidrezeptoren.\nAusnahme Buprenorphin (Faktor etwa 1,6, häufig Übelkeit). Rückenmarknah wirken Opioide dagegen spinal.',
+  },
+  {
+    id: 'la-alkalisierung',
+    front: 'Alkalisierung von Lokalanästhetika?',
+    back: 'Natriumbikarbonat 8,4 %: 1 ml auf 10 ml Lidocain, nur 0,1 ml auf 10 ml Bupivacain.\nMehr freie Base → schnellerer Anschlag, weniger Brennen. Keine längere Wirkdauer.',
+  },
+  {
+    id: 'la-tachyphylaxie',
+    front: 'Tachyphylaxie bei Periduralanalgesie?',
+    back: 'Wirkungsverlust bei wiederholten Boli, vor allem bei Lidocain.\nUrsachen: lokale Azidose, Ödem, zentrale Sensibilisierung.\nKonsequenz: kontinuierliche Infusion oder PCEA statt Bedarfsboli.',
+  },
+  {
+    id: 'la-emla',
+    front: 'EMLA: Zusammensetzung und Einwirkzeit?',
+    back: 'Eutektische Mischung Lidocain und Prilocain je 25 mg/g.\n60 min etwa 3 mm, 120 min etwa 5 mm Tiefe unter Okklusion.\nZunächst Vasokonstriktion, danach Hyperämie.',
+  },
+  {
+    id: 'la-emla-grenzen',
+    front: 'Grenzen von EMLA?',
+    back: 'Prilocainanteil → Methämoglobinämie: unter 3 Monaten höchstens 1 g für 1 h.\nNicht auf Wunden und Schleimhäuten (unkontrollierte Resorption).',
+  },
+  {
+    id: 'la-spray-dosis',
+    front: 'Rechenfalle Lidocainspray?',
+    back: 'Ein Sprühstoß Lidocain 10 % enthält 10 mg.\nZehn Stöße sind 100 mg und zählen zur Höchstdosis.\nSchluck- und Hustenreflex danach etwa 1 h aufgehoben: Karenz.',
+  },
+  {
+    id: 'la-bier',
+    front: 'Intravenöse Regionalanästhesie nach Bier?',
+    back: 'Extremität auswickeln, doppelte Manschette 100 mmHg über systolisch, dann etwa 40 ml Prilocain 0,5 % in den leeren Venenraum.\nWirkung nach 5–10 min, endet nach Öffnen der Manschette.',
+  },
+  {
+    id: 'la-bier-sicherheit',
+    front: 'Sicherheitsregeln des Bier-Blocks?',
+    back: 'Manschette frühestens nach 20–30 min und dann in Intervallen öffnen.\nBupivacain verboten, Prilocain bevorzugt.\nObergrenze etwa 90 min Ischämie.',
+  },
 ]
 
 export default cards
