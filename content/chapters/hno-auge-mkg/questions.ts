@@ -531,6 +531,96 @@ const questions: Question[] = [
     answer: 2,
     explanation: 'Lachgas dehnt die Gasblase aus.',
   },
+  {
+    id: 'ha-mtf-16',
+    type: 'mtf',
+    stem: 'Zur Adenotomie und Tonsillektomie im Kindesalter:',
+    items: [
+      {
+        text: 'Nach jeder Bewegung am Mundsperrer wird die Tubuslage kontrolliert.',
+        correct: true,
+        explanation: 'Der Spatel kann den Tubus sowohl endobronchial vorschieben als auch aus der Trachea ziehen; beides bleibt am abgedeckten Kopf sonst unbemerkt.',
+      },
+      {
+        text: 'Vor jeder Tonsillektomie wird routinemäßig ein Gerinnungslabor bestimmt.',
+        correct: false,
+        explanation: 'Ohne anamnestische Hinweise auf eine Blutungsneigung ist die Bestimmung entbehrlich; die Blutungsanamnese ist aussagekräftiger als Quick und PTT.',
+      },
+      {
+        text: 'Dexamethason ist bei Kindern zur Tonsillektomie unbedenklich zur Prophylaxe von Übelkeit und Erbrechen.',
+        correct: false,
+        explanation: 'Eine Studie musste vorzeitig abgebrochen werden, weil schon die niedrigste Dosis die Rate an Nachblutungen erhöhte; die Autoren empfehlen in dieser Gruppe den Verzicht.',
+      },
+      {
+        text: 'Die Rate an postoperativer Übelkeit und Erbrechen erreicht bis zu 81 Prozent.',
+        correct: true,
+        explanation: 'Trigeminale und glossopharyngeale Afferenzen sowie verschlucktes Blut lösen sie aus; Ondansetron 0,1 mg/kg ist wirksamer als Metoclopramid.',
+      },
+      {
+        text: 'Bei kleinen Kindern wird heute eher tonsillotomiert als tonsillektomiert.',
+        correct: true,
+        explanation: 'Nach vollständiger Entfernung traten gehäuft letale Nachblutungen in häuslicher Umgebung auf; die Teilentfernung unter Erhalt der Kapsel blutet seltener nach.',
+      },
+    ],
+  },
+  {
+    id: 'ha-mtf-17',
+    type: 'mtf',
+    stem: 'Zu Lachgas bei Eingriffen am Mittelohr:',
+    items: [
+      {
+        text: 'Lachgas strömt schneller in das Mittelohr, als Stickstoff es verlässt.',
+        correct: true,
+        explanation: 'Der höhere Blut-Gas-Verteilungskoeffizient macht den Austausch einseitig; bei verschlossener Tube steigt der Druck in 30 Minuten auf etwa 375 mmHg.',
+      },
+      {
+        text: 'Die Tuba Eustachii entlüftet physiologisch ab einem Druck von etwa 200 bis 300 mmHg.',
+        correct: true,
+        explanation: 'Dieser Schutz versagt bei Otitis media, Sinusitis, Atemwegsinfekt, großen Adenoiden und nach Ohroperationen, also gerade bei den operierten Patienten.',
+      },
+      {
+        text: 'Nach dem Abstellen von Lachgas normalisiert sich der Mittelohrdruck binnen weniger Minuten.',
+        correct: false,
+        explanation: 'Es entsteht umgekehrt über etwa 75 Minuten ein Unterdruck bis −285 mmHg, der eine Trommelfellplastik abheben kann.',
+      },
+      {
+        text: 'Auch bei einer Folgenarkose bis vier Wochen nach Tympanoplastik wird Lachgas gemieden.',
+        correct: true,
+        explanation: 'Die Plastik ist in dieser Zeit noch nicht belastbar, sodass erneute Druckschwankungen das Operationsergebnis gefährden.',
+      },
+      {
+        text: 'Eine fortgesetzte Relaxierung ist bei Fazialismonitoring unproblematisch.',
+        correct: false,
+        explanation: 'Die Muskelantwort fällt dann aus und eine Nervenläsion bleibt unbemerkt; Bewegungen werden stattdessen über eine ausreichende Narkosetiefe verhindert.',
+      },
+    ],
+  },
+  {
+    id: 'ha-sba-6',
+    type: 'sba',
+    stem: 'Ein dreijähriges Kind mit schwerer obstruktiver Schlafapnoe kommt zur Adenotonsillektomie. Welches Vorgehen zur Analgesie ist am ehesten richtig?',
+    options: [
+      'Codein als Saft zur postoperativen Analgesie zu Hause',
+      'Opioide in verminderter Dosis titrieren, Paracetamol ausschöpfen und über Nacht mit Pulsoxymetrie überwachen',
+      'Morphin in üblicher Dosis nach Körpergewicht, ambulante Entlassung',
+      'Vollständiger Verzicht auf Analgetika wegen der Atemdepression',
+    ],
+    answer: 1,
+    explanation: 'Chronische nächtliche Hypoxämie steigert die Empfindlichkeit der Atemzentren für Opioide, weshalb vorsichtig titriert und stationär überwacht wird. Codein ist bei Kindern nach Adenotonsillektomie verboten, da schnelle Metabolisierer sehr hohe Morphinspiegel bilden. Übliche Morphindosen mit ambulanter Entlassung sind gefährlich, ein völliger Verzicht auf Analgesie ist weder nötig noch vertretbar.',
+  },
+  {
+    id: 'ha-sba-7',
+    type: 'sba',
+    stem: 'Bei einer Tympanoplastik soll aus Gründen der Steuerbarkeit Lachgas eingesetzt werden. Welches Vorgehen ist am ehesten vertretbar?',
+    options: [
+      'Lachgas 70 Volumenprozent bis zum Hautverschluss',
+      'Höchstens 50 Volumenprozent und Abstellen 15 min vor Verschluss des Mittelohrs',
+      'Lachgas nur in den letzten 15 min des Eingriffs',
+      'Lachgas unbegrenzt, sofern die Tube durchgängig ist',
+    ],
+    answer: 1,
+    explanation: 'Wird auf Lachgas nicht verzichtet, begrenzt man den Anteil auf höchstens 50 Volumenprozent und stellt es 15 Minuten vor dem Verschluss ab, damit sich der Druck vor dem Einbringen der Plastik ausgleicht. Hohe Anteile bis zum Schluss und eine Gabe erst am Ende erzeugen gerade im kritischen Moment Druckschwankungen; die Durchgängigkeit der Tube lässt sich intraoperativ nicht sichern.',
+  },
 ]
 
 export default questions

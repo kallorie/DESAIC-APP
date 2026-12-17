@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { airwayFireRisk, bubbleExpansion, intraocularPressure } from '../widgets/klinik/models/hnoauge'
+import { airwayFireRisk, bubbleExpansion, intraocularPressure, middleEarPressure } from '../widgets/klinik/models/hnoauge'
 import { BARIATRIC_PROCEDURES, bariatricIndication, brainPressure, pneumoperitoneum, turSodium } from '../widgets/klinik/models/urologieortho'
 
 describe('Atemwegsbrand', () => {
@@ -56,5 +56,23 @@ describe('Adipositaschirurgie', () => {
     const risks = BARIATRIC_PROCEDURES.map((p) => p.risk)
     expect([...risks].sort((a, b) => a - b)).toEqual(risks)
     expect(BARIATRIC_PROCEDURES.filter((p) => p.kind === 'kombiniert').length).toBe(2)
+  })
+})
+
+describe('Mittelohrdruck unter Lachgas', () => {
+  it('steigt unter Lachgas an und bleibt unter dem Maximalwert', () => {
+    const p = middleEarPressure(30, 0.7, false).pressure
+    expect(p).toBeGreaterThan(250)
+    expect(p).toBeLessThanOrEqual(375)
+  })
+  it('begrenzt den Druck bei durchgängiger Tube', () => {
+    expect(middleEarPressure(60, 0.7, true).pressure).toBeLessThanOrEqual(250)
+    expect(middleEarPressure(60, 0.7, true).vented).toBe(true)
+  })
+  it('wird nach dem Abstellen negativ', () => {
+    expect(middleEarPressure(135, 0.7, false, 60).pressure).toBeLessThan(0)
+  })
+  it('bleibt ohne Lachgas bei null', () => {
+    expect(middleEarPressure(60, 0, false).pressure).toBeCloseTo(0, 5)
   })
 })
