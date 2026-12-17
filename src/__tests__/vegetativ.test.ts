@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { atropineHeartRate, baroreflexHeartRate } from '../widgets/pharm/models/vegetativ'
+import { alpha2Response, atropineHeartRate, baroreflexHeartRate } from '../widgets/pharm/models/vegetativ'
 
 describe('vegetativ-Modell', () => {
   it('der Baroreflex senkt die Herzfrequenz bei steigendem Blutdruck', () => {
@@ -29,5 +29,21 @@ describe('vegetativ-Modell', () => {
   it('die paradoxe Bradykardie ist am stärksten bei mittlerer kleiner Dosis', () => {
     // Dip bei ~0,25 mg ausgeprägter als knapp unter der Schwelle
     expect(atropineHeartRate(0.25)).toBeLessThan(atropineHeartRate(0.45))
+  })
+})
+
+describe('alpha2Response', () => {
+  it('zeigt den biphasischen Verlauf nach raschem Bolus', () => {
+    const early = alpha2Response(2, 3, true)
+    expect(early.map).toBeGreaterThan(100)
+    expect(early.phase).toBe('peripher (α₂B)')
+    const late = alpha2Response(2, 40, true)
+    expect(late.map).toBeLessThan(60)
+    expect(late.hr).toBeLessThan(55)
+    expect(late.phase).toBe('zentral (α₂A)')
+  })
+  it('vermeidet den Druckanstieg bei langsamer Gabe', () => {
+    expect(alpha2Response(2, 3, false).map).toBeLessThan(alpha2Response(2, 3, true).map)
+    expect(alpha2Response(0, 20, true).map).toBeCloseTo(85)
   })
 })

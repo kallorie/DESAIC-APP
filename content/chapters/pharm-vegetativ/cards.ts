@@ -191,6 +191,56 @@ const cards: Flashcard[] = [
     front: 'Welche α₂-Wirkung nutzen Clonidin und Dexmedetomidin?',
     back: 'Zentrale Sympatholyse und Sedierung über α₂-Rezeptoren (Gi).\nFolge: Sedierung, Analgesie, Senkung von Herzfrequenz und Blutdruck.',
   },
+  {
+    id: 'vegetativ-c39',
+    front: 'α₂-Rezeptorsubtypen: Ort und Wirkung?',
+    back: 'α₂A: ZNS (Locus caeruleus, Rückenmark) – Sedierung, Analgesie, Sympathikolyse.\nα₂B: Gefäßmuskulatur – Vasokonstriktion.\nα₂C: ZNS, Nebenniere, Thrombozyten.',
+  },
+  {
+    id: 'vegetativ-c40',
+    front: 'Warum ist die Kreislaufwirkung der α₂-Agonisten biphasisch?',
+    back: 'Rascher Bolus: erst peripher α₂B → Blutdruckanstieg, Bradykardie.\nDann zentral α₂A → Blutdruck und Frequenz fallen.\nDeshalb langsam geben, Dexmedetomidin ohne Ladedosis.',
+  },
+  {
+    id: 'vegetativ-c41',
+    front: 'Clonidin gegen Dexmedetomidin?',
+    back: 'Selektivität 220:1 gegen 1620:1.\nHWZ 9–20 h (bis 40 h bei Niereninsuffizienz) gegen 1,5–3 h.\nClonidin je zur Hälfte renal/hepatisch, Dexmedetomidin hepatisch.',
+  },
+  {
+    id: 'vegetativ-c42',
+    front: 'Klinische Einsätze der α₂-Agonisten?',
+    back: 'Sedierung mit Erweckbarkeit, Delirprophylaxe.\nKältezittern, vegetative Entzugssymptome.\nZusatz zu Lokalanästhetika, Dämpfung der Intubationsreaktion.',
+  },
+  {
+    id: 'vegetativ-c43',
+    front: 'Nebenwirkungen der α₂-Agonisten?',
+    back: 'Bradykardie bis Asystolie, verzögerte Hypotonie.\nMundtrockenheit, Übelkeit, Hemmung der Insulinsekretion.\nClonidin: Rebound nach Absetzen, leichte Kortisolsynthesehemmung.',
+  },
+  {
+    id: 'vegetativ-c44',
+    front: 'Cholinerge Ausnahmen im Sympathikus?',
+    back: 'Schweißdrüsen: sympathisch, aber muskarinisch (Anticholinergika hemmen Schwitzen).\nNebennierenmark: präganglionär cholinerg, nikotinisch; 80 % Adrenalin.',
+  },
+  {
+    id: 'vegetativ-c45',
+    front: 'Warum versagt Neostigmin bei tiefer Blockade?',
+    back: 'Indirekte Wirkung über Acetylcholinangebot mit Ceiling-Effekt.\nMindestens 2–3 TOF-Antworten nötig.\nSonst Sugammadex (nur Aminosteroide).',
+  },
+  {
+    id: 'vegetativ-c46',
+    front: 'Diabetische autonome Neuropathie: Befunde?',
+    back: 'Verlust der Herzfrequenzvariabilität (früh), Ruhetachykardie.\nOrthostase, Gastroparese, Blasenstörung.\nStumme Ischämie; ausgeprägte Hypotonie nach Einleitung.',
+  },
+  {
+    id: 'vegetativ-c47',
+    front: 'Sympathische Blockade bei Spinalanästhesie?',
+    back: 'Reicht 2–6 Segmente höher als die sensible.\nAb Th1–Th4 auch Herzfasern: Bradykardie.\nVolumen, früh Vasopressor, bei Bradykardie Atropin.',
+  },
+  {
+    id: 'vegetativ-c48',
+    front: 'Autonome Dysreflexie: wann, wie, was tun?',
+    back: 'Läsion über Th6, ab etwa 3 Wochen.\nReiz unterhalb der Läsion → Blutdruckkrise, Kopfschmerz, Rötung oben, reflektorische Bradykardie.\nReiz beenden, Oberkörper hoch, tiefe Anästhesie, kurz wirksame Vasodilatatoren.',
+  },
 ]
 
 export default cards

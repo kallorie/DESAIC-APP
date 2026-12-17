@@ -238,6 +238,87 @@ const questions: Question[] = [
     explanation:
       'Die Atropinwirkung ist biphasisch: Dosen unter etwa 0,5 mg können über eine zentrale Wirkung paradox die Frequenz senken, höhere Dosen blockieren die muskarinergen M₂-Rezeptoren am Sinusknoten und heben die Frequenz bis zu einem Plateau. Daher wird Atropin bei bedrohlicher Bradykardie ausreichend hoch dosiert.',
   },
+  {
+    id: 'vegetativ-mtf-7',
+    type: 'mtf',
+    stem: 'Zu den α₂-Agonisten:',
+    items: [
+      { text: 'Die Sedierung wird überwiegend über α₂A-Rezeptoren im Locus caeruleus vermittelt.', correct: true, explanation: 'Dort entsteht auch die Sympathikolyse; im Rückenmark zusätzlich eine analgetische Wirkung.' },
+      { text: 'Ein rascher Bolus kann vorübergehend den Blutdruck steigern.', correct: true, explanation: 'Über α₂B-Rezeptoren an der peripheren Gefäßmuskulatur; danach überwiegt die zentrale Sympathikolyse.' },
+      { text: 'Dexmedetomidin ist weniger selektiv für α₂ als Clonidin.', correct: false, explanation: 'Dexmedetomidin ist mit 1620:1 deutlich selektiver als Clonidin mit etwa 220:1 und praktisch ohne α₁-Wirkung.' },
+      { text: 'Clonidin kumuliert bei Niereninsuffizienz.', correct: true, explanation: 'Etwa die Hälfte wird unverändert renal ausgeschieden; die Halbwertszeit steigt von 9–20 h auf bis zu 40 h.' },
+      { text: 'Unter α₂-Agonisten ist die Atemfrequenz typischerweise stark vermindert.', correct: false, explanation: 'Die Sedierung geht mit weitgehend erhaltener Spontanatmung und guter Erweckbarkeit einher.' },
+    ],
+  },
+  {
+    id: 'vegetativ-mtf-8',
+    type: 'mtf',
+    stem: 'Zur gestörten autonomen Regulation:',
+    items: [
+      { text: 'Der früheste Befund der diabetischen autonomen Neuropathie ist der Verlust der Herzfrequenzvariabilität.', correct: true, explanation: 'Später folgen Ruhetachykardie, Orthostase, Gastroparese und stumme Ischämie.' },
+      { text: 'Die sympathische Blockade einer Spinalanästhesie reicht meist zwei bis sechs Segmente höher als die sensible.', correct: true, explanation: 'Deshalb kann der Kreislauf stärker betroffen sein, als die sensible Ausbreitung vermuten lässt.' },
+      { text: 'Eine autonome Dysreflexie tritt typischerweise in den ersten Tagen nach einer Querschnittlähmung auf.', correct: false, explanation: 'In der Akutphase herrscht der spinale Schock; die Dysreflexie entwickelt sich erst nach etwa drei Wochen.' },
+      { text: 'Bei autonomer Dysreflexie findet sich oberhalb der Läsion eine reflektorische Bradykardie.', correct: true, explanation: 'Der intakte Baroreflex antwortet auf die Blutdruckkrise, kann sie aber unterhalb der Läsion nicht unterbrechen.' },
+      { text: 'Eine Allgemeinanästhesie ist bei Patienten mit kompletter Läsion entbehrlich, da sie keine Schmerzen empfinden.', correct: false, explanation: 'Gerade die ausreichend tiefe Anästhesie verhindert die afferenten Reize und damit die Dysreflexie.' },
+    ],
+  },
+  {
+    id: 'vegetativ-mtf-9',
+    type: 'mtf',
+    stem: 'Zur cholinergen Übertragung und ihrer Beeinflussung:',
+    items: [
+      { text: 'Schweißdrüsen werden sympathisch, aber cholinerg innerviert.', correct: true, explanation: 'Über muskarinische Rezeptoren; deshalb hemmen Anticholinergika das Schwitzen.' },
+      { text: 'Das Nebennierenmark wird von präganglionären, cholinergen Fasern angesteuert.', correct: true, explanation: 'Es entspricht einem postganglionären Neuron ohne Axon und setzt etwa 80 % Adrenalin frei.' },
+      { text: 'Neostigmin kann eine tiefe neuromuskuläre Blockade ohne Train-of-four-Antwort zuverlässig aufheben.', correct: false, explanation: 'Wegen des Ceiling-Effekts sind mindestens zwei bis drei Antworten nötig; sonst ist Sugammadex erforderlich.' },
+      { text: 'Sugammadex hebt auch die Wirkung von Cisatracurium auf.', correct: false, explanation: 'Es wirkt nur auf Aminosteroide wie Rocuronium und Vecuronium.' },
+      { text: 'Glycopyrronium löst kein zentrales anticholinerges Syndrom aus.', correct: true, explanation: 'Als quartäres Ammonium überwindet es die Blut-Hirn-Schranke nicht.' },
+    ],
+  },
+  {
+    id: 'vegetativ-sba-4',
+    type: 'sba',
+    stem: 'Warum wird Dexmedetomidin in der Regel ohne Ladedosis infundiert?',
+    options: [
+      'Weil sonst eine Atemdepression droht',
+      'Weil ein rascher Bolus über α₂B-Rezeptoren der Gefäße zunächst eine Hypertonie und eine Bradykardie auslöst',
+      'Weil die Substanz sonst kumuliert',
+      'Weil die Wirkung erst nach Stunden einsetzt',
+      'Weil die Leberclearance überschritten wird',
+    ],
+    answer: 1,
+    explanation:
+      'Ein schneller Bolus erreicht zuerst die peripheren α₂B-Rezeptoren mit Vasokonstriktion und reflektorischer Bradykardie, bevor die zentrale Sympathikolyse über α₂A einsetzt. Eine langsame Infusion vermeidet diese Phase.',
+  },
+  {
+    id: 'vegetativ-sba-5',
+    type: 'sba',
+    stem: 'Bei einem Patienten mit Querschnittlähmung auf Höhe Th4 steigt während einer Zystoskopie in Sedierung der Blutdruck auf 220/120 mmHg, die Herzfrequenz fällt auf 48/min. Was ist die wichtigste Sofortmaßnahme?',
+    options: [
+      'Atropin 0,5 mg i.v.',
+      'Den auslösenden Reiz beenden, Oberkörper hochlagern und die Anästhesie vertiefen',
+      'Betablocker i.v.',
+      'Volumengabe',
+      'Trendelenburg-Lagerung',
+    ],
+    answer: 1,
+    explanation:
+      'Das Bild entspricht einer autonomen Dysreflexie. Entscheidend sind das Beenden des Reizes, die Hochlagerung des Oberkörpers und eine ausreichend tiefe Anästhesie; zusätzlich werden kurz wirksame Vasodilatatoren gegeben. Die Bradykardie ist reflektorisch und bedarf keiner eigenen Therapie.',
+  },
+  {
+    id: 'vegetativ-sba-6',
+    type: 'sba',
+    stem: 'Welcher Befund spricht am ehesten für eine diabetische autonome Neuropathie?',
+    options: [
+      'Belastungsangina',
+      'Fehlende Herzfrequenzvariabilität bei tiefer Atmung',
+      'Verlängerte QT-Zeit',
+      'Linksschenkelblock',
+      'Erhöhtes NT-proBNP',
+    ],
+    answer: 1,
+    explanation:
+      'Der Verlust der respiratorischen Sinusarrhythmie ist der früheste und spezifischste Befund. Er sagt perioperative Hypotonien und kardiale Ereignisse voraus; Angina fehlt bei diesen Patienten oft gerade (stumme Ischämie).',
+  },
 ]
 
 export default questions
