@@ -151,6 +151,86 @@ const cards: Flashcard[] = [
     front: 'Blutprodukte im Notfall ohne Blutgruppe?',
     back: 'EK Gruppe 0 (Rh-negativ bei Frauen im gebärfähigen Alter), Plasma Gruppe AB.',
   },
+  {
+    id: 'sid-prinzip',
+    front: 'Warum wirkt eine Infusionslösung auf den Säure-Basen-Haushalt?',
+    back: 'Über ihre Differenz der starken Ionen, nicht über ihren pH-Wert.\nSID unter etwa 24 mmol/l azidifiziert, deutlich darüber alkalisiert.',
+  },
+  {
+    id: 'sid-neutral',
+    front: 'Welche Ionendifferenz ist säure-basen-neutral?',
+    back: 'Etwa 24 mmol/l, entsprechend dem Bikarbonat des Plasmas.\nPlasma selbst hat etwa 40 mmol/l, davon binden Albumin und Phosphat rund 16 mmol/l.',
+  },
+  {
+    id: 'nacl-azidose',
+    front: 'Säure-Basen-Wirkung von NaCl 0,9 %?',
+    back: 'SID null → hyperchlorämische Azidose mit normaler Anionenlücke.\nChlorid 154 mmol/l; relevant ab etwa 2–3 l.',
+  },
+  {
+    id: 'kein-bikarbonat',
+    front: 'Warum enthält keine Infusionslösung Bikarbonat?',
+    back: 'Es fällt mit Kalzium als Calciumcarbonat aus und entweicht als Kohlendioxid durch den Beutel.\nErsatz: Acetat, Laktat, Malat, Gluconat.',
+  },
+  {
+    id: 'acetat-vs-laktat',
+    front: 'Acetat gegenüber Laktat als Puffer?',
+    back: 'Acetat: Abbau in allen Geweben, HWZ Minuten, weniger Sauerstoffbedarf, stört die Laktatmessung nicht.\nLaktat: nur Leber, HWZ etwa 1 h, kumuliert bei Schock und Leberinsuffizienz.',
+  },
+  {
+    id: 'ringer-laktat-osmo',
+    front: 'Nachteil von Ringer-Laktat beim Schädel-Hirn-Trauma?',
+    back: '273 mosmol/l, also leicht hypoton → begünstigt das Hirnödem.\nZusätzlich Störung der Laktatmessung.',
+  },
+  {
+    id: 'malat-gluconat',
+    front: 'Malat und Gluconat als Pufferanionen?',
+    back: 'Malat: zweiwertig, verbraucht zwei Protonen, kombiniert mit Acetat.\nGluconat: nur teilweise metabolisiert, Rest renal; erhöht die SID der Lösung.',
+  },
+  {
+    id: 'kalzium-citrat-zugang',
+    front: 'Kalziumhaltige Lösung und Blutkonserve über einen Zugang?',
+    back: 'Klassisch verboten: Kalzium neutralisiert Citrat → Gerinnsel im Schlauch.\nIn Studien kaum nachweisbar, Trennung bleibt aber einfach und sicher.',
+  },
+  {
+    id: 'albumin-safe',
+    front: 'Ergebnis der SAFE-Studie?',
+    back: 'Albumin 4 % gegen NaCl 0,9 % bei etwa 7.000 Intensivpatienten: kein Unterschied in der Sterblichkeit, Volumenverhältnis etwa 1 : 1,4.\nUntergruppe Schädel-Hirn-Trauma: Sterblichkeit unter Albumin erhöht.',
+  },
+  {
+    id: 'albumin-hepatologie',
+    front: 'Belegte Albuminindikationen in der Hepatologie?',
+    back: 'Großvolumige Parazentese über 5 l: etwa 8 g je entferntem Liter.\nSpontan bakterielle Peritonitis: Vorbeugung des hepatorenalen Syndroms.\nHepatorenales Syndrom: mit Terlipressin.',
+  },
+  {
+    id: 'ppv-bedingungen',
+    front: 'Voraussetzungen für Pulsdruck- und Schlagvolumenvariation?',
+    back: 'Kontrollierte Beatmung ohne Spontanatmung, Atemzugvolumen mindestens 8 ml/kg, Sinusrhythmus, geschlossener Thorax, normaler intraabdomineller Druck.',
+  },
+  {
+    id: 'plr',
+    front: 'Passiver Beinhebetest?',
+    back: 'Reversibler Eigenvolumenbolus von etwa 300 ml.\nAuch bei Spontanatmung und Vorhofflimmern verwertbar; Messung in der ersten Minute nötig.\nNicht bei erhöhtem intrakraniellem Druck.',
+  },
+  {
+    id: 'volumenreagibel-nicht-indikation',
+    front: 'Ist Volumenreagibilität eine Indikation für Volumen?',
+    back: 'Nein. Etwa die Hälfte gesunder Menschen ist volumenreagibel.\nEin Bolus ist erst mit einem Zeichen unzureichender Perfusion begründet.',
+  },
+  {
+    id: 'hb-im-verlauf',
+    front: 'Warum ist der Hämoglobinwert bei akuter Blutung unzuverlässig?',
+    back: 'Er bildet das Defizit erst nach Umverteilung ab: bei raschem Verlust zu hoch, bei fehlendem Volumenersatz durch Hämokonzentration verfälscht.\nEntscheidend sind Verlauf, Blutungsgeschwindigkeit und physiologische Zeichen.',
+  },
+  {
+    id: 'physiologische-trigger',
+    front: 'Physiologische Transfusionstrigger?',
+    back: 'Neue ST-Veränderung oder Rhythmusstörung, neue Wandbewegungsstörung, ScvO₂ unter 60 %, Sauerstoffextraktion über 50 %, unerklärter Laktatanstieg.',
+  },
+  {
+    id: 'ek-einzeln',
+    front: 'Wie wird im Korridor transfundiert?',
+    back: 'Einzeln und nach jeder Einheit neu bewerten; ein EK hebt das Hb ohne laufende Blutung um etwa 1 g/dl.\nBei Massivblutung gilt der Korridor nicht.',
+  },
 ]
 
 export default cards

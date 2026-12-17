@@ -343,6 +343,141 @@ const questions: Question[] = [
     explanation:
       'Citrat bindet ionisiertes Kalzium; Hypotension und QT-Verlängerung sind typisch. Ionisiertes Kalzium messen und ersetzen.',
   },
+  {
+    id: 'fl-mtf-10',
+    type: 'mtf',
+    stem: 'Zur Säure-Basen-Wirkung von Infusionslösungen:',
+    items: [
+      {
+        text: 'Die Wirkung einer Lösung auf den Säure-Basen-Haushalt ergibt sich aus ihrer Differenz der starken Ionen, nicht aus ihrem pH-Wert.',
+        correct: true,
+        explanation: 'Kochsalzlösung hat einen pH um 5,5 und enthält dennoch keine nennenswerte Säure.',
+      },
+      {
+        text: 'Eine Lösung mit einer Ionendifferenz um 24 mmol/l ist weitgehend säure-basen-neutral.',
+        correct: true,
+        explanation: 'Sie entspricht dem Bikarbonatwert des Plasmas; die Lösung enthält keine schwachen Säuren.',
+      },
+      {
+        text: 'Kochsalzlösung 0,9 % erzeugt eine metabolische Azidose mit erhöhter Anionenlücke.',
+        correct: false,
+        explanation: 'Die Anionenlücke bleibt normal, das Chlorid steigt: hyperchlorämische Azidose.',
+      },
+      {
+        text: 'Bikarbonat wird balancierten Lösungen direkt zugesetzt.',
+        correct: false,
+        explanation: 'Es fällt mit Kalzium aus und entweicht als Kohlendioxid; ersatzweise dienen Acetat, Laktat, Malat und Gluconat.',
+      },
+      {
+        text: 'Acetat wird im Gegensatz zu Laktat auch bei Leberinsuffizienz verstoffwechselt.',
+        correct: true,
+        explanation: 'Der Abbau erfolgt in allen Geweben, vor allem in Muskel und Herz, mit kurzer Halbwertszeit.',
+      },
+    ],
+  },
+  {
+    id: 'fl-mtf-11',
+    type: 'mtf',
+    stem: 'Zu Albumin als Volumenersatz:',
+    items: [
+      {
+        text: 'Albumin trägt etwa 80 % des kolloidosmotischen Drucks des Plasmas.',
+        correct: true,
+        explanation: 'Es ist zugleich Transportprotein, Antioxidans und Baustein der Glykokalyx.',
+      },
+      {
+        text: 'In der SAFE-Studie war Albumin 4 % der Kochsalzlösung in der Gesamtsterblichkeit überlegen.',
+        correct: false,
+        explanation: 'Es gab keinen Unterschied; der Volumenbedarf verhielt sich etwa wie 1 : 1,4.',
+      },
+      {
+        text: 'Bei Schädel-Hirn-Trauma war die Sterblichkeit unter Albumin erhöht.',
+        correct: true,
+        explanation: 'Zurückgeführt auf den Übertritt über die gestörte Barriere und die niedrige Osmolarität der Zubereitung.',
+      },
+      {
+        text: 'Nach großvolumiger Parazentese werden etwa 8 g Albumin je entferntem Liter gegeben.',
+        correct: true,
+        explanation: 'Ab etwa 5 l Aszites, zur Vorbeugung der postparazentetischen Kreislaufdysfunktion.',
+      },
+      {
+        text: 'Albumin 20 % hat in der ALBIOS-Studie die Sterblichkeit bei Sepsis gesenkt.',
+        correct: false,
+        explanation: 'Die Korrektur auf einen Zielwert blieb ohne Effekt auf die Sterblichkeit.',
+      },
+    ],
+  },
+  {
+    id: 'fl-mtf-12',
+    type: 'mtf',
+    stem: 'Zu dynamischen Vorlastparametern:',
+    items: [
+      {
+        text: 'Die Pulsdruckvariation setzt kontrollierte Beatmung ohne Spontanatmung voraus.',
+        correct: true,
+        explanation: 'Erst die atemzyklische Vorlastschwankung erzeugt das auswertbare Signal.',
+      },
+      {
+        text: 'Ein Atemzugvolumen von 5 ml/kg genügt für eine verwertbare Schlagvolumenvariation.',
+        correct: false,
+        explanation: 'Unter etwa 8 ml/kg werden volumenreagible Patienten übersehen.',
+      },
+      {
+        text: 'Bei Vorhofflimmern sind Pulsdruck- und Schlagvolumenvariation nicht verwertbar.',
+        correct: true,
+        explanation: 'Die Schwankung des Schlagvolumens entsteht dann durch die Rhythmusstörung selbst.',
+      },
+      {
+        text: 'Der passive Beinhebetest erzeugt einen Eigenvolumenbolus von etwa 300 ml.',
+        correct: true,
+        explanation: 'Er ist reversibel und auch bei Spontanatmung verwertbar, setzt aber eine Messung innerhalb der ersten Minute voraus.',
+      },
+      {
+        text: 'Volumenreagibilität ist für sich genommen eine Indikation zum Volumenbolus.',
+        correct: false,
+        explanation: 'Etwa die Hälfte gesunder Menschen ist volumenreagibel; es braucht zusätzlich ein Zeichen unzureichender Perfusion.',
+      },
+    ],
+  },
+  {
+    id: 'fl-sba-6',
+    type: 'sba',
+    stem: 'Ein Patient erhält bei einer langen Wirbelsäulenoperation 4 l Kochsalzlösung 0,9 %. Die Blutgasanalyse zeigt pH 7,28, Standardbikarbonat 17 mmol/l, Chlorid 116 mmol/l, Laktat 1,0 mmol/l, Anionenlücke 9 mmol/l. Was erklärt den Befund?',
+    options: [
+      'Hyperchlorämische Azidose durch die niedrige Ionendifferenz der Lösung',
+      'Laktatazidose bei Minderperfusion',
+      'Renale tubuläre Azidose',
+      'Ketoazidose durch die Nüchternheit',
+      'Respiratorische Kompensation einer Alkalose',
+    ],
+    answer: 0,
+    explanation:
+      'Kochsalzlösung hat eine Ionendifferenz von null und verdünnt die des Plasmas; die Anionenlücke bleibt normal, das Chlorid steigt.',
+  },
+  {
+    id: 'fl-sba-7',
+    type: 'sba',
+    stem: 'Bei einer Patientin mit schwerem Schädel-Hirn-Trauma und einem intrakraniellen Druck von 22 mmHg soll Volumen gegeben werden. Welche Lösung ist am wenigsten geeignet?',
+    options: ['Ringer-Laktat', 'Isotone Kochsalzlösung', 'Balancierte Lösung mit 290 mosmol/l', 'Hypertone Kochsalzlösung 3 %', 'Erythrozytenkonzentrat'],
+    answer: 0,
+    explanation:
+      'Ringer-Laktat ist mit 273 mosmol/l leicht hypoton und begünstigt das Hirnödem; zusätzlich stört das Laktat die Verlaufsbeurteilung.',
+  },
+  {
+    id: 'fl-sba-8',
+    type: 'sba',
+    stem: 'Während einer Hüftrevision mit anhaltender Blutung ist das Hämoglobin 8,4 g/dl. Der Patient hat eine koronare Dreigefäßerkrankung; im EKG treten neue ST-Senkungen in II, III und aVF auf, die zentralvenöse Sättigung liegt bei 56 %. Was ist richtig?',
+    options: [
+      'Transfusion eines Erythrozytenkonzentrats und Neubewertung',
+      'Abwarten bis zu einem Hämoglobin von 7,0 g/dl',
+      'Zwei Erythrozytenkonzentrate ohne Neubewertung',
+      'Volumenbolus von 1000 ml Kristalloid statt Transfusion',
+      'Nitroglycerin und Fortführung ohne Transfusion',
+    ],
+    answer: 0,
+    explanation:
+      'Physiologische Trigger sind erfüllt; im Korridor von 7–9 g/dl entscheiden sie. Transfundiert wird einzeln und nach jeder Einheit neu bewertet.',
+  },
 ]
 
 export default questions

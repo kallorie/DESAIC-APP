@@ -119,3 +119,115 @@ export function coagCriticalAt(key: CoagKey): number {
 export function fibrinogenDose(weight: number, delta: number): number {
   return Math.max(0, delta) * weight * 0.04
 }
+
+/* ---------------------------------------------------------------------------
+ * Zusammensetzung der Infusionslösungen
+ * ------------------------------------------------------------------------- */
+
+export interface InfusionSolution {
+  id: string
+  name: string
+  /** Konzentrationen in mmol/l. */
+  na: number
+  k: number
+  ca: number
+  mg: number
+  cl: number
+  /** Metabolisierbare Anionen in mmol/l, nach Art aufgeschlüsselt. */
+  acetate: number
+  lactate: number
+  malate: number
+  gluconate: number
+  /** Theoretische Osmolarität in mosmol/l. */
+  osmolarity: number
+  note: string
+}
+
+/**
+ * Zusammensetzung gebräuchlicher Lösungen im Vergleich zum Plasma. Die Werte
+ * sind Herstellerangaben gerundet; geringe Abweichungen zwischen Präparaten
+ * desselben Typs sind klinisch bedeutungslos.
+ */
+export const INFUSION_SOLUTIONS: InfusionSolution[] = [
+  {
+    id: 'plasma',
+    name: 'Plasma',
+    na: 142, k: 4.5, ca: 1.2, mg: 0.5, cl: 106,
+    acetate: 0, lactate: 1, malate: 0, gluconate: 0,
+    osmolarity: 291,
+    note: 'Bezugsgröße mit ionisiertem Kalzium und Magnesium; die SID von etwa 40 mmol/l wird von Albumin und Phosphat gepuffert, sodass 24 mmol/l Bikarbonat übrig bleiben',
+  },
+  {
+    id: 'nacl',
+    name: 'NaCl 0,9 %',
+    na: 154, k: 0, ca: 0, mg: 0, cl: 154,
+    acetate: 0, lactate: 0, malate: 0, gluconate: 0,
+    osmolarity: 308,
+    note: 'weder physiologisch noch balanciert: 50 mmol/l Chlorid über Plasmaniveau',
+  },
+  {
+    id: 'ringer-laktat',
+    name: 'Ringer-Laktat',
+    na: 130, k: 4, ca: 1.5, mg: 0, cl: 109,
+    acetate: 0, lactate: 28, malate: 0, gluconate: 0,
+    osmolarity: 273,
+    note: 'leicht hypoton: beim Schädel-Hirn-Trauma ungünstig; Laktat wird in der Leber verstoffwechselt',
+  },
+  {
+    id: 'ringer-acetat',
+    name: 'Ringer-Acetat',
+    na: 140, k: 5, ca: 2.5, mg: 1, cl: 127,
+    acetate: 24, lactate: 0, malate: 0, gluconate: 0,
+    osmolarity: 301,
+    note: 'Acetat wird in allen Geweben verstoffwechselt, auch bei Leberinsuffizienz',
+  },
+  {
+    id: 'balanciert-malat',
+    name: 'Balanciert mit Malat',
+    na: 140, k: 4, ca: 2.5, mg: 1, cl: 127,
+    acetate: 24, lactate: 0, malate: 5, gluconate: 0,
+    osmolarity: 304,
+    note: 'Acetat und Malat ergeben zusammen eine der Plasma-SID nahe Lösung',
+  },
+  {
+    id: 'plasmalyte',
+    name: 'Balanciert mit Gluconat',
+    na: 140, k: 5, ca: 0, mg: 1.5, cl: 98,
+    acetate: 27, lactate: 0, malate: 0, gluconate: 23,
+    osmolarity: 295,
+    note: 'kalziumfrei und deshalb mit Erythrozytenkonzentraten verträglich',
+  },
+]
+
+/**
+ * Differenz der starken Ionen in mmol/l (Stewart): Summe der starken Kationen
+ * minus Chlorid. Eine Lösung mit einer SID von 0 (wie NaCl 0,9 %) senkt die
+ * SID des Plasmas und erzeugt dadurch eine Azidose; eine Lösung mit einer SID
+ * um 24 mmol/l hält sie konstant.
+ */
+export function strongIonDifference(s: InfusionSolution): number {
+  return s.na + s.k + 2 * s.ca + 2 * s.mg - s.cl
+}
+
+/** Summe der metabolisierbaren Anionen, die zu Bikarbonat verstoffwechselt werden. */
+export function metabolisableAnions(s: InfusionSolution): number {
+  return s.acetate + s.lactate + s.malate + s.gluconate
+}
+
+/**
+ * Erwartete Richtung der Säure-Basen-Wirkung einer größeren Infusionsmenge:
+ * Eine SID unter etwa 20 mmol/l azidifiziert, eine deutlich darüber alkalisiert.
+ */
+export function acidBaseEffect(s: InfusionSolution): 'azidotisch' | 'neutral' | 'alkalotisch' {
+  const sid = strongIonDifference(s)
+  if (sid < 20) return 'azidotisch'
+  if (sid > 32) return 'alkalotisch'
+  return 'neutral'
+}
+
+/**
+ * Säure-Basen-neutral ist eine Infusionslösung bei einer SID um 24 mmol/l, dem
+ * Bikarbonatwert des Plasmas: Sie enthält keine schwachen Säuren, die wie
+ * Albumin und Phosphat einen Teil der Plasma-SID abpuffern.
+ */
+export const NEUTRAL_SID = 24
