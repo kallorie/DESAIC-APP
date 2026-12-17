@@ -42,11 +42,11 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 | 3 | notfaelle | 2.196 | 5 | 20 | 32 | Metabolische Notfälle (Hypoglykämie, diabetische Ketoazidose, hyperosmolares Syndrom), Intra- und Interhospitaltransport, hypertensiver Notfall | vertieft 16.12.2026, #80, 4.065 Wörter |
 | 4 | icu-sedierung-ernaehrung | 2.380 | 5 | 20 | 32 | Akute Pankreatitis, Stressulkusprophylaxe und GI-Blutung, Scores (SOFA, APACHE II, SAPS), Frühmobilisation und Post-Intensive-Care-Syndrom | vertieft 16.12.2026, #80, 4.010 Wörter |
 | 5 | pharm-weitere | 1.521 | 7 | 9 | 22 | Pharmaka der Inneren Medizin: Psychopharmaka, Antiepileptika, Diuretika, Glukokortikoide und Immunsuppressiva, Interaktionen (Serotoninsyndrom, MAO-Hemmer); zu wenige Fragen | vertieft 16.12.2026, #80, 3.937 Wörter |
-| 6 | begleiterkrankungen | 2.015 | 5 | 20 | 32 | PR 79 ist gemergt; ohne Doppelung zu den Innere-Kapiteln vertiefen: Niere und Leber, Hämatologie (Anämie, Polyzythämie, Methämoglobinämie), Transplantierte, Myopathien, Parkinson und MS | offen |
-| 7 | pharm-gerinnung | 2.067 | 8 | 9 | 30 | Heparininduzierte Thrombozytopenie, Bridging, Dosierungstabellen DOAK bei Niereninsuffizienz, P2Y12-Hemmer und Stents; zu wenige Fragen | offen |
-| 8 | physik-gase-fluss | 2.011 | 8 | 9 | 22 | SI-Einheiten und Druckumrechnung, Befeuchtung und Wärme-Feuchte-Tauscher, Henry, Graham und Fick, Poynting-Effekt; zu wenige Fragen | offen |
-| 9 | pharm-vegetativ | 2.249 | 10 | 9 | 38 | Pharmakologie der Sympathomimetika und Sympatholytika knapp, Alpha2-Agonisten, Ganglienblocker, Organophosphatvergiftung; zu wenige Fragen | offen |
-| 10 | physio-lebensphasen | 2.406 | 10 | 9 | 38 | Neugeborenenkreislauf und Umstellung, Pharmakokinetik in der Schwangerschaft und Stillzeit, Uteroplazentarer Blutfluss; zu wenige Fragen | offen |
+| 6 | begleiterkrankungen | 2.015 | 5 | 20 | 32 | PR 79 ist gemergt; ohne Doppelung zu den Innere-Kapiteln vertiefen: Niere und Leber, Hämatologie (Anämie, Polyzythämie, Methämoglobinämie), Transplantierte, Myopathien, Parkinson und MS | vertieft 17.12.2026, #81, 3.877 Wörter |
+| 7 | pharm-gerinnung | 2.067 | 8 | 9 | 30 | Heparininduzierte Thrombozytopenie, Bridging, Dosierungstabellen DOAK bei Niereninsuffizienz, P2Y12-Hemmer und Stents; zu wenige Fragen | vertieft 17.12.2026, #81, 3.922 Wörter |
+| 8 | physik-gase-fluss | 2.011 | 8 | 9 | 22 | SI-Einheiten und Druckumrechnung, Befeuchtung und Wärme-Feuchte-Tauscher, Henry, Graham und Fick, Poynting-Effekt; zu wenige Fragen | vertieft 17.12.2026, #81, 4.195 Wörter |
+| 9 | pharm-vegetativ | 2.249 | 10 | 9 | 38 | Pharmakologie der Sympathomimetika und Sympatholytika knapp, Alpha2-Agonisten, Ganglienblocker, Organophosphatvergiftung; zu wenige Fragen | vertieft 17.12.2026, #81, 3.756 Wörter |
+| 10 | physio-lebensphasen | 2.406 | 10 | 9 | 38 | Neugeborenenkreislauf und Umstellung, Pharmakokinetik in der Schwangerschaft und Stillzeit, Uteroplazentarer Blutfluss; zu wenige Fragen | vertieft 17.12.2026, #81, 3.958 Wörter |
 | 11 | uro-ortho-laparoskopie | 2.510 | 5 | 20 | 32 | Viszeral- und bariatrische Chirurgie, Fast-Track/ERAS, Nierenchirurgie und Zystektomie, Endoprothetik und Gelenkersatz im Detail | offen |
 | 12 | hno-auge-mkg | 2.571 | 5 | 20 | 32 | Tonsillektomie bei Kindern, Tracheotomie, Strabismus und PONV, Zahnheilkunde und Sedierung, Mittelohr und N2O | offen |
 | 13 | physik-monitoring | 2.589 | 8 | 9 | 24 | Ultraschall- und Dopplerphysik, Messprinzipien des Herzzeitvolumens (Fick, Thermodilution, Pulskontur), Fiberoptik; zu wenige Fragen | offen |
@@ -100,3 +100,7 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 
 Die Kapitel aus PR 79 sind seit dem 16.12.2026 als Zeilen 54–60 aufgenommen. Spätere neue Kapitel werden nach ihrem Merge
 bewertet und hier angehängt, bevor die Liste als abgeschlossen gilt.
+
+## Quellenangaben
+
+Beim Lehrbuchabgleich am 17.12.2026 fiel auf, dass die Zwißler-Quellen in vielen Kapiteln nicht stimmten: 14 Kapitel nannten eine Kapitelnummer, die es nicht gibt oder die zu einem anderen Thema gehört, und die Seitenzahlen aller 135 Zwißler-Quellen waren gegenüber der Druckausgabe verschoben. Beides wurde in PR 81 für die ganze App gegen das Inhaltsverzeichnis korrigiert. Für neue Quellen gilt: Kapitelnummer, Kapiteltitel und Seitenbereich aus `vertiefung/outline-zwissler.txt` übernehmen, nicht aus dem Gedächtnis.
