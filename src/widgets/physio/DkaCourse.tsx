@@ -40,10 +40,28 @@ export default function DkaCourse(props: FigureProps) {
         <Axes f={f} xTicks={[0, 2, 4, 6, 8, 10, 12]} yTicks={[0, 10, 20, 30]} xLabel="Stunden" yLabel="Blutzucker [mmol/l]">
           <rect x={sx(0)} y={ky(3.3)} width={sx(12) - sx(0)} height={sy(0) - ky(3.3)} fill="var(--bad)" opacity={0.12} />
           <text x={sx(0.3)} y={ky(3.3) + 16} className="fig-note" style={{ fill: 'var(--bad)' }}>
-            Kalium unter 3,3 mmol/l
+            Kalium unter 3,3 mmol/l: Insulin zurückstellen
           </text>
           <path d={line((s) => sy(s.glucose))} fill="none" stroke="var(--fig-art)" strokeWidth={2.2} />
           <path d={line((s) => ky(s.potassium))} fill="none" stroke="var(--fig-ven)" strokeWidth={2.2} strokeDasharray="5 3" />
+          {[2, 3, 4, 5, 6].map((k) => (
+            <g key={k}>
+              <line x1={sx(12)} y1={ky(k)} x2={sx(12) + 5} y2={ky(k)} stroke="var(--fig-ven)" strokeWidth={1.2} />
+              <text x={sx(12) + 9} y={ky(k) + 4} className="fig-note" style={{ fill: 'var(--fig-ven)' }}>
+                {k.toLocaleString('de-DE', { minimumFractionDigits: 1 })}
+              </text>
+            </g>
+          ))}
+          <text
+            x={sx(12) + 38}
+            y={(ky(2) + ky(6)) / 2}
+            className="fig-label"
+            style={{ fill: 'var(--fig-ven)' }}
+            transform={`rotate(90 ${sx(12) + 38} ${(ky(2) + ky(6)) / 2})`}
+            textAnchor="middle"
+          >
+            Kalium [mmol/l]
+          </text>
         </Axes>
         <g transform="translate(486 36)">
           <text x={0} y={0} className="fig-note" style={{ fill: 'var(--fig-art)' }}>

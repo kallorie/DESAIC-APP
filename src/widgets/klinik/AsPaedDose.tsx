@@ -39,7 +39,12 @@ export default function AsPaedDose(props: FigureProps) {
           return (
             <g key={r.drug.id}>
               <rect x={X0} y={y} width={bar} height={22} rx={4} fill={opioid ? 'var(--fig-art)' : 'var(--fig-ven)'} opacity={0.8} />
-              <text x={X0 + 8} y={y + 16} className="fig-value" style={{ fontSize: 13, fill: 'var(--surface)' }}>
+              <text
+                x={bar > 80 ? X0 + 8 : X0 + bar + 8}
+                y={y + 16}
+                className="fig-value"
+                style={{ fontSize: 13, fill: bar > 80 ? 'var(--surface)' : 'var(--text)' }}
+              >
                 {fmt(r.dose.single)} mg
               </text>
               <text x={X0 + W + 16} y={y + 16} className="fig-note">

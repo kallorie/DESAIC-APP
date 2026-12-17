@@ -46,9 +46,10 @@ export default function AcImpedance(props: FigureProps) {
   return (
     <Figure title="Kapazitiver Blindwiderstand und Ableitstrom" interactive {...props}>
       <svg viewBox={`0 0 720 ${H}`} className="chart" role="img" aria-label={`Bei ${freq} Hz fließen ${fmtA(leak)}`}>
-        <rect x={X0} y={iy(500)} width={W} height={Y0 + YH - iy(500)} fill="var(--bad)" opacity={0.1} />
-        <text x={X0 + 8} y={iy(500) - 6} className="fig-note" style={{ fill: 'var(--bad)' }}>
-          über 500 µA: Grenzwert für Anwendungsteile vom Typ B
+        <rect x={X0} y={Y0} width={W} height={Math.max(0, iy(500) - Y0)} fill="var(--bad)" opacity={0.1} />
+        <line x1={X0} y1={iy(500)} x2={X0 + W} y2={iy(500)} stroke="var(--bad)" strokeWidth={1.2} strokeDasharray="4 3" />
+        <text x={X0 + 6} y={iy(500) - 8} className="fig-note" style={{ fill: 'var(--bad)' }}>
+          500 µA · Typ CF erlaubt 10 µA
         </text>
         <line x1={X0} y1={Y0 + YH} x2={X0 + W} y2={Y0 + YH} stroke="var(--fig-line)" strokeWidth={1.2} />
         <line x1={X0} y1={Y0} x2={X0} y2={Y0 + YH} stroke="var(--fig-line)" strokeWidth={1.2} />
@@ -60,10 +61,14 @@ export default function AcImpedance(props: FigureProps) {
             </text>
           </g>
         ))}
-        {([1, 1000, 1e6] as const).map((ua) => (
+        {([
+          [1, '1 µA'],
+          [1000, '1 mA'],
+          [1e6, '1 A'],
+        ] as [number, string][]).map(([ua, label]) => (
           <g key={ua}>
             <text x={X0 - 8} y={iy(ua) + 4} textAnchor="end" className="fig-note">
-              {fmtA(ua)}
+              {label}
             </text>
           </g>
         ))}

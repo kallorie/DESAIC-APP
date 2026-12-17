@@ -416,7 +416,7 @@ export const LA_SPECIALS = [
  * systemische Toxizität verantwortlich.
  */
 export const AAG_SITUATIONS = [
-  { id: 'erwachsen', label: 'gesunder Erwachsener', relative: 1, note: 'Referenz' },
+  { id: 'erwachsen', label: 'gesunder Erwachsener', relative: 1, note: 'Referenz: volle Konzentration des Bindungsproteins' },
   { id: 'neugeboren', label: 'Neugeborenes', relative: 0.4, note: 'α₁-saures Glykoprotein erst nach Monaten auf Erwachsenenniveau' },
   { id: 'schwanger', label: 'Schwangerschaft am Termin', relative: 0.7, note: 'Verdünnung durch das erhöhte Plasmavolumen' },
   { id: 'entzuendung', label: 'Entzündung, Trauma, Operation', relative: 1.8, note: 'Akutphaseprotein, steigt postoperativ an' },

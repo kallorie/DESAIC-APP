@@ -20,7 +20,7 @@ function pct(v: number): string {
 }
 
 export default function LaFreeFraction(props: FigureProps) {
-  const [situation, setSituation] = useState(AAG_SITUATIONS[0])
+  const [situation, setSituation] = useState<(typeof AAG_SITUATIONS)[number]>(AAG_SITUATIONS[0])
   const [pH, setPH] = useState(7.4)
   const drugs = DRUGS.map((id) => LOCAL_ANAESTHETICS.find((d) => d.id === id)!).filter(Boolean)
   const rows = drugs.map((d) => ({
@@ -49,7 +49,7 @@ export default function LaFreeFraction(props: FigureProps) {
               <text x={X0} y={y - 6} className="fig-label">
                 {r.drug.name} · Bindung {r.drug.binding} %
               </text>
-              <rect x={X0} y={y} width={Math.max(2, bar)} height={22} rx={4} fill={risk ? 'var(--bad)' : 'var(--fig-art)'} opacity={0.85} />
+              <rect x={X0} y={y} width={Math.max(2, bar)} height={22} rx={4} fill={risk ? 'var(--bad)' : 'var(--fig-ven)'} opacity={0.85} />
               <line x1={X0 + ref} y1={y - 3} x2={X0 + ref} y2={y + 25} stroke="var(--text)" strokeWidth={1.6} strokeDasharray="3 3" />
               <text x={X0 + Math.max(2, bar) + 10} y={y + 16} className="fig-value" style={{ fontSize: 14 }}>
                 {pct(r.free)}

@@ -53,6 +53,9 @@ export default function AsEpiduralSegments(props: FigureProps) {
           fill="var(--fig-tissue)"
           opacity={0.45}
         />
+        <text x={X0 + proc.need[0] * CELL + 8} y={52} className="fig-value" style={{ fontSize: 13 }}>
+          {SEGMENTS[proc.need[0]]}–{SEGMENTS[proc.need[1]]}
+        </text>
         <text x={X0} y={88} className="fig-label">
           erreicht
         </text>
@@ -66,7 +69,7 @@ export default function AsEpiduralSegments(props: FigureProps) {
                 width={CELL - 2}
                 height={26}
                 rx={4}
-                fill={inside ? (ok ? 'var(--fig-art)' : 'var(--bad)') : 'var(--fig-line)'}
+                fill={inside ? (ok ? 'var(--brand)' : 'var(--bad)') : 'var(--fig-line)'}
                 opacity={inside ? 0.85 : 0.25}
               />
               <text x={X0 + i * CELL + CELL / 2} y={138} textAnchor="middle" className="fig-note" style={{ fontSize: 9.5 }}>

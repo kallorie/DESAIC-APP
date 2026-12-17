@@ -18,7 +18,7 @@ import {
  */
 
 const X0 = 50
-const W = 360
+const W = 290
 const H = 260
 
 export default function LowFlowBalance(props: FigureProps) {
@@ -49,7 +49,7 @@ export default function LowFlowBalance(props: FigureProps) {
               </text>
               <rect x={X0} y={y} width={Math.max(3, (b.value / max) * W)} height={22} rx={4} fill={b.tone} opacity={0.85} />
               <text x={X0 + Math.max(3, (b.value / max) * W) + 10} y={y + 16} className="fig-value" style={{ fontSize: 14 }}>
-                {de(b.value, 2)} l/min
+                {de(b.value, b.value < 1 ? 2 : 1)} l/min
               </text>
             </g>
           )
