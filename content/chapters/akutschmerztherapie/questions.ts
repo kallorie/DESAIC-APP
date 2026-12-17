@@ -263,6 +263,141 @@ const questions: Question[] = [
     explanation:
       'Die Substitution verhindert den Entzug, behandelt aber nicht den Operationsschmerz; Agonisten-Antagonisten würden einen Entzug auslösen.',
   },
+  {
+    id: 'as-mtf-8',
+    type: 'mtf',
+    stem: 'Zur Periduralanalgesie in der postoperativen Schmerztherapie:',
+    items: [
+      {
+        text: 'Die Ausbreitung der Analgesie hängt vor allem vom Volumen des Lokalanästhetikums ab.',
+        correct: true,
+        explanation: 'Etwa 1,3 ml je Segment beim Erwachsenen; die Konzentration bestimmt dagegen die Blockadetiefe.',
+      },
+      {
+        text: 'Eine motorische Blockade unter einer Analgesiedosis ist zu erwarten und unbedenklich.',
+        correct: false,
+        explanation: 'Sie ist ein Warnzeichen für eine Raumforderung im Spinalkanal und wird sofort abgeklärt.',
+      },
+      {
+        text: 'Peridural gegebenes Morphin kann eine verzögerte Atemdepression nach 6–12 h auslösen.',
+        correct: true,
+        explanation: 'Die hydrophile Substanz steigt mit dem Liquorstrom nach kranial zu den Chemosensoren.',
+      },
+      {
+        text: 'Der Juckreiz nach rückenmarknahen Opioiden ist histaminvermittelt und spricht auf Antihistaminika an.',
+        correct: false,
+        explanation: 'Er wird spinal über Opioidrezeptoren vermittelt; wirksam ist niedrig dosiertes Naloxon oder Nalbuphin.',
+      },
+      {
+        text: 'Die thorakale Anlage verbessert nach Oberbaucheingriffen Darmmotilität und Atemfunktion.',
+        correct: true,
+        explanation: 'Durch Wegfall der hemmenden sympathischen Innervation und der schmerzbedingten Schonatmung.',
+      },
+    ],
+  },
+  {
+    id: 'as-mtf-9',
+    type: 'mtf',
+    stem: 'Zur Schmerztherapie bei Kindern:',
+    items: [
+      {
+        text: 'Codein ist nach Adenotonsillektomie im Kindesalter kontraindiziert.',
+        correct: true,
+        explanation: 'Ultraschnelle CYP2D6-Metabolisierer bilden so viel Morphin, dass eine Atemdepression droht.',
+      },
+      {
+        text: 'Die KUSS wird bei Kindern ab etwa 8 Jahren zur Selbstauskunft eingesetzt.',
+        correct: false,
+        explanation: 'Sie ist eine Fremdbeurteilungsskala für Kinder bis etwa 4 Jahre; ab 8 Jahren genügt die NRS.',
+      },
+      {
+        text: 'Die Kaudalanästhesie mit 1,0 ml/kg erreicht untere thorakale Segmente.',
+        correct: true,
+        explanation: '0,5 ml/kg deckt sakrale, 1,25 ml/kg mittlere thorakale Segmente ab.',
+      },
+      {
+        text: 'Säuglinge unter 3 Monaten erhalten dieselbe gewichtsbezogene Opioiddosis wie Schulkinder.',
+        correct: false,
+        explanation: 'Die Dosis wird etwa halbiert, weil die Atemregulation unreif ist, und die Atmung wird überwacht.',
+      },
+      {
+        text: 'Regionalverfahren werden bei Kindern in der Regel in Allgemeinanästhesie angelegt.',
+        correct: true,
+        explanation: 'Das Komplikationsrisiko ist dabei nicht höher als beim wachen Erwachsenen.',
+      },
+    ],
+  },
+  {
+    id: 'as-mtf-10',
+    type: 'mtf',
+    stem: 'Zu Nichtopioidanalgetika und ihren Risiken:',
+    items: [
+      {
+        text: 'Als toxisch gilt beim Erwachsenen eine Paracetamol-Einzeldosis über 150 mg/kg.',
+        correct: true,
+        explanation: 'Bei Mangelernährung, Alkoholkonsum und Enzyminduktion liegt die Schwelle niedriger.',
+      },
+      {
+        text: 'Acetylcystein wirkt nur innerhalb der ersten 2 h nach Ingestion.',
+        correct: false,
+        explanation: 'Innerhalb von 8–10 h ist es nahezu vollständig wirksam und nützt auch später noch.',
+      },
+      {
+        text: 'Die Kombination aus NSAR, ACE-Hemmer und Diuretikum erhöht das Risiko eines akuten Nierenversagens.',
+        correct: true,
+        explanation: 'Triple-Whammy-Konstellation: Die Autoregulation des Glomerulus fällt auf beiden Seiten aus.',
+      },
+      {
+        text: 'Metamizol hemmt die Thrombozytenfunktion irreversibel.',
+        correct: false,
+        explanation: 'Es wirkt nicht relevant auf die Thrombozytenfunktion; die gefürchtete Nebenwirkung ist die Agranulozytose.',
+      },
+      {
+        text: 'Ibuprofen kann die Thrombozytenhemmung durch niedrig dosiertes ASS aufheben.',
+        correct: true,
+        explanation: 'Wenn es vor ASS eingenommen wird, blockiert es dessen Zugang zur COX-1 reversibel.',
+      },
+    ],
+  },
+  {
+    id: 'as-sba-4',
+    type: 'sba',
+    stem: 'Eine Patientin erhält nach Hemikolektomie eine thorakale Periduralanalgesie mit Ropivacain 0,2 % und Sufentanil. Am zweiten Tag klagt sie über neu aufgetretenen Rückenschmerz und kann das rechte Bein nur noch schwach anheben. Was ist der nächste Schritt?',
+    options: [
+      'Infusion stoppen, Rückbildung über 2 h prüfen, bei Persistenz sofort Magnetresonanztomographie',
+      'Laufrate halbieren und am nächsten Morgen erneut beurteilen',
+      'Katheter ziehen und die Analgesie auf eine PCIA umstellen',
+      'Konzentration auf 0,1 % senken und Physiotherapie intensivieren',
+      'Computertomographie der Lendenwirbelsäule und Gabe von Dexamethason',
+    ],
+    answer: 0,
+    explanation:
+      'Die Kombination aus neuem Rückenschmerz und motorischer Schwäche ist bis zum Beweis des Gegenteils eine Raumforderung im Spinalkanal. Zeitverlust entscheidet über die Prognose: Nach mehr als 8–12 h ab Symptombeginn ist eine bleibende Lähmung wahrscheinlich. Die Magnetresonanztomographie ist das Verfahren der Wahl.',
+  },
+  {
+    id: 'as-sba-5',
+    type: 'sba',
+    stem: 'Ein Patient nimmt seit Jahren 2 × 60 mg Morphin retard oral täglich. Vor einer großen Bauchoperation soll die Dauermedikation intravenös ersetzt werden. Welche Tagesdosis Morphin i.v. entspricht ihr näherungsweise?',
+    options: ['40 mg', '120 mg', '240 mg', '12 mg', '360 mg'],
+    answer: 0,
+    explanation:
+      'Morphin oral zu intravenös verhält sich etwa wie 3 : 1. Aus 120 mg oral werden rund 40 mg i.v. pro Tag. Diese Menge deckt nur den Grundbedarf und verhindert den Entzug; der Operationsschmerz wird zusätzlich behandelt.',
+  },
+  {
+    id: 'as-sba-6',
+    type: 'sba',
+    stem: 'Nach einer Operation unter hoch dosiertem Remifentanil klagt eine Patientin im Aufwachraum über starke, über das Operationsgebiet hinausreichende Schmerzen, die sich nach wiederholten Piritramidboli eher verstärken. Welche Erklärung ist am wahrscheinlichsten?',
+    options: [
+      'Opioidinduzierte Hyperalgesie',
+      'Akute Opioidtoleranz',
+      'Unzureichende Piritramiddosis bei normaler Nozizeption',
+      'Neuropathischer Schmerz durch intraoperative Nervenläsion',
+      'Entzugssyndrom bei vorbestehender Opioidabhängigkeit',
+    ],
+    answer: 0,
+    explanation:
+      'Eine Ausbreitung über das Operationsgebiet hinaus und eine Verschlechterung unter Opioidgabe sprechen für eine Hyperalgesie und nicht für eine Toleranz, bei der mehr Opioid den Schmerz bessern würde. Wirksam sind Nichtopioide, niedrig dosiertes Ketamin und ein Regionalverfahren.',
+  },
 ]
 
 export default questions

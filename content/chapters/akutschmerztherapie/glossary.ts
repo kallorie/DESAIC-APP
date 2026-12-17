@@ -169,6 +169,62 @@ const entries: GlossaryEntry[] = [
     section: 'akutschmerzdienst-und-besondere-patientengruppen',
     short: 'Sympathoadrenale Reaktion bei Unterbrechung der Opioidzufuhr oder Gabe von Antagonisten.',
   },
+  {
+    term: 'Transdermales therapeutisches System',
+    aliases: ['TTS', 'Opioidpflaster'],
+    chapter: 'akutschmerztherapie',
+    section: 'akutschmerzdienst-und-besondere-patientengruppen',
+    short: 'Opioidpflaster mit Hautdepot: Nach dem Entfernen wird über 12–24 h weiter Wirkstoff freigesetzt, Wärme steigert die Freisetzung.',
+  },
+  {
+    term: 'Kindliche Unbehagen- und Schmerzskala',
+    aliases: ['KUSS'],
+    chapter: 'akutschmerztherapie',
+    section: 'schmerztherapie-bei-kindern',
+    short: 'Fremdbeurteilung bei Kindern bis etwa 4 Jahren: fünf Merkmale mit je 0–2 Punkten, ab 4 von 10 behandlungsbedürftig.',
+  },
+  {
+    term: 'BESD',
+    aliases: ['Beurteilung von Schmerzen bei Demenz', 'PAINAD'],
+    chapter: 'akutschmerztherapie',
+    section: 'schmerzmessung',
+    short: 'Fremdbeurteilungsskala bei Demenz: Atmung, Lautäußerung, Gesichtsausdruck, Körpersprache, Trostbarkeit, je 0–2 Punkte.',
+  },
+  {
+    term: 'Rumack-Matthew-Nomogramm',
+    aliases: ['Rumack-Matthew'],
+    chapter: 'akutschmerztherapie',
+    section: 'nichtopioidanalgetika',
+    short: 'Diagramm aus Plasmaspiegel und Zeit nach Ingestion, das die Indikation zur Acetylcysteintherapie bei Paracetamolintoxikation festlegt.',
+  },
+  {
+    term: 'Triple-Whammy',
+    aliases: ['Triple Whammy'],
+    chapter: 'akutschmerztherapie',
+    section: 'nichtopioidanalgetika',
+    short: 'Kombination aus NSAR, ACE-Hemmer oder Sartan und Diuretikum mit deutlich erhöhtem Risiko eines akuten Nierenversagens.',
+  },
+  {
+    term: 'Unvollständige Kreuztoleranz',
+    aliases: ['incomplete cross-tolerance'],
+    chapter: 'akutschmerztherapie',
+    section: 'opioide-und-patientenkontrollierte-analgesie',
+    short: 'Grund für die Dosisreduktion um 25–50 % beim Opioidwechsel: Die Toleranz überträgt sich nur teilweise auf die neue Substanz.',
+  },
+  {
+    term: 'Patientenkontrollierte intravenöse Analgesie',
+    aliases: ['PCIA'],
+    chapter: 'akutschmerztherapie',
+    section: 'opioide-und-patientenkontrollierte-analgesie',
+    short: 'Opioidgabe per Knopfdruck mit festem Bolus, Sperrintervall und Höchstdosis; die Sedierung begrenzt die Anforderung.',
+  },
+  {
+    term: 'Peniswurzelblock',
+    aliases: ['Peniswurzelblockade', 'penile block'],
+    chapter: 'akutschmerztherapie',
+    section: 'schmerztherapie-bei-kindern',
+    short: 'Blockade der Nn. dorsales penis für Zirkumzision und Hypospadiekorrektur, ohne Adrenalinzusatz.',
+  },
 ]
 
 export default entries
