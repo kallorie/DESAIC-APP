@@ -11,6 +11,8 @@ const S6 = 'glukosehomöostase-insulin-und-glukagon'
 const S7 = 'diabetes-mellitus-und-perioperatives-management'
 const S8 = 'kalziumhomöostase-und-nebenschilddrüse'
 const S9 = 'wasserhaushalt-adh-siadh-und-diabetes-insipidus'
+const S10 = 'karzinoid-und-neuroendokrine-tumoren'
+const S11 = 'wachstumshormon-prolaktin-und-ihre-überproduktion'
 
 export const entries: GlossaryEntry[] = [
   {
@@ -166,5 +168,68 @@ export const entries: GlossaryEntry[] = [
     chapter: CHAPTER,
     section: S9,
     short: 'Fehlendes (zentral) oder unwirksames (renal) ADH mit Polyurie, verdünntem Urin und Hypernatriämie; zentral mit Desmopressin behandelt.',
+  },
+  {
+    term: 'Karzinoidsyndrom',
+    aliases: ['carcinoid syndrome'],
+    chapter: CHAPTER,
+    section: S10,
+    short: 'Flush, Durchfall, Bronchospasmus und rechtsseitige Klappenfibrose durch Mediatoren neuroendokriner Tumoren, die die Leber umgehen.',
+  },
+  {
+    term: 'Karzinoidkrise',
+    aliases: ['carcinoid crisis'],
+    chapter: CHAPTER,
+    section: S10,
+    short: 'Perioperative Entgleisung mit extremer Hypotonie, Flush und Bronchospasmus; behandelt wird mit Octreotid, nicht mit Katecholaminen.',
+  },
+  {
+    term: 'Hedinger-Syndrom',
+    aliases: ['Karzinoidherz'],
+    chapter: CHAPTER,
+    section: S10,
+    short: 'Fibrose der rechtsseitigen Herzklappen mit Trikuspidalinsuffizienz und Pulmonalstenose beim Karzinoidsyndrom.',
+  },
+  {
+    term: '5-Hydroxyindolessigsäure',
+    aliases: ['5-HIES'],
+    chapter: CHAPTER,
+    section: S10,
+    short: 'Abbauprodukt des Serotonins im 24-Stunden-Urin, Marker für Diagnose und Verlauf neuroendokriner Tumoren.',
+  },
+  {
+    term: 'Akromegalie',
+    aliases: ['acromegaly'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Überproduktion von Wachstumshormon nach Schluss der Epiphysenfugen mit Weichteilvergrößerung, schwierigem Atemweg und Kardiomyopathie.',
+  },
+  {
+    term: 'IGF-1',
+    aliases: ['Insulin-like growth factor 1', 'Somatomedin C'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Mediator der Wachstumshormonwirkung aus der Leber; wegen des stabilen Tagesspiegels der diagnostische Parameter.',
+  },
+  {
+    term: 'Prolaktinom',
+    aliases: ['prolactinoma'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Häufigstes Hypophysenadenom; wird primär mit Dopaminagonisten behandelt und nur bei deren Versagen operiert.',
+  },
+  {
+    term: 'Hungry-Bone-Syndrom',
+    aliases: ['hungry bone syndrome'],
+    chapter: CHAPTER,
+    section: S8,
+    short: 'Anhaltender Kalzium-, Phosphat- und Magnesiumbedarf nach Entfernung eines lange aktiven Nebenschilddrüsenadenoms.',
+  },
+  {
+    term: 'Hyperkalzämische Krise',
+    aliases: ['hypercalcaemic crisis'],
+    chapter: CHAPTER,
+    section: S8,
+    short: 'Ab etwa 3,5 mmol/l Gesamtkalzium: Polyurie, Exsikkose, Verwirrtheit, verkürztes QT; zuerst Volumen, dann Bisphosphonat.',
   },
 ]

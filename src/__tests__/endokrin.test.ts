@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import {
   anionGap,
+  dkaCourse,
   cortisolCircadian,
   correctedCalcium,
   insulinGlucagonBalance,
   perioperativeHydrocortisone,
   plasmaOsmolality,
+  potassiumRule,
   STEROID_EQUIV,
   tshFromT4,
 } from '../widgets/physio/models/endokrin'
@@ -73,5 +75,53 @@ describe('Kalziumkorrektur', () => {
   it('hebt bei Hypoalbuminämie das gemessene Kalzium an', () => {
     expect(correctedCalcium(2.1, 20)).toBeCloseTo(2.5, 5)
     expect(correctedCalcium(2.4, 40)).toBeCloseTo(2.4, 5)
+  })
+})
+
+describe('Verlauf der Ketoazidosetherapie', () => {
+  const base = { potassium: 20, glucose0: 28, potassium0: 5, pH0: 7.1 }
+
+  it('senkt den Blutzucker umso schneller, je höher die Insulinrate ist', () => {
+    const langsam = dkaCourse({ ...base, insulin: 0.05 })
+    const schnell = dkaCourse({ ...base, insulin: 0.2 })
+    expect(schnell[4].glucose).toBeLessThan(langsam[4].glucose)
+    expect(langsam[0].glucose).toBe(28)
+  })
+
+  it('bremst den Abfall unterhalb der Glukosezufuhrschwelle', () => {
+    const c = dkaCourse({ ...base, insulin: 0.1 })
+    const unter = c.find((s) => s.glucose < 14)!
+    expect(unter).toBeDefined()
+    expect(c[c.length - 1].glucose).toBeGreaterThanOrEqual(4)
+  })
+
+  it('lässt das Kalium bei hoher Insulinrate in den gefährlichen Bereich fallen', () => {
+    const c = dkaCourse({ ...base, insulin: 0.2 })
+    const tiefstes = c.reduce((a, b) => (b.potassium < a.potassium ? b : a))
+    expect(tiefstes.potassium).toBeLessThan(3.3)
+  })
+
+  it('hält das Kalium bei ausreichender Zufuhr stabil', () => {
+    const c = dkaCourse({ ...base, insulin: 0.1, potassium: 30 })
+    const tiefstes = c.reduce((a, b) => (b.potassium < a.potassium ? b : a))
+    expect(tiefstes.potassium).toBeGreaterThan(4)
+  })
+
+  it('normalisiert den pH nicht über 7,4 hinaus', () => {
+    const c = dkaCourse({ ...base, insulin: 0.2 })
+    expect(c[c.length - 1].pH).toBeLessThanOrEqual(7.4)
+    expect(c[c.length - 1].pH).toBeGreaterThan(c[0].pH)
+  })
+})
+
+describe('Kaliumregel bei Ketoazidose', () => {
+  it('stellt das Insulin unter 3,3 mmol/l zurück', () => {
+    expect(potassiumRule(3).holdInsulin).toBe(true)
+    expect(potassiumRule(4).holdInsulin).toBe(false)
+  })
+
+  it('substituiert im mittleren Bereich und pausiert bei hohem Kalium', () => {
+    expect(potassiumRule(4).infusion).toBe(20)
+    expect(potassiumRule(5.8).infusion).toBe(0)
   })
 })

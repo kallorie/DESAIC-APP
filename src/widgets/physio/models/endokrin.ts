@@ -180,3 +180,67 @@ export const ADH_STATES = [
     therapie: 'Desmopressin, Volumen',
   },
 ] as const
+
+/* ---------------------------------------------------------------------------
+ * Verlauf der Ketoazidosetherapie
+ * ------------------------------------------------------------------------- */
+
+export interface DkaState {
+  /** Stunde seit Therapiebeginn. */
+  t: number
+  /** Blutzucker in mmol/l. */
+  glucose: number
+  /** Serumkalium in mmol/l. */
+  potassium: number
+  /** pH-Wert. */
+  pH: number
+}
+
+export interface DkaSettings {
+  /** Insulinrate in Einheiten je kg und Stunde. */
+  insulin: number
+  /** Kaliumzufuhr in mmol/h. */
+  potassium: number
+  /** Ausgangsblutzucker in mmol/l. */
+  glucose0: number
+  /** Ausgangskalium im Serum in mmol/l. */
+  potassium0: number
+  /** Ausgangs-pH. */
+  pH0: number
+  /** Glukose 10 % ab einem Blutzucker unter diesem Wert. */
+  glucoseInfusionBelow?: number
+}
+
+/**
+ * Didaktische Näherung des Verlaufs unter Therapie: Insulin senkt den
+ * Blutzucker, stoppt die Ketogenese und treibt Kalium in die Zelle, Flüssigkeit
+ * und Insulin heben den pH. Der Kaliumabfall ist die gefährlichste Größe, weil
+ * das Gesamtkörperkalium trotz normalen oder hohen Serumwerts vermindert ist.
+ */
+export function dkaCourse(s: DkaSettings, hours = 12): DkaState[] {
+  const out: DkaState[] = []
+  let glucose = s.glucose0
+  let potassium = s.potassium0
+  let pH = s.pH0
+  const below = s.glucoseInfusionBelow ?? 14
+  for (let t = 0; t <= hours; t++) {
+    out.push({ t, glucose, potassium, pH: Math.min(7.4, pH) })
+    // Blutzuckerabfall etwa 3 mmol/l je 0,1 E/kg/h, gebremst durch Glukosezufuhr
+    const fall = s.insulin * 30
+    glucose = Math.max(4, glucose - (glucose < below ? fall * 0.3 : fall))
+    // Insulin verschiebt Kalium nach intrazellulär, die Zufuhr gleicht aus:
+    // Annäherung an ein Gleichgewicht aus Insulinrate und Kaliumzufuhr
+    const target = Math.max(2, Math.min(6, 5 - s.insulin * 20 + s.potassium * 0.05))
+    potassium = potassium + (target - potassium) * 0.3
+    // pH nähert sich dem Normalwert, je nach Insulinwirkung
+    pH = pH + (7.4 - pH) * Math.min(1, s.insulin * 2)
+  }
+  return out
+}
+
+/** Kaliumzufuhr nach Serumkalium: unter 3,3 mmol/l wird Insulin zurückgestellt. */
+export function potassiumRule(serumK: number): { infusion: number; holdInsulin: boolean; note: string } {
+  if (serumK < 3.3) return { infusion: 20, holdInsulin: true, note: 'Insulin zurückstellen, bis das Kalium über 3,3 mmol/l liegt' }
+  if (serumK <= 5.2) return { infusion: 20, holdInsulin: false, note: '20–30 mmol je Liter Infusionslösung' }
+  return { infusion: 0, holdInsulin: false, note: 'kein Kalium, stündlich kontrollieren' }
+}

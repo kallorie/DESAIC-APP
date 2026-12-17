@@ -226,6 +226,147 @@ const questions: Question[] = [
     explanation:
       'Hyponatriämie bei konzentriertem Urin und normalem Volumen ist typisch für das SIADH, eine unangemessen hohe ADH-Wirkung mit Wasserretention. Die Therapie ist eine Flüssigkeitsrestriktion.',
   },
+  {
+    id: 'endo-mtf-7',
+    type: 'mtf',
+    stem: 'Zur Therapie der diabetischen Ketoazidose:',
+    items: [
+      {
+        text: 'Bei einem Serumkalium unter 3,3 mmol/l wird die Insulingabe zurückgestellt.',
+        correct: true,
+        explanation: 'Insulin treibt Kalium in die Zelle; es droht eine bedrohliche Hypokaliämie.',
+      },
+      {
+        text: 'Die Insulininfusion wird beendet, sobald der Blutzucker normal ist.',
+        correct: false,
+        explanation: 'Ziel ist das Ende der Ketogenese; unter 14 mmol/l wird Glukose 10 % zugesetzt und das Insulin fortgeführt.',
+      },
+      {
+        text: 'Das Flüssigkeitsdefizit beträgt typischerweise 5–7 Liter.',
+        correct: true,
+        explanation: 'Etwa 100 ml/kg; allein die Rehydratation senkt den Blutzucker deutlich.',
+      },
+      {
+        text: 'Bikarbonat wird routinemäßig gegeben, um die Azidose rasch auszugleichen.',
+        correct: false,
+        explanation: 'Allenfalls bei einem pH unter 6,9; es verschlechtert die intrazelluläre Azidose und senkt das Kalium weiter.',
+      },
+      {
+        text: 'Ein zu rascher Abfall von Blutzucker und Osmolalität begünstigt ein Hirnödem.',
+        correct: true,
+        explanation: 'Besonders bei Kindern und Jugendlichen; angestrebt wird ein Abfall von 3–4 mmol/l je Stunde.',
+      },
+    ],
+  },
+  {
+    id: 'endo-mtf-8',
+    type: 'mtf',
+    stem: 'Zum Karzinoidsyndrom:',
+    items: [
+      {
+        text: 'Ein Tumor im Stromgebiet der Pfortader löst ohne Lebermetastasen meist kein Syndrom aus.',
+        correct: true,
+        explanation: 'Die Leber inaktiviert die Mediatoren im ersten Durchgang.',
+      },
+      {
+        text: 'Die Klappenfibrose betrifft typischerweise Mitral- und Aortenklappe.',
+        correct: false,
+        explanation: 'Betroffen sind die rechtsseitigen Klappen, weil die Lunge Serotonin abbaut.',
+      },
+      {
+        text: 'Bei der Karzinoidkrise ist Octreotid dem Noradrenalin vorzuziehen.',
+        correct: true,
+        explanation: 'Katecholamine können über β-Rezeptoren am Tumor die Mediatorfreisetzung steigern.',
+      },
+      {
+        text: 'Die 5-Hydroxyindolessigsäure im 24-Stunden-Urin ist der Marker der Serotoninproduktion.',
+        correct: true,
+        explanation: 'Sie dient der Diagnose und der Verlaufskontrolle.',
+      },
+      {
+        text: 'Morphin ist das Opioid der Wahl, weil es den Flush unterdrückt.',
+        correct: false,
+        explanation: 'Es setzt Histamin frei und kann eine Krise auslösen; bevorzugt werden Fentanyl oder Sufentanil.',
+      },
+    ],
+  },
+  {
+    id: 'endo-mtf-9',
+    type: 'mtf',
+    stem: 'Zur perioperativen Steroidsubstitution:',
+    items: [
+      {
+        text: 'Wer über mehr als drei Wochen mehr als 20 mg Prednisolonäquivalent täglich eingenommen hat, gilt als insuffizient.',
+        correct: true,
+        explanation: 'Die Achse erholt sich erst über Wochen bis Monate; die Anamnese reicht bis zwölf Monate zurück.',
+      },
+      {
+        text: 'Dexamethason ist zur Substitution geeignet, weil es am längsten wirkt.',
+        correct: false,
+        explanation: 'Ihm fehlt die mineralokortikoide Wirkung; substituiert wird mit Hydrokortison.',
+      },
+      {
+        text: 'Bei großen Eingriffen werden etwa 100 mg Hydrokortison zur Einleitung und 200 mg über 24 h gegeben.',
+        correct: true,
+        explanation: 'Danach wird die Dosis täglich halbiert bis zur Ausgangsdosis.',
+      },
+      {
+        text: 'Unter einer Dauertherapie mit weniger als 5 mg Prednisolonäquivalent ist keine zusätzliche Gabe nötig.',
+        correct: true,
+        explanation: 'Diese Dosis liegt unter der normalen Tagesproduktion.',
+      },
+      {
+        text: 'Ab etwa 100 mg Hydrokortison täglich muss Fludrokortison zusätzlich gegeben werden.',
+        correct: false,
+        explanation: 'Umgekehrt: Die mineralokortikoide Wirkung des Hydrokortisons reicht dann aus, Fludrokortison kann pausieren.',
+      },
+    ],
+  },
+  {
+    id: 'endo-sba-4',
+    type: 'sba',
+    stem: 'Bei einem Patienten mit Phäochromozytom wird zur Vorbereitung ein Betablocker verordnet, bevor eine α-Blockade begonnen wurde. Welche Folge ist zu befürchten?',
+    options: [
+      'Hypertensive Krise mit Lungenödem',
+      'Therapierefraktäre Bradykardie',
+      'Hypoglykämie durch gesteigerte Insulinsekretion',
+      'Abfall des peripheren Widerstands mit Schock',
+      'Paradoxe Tachyarrhythmie durch Reflexaktivierung',
+    ],
+    answer: 0,
+    explanation:
+      'Die Betablockade hebt die β₂-vermittelte Vasodilatation auf, sodass die α-vermittelte Vasokonstriktion ungebremst wirkt. Zusammen mit der negativen Inotropie kann eine hypertensive Krise mit Lungenödem entstehen. Deshalb wird stets zuerst α-blockiert.',
+  },
+  {
+    id: 'endo-sba-5',
+    type: 'sba',
+    stem: 'Eine 68-jährige Patientin unter Empagliflozin wird am zweiten Tag nach einer Hemikolektomie zunehmend tachypnoeisch. Der Blutzucker beträgt 9,8 mmol/l, der pH 7,18, das Bikarbonat 12 mmol/l und die Anionenlücke 24 mmol/l. Welche Untersuchung sichert die Diagnose?',
+    options: [
+      'β-Hydroxybutyrat im Blut',
+      'Laktat im Blut',
+      'Ketonkörper im Urinstreifentest',
+      'Osmolalität im Serum',
+      'Kortisol und ACTH im Serum',
+    ],
+    answer: 0,
+    explanation:
+      'SGLT2-Hemmer begünstigen eine euglykäme Ketoazidose, die wegen des normalen Blutzuckers übersehen wird. Der Urinstreifen misst Acetoacetat und kann im Verlauf irreführen; das β-Hydroxybutyrat im Blut ist der verlässliche Parameter.',
+  },
+  {
+    id: 'endo-sba-6',
+    type: 'sba',
+    stem: 'Bei der Behandlung einer thyreotoxischen Krise soll Jod gegeben werden. Wann?',
+    options: [
+      'Frühestens eine Stunde nach dem Thionamid',
+      'Zeitgleich mit dem Thionamid',
+      'Vor dem Thionamid, um die Freisetzung sofort zu hemmen',
+      'Erst nach Normalisierung der Körpertemperatur',
+      'Nur bei Versagen von Betablocker und Thionamid nach 24 h',
+    ],
+    answer: 0,
+    explanation:
+      'Jod hemmt die Freisetzung der Hormone, dient aber zugleich als Substrat der Synthese. Vor einem Thionamid gegeben würde es die Produktion steigern. Deshalb wird es frühestens eine Stunde nach Thiamazol oder Propylthiouracil verabreicht.',
+  },
 ]
 
 export default questions
