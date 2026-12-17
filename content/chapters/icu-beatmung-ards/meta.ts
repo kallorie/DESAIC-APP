@@ -3,7 +3,7 @@ import type { ChapterMeta } from '../../../src/content/types'
 const meta: ChapterMeta = {
   id: 'icu-beatmung-ards',
   title: 'Respiratorisches Versagen, Beatmung und ARDS',
-  summary: 'Typ-I- und Typ-II-Versagen, Beatmungsformen, Beatmungskurven und Asynchronien, lungenprotektive Beatmung, ARDS, High-Flow, NIV und Entwöhnung',
+  summary: 'Typ-I- und Typ-II-Versagen, Beatmungsformen, Beatmungskurven und Asynchronien, lungenprotektive Beatmung, ARDS, High-Flow, NIV und Entwöhnung; Bauchlage im Detail; extrakorporaler Gasaustausch mit Rezirkulation und Kohlendioxidelimination; prolongiertes Weaning und Tracheotomie',
   syllabus: ['icu.resp'],
   sources: [
     { book: 'zwissler', chapter: 'Kap. 135 Respiratorische Insuffizienz', pages: '1912–1924' },
@@ -20,8 +20,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/required-reading/respiratory-system/Chapter%20552/interpreting-shape-pressure-waveform',
     },
   ],
-  minutes: 60,
-  version: 2,
+  minutes: 95,
+  version: 3,
 }
 
 export default meta

@@ -144,6 +144,147 @@ const questions: Question[] = [
     explanation:
       'Die Anstrengung des Patienten zieht den Atemwegsdruck nach unten, während der Fluss geregelt bleibt. Bronchospasmus und abgeknickter Tubus erhöhen den Spitzendruck und vergrößern den Abstand zum Plateaudruck. Autotriggerung erzeugt zusätzliche Hübe, keine Delle.',
   },
+  {
+    id: 'mtf-ecmo-grundlagen',
+    type: 'mtf',
+    stem: 'Zur veno-venösen ECMO:',
+    items: [
+      {
+        text: 'Die erreichbare arterielle Sättigung hängt vom Verhältnis des wirksamen Flusses zum Herzzeitvolumen ab.',
+        correct: true,
+        explanation: 'Was durch die Maschine läuft, kommt voll gesättigt zurück; der Rest behält seine venöse Sättigung.',
+      },
+      {
+        text: 'Ein steigendes Herzzeitvolumen verbessert die Oxygenierung unter ECMO.',
+        correct: false,
+        explanation: 'Es verdünnt das oxygenierte Blut und senkt die Sättigung, ohne dass sich an der Maschine etwas ändert.',
+      },
+      {
+        text: 'Der Sweepgasfluss steuert die Kohlendioxidelimination.',
+        correct: true,
+        explanation: 'Der Blutfluss steuert die Oxygenierung.',
+      },
+      {
+        text: 'Die veno-venöse ECMO unterstützt auch den Kreislauf.',
+        correct: false,
+        explanation: 'Sie gibt in den rechten Vorhof zurück; die Pumpfunktion muss das eigene Herz tragen.',
+      },
+      {
+        text: 'Bei Hypoxämie unter ECMO zählen auch Fiebersenkung, Sedierung und Relaxierung zu den Maßnahmen.',
+        correct: true,
+        explanation: 'Sie senken den Sauerstoffverbrauch und damit das nötige Herzzeitvolumen.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-rezirkulation',
+    type: 'mtf',
+    stem: 'Zur Rezirkulation unter veno-venöser ECMO:',
+    items: [
+      {
+        text: 'Sie vermindert den wirksamen Fluss, ohne den angezeigten Fluss zu ändern.',
+        correct: true,
+        explanation: 'Das angesaugte Blut ist bereits oxygeniert und nimmt keinen weiteren Sauerstoff auf.',
+      },
+      {
+        text: 'Eine auffällig hohe Sättigung im abführenden Schenkel spricht dafür.',
+        correct: true,
+        explanation: 'Zusammen mit niedriger arterieller Sättigung ist das der entscheidende Hinweis.',
+      },
+      {
+        text: 'Ein hoher Blutfluss vermindert die Rezirkulation.',
+        correct: false,
+        explanation: 'Er begünstigt sie, ebenso ein geringer Kanülenabstand und eine niedrige Volumenfüllung.',
+      },
+      {
+        text: 'Die femoro-femorale Konfiguration hat die geringste Rezirkulation.',
+        correct: false,
+        explanation: 'Dort ist der Abstand am kleinsten und die Rezirkulation am höchsten.',
+      },
+      {
+        text: 'Eine Lagekorrektur der Kanülen erfolgt unter Echokontrolle.',
+        correct: true,
+        explanation: 'Zusätzlich werden der Fluss vermindert und die Volumenfüllung optimiert.',
+      },
+    ],
+  },
+  {
+    id: 'mtf-bauchlage-details',
+    type: 'mtf',
+    stem: 'Zur Bauchlage beim ARDS:',
+    items: [
+      {
+        text: 'Ihr Nutzen beruht vor allem auf einer gleichmäßigeren Verteilung der Belüftung.',
+        correct: true,
+        explanation: 'Die Durchblutung bleibt weitgehend dorsal betont; die dorsalen Abschnitte werden wieder belüftet.',
+      },
+      {
+        text: 'Belegt ist der Nutzen ab einem Horovitz-Quotienten unter 150 mmHg.',
+        correct: true,
+        explanation: 'Bei FiO₂ mindestens 0,6 und PEEP mindestens 5 cmH₂O, Beginn in den ersten 36 Stunden.',
+      },
+      {
+        text: 'Zyklen von acht Stunden sind ausreichend.',
+        correct: false,
+        explanation: 'Belegt sind mindestens 16 Stunden; kürzere Intervalle zeigten keinen Effekt.',
+      },
+      {
+        text: 'Ein fehlender Anstieg des Sauerstoffpartialdrucks beendet die Bauchlage.',
+        correct: false,
+        explanation: 'Der Anstieg ist kein Kriterium für die Fortsetzung; entscheidend ist der Verlauf des Krankheitsbildes.',
+      },
+      {
+        text: 'Druckstellen und Lagerungsschäden des Plexus brachialis sind die häufigsten Komplikationen.',
+        correct: true,
+        explanation: 'Vorbeugung durch Polsterung, Schwimmerposition der Arme und Kontrolle alle zwei Stunden.',
+      },
+    ],
+  },
+  {
+    id: 'sba-ecmo-hypoxie',
+    type: 'sba',
+    stem: 'Ein Patient an veno-venöser ECMO mit 4 l/min Blutfluss entwickelt Fieber von 39,5 °C; die arterielle Sättigung fällt von 90 auf 80 %, der Sweepgasfluss steht bei 100 % Sauerstoff. Was ist zuerst sinnvoll?',
+    options: [
+      'Fieber senken, Sedierung vertiefen und den Blutfluss erhöhen',
+      'Sauerstoffkonzentration im Sweepgas steigern',
+      'Sweepgasfluss verdoppeln',
+      'Tidalvolumen am Beatmungsgerät erhöhen',
+      'PEEP auf 20 cmH₂O steigern',
+    ],
+    answer: 0,
+    explanation:
+      'Fieber steigert Verbrauch und Herzzeitvolumen und verdünnt das oxygenierte Blut. Am Oxygenator ist bei 100 % nichts zu gewinnen; der Sweepgasfluss betrifft nur das Kohlendioxid.',
+  },
+  {
+    id: 'sba-eccor',
+    type: 'sba',
+    stem: 'Bei einer Patientin mit exazerbierter COPD und hyperkapnischem Versagen wird ein Verfahren mit 0,8 l/min Blutfluss erwogen. Was leistet es?',
+    options: [
+      'Entfernung eines erheblichen Teils des Kohlendioxids, aber keine relevante Oxygenierung',
+      'Vollständigen Ersatz des Gasaustauschs',
+      'Unterstützung des Kreislaufs',
+      'Oxygenierung bei erhaltener Spontanatmung',
+      'Nichts, da unter 2 l/min kein Gasaustausch stattfindet',
+    ],
+    answer: 0,
+    explanation:
+      'Kohlendioxid ist weit besser löslich: 1 l/min entfernt etwa die Hälfte der Produktion. Für eine Oxygenierung sind Flüsse um 4 bis 6 l/min nötig.',
+  },
+  {
+    id: 'sba-weaning-versagen',
+    type: 'sba',
+    stem: 'Ein Patient mit Herzinsuffizienz scheitert wiederholt am Spontanatemversuch; nach 20 min steigen Atemfrequenz und Blutdruck, es treten feuchte Rasselgeräusche auf. Was ist die wahrscheinlichste Ursache?',
+    options: [
+      'Kardiale Dekompensation durch den Wegfall des Überdrucks',
+      'Zwerchfellschwäche',
+      'Delir',
+      'Zu niedrige Sedierung',
+      'Mangelernährung',
+    ],
+    answer: 0,
+    explanation:
+      'Der Wegfall des intrathorakalen Überdrucks erhöht venösen Rückstrom und linksventrikuläre Nachlast; es entsteht ein Lungenödem. Behandelt wird kardial, nicht mit weiteren Versuchen.',
+  },
 ]
 
 export default questions
