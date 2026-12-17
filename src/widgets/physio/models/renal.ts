@@ -175,3 +175,97 @@ export function medullaryOsmolality(adh: number) {
   const urea = 600 * adh
   return { nacl, urea, total: nacl + urea }
 }
+
+/* ---------------------------------------------------------------------------
+ * Kalzium, Magnesium und Phosphat
+ * ------------------------------------------------------------------------ */
+
+export interface DivalentIon {
+  id: 'kalzium' | 'magnesium' | 'phosphat'
+  label: string
+  /** Anteil des Plasmagehalts, der frei filtriert wird (Rest ist eiweißgebunden). */
+  filterable: number
+  /** Anteile der Rückresorption nach Nephronabschnitt, bezogen auf die filtrierte Menge. */
+  proximal: number
+  /** Dicker aufsteigender Schenkel, parazellulär und vom Spannungsgradienten getrieben. */
+  thickAscending: number
+  distal: number
+  reference: string
+}
+
+export const DIVALENT_IONS: DivalentIon[] = [
+  {
+    id: 'kalzium',
+    label: 'Kalzium',
+    filterable: 0.6,
+    proximal: 0.65,
+    thickAscending: 0.25,
+    distal: 0.08,
+    reference: 'ionisiert 1,1–1,3 mmol/l',
+  },
+  {
+    id: 'magnesium',
+    label: 'Magnesium',
+    filterable: 0.75,
+    proximal: 0.2,
+    thickAscending: 0.65,
+    distal: 0.12,
+    reference: 'Serum 0,7–1,1 mmol/l',
+  },
+  {
+    id: 'phosphat',
+    label: 'Phosphat',
+    filterable: 0.9,
+    proximal: 0.8,
+    thickAscending: 0.02,
+    distal: 0.03,
+    reference: 'Serum 0,8–1,5 mmol/l',
+  },
+]
+
+export interface DivalentModifiers {
+  /** Parathormonwirkung: 0 fehlend, 1 normal, 2 gesteigert. */
+  pth?: number
+  /** Schleifendiuretikum: hebt den Spannungsgradienten im aufsteigenden Schenkel auf. */
+  loopDiuretic?: boolean
+}
+
+export interface DivalentHandling {
+  proximal: number
+  thickAscending: number
+  distal: number
+  reabsorbed: number
+  /** Fraktionelle Exkretion, bezogen auf die filtrierte Menge. */
+  excreted: number
+}
+
+/**
+ * Rückresorption der zweiwertigen Ionen unter dem Einfluss von Parathormon
+ * und Schleifendiuretika. Parathormon steigert die Kalziumrückresorption im
+ * distalen Tubulus und hemmt die Phosphatrückresorption im proximalen;
+ * Schleifendiuretika heben die parazelluläre Triebkraft im aufsteigenden
+ * Schenkel auf und steigern deshalb die Kalzium- und Magnesiumausscheidung.
+ */
+export function divalentHandling(ion: DivalentIon, mods: DivalentModifiers = {}): DivalentHandling {
+  const pth = mods.pth ?? 1
+  const loop = mods.loopDiuretic ?? false
+
+  let proximal = ion.proximal
+  let thickAscending = ion.thickAscending
+  let distal = ion.distal
+
+  if (ion.id === 'phosphat') proximal = clamp01(ion.proximal * (1 - 0.35 * (pth - 1)))
+  if (ion.id === 'kalzium') {
+    const rest = 1 - (ion.proximal + ion.thickAscending + ion.distal)
+    distal = clamp01(ion.distal + rest * 0.5 * (pth - 1))
+  }
+
+  if (loop && (ion.id === 'kalzium' || ion.id === 'magnesium')) thickAscending = thickAscending * 0.2
+
+  const reabsorbed = clamp01(proximal + thickAscending + distal)
+  return { proximal, thickAscending, distal, reabsorbed, excreted: 1 - reabsorbed }
+}
+
+function clamp01(value: number) {
+  return Math.min(1, Math.max(0, value))
+}

@@ -28,6 +28,22 @@ const cards: Flashcard[] = [
     front: 'Frustrane Triggerung: Ursache und wirksame Maßnahme?',
     back: 'Ursache meist intrinsischer PEEP, den der Patient erst überwinden muss.\nWirksam: externen PEEP auf etwa 80 % des intrinsischen anheben, Exspiration verlängern, Obstruktion behandeln.\nNur den Trigger empfindlicher stellen erzeugt Autotriggerung.',
   },
+  { id: 'ecmo-vv-prinzip', front: 'Prinzip der veno-venösen ECMO?', back: 'Venöses Blut entnehmen, in der Membran oxygenieren und entkohlen, in den rechten Vorhof zurückgeben.\nUnterstützt die Lunge, nicht den Kreislauf.' },
+  { id: 'ecmo-sao2-mischung', front: 'Wovon hängt die Sättigung unter VV-ECMO ab?', back: 'Vom Verhältnis des wirksamen Maschinenflusses zum Herzzeitvolumen.\n4 l/min bei HZV 5 l/min → etwa 85–90 %; bei HZV 8 l/min deutlich weniger.' },
+  { id: 'ecmo-steuerung', front: 'Was steuert was an der ECMO?', back: 'Blutfluss → Oxygenierung.\nSweepgasfluss → Kohlendioxid.\nEine Hypoxämie ist fast nie ein Problem des Oxygenators.' },
+  { id: 'ecmo-hypoxie-massnahmen', front: 'Maßnahmen bei Hypoxämie unter VV-ECMO?', back: 'Fluss erhöhen, Rezirkulation vermindern, Verbrauch senken (Fieber, Sedierung, Relaxierung), Hämoglobin anheben.\nAm Gas ist bei 100 % nichts zu gewinnen.' },
+  { id: 'ecmo-rezirkulation', front: 'Rezirkulation erkennen?', back: 'Hohe Sättigung im abführenden Schenkel bei niedriger arterieller Sättigung.\nBegünstigt durch kleinen Kanülenabstand, hohen Fluss, niedrige Füllung, niedriges HZV.' },
+  { id: 'ecmo-kanuelen', front: 'Kanülierungsformen der VV-ECMO?', back: 'Femoro-jugulär: Entnahme V. cava inferior, Rückgabe nahe rechtem Vorhof.\nDoppellumig jugulär: mobilisierbar, genaue Lage nötig.\nFemoro-femoral: höchste Rezirkulation.' },
+  { id: 'ecmo-beatmung', front: 'Beatmung unter ECMO?', back: 'Ruhestellung: VT 3–4 ml/kg IBW oder ΔP höchstens 10–15 cmH₂O, niedrige Frequenz, PEEP 10–15 cmH₂O, FiO₂ senken.\nNiedriger Driving Pressure geht mit besserem Überleben einher.' },
+  { id: 'ecco2r', front: 'Extrakorporale CO₂-Elimination?', back: 'Blutfluss 0,4–1,5 l/min genügt, weil CO₂ gut löslich ist; 1 l/min entfernt etwa die Hälfte der Produktion.\nÜberlebensvorteil nicht belegt, Blutungsrisiko bleibt.' },
+  { id: 'bauchlage-mechanismus', front: 'Wirkmechanismus der Bauchlage?', back: 'Gleichmäßigere Verteilung der Belüftung: dorsale Abschnitte werden entlastet und wieder belüftet, ventrale Überdehnung sinkt.\nDie Durchblutung bleibt dorsal betont.' },
+  { id: 'bauchlage-kriterien', front: 'Belegte Bedingungen der Bauchlage?', back: 'Horovitz unter 150 mmHg bei FiO₂ ≥ 0,6 und PEEP ≥ 5 cmH₂O.\nBeginn in den ersten 36 h, mindestens 16 h je Zyklus.' },
+  { id: 'bauchlage-praxis', front: 'Praktische Punkte der Bauchlagerung?', back: 'Vier bis fünf Personen, eine führt den Tubus.\nErnährung pausieren, Magen entleeren, Zugänge sichern, Augen schützen.\nKontrolle von Druckstellen alle zwei Stunden.' },
+  { id: 'weaning-gruppen', front: 'Weaning-Gruppen?', back: '1: sofort erfolgreich.\n2: bis drei Spontanatemversuche oder sieben Tage.\n3: prolongiert, darüber hinaus oder gar nicht.' },
+  { id: 'weaning-prolongiert', front: 'Vorgehen beim prolongierten Weaning?', back: 'Wechsel aus belastenden Phasen und ausreichender Erholung, meist nächtliche Entlastung.\nNicht täglich bis zur Erschöpfung belasten.' },
+  { id: 'sbt-versagen', front: 'Ursachen eines gescheiterten Spontanatemversuchs?', back: 'Kardiale Dekompensation durch Wegfall des Überdrucks, Atemwegsobstruktion, Zwerchfellschwäche, Delir, Mangelernährung, zu tiefe Sedierung.' },
+  { id: 'tracheotomie-nutzen', front: 'Nutzen der Tracheotomie?', back: 'Weniger Totraum und Atemarbeit, einfachere Pflege und Mobilisation, weniger Sedierung, Sprechen und Schlucken mit Ventil möglich.\nFrühe gegen späte Anlage ohne Überlebensvorteil.' },
+  { id: 'tracheotomie-kontra', front: 'Grenzen der perkutanen Dilatationstracheotomie?', back: 'Schwierige Anatomie, Struma, nicht korrigierbare Gerinnungsstörung, hoher Beatmungsbedarf.\nDann chirurgische Anlage.' },
 ]
 
 export default cards

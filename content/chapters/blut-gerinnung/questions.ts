@@ -268,6 +268,154 @@ const questions: Question[] = [
     explanation:
       'Schleimhautblutungen sprechen für eine Störung der primären Hämostase, die verlängerte aPTT bei normalem Quick für einen Mangel im intrinsischen Weg. Beides vereint das von-Willebrand-Syndrom, weil der Faktor zugleich die Adhäsion vermittelt und den Faktor VIII im Plasma trägt. Ein Faktor-XIII-Mangel zeigt normale Globaltests, ein Faktor-XII-Mangel verlängert die aPTT ohne Blutungsneigung, und ein Vitamin-K-Mangel verlängert zuerst den Quick.',
   },
+  {
+    id: 'bg-mtf-immun-grundlagen',
+    type: 'mtf',
+    stem: 'Zum Immunsystem:',
+    items: [
+      {
+        text: 'Natürliche Killerzellen gehören zum angeborenen System.',
+        correct: true,
+        explanation: 'Ebenso Granulozyten, Monozyten und Makrophagen sowie das Komplementsystem.',
+      },
+      {
+        text: 'B-Lymphozyten reifen zu Plasmazellen aus und bilden Antikörper.',
+        correct: true,
+        explanation: 'T-Lymphozyten wirken dagegen zellulär.',
+      },
+      {
+        text: 'Angeborenes und erworbenes System arbeiten streng nacheinander.',
+        correct: false,
+        explanation: 'Die Antigenpräsentation durch Makrophagen und dendritische Zellen verbindet beide.',
+      },
+      {
+        text: 'Das Komplement kann an Fremdoberflächen spontan aktiviert werden.',
+        correct: true,
+        explanation: 'Über den alternativen Weg, etwa an Herz-Lungen-Maschine, Dialysemembran und ECMO.',
+      },
+      {
+        text: 'C3a und C5a wirken gerinnungshemmend.',
+        correct: false,
+        explanation: 'Es sind Anaphylatoxine: Histaminfreisetzung, Chemotaxis, erhöhte Gefäßpermeabilität.',
+      },
+    ],
+  },
+  {
+    id: 'bg-mtf-immunantwort',
+    type: 'mtf',
+    stem: 'Zur perioperativen Immunreaktion:',
+    items: [
+      {
+        text: 'Interleukin 6 erreicht seinen Gipfel etwa sechs Stunden nach dem Schnitt.',
+        correct: true,
+        explanation: 'Es bildet das Ausmaß des Gewebetraumas ab, bei minimalinvasivem Vorgehen niedriger.',
+      },
+      {
+        text: 'Das C-reaktive Protein steigt parallel zum Interleukin 6.',
+        correct: false,
+        explanation: 'Es folgt mit 12 bis 24 Stunden Verzögerung und gipfelt nach etwa zwei Tagen.',
+      },
+      {
+        text: 'Ein weiter steigendes CRP am zweiten postoperativen Tag weist auf eine Komplikation hin.',
+        correct: true,
+        explanation: 'Normalerweise fällt es ab diesem Zeitpunkt.',
+      },
+      {
+        text: 'Postoperative Infektionen treten typischerweise am Operationstag auf.',
+        correct: false,
+        explanation: 'Typisch sind der zweite bis fünfte Tag, in der kompensatorischen Phase mit Lymphopenie.',
+      },
+      {
+        text: 'Hypothermie und Hyperglykämie verstärken die Immunsuppression.',
+        correct: true,
+        explanation: 'Normothermie, gute Analgesie und frühe Mobilisation mildern sie.',
+      },
+    ],
+  },
+  {
+    id: 'bg-mtf-trim',
+    type: 'mtf',
+    stem: 'Zur transfusionsassoziierten Immunmodulation:',
+    items: [
+      {
+        text: 'Der erste Hinweis stammt aus der Transplantationsmedizin.',
+        correct: true,
+        explanation: 'Empfänger mit vorheriger Transfusion stießen Nierentransplantate seltener ab.',
+      },
+      {
+        text: 'Spenderleukozyten gelten als wesentlicher Mechanismus.',
+        correct: true,
+        explanation: 'Dazu lösliche Botenstoffe und Lagerungsprodukte der Konserve.',
+      },
+      {
+        text: 'Ein ursächlicher Zusammenhang mit Tumorrezidiven ist belegt.',
+        correct: false,
+        explanation: 'Er ist nicht belegt; Beobachtungsdaten sind durch Schwere und Blutverlust verzerrt.',
+      },
+      {
+        text: 'Die Leukozytendepletion ist in Deutschland vorgeschrieben.',
+        correct: true,
+        explanation: 'Seit 2001; sie hat die beschriebenen Effekte weitgehend beseitigt.',
+      },
+      {
+        text: 'Wegen der Immunmodulation sollte bei Tumorpatienten grundsätzlich auf Transfusion verzichtet werden.',
+        correct: false,
+        explanation: 'Jede Einheit wird einzeln begründet; die Vorbeugung ist das Patient Blood Management.',
+      },
+    ],
+  },
+  {
+    id: 'bg-sba-crp',
+    type: 'sba',
+    stem: 'Nach einer Kolonresektion ist das CRP am ersten Tag 90 mg/l, am zweiten 140 mg/l und am vierten 190 mg/l bei subfebrilen Temperaturen. Wie ist das zu bewerten?',
+    options: [
+      'Verdacht auf eine Komplikation, etwa eine Anastomoseninsuffizienz',
+      'Normaler postoperativer Verlauf',
+      'Zeichen der kompensatorischen antiinflammatorischen Phase',
+      'Hinweis auf eine Transfusionsreaktion',
+      'Laborfehler, da CRP nach Operationen nicht steigt',
+    ],
+    answer: 0,
+    explanation: 'Das CRP gipfelt normalerweise am zweiten Tag und fällt danach. Ein weiterer Anstieg verlangt eine Suche nach der Ursache.',
+  },
+  {
+    id: 'bg-sba-hlm-sirs',
+    type: 'sba',
+    stem: 'Nach einer Bypassoperation mit Herz-Lungen-Maschine zeigt ein Patient Fieber, Vasodilatation und ein kapilläres Leck ohne Erregernachweis. Was erklärt das Bild am besten?',
+    options: [
+      'Komplementaktivierung über den alternativen Weg an der Fremdoberfläche',
+      'IgE-vermittelte Anaphylaxie',
+      'Hämolytische Transfusionsreaktion',
+      'Septischer Schock durch eine übersehene Infektion',
+      'Maligne Hyperthermie',
+    ],
+    answer: 0,
+    explanation:
+      'Der Kontakt mit großen Fremdoberflächen aktiviert das Komplement; C3a und C5a erzeugen eine systemische Entzündungsreaktion ohne Erreger.',
+  },
+  {
+    id: 'bg-sba-nicht-allergisch',
+    type: 'sba',
+    stem: 'Bei einer Patientin tritt beim Erstkontakt mit einer Substanz unmittelbar ein Flush mit Blutdruckabfall auf; die Tryptase ist normal. Wie ist die Reaktion einzuordnen?',
+    options: [
+      'Nicht allergische Überempfindlichkeitsreaktion',
+      'IgE-vermittelte Anaphylaxie Grad III',
+      'Vasovagale Reaktion',
+      'Mastozytose',
+      'Hereditäres Angioödem',
+    ],
+    answer: 0,
+    explanation:
+      'Erstkontakt und normale Tryptase sprechen gegen eine IgE-Vermittlung. Behandelt wird wie bei Anaphylaxie; eine Hauttestung ist wenig sinnvoll.',
+  },
+  {
+    id: 'bg-sba-il6',
+    type: 'sba',
+    stem: 'Welcher Parameter bildet das Ausmaß des chirurgischen Gewebetraumas am frühesten ab?',
+    options: ['Interleukin 6', 'C-reaktives Protein', 'Leukozytenzahl', 'Procalcitonin', 'Blutsenkungsgeschwindigkeit'],
+    answer: 0,
+    explanation: 'Interleukin 6 steigt binnen zwei bis vier Stunden; das CRP folgt mit einem Tag, Procalcitonin trennt eher Infektion von steriler Entzündung.',
+  },
 ]
 
 export default questions

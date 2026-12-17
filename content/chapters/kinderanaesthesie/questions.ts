@@ -163,6 +163,58 @@ const questions: Question[] = [
       { text: 'Passivrauchen hat keinen Einfluss auf das Risiko.', correct: false, explanation: 'Passivrauchen erhöht das Risiko für Laryngo- und Bronchospasmus.' },
     ],
   },
+  {
+    id: 'mtf-shuntvitium',
+    type: 'mtf',
+    stem: 'Narkose beim Kind mit unkorrigiertem Rechts-links-Shunt:',
+    items: [
+      { text: 'Ein Abfall des systemischen Gefäßwiderstands verstärkt den Shunt.', correct: true, explanation: 'Sinkt der Widerstand im Körperkreislauf, nimmt mehr Blut den Weg an der Lunge vorbei; die Sättigung fällt.' },
+      { text: 'Die inhalative Einleitung flutet schneller an als beim herzgesunden Kind.', correct: false, explanation: 'Sie ist verzögert, weil ein Teil des Blutes die Lunge nicht passiert und sich nicht mit Anästhetikum auflädt.' },
+      { text: 'Intravenöse Einleitungsdosen wirken schneller und werden reduziert.', correct: true, explanation: 'Das Medikament erreicht das Gehirn ohne Verdünnung über die Lunge; es wird langsam und reduziert titriert.' },
+      { text: 'Hyperkapnie und Azidose sind unerheblich für den Shunt.', correct: false, explanation: 'Beide steigern den pulmonalen Gefäßwiderstand und verstärken dadurch den Rechts-links-Shunt.' },
+      { text: 'Ein Vasopressor kann die Sättigung anheben.', correct: true, explanation: 'Die Anhebung des systemischen Widerstands verschiebt den Fluss zurück in die Lunge.' },
+    ],
+  },
+  {
+    id: 'mtf-trisomie21',
+    type: 'mtf',
+    stem: 'Anästhesie bei Trisomie 21:',
+    items: [
+      { text: 'Der Tubus wird eine halbe bis ganze Größe kleiner gewählt.', correct: true, explanation: 'Der subglottische Raum ist enger als nach Alter und Gewicht zu erwarten.' },
+      { text: 'Eine atlantoaxiale Instabilität besteht bei etwa einem Zehntel der Kinder.', correct: true, explanation: 'Der Kopf wird deshalb bei Lagerung und Intubation nicht überstreckt.' },
+      { text: 'Herzfehler sind selten.', correct: false, explanation: 'Etwa die Hälfte der Kinder hat einen Herzfehler, meist einen atrioventrikulären Septumdefekt.' },
+      { text: 'Bei Inhalationseinleitung mit Sevofluran treten gehäuft Bradykardien auf.', correct: true, explanation: 'Herzfrequenz und Blutdruck werden engmaschig überwacht, Atropin liegt bereit.' },
+      { text: 'Eine obstruktive Schlafapnoe ist nicht zu erwarten.', correct: false, explanation: 'Sie ist häufig und begründet eine reduzierte Opioiddosis sowie eine verlängerte Überwachung.' },
+    ],
+  },
+  {
+    id: 'sba-osa-kind',
+    type: 'sba',
+    stem: 'Fünfjähriges Kind mit schwerer obstruktiver Schlafapnoe vor Adenotonsillektomie. Welches Vorgehen ist richtig?',
+    options: [
+      'Die Opioiddosis wird etwa halbiert und nach Wirkung titriert, Nichtopioide und Dexamethason werden genutzt.',
+      'Codein ist das Analgetikum der Wahl, weil es schwächer wirkt als Morphin.',
+      'Die Opioiddosis wird wegen der Tagesmüdigkeit erhöht.',
+      'Das Kind kann nach zwei Stunden Überwachung ambulant entlassen werden.',
+      'Dexamethason ist wegen des Nachblutungsrisikos kontraindiziert.',
+    ],
+    answer: 0,
+    explanation: 'Die nächtliche Hypoxie regelt zentrale µ-Rezeptoren hoch, sodass übliche Dosen zur Atemdepression führen. Codein ist bei Kindern nach Adenotonsillektomie verboten. Bei schwerer Schlafapnoe wird stationär überwacht.',
+  },
+  {
+    id: 'sba-duchenne',
+    type: 'sba',
+    stem: 'Junge mit Duchenne-Muskeldystrophie zur Skoliosekorrektur. Welche Aussage trifft zu?',
+    options: [
+      'Succinylcholin ist verboten, weil es eine Rhabdomyolyse mit Hyperkaliämie auslösen kann.',
+      'Volatile Anästhetika sind das Verfahren der Wahl.',
+      'Nicht depolarisierende Relaxanzien wirken abgeschwächt und werden höher dosiert.',
+      'Eine Relaxometrie ist verzichtbar, weil die Wirkdauer vorhersehbar ist.',
+      'Die Erkrankung betrifft ausschließlich die Skelettmuskulatur.',
+    ],
+    answer: 0,
+    explanation: 'Succinylcholin kann einen hyperkaliämen Herzstillstand auslösen. Bei Duchenne wird total intravenös anästhesiert; nicht depolarisierende Relaxanzien wirken verstärkt und verlängert und werden unter Relaxometrie gegeben. Kardiomyopathie und restriktive Ventilationsstörung gehören zum Bild.',
+  },
 ]
 
 export default questions

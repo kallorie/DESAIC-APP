@@ -80,11 +80,11 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 | 40 | aufwachraum | 4.191 | 8 | 15 | 29 | Abgleich mit Zwißler Kap. 71 | vertieft 17.12.2026, #84, 5.101 Wörter |
 | 41 | regionalanaesthesie-rueckenmarknah | 4.315 | 8 | 12 | 18 | Abgleich mit Zwißler Kap. 51–53; zu wenige Karten | vertieft 17.12.2026, #84, 5.219 Wörter |
 | 42 | pharm-opioide-analgetika | 4.320 | 8 | 9 | 34 | Abgleich mit Zwißler Kap. 19–20; zu wenige Fragen | vertieft 17.12.2026, #84, 5.140 Wörter |
-| 43 | icu-beatmung-ards | 4.468 | 7 | 10 | 19 | Atemmechanik, ECMO, Bauchlage im Detail; zu wenige Karten | prüfen |
-| 44 | atemwegsmanagement | 4.675 | 7 | 9 | 26 | Abgleich mit Zwißler Kap. 41–47; zu wenige Fragen | prüfen |
-| 45 | blut-gerinnung | 4.715 | 10 | 9 | 38 | Immunsystem und perioperative Immunreaktion (Zwißler Kap. 65); zu wenige Fragen | prüfen |
-| 46 | kinderanaesthesie | 5.020 | 9 | 13 | 22 | Abgleich mit Zwißler Kap. 89 | prüfen |
-| 47 | niere-wasser-elektrolyte | 5.031 | 8 | 12 | 30 | Abgleich mit Zwißler Kap. 7–8; Kalzium, Magnesium, Phosphat | prüfen |
+| 43 | icu-beatmung-ards | 4.468 | 7 | 10 | 19 | Atemmechanik, ECMO, Bauchlage im Detail; zu wenige Karten | vertieft 17.12.2026, #85, 4.810 Wörter |
+| 44 | atemwegsmanagement | 4.675 | 7 | 9 | 26 | Abgleich mit Zwißler Kap. 41–47; zu wenige Fragen | vertieft 17.12.2026, #85, 6.226 Wörter |
+| 45 | blut-gerinnung | 4.715 | 10 | 9 | 38 | Immunsystem und perioperative Immunreaktion (Zwißler Kap. 65); zu wenige Fragen | vertieft 17.12.2026, #85, 4.962 Wörter |
+| 46 | kinderanaesthesie | 5.020 | 9 | 13 | 22 | Abgleich mit Zwißler Kap. 89 | vertieft 17.12.2026, #85, 5.161 Wörter |
+| 47 | niere-wasser-elektrolyte | 5.031 | 8 | 12 | 30 | Abgleich mit Zwißler Kap. 7–8; Kalzium, Magnesium, Phosphat | vertieft 17.12.2026, #85, 5.765 Wörter |
 | 48 | praeop-evaluation | 5.086 | 9 | 12 | 19 | Abgleich mit Zwißler Kap. 1–11; zu wenige Karten | prüfen |
 | 49 | saeure-basen-haushalt | 5.147 | 8 | 13 | 32 | Abgleich mit Zwißler Kap. 9 | prüfen |
 | 50 | pharm-inhalationsanaesthetika | 5.162 | 9 | 15 | 33 | Abgleich mit Zwißler Kap. 21 | prüfen |

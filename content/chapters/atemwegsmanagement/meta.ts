@@ -4,7 +4,7 @@ const meta: ChapterMeta = {
   id: 'atemwegsmanagement',
   title: 'Atemwegsmanagement',
   summary:
-    'Einschätzung und ihre Grenzen, Präoxygenierung und Apnoetoleranz, Maske und supraglottische Atemwege, Laryngoskopie und Videolaryngoskopie, Rapid Sequence Induction, Algorithmus Plan A bis D, Wachintubation und Extubation',
+    'Einschätzung und ihre Grenzen, Präoxygenierung und Apnoetoleranz, Maske und supraglottische Atemwege, Laryngoskopie und Videolaryngoskopie, Rapid Sequence Induction, Algorithmus Plan A bis D, Wachintubation und Extubation; Tubus, Cuffdruck und Lagekontrolle; der Atemweg beim Kind sowie bei immobilisierter Halswirbelsäule, Inhalationstrauma und Blutung; Koniotomie in der Praxis',
   syllabus: ['anaes.airway'],
   sources: [
     {
@@ -47,8 +47,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/required-reading/airway-management/Chapter-115/risk-extubation',
     },
   ],
-  minutes: 60,
-  version: 1,
+  minutes: 110,
+  version: 3,
 }
 
 export default meta

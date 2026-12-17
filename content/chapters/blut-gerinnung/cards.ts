@@ -39,6 +39,17 @@ const cards: Flashcard[] = [
   { id: 'blut-c36', front: 'Häufigste Auslöser der perioperativen Anaphylaxie', back: 'Muskelrelaxanzien etwa 60 %, Antibiotika 15 %, Latex 6 %, Chlorhexidin 5 %, Kolloide 4 %. Auslösendes Epitop der Relaxanzien ist die quartäre Ammoniumgruppe.' },
   { id: 'blut-c37', front: 'Adrenalindosis nach Schweregrad der Anaphylaxie', back: 'Grad I keines, Grad II 10 bis 20 µg intravenös, Grad III 50 bis 100 µg intravenös wiederholt, Grad IV 1 mg nach Reanimationsalgorithmus.' },
   { id: 'blut-c38', front: 'Wann ist ein Tryptasewert verwertbar?', back: 'Nur im Vergleich zum Basalwert: Schwelle 1,2 × Basalwert + 2 µg/l. Abnahme 30 bis 120 Minuten nach der Reaktion und Basalwert nach 24 Stunden.' },
+  { id: 'bg-leukozyten-systeme', front: 'Angeborenes und erworbenes Immunsystem?', back: 'Angeboren: Granulozyten, Monozyten/Makrophagen, natürliche Killerzellen, Komplement.\nErworben: T-Lymphozyten (zellulär), B-Lymphozyten (Antikörper).\nBrücke: Antigenpräsentation.' },
+  { id: 'bg-il6', front: 'Rolle von Interleukin 6 perioperativ?', back: 'Anstieg in 2–4 h, Gipfel nach etwa 6 h.\nBester Marker für das Ausmaß des Gewebetraumas; löst die Akute-Phase-Antwort aus.' },
+  { id: 'bg-crp-verlauf', front: 'Verlauf des C-reaktiven Proteins nach Operationen?', back: 'Anstieg nach 12–24 h, Gipfel nach etwa 2 Tagen, dann Abfall.\nWeiterer Anstieg am zweiten Tag: Hinweis auf eine Komplikation.' },
+  { id: 'bg-cars', front: 'Kompensatorische antiinflammatorische Phase?', back: 'Lymphopenie und verminderte Antigenpräsentation nach der Entzündungsantwort.\nErklärt Infektionen am zweiten bis fünften Tag.' },
+  { id: 'bg-immun-modifizierbar', front: 'Was verstärkt, was mildert die perioperative Immunsuppression?', back: 'Verstärkt: Hypothermie, Hyperglykämie, Schmerz, Transfusionen, starke Stressantwort.\nMildert: Normothermie, gute Analgesie, frühe Mobilisation, Transfusionen vermeiden.' },
+  { id: 'bg-marker-wahl', front: 'Il-6, CRP oder Procalcitonin?', back: 'IL-6 misst das Trauma früh, CRP einen Tag später, Procalcitonin trennt am ehesten sterile Entzündung von bakterieller Infektion.\nKeiner ersetzt die Klinik.' },
+  { id: 'bg-trim', front: 'Transfusionsassoziierte Immunmodulation?', back: 'Spenderleukozyten, lösliche Botenstoffe und Lagerungsprodukte dämpfen NK-Zellen und Antigenpräsentation.\nLeukozytendepletion (in Deutschland seit 2001) hat die Effekte weitgehend beseitigt.' },
+  { id: 'bg-komplement-wege', front: 'Aktivierungswege des Komplements?', back: 'Klassisch (Antigen-Antikörper), Lektinweg (Zucker auf Erregern), alternativ (spontan an Fremdoberflächen).\nAlle münden über C3 und C5 in den Membranangriffskomplex.' },
+  { id: 'bg-anaphylatoxine', front: 'Wirkung von C3a und C5a?', back: 'Anaphylatoxine: Histaminfreisetzung aus Mastzellen, Chemotaxis für Granulozyten, erhöhte Gefäßpermeabilität.' },
+  { id: 'bg-fremdoberflaeche', front: 'Systemische Entzündung nach Herz-Lungen-Maschine?', back: 'Alternativer Komplementweg an der Fremdoberfläche: Fieber, Vasodilatation, kapilläres Leck ohne Erreger.\nAuch bei Dialyse und ECMO.' },
+  { id: 'bg-nicht-allergisch', front: 'Nicht allergische Überempfindlichkeitsreaktion erkennen?', back: 'Schon beim Erstkontakt, keine erhöhte Tryptase, kein IgE.\nBehandlung wie Anaphylaxie; Hauttestung wenig sinnvoll.' },
 ]
 
 export default cards

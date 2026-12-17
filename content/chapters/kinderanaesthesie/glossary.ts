@@ -87,6 +87,48 @@ const entries: GlossaryEntry[] = [
     section: 'präoperative-evaluation-nüchternheit-und-prämedikation',
     short: 'Erhöht für Wochen die bronchiale Reagibilität und das Risiko für Laryngo- und Bronchospasmus.',
   },
+  {
+    term: 'Links-rechts-Shunt',
+    aliases: ['Links-rechts-Shunts', 'left-to-right shunt'],
+    chapter: C,
+    section: 'das-kind-mit-begleiterkrankungen',
+    short: 'Zusätzlicher Lungenfluss bei normaler Sättigung; hohe Sauerstoffkonzentration und Hyperventilation verstärken ihn.',
+  },
+  {
+    term: 'Zyanotisches Vitium',
+    aliases: ['zyanotischen Vitiums', 'zyanotische Vitien', 'cyanotic heart disease'],
+    chapter: C,
+    section: 'das-kind-mit-begleiterkrankungen',
+    short: 'Herzfehler mit Rechts-links-Shunt; die Zyanose bessert sich durch Sauerstoff kaum, der systemische Widerstand wird hochgehalten.',
+  },
+  {
+    term: 'Pulmonaler Gefäßwiderstand',
+    aliases: ['pulmonalen Gefäßwiderstands', 'pulmonary vascular resistance', 'PVR'],
+    chapter: C,
+    section: 'das-kind-mit-begleiterkrankungen',
+    short: 'Steigt bei Hypoxie, Hyperkapnie, Azidose, Schmerz, Kälte und hohen Beatmungsdrücken und steuert damit die Shuntrichtung.',
+  },
+  {
+    term: 'Atrioventrikulärer Septumdefekt',
+    aliases: ['AV-Kanal', 'atrioventricular septal defect', 'AVSD'],
+    chapter: C,
+    section: 'das-kind-mit-begleiterkrankungen',
+    short: 'Häufigster Herzfehler bei Trisomie 21; kombinierter Vorhof- und Kammerseptumdefekt mit Klappenbeteiligung.',
+  },
+  {
+    term: 'Opioidempfindlichkeit bei Schlafapnoe',
+    aliases: ['erhöhte Opioidempfindlichkeit', 'Opioidempfindlichkeit'],
+    chapter: C,
+    section: 'das-kind-mit-begleiterkrankungen',
+    short: 'Nächtliche Hypoxie regelt zentrale µ-Rezeptoren hoch; die Opioiddosis wird bei schwerer Ausprägung etwa halbiert.',
+  },
+  {
+    term: 'Luftblasenfilter',
+    aliases: ['Luftfilter', 'air filter'],
+    chapter: C,
+    section: 'das-kind-mit-begleiterkrankungen',
+    short: 'Pflicht bei jedem Shuntvitium, weil Luftblasen über eine passagere Shuntumkehr in den Körperkreislauf gelangen können.',
+  },
 ]
 
 export default entries

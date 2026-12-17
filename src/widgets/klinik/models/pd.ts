@@ -55,3 +55,42 @@ export function maxAllowableBloodLoss(ebvMl: number, hktStart: number, hktMin: n
   if (hktStart <= hktMin) return 0
   return (ebvMl * (hktStart - hktMin)) / hktStart
 }
+
+/* ---------------------------------------------------------------------------
+ * Shuntvitien und die Geschwindigkeit der Narkoseeinleitung
+ * ------------------------------------------------------------------------ */
+
+export type ShuntDirection = 'keiner' | 'links-rechts' | 'rechts-links'
+
+export interface ShuntLesion {
+  id: ShuntDirection
+  label: string
+  example: string
+  /** Anteil des Herzzeitvolumens, der die Lunge umgeht beziehungsweise sie doppelt durchströmt. */
+  fraction: number
+}
+
+export const SHUNT_LESIONS: ShuntLesion[] = [
+  { id: 'keiner', label: 'kein Shunt', example: 'herzgesundes Kind', fraction: 0 },
+  { id: 'links-rechts', label: 'Links-rechts-Shunt', example: 'Ventrikelseptumdefekt, offener Ductus', fraction: 0.4 },
+  { id: 'rechts-links', label: 'Rechts-links-Shunt', example: 'Fallot-Tetralogie, Eisenmenger-Reaktion', fraction: 0.35 },
+]
+
+/**
+ * Relative Anflutungsgeschwindigkeit, bezogen auf das herzgesunde Kind.
+ * Ein Rechts-links-Shunt verzögert die inhalative und beschleunigt die
+ * intravenöse Einleitung; ein Links-rechts-Shunt wirkt kaum.
+ */
+export function inductionSpeed(lesion: ShuntLesion, route: 'inhalativ' | 'intravenös'): number {
+  if (lesion.id === 'rechts-links') return route === 'inhalativ' ? 1 - lesion.fraction * 0.8 : 1 + lesion.fraction * 0.9
+  if (lesion.id === 'links-rechts') return route === 'inhalativ' ? 1 - lesion.fraction * 0.05 : 1 - lesion.fraction * 0.05
+  return 1
+}
+
+/**
+ * Wirkung einer Maßnahme auf den Rechts-links-Shunt: Ein Abfall des
+ * systemischen Widerstands verstärkt ihn, ein Anstieg vermindert ihn.
+ */
+export function shuntChange(systemicResistanceChange: number, pulmonaryResistanceChange: number): number {
+  return pulmonaryResistanceChange - systemicResistanceChange
+}

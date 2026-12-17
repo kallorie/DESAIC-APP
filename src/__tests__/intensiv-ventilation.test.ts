@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { ardsSeverity, predictedBodyWeight, simulateBreath, simulateDyssynchrony } from '../widgets/klinik/models/ventilation'
+import {
+  ardsSeverity,
+  co2Removal,
+  predictedBodyWeight,
+  simulateBreath,
+  simulateDyssynchrony,
+  vvEcmo,
+} from '../widgets/klinik/models/ventilation'
 
 describe('Beatmungsmodell', () => {
   it('berechnet das ideale Körpergewicht nach ARDSNet', () => {
@@ -86,5 +93,39 @@ describe('Asynchronien', () => {
     const schwach = simulateDyssynchrony('flowStarvation', input, 1, 4)
     const stark = simulateDyssynchrony('flowStarvation', input, 1, 12)
     expect(Math.min(...stark.points.map((p) => p.p))).toBeLessThan(Math.min(...schwach.points.map((p) => p.p)))
+  })
+})
+
+describe('Veno-venöse ECMO', () => {
+  const base = { flow: 4, cardiacOutput: 5, recirculation: 0.1, nativeShunt: 0.9, vo2: 250, hb: 10 }
+
+  it('ein steigendes Herzzeitvolumen senkt die Sättigung', () => {
+    const normal = vvEcmo(base)
+    const hoch = vvEcmo({ ...base, cardiacOutput: 8 })
+    expect(hoch.sao2).toBeLessThan(normal.sao2)
+    expect(normal.sao2).toBeGreaterThan(0.8)
+  })
+
+  it('Rezirkulation vermindert den wirksamen Fluss', () => {
+    const r = vvEcmo({ ...base, recirculation: 0.4 })
+    expect(r.effectiveFlow).toBeCloseTo(2.4, 5)
+    expect(r.sao2).toBeLessThan(vvEcmo(base).sao2)
+  })
+
+  it('reicht der Fluss an das Herzzeitvolumen heran, wird nahezu vollständig gesättigt', () => {
+    const r = vvEcmo({ ...base, flow: 7, recirculation: 0 })
+    expect(r.effectiveFraction).toBe(1)
+    expect(r.sao2).toBeCloseTo(1, 2)
+  })
+
+  it('die gemischtvenöse Sättigung liegt stets unter der arteriellen', () => {
+    const r = vvEcmo(base)
+    expect(r.svo2).toBeLessThan(r.sao2)
+  })
+
+  it('Kohlendioxid wird schon bei niedrigem Blutfluss entfernt', () => {
+    expect(co2Removal(1, 8)).toBeCloseTo(100, 5)
+    expect(co2Removal(0.5, 8)).toBeLessThan(co2Removal(1, 8))
+    expect(co2Removal(4, 0.5)).toBe(30)
   })
 })

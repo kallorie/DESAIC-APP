@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
   ANAPHYLAXIS_GRADES,
+  LYMPHOCYTE_NADIR_HOURS,
+  SURGICAL_INSULTS,
+  crpCourse,
+  il6Course,
+  lymphocyteCourse,
   ANAPHYLAXIS_TRIGGERS,
   BLOOD_FRACTIONS,
   BLOOD_GROUPS,
@@ -161,5 +166,36 @@ describe('Transfusionsreaktionen und Anaphylaxie', () => {
   it('rechnet die Tryptaseschwelle nach der Regel 1,2 × Basalwert plus 2', () => {
     expect(tryptaseThreshold(5)).toBeCloseTo(8, 5)
     expect(tryptaseThreshold(0)).toBe(2)
+  })
+})
+
+describe('Perioperative Immunreaktion', () => {
+  const gross = SURGICAL_INSULTS[2]
+  const klein = SURGICAL_INSULTS[0]
+  const hours = Array.from({ length: 121 }, (_, h) => h)
+
+  it('Interleukin 6 gipfelt vor dem C-reaktiven Protein', () => {
+    const il6Peak = hours.reduce((best, h) => (il6Course(gross, h) > il6Course(gross, best) ? h : best), 0)
+    const crpPeak = hours.reduce((best, h) => (crpCourse(gross, h) > crpCourse(gross, best) ? h : best), 0)
+    expect(il6Peak).toBeLessThan(12)
+    expect(crpPeak).toBeGreaterThan(il6Peak)
+    expect(crpPeak).toBeLessThan(72)
+  })
+
+  it('ein größerer Eingriff erzeugt eine stärkere Antwort', () => {
+    expect(il6Course(gross, 6)).toBeGreaterThan(il6Course(klein, 6))
+    expect(crpCourse(gross, 48)).toBeGreaterThan(crpCourse(klein, 48))
+  })
+
+  it('die Lymphozyten fallen am ersten Tag und erholen sich danach', () => {
+    const nadir = hours.reduce((best, h) => (lymphocyteCourse(gross, h) < lymphocyteCourse(gross, best) ? h : best), 0)
+    expect(Math.abs(nadir - LYMPHOCYTE_NADIR_HOURS)).toBeLessThan(12)
+    expect(lymphocyteCourse(gross, nadir)).toBeLessThan(0.7)
+    expect(lymphocyteCourse(gross, 120)).toBeGreaterThan(lymphocyteCourse(gross, nadir))
+  })
+
+  it('ohne Eingriff bleiben die Ausgangswerte erhalten', () => {
+    expect(il6Course(gross, 0)).toBeLessThan(10)
+    expect(lymphocyteCourse(gross, 0)).toBe(1)
   })
 })

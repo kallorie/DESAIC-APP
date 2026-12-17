@@ -256,6 +256,48 @@ const entries: GlossaryEntry[] = [
     section: 'oberer-atemweg-und-larynx',
     short: 'Einziger Öffner der Stimmritze, innerviert vom N. laryngeus recurrens.',
   },
+  {
+    term: 'Cuffhernie',
+    aliases: ['Cuffvorfall'],
+    chapter: 'atemwegsmanagement',
+    section: 'tubus-cuff-und-lagekontrolle',
+    short: 'Vorfall des überblähten Cuffs über die Tubusspitze mit Verlegung des Lumens; Besserung nach Entblocken.',
+  },
+  {
+    term: 'Hochvolumen-Niederdruck-Cuff',
+    aliases: ['High-volume-low-pressure-Cuff'],
+    chapter: 'atemwegsmanagement',
+    section: 'tubus-cuff-und-lagekontrolle',
+    short: 'Großflächiger, dünnwandiger Cuff, der mit niedrigem Druck abdichtet und die Schleimhaut schont.',
+  },
+  {
+    term: 'Spiraltubus',
+    aliases: ['verstärkter Tubus', 'Woodbridge-Tubus'],
+    chapter: 'atemwegsmanagement',
+    section: 'tubus-cuff-und-lagekontrolle',
+    short: 'Drahtverstärkter Tubus gegen Abknicken bei Kopf- und Bauchlagerung; nicht als Führung für einen Wechsel geeignet.',
+  },
+  {
+    term: 'Gerader Spatel',
+    aliases: ['Miller-Spatel', 'straight blade'],
+    chapter: 'atemwegsmanagement',
+    section: 'der-atemweg-beim-kind-und-in-sondersituationen',
+    short: 'Spatel zum direkten Aufladen der langen, steifen Epiglottis des Säuglings.',
+  },
+  {
+    term: 'Tubuseinführtiefe',
+    aliases: ['Einführtiefe des Tubus'],
+    chapter: 'atemwegsmanagement',
+    section: 'tubus-cuff-und-lagekontrolle',
+    short: 'Beim Erwachsenen 21 cm bei Frauen und 23 cm bei Männern ab Zahnreihe, beim Kind etwa der dreifache Innendurchmesser.',
+  },
+  {
+    term: 'Apnoetoleranz beim Kind',
+    aliases: ['kindliche Apnoetoleranz'],
+    chapter: 'atemwegsmanagement',
+    section: 'der-atemweg-beim-kind-und-in-sondersituationen',
+    short: 'Unter einer Minute beim Säugling: Verbrauch 6 bis 8 ml/kg/min bei kleiner funktioneller Residualkapazität.',
+  },
 ]
 
 export default entries

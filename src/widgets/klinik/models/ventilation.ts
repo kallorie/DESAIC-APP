@@ -239,3 +239,60 @@ export function simulateDyssynchrony(
     maxVolume,
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Extrakorporaler Gasaustausch
+ * ------------------------------------------------------------------------ */
+
+export interface EcmoInput {
+  /** Blutfluss der Maschine in l/min. */
+  flow: number
+  /** Herzzeitvolumen des Patienten in l/min. */
+  cardiacOutput: number
+  /** Anteil des Maschinenflusses, der unmittelbar wieder angesaugt wird (0–1). */
+  recirculation: number
+  /** Shuntanteil der eigenen Lunge (0 = gesund, 1 = kein Gasaustausch). */
+  nativeShunt: number
+  /** Sauerstoffverbrauch in ml/min. */
+  vo2: number
+  /** Hämoglobin in g/dl. */
+  hb: number
+}
+
+export interface EcmoResult {
+  /** Arterielle Sättigung als Anteil. */
+  sao2: number
+  /** Gemischtvenöse Sättigung als Anteil. */
+  svo2: number
+  /** Anteil des Herzzeitvolumens, der wirksam durch die Maschine läuft. */
+  effectiveFraction: number
+  /** Wirksamer Fluss in l/min. */
+  effectiveFlow: number
+}
+
+/**
+ * Vereinfachtes Mischungsmodell der veno-venösen ECMO: Der wirksame Anteil des
+ * Herzzeitvolumens wird vollständig oxygeniert, der Rest behält seine venöse
+ * Sättigung und passiert die eigene Lunge mit ihrem Shunt.
+ */
+export function vvEcmo({ flow, cardiacOutput, recirculation, nativeShunt, vo2, hb }: EcmoInput): EcmoResult {
+  const effectiveFlow = flow * (1 - recirculation)
+  const f = Math.min(1, effectiveFlow / cardiacOutput)
+  let svo2 = 0.65
+  let sao2 = 0.9
+  for (let i = 0; i < 200; i++) {
+    const preLung = f * 1 + (1 - f) * svo2
+    sao2 = (1 - nativeShunt) * 1 + nativeShunt * preLung
+    // Fick: Sättigungsdifferenz aus Verbrauch, Fluss und Hämoglobin.
+    const delta = vo2 / (cardiacOutput * 1.34 * hb * 10)
+    svo2 = Math.max(0.1, Math.min(sao2, sao2 - delta))
+  }
+  return { sao2, svo2, effectiveFraction: f, effectiveFlow }
+}
+
+/** Kohlendioxidelimination in ml/min aus Blutfluss und Gasfluss (Näherung). */
+export function co2Removal(bloodFlowLpm: number, sweepLpm: number): number {
+  const capacity = bloodFlowLpm * 100 // etwa 100 ml CO2 je Liter Blutfluss
+  const sweepLimit = sweepLpm * 60
+  return Math.min(capacity, sweepLimit)
+}

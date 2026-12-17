@@ -4,12 +4,13 @@ const meta: ChapterMeta = {
   id: 'blut-gerinnung',
   title: 'Blut, Gerinnung und Transfusion',
   summary:
-    'Zusammensetzung und Rheologie des Blutes, Erythropoese und Anämieformen, primäre Hämostase, das zellbasierte Modell der Gerinnung, Globaltests, Fibrinolyse und Tranexamsäure, viskoelastische Diagnostik, Gerinnungsstörungen, AB0-System, Transfusionstrigger, Transfusionsreaktionen und die perioperative Anaphylaxie',
+    'Zusammensetzung und Rheologie des Blutes, Erythropoese und Anämieformen, primäre Hämostase, das zellbasierte Modell der Gerinnung, Globaltests, Fibrinolyse und Tranexamsäure, viskoelastische Diagnostik, Gerinnungsstörungen, AB0-System, Transfusionstrigger, Transfusionsreaktionen und die perioperative Anaphylaxie; Leukozyten und Immunsystem, Zytokinantwort und Akute-Phase-Reaktion, transfusionsassoziierte Immunmodulation und das Komplementsystem',
   syllabus: ['physio.blood'],
   sources: [
     { book: 'zwissler', chapter: 'Kap. 10 Anästhesiologische Beurteilung des Patienten: Blut und Blutgerinnung', pages: '199–210' },
     { book: 'morgan', chapter: 'Kap. 51 Fluid Management and Blood Component Therapy' },
     { book: 'striebel', chapter: 'Kap. 11 Blutgerinnung, Blutprodukte und Transfusion' },
+    { book: 'zwissler', chapter: 'Kap. 65 Perioperative Immunreaktion' },
     {
       book: 'esaic_bleeding',
       chapter: 'Transfusionstrigger, Fibrinogen- und Thrombozytenschwellen, Antifibrinolytika',
@@ -37,8 +38,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/haematological-system/Chapter-018/haemostasis-and-coagulation',
     },
   ],
-  minutes: 75,
-  version: 1,
+  minutes: 110,
+  version: 3,
 }
 
 export default meta

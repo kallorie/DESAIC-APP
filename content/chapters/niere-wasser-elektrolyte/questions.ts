@@ -313,6 +313,70 @@ const questions: Question[] = [
     explanation:
       'Die Konstellation aus vergrößerter Anionenlücke, normalem Laktat und nur leicht erhöhtem Blutzucker unter einem SGLT2-Hemmer spricht für eine euglykäme Ketoazidose. Der Glukoseverlust über den Harn senkt den Insulinspiegel und treibt die Ketogenese an; Nahrungskarenz und Operationsstress verstärken das. Der Blutzucker führt hier in die Irre, die Ketonkörper nicht.',
   },
+  {
+    id: 'mtf-kalzium-bindung',
+    type: 'mtf',
+    stem: 'Kalzium im Serum:',
+    items: [
+      { text: 'Etwa die Hälfte liegt ionisiert vor, der größere Rest ist an Albumin gebunden.', correct: true, explanation: 'Rund 50 % ionisiert, 40 % albumingebunden, 10 % an Zitrat, Laktat und Bikarbonat komplexiert.' },
+      { text: 'Eine Alkalose senkt das ionisierte Kalzium bei unverändertem Gesamtkalzium.', correct: true, explanation: 'Albumin gibt Protonen ab und bindet dafür Kalzium; eine Hyperventilation kann so eine Tetanie auslösen.' },
+      { text: 'Eine Hypalbuminämie senkt das ionisierte Kalzium.', correct: false, explanation: 'Sie senkt nur das Gesamtkalzium; der wirksame ionisierte Anteil bleibt zunächst unverändert.' },
+      { text: 'Thiazide steigern die Kalziumausscheidung.', correct: false, explanation: 'Thiazide vermindern sie und werden bei Hyperkalziurie genutzt; Schleifendiuretika steigern sie.' },
+      { text: 'Parathormon steigert die Rückresorption im distalen Tubulus.', correct: true, explanation: 'Dort liegt der kleine, aber hormonell regelbare Anteil der Kalziumrückresorption.' },
+    ],
+  },
+  {
+    id: 'mtf-magnesium-niere',
+    type: 'mtf',
+    stem: 'Magnesium:',
+    items: [
+      { text: 'Es wird überwiegend im dicken aufsteigenden Schenkel zurückgewonnen.', correct: true, explanation: 'Deshalb führen Schleifendiuretika auch zu Magnesiumverlusten.' },
+      { text: 'Es verstärkt und verlängert die Wirkung nicht depolarisierender Relaxanzien.', correct: true, explanation: 'Über die gehemmte präsynaptische Acetylcholinfreisetzung; Dosis reduzieren, Relaxometrie obligat.' },
+      { text: 'Eine Hypomagnesiämie erschwert die Korrektur einer Hypokaliämie.', correct: true, explanation: 'Hypokaliämie und Hypokalzämie bleiben therapierefraktär, solange das Magnesium nicht ausgeglichen ist.' },
+      { text: 'Bei Hypermagnesiämie fällt zuerst die Atmung aus, danach erlöschen die Reflexe.', correct: false, explanation: 'Umgekehrt: Reflexverlust etwa ab 4 mmol/l, Atemlähmung ab 6 mmol/l.' },
+      { text: 'Es ist Mittel der Wahl bei Torsade de pointes.', correct: true, explanation: 'Ebenso bei Eklampsie und als Zusatz beim schweren Asthmaanfall.' },
+    ],
+  },
+  {
+    id: 'sba-phosphat-weaning',
+    type: 'sba',
+    stem: 'Intensivpatient am siebten Tag, Beginn der enteralen Ernährung, Phosphat 0,25 mmol/l, erfolglose Entwöhnungsversuche. Welche Aussage trifft zu?',
+    options: [
+      'Die Hypophosphatämie schwächt Zwerchfell und Myokard und senkt das 2,3-Bisphosphoglyzerat; sie wird ausgeglichen.',
+      'Phosphat ist für die Muskelkraft ohne Bedeutung, die Ursache liegt anderswo.',
+      'Eine Hypophosphatämie entsteht nur bei Niereninsuffizienz.',
+      'Die Werte sind durch Hypalbuminämie falsch niedrig.',
+      'Ein Phosphatausgleich ist erst unter 0,1 mmol/l indiziert.',
+    ],
+    answer: 0,
+    explanation: 'Refeeding, Insulintherapie, respiratorische Alkalose und Nierenersatzverfahren senken das Phosphat. Unter 0,3 mmol/l sinken Kontraktilität und 2,3-BPG, die Sauerstoffabgabe wird erschwert und das Weaning verzögert.',
+  },
+  {
+    id: 'sba-ekg-elektrolyte',
+    type: 'sba',
+    stem: 'Welche Zuordnung von Elektrolytstörung und EKG-Bild ist richtig?',
+    options: [
+      'Hypokalzämie verlängert die QT-Zeit, Hyperkalzämie verkürzt sie.',
+      'Hyperkaliämie verlängert die QT-Zeit bei flacher T-Welle.',
+      'Hypokaliämie zeigt hohe, spitze T-Wellen.',
+      'Hyperkalzämie verlängert die QT-Zeit.',
+      'Eine Hypomagnesiämie wirkt am Herzen wie eine Hyperkaliämie.',
+    ],
+    answer: 0,
+    explanation: 'Kalzium wirkt über die Plateauphase auf die ST-Strecke: Hypokalzämie verlängert, Hyperkalzämie verkürzt die QT-Zeit, die T-Welle bleibt dabei weitgehend unverändert. Spitze T-Wellen gehören zur Hyperkaliämie, U-Wellen zur Hypokaliämie; Magnesiummangel wirkt wie eine Hypokaliämie.',
+  },
+  {
+    id: 'mtf-niere-endokrin',
+    type: 'mtf',
+    stem: 'Endokrine Leistungen der Niere:',
+    items: [
+      { text: 'Erythropoetin wird in peritubulären Fibroblasten des Interstitiums gebildet.', correct: true, explanation: 'Bei Fibrosierung gehen diese Zellen unter: renale Anämie, normochrom und normozytär.' },
+      { text: 'Die 1α-Hydroxylase des proximalen Tubulus bildet das wirksame Calcitriol.', correct: true, explanation: 'Ihr Ausfall senkt die enterale Kalziumaufnahme und treibt den sekundären Hyperparathyreoidismus.' },
+      { text: 'Renin wird im Sammelrohr gebildet.', correct: false, explanation: 'Bildungsort ist der juxtaglomeruläre Apparat am Vas afferens.' },
+      { text: 'Die renale Osteopathie erhöht das Frakturrisiko bei der Lagerung.', correct: true, explanation: 'Dazu kommt die vermehrte Gefäßverkalkung mit erschwerter Punktion.' },
+      { text: 'Die renale Anämie geht mit erhöhten Retikulozyten einher.', correct: false, explanation: 'Die Retikulozyten sind niedrig, Eisen- und Vitaminspeicher sind erhalten.' },
+    ],
+  },
 ]
 
 export default questions
