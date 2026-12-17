@@ -10,10 +10,10 @@ const meta: ChapterMeta = {
     {
       book: 'zwissler',
       chapter: 'Kap. 125–128 Postoperative Schmerztherapie: Grundlagen, Neurophysiologie, Folgen, Schmerzmessung',
-      pages: '1867–1890',
+      pages: '1824–1845',
     },
-    { book: 'zwissler', chapter: 'Kap. 129 Postoperative Schmerztherapie: Systemische Analgesie', pages: '1891–1906' },
-    { book: 'zwissler', chapter: 'Kap. 131 Postoperative Schmerztherapie bei opioidgewöhnten Patienten', pages: '1925–1928' },
+    { book: 'zwissler', chapter: 'Kap. 129 Postoperative Schmerztherapie: Systemische Analgesie', pages: '1846–1860' },
+    { book: 'zwissler', chapter: 'Kap. 131 Postoperative Schmerztherapie bei opioidgewöhnten Patienten', pages: '1879–1882' },
     { book: 'morgan', chapter: 'Kap. 48 Enhanced Recovery Protocols & Optimization of Perioperative Outcomes' },
   ],
   minutes: 50,

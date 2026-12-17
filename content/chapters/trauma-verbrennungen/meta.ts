@@ -7,11 +7,11 @@ const meta: ChapterMeta = {
     'Schockraum und Primary Survey, hämorrhagischer Schock, traumainduzierte Koagulopathie, Schädel-Hirn-Trauma, Thorax- und Beckentrauma, Verbrennungen, Inhalationstrauma und Elektrounfall',
   syllabus: ['special.trauma'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 87 Anästhesie des vitalbedrohten Traumapatienten', pages: '1467–1488' },
+    { book: 'zwissler', chapter: 'Kap. 87 Anästhesie des vitalbedrohten Traumapatienten', pages: '1450–1471' },
     {
       book: 'zwissler',
       chapter: 'Kap. 88 Anästhesie in der Verbrennungschirurgie und plastisch-rekonstruktiven Chirurgie',
-      pages: '1489–1506',
+      pages: '1472–1488',
     },
     { book: 'morgan', chapter: 'Kap. 39 Anesthesia for Trauma & Emergency Surgery' },
   ],

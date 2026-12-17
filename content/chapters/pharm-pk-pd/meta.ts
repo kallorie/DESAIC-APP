@@ -6,7 +6,7 @@ const meta: ChapterMeta = {
   summary: 'Bioverfügbarkeit, Verteilung, Ionisation, Clearance, nichtlineare Kinetik, Dosierung bei Adipositas, Kompartimentmodelle, kontextsensitive Halbwertszeit, Effektkompartiment, Rezeptortheorie und Interaktionen',
   syllabus: ['pharm.general'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 13 Pharmakologische Grundlagen in der Anästhesiologie', pages: '219–239' },
+    { book: 'zwissler', chapter: 'Kap. 13 Pharmakologische Grundlagen in der Anästhesiologie', pages: '239–259' },
     { book: 'morgan', chapter: 'Kap. 7 Pharmacological Principles' },
     {
       book: 'deranged',

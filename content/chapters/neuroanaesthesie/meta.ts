@@ -7,7 +7,7 @@ const meta: ChapterMeta = {
     'Hirndruck und Perfusion, Anästhetika und Gehirn, Osmotherapie, Tumorchirurgie, Wachkraniotomie, Aneurysma und SAB, sitzende Position, Hypophyse und Natriumstörungen',
   syllabus: ['special.neuro'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 73 Anästhesie in der Neurochirurgie', pages: '1115–1158' },
+    { book: 'zwissler', chapter: 'Kap. 73 Anästhesie in der Neurochirurgie', pages: '1105–1148' },
     { book: 'morgan', chapter: 'Kap. 26 Neurophysiology & Anesthesia' },
     { book: 'morgan', chapter: 'Kap. 27 Anesthesia for Neurosurgery' },
   ],

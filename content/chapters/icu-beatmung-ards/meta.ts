@@ -6,8 +6,8 @@ const meta: ChapterMeta = {
   summary: 'Typ-I- und Typ-II-Versagen, Beatmungsformen, Beatmungskurven und Asynchronien, lungenprotektive Beatmung, ARDS, High-Flow, NIV und Entwöhnung',
   syllabus: ['icu.resp'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 135 Respiratorische Insuffizienz', pages: '1961–1974' },
-    { book: 'zwissler', chapter: 'Kap. 136 Maschinelle Beatmung und Weaning', pages: '1975–2006' },
+    { book: 'zwissler', chapter: 'Kap. 135 Respiratorische Insuffizienz', pages: '1912–1924' },
+    { book: 'zwissler', chapter: 'Kap. 136 Maschinelle Beatmung und Weaning', pages: '1925–1956' },
     { book: 'morgan', chapter: 'Kap. 57 Common Clinical Concerns in Critical Care Medicine; Kap. 58 Inhalation Therapy & Mechanical Ventilation' },
     {
       book: 'deranged',

@@ -9,9 +9,9 @@ const meta: ChapterMeta = {
   sources: [
     { book: 'morgan', chapter: 'Kap. 47 Chronic Pain Management' },
     { book: 'morgan', chapter: 'Kap. 48 Perioperative Pain Management & Enhanced Outcomes, Abb. 48-3' },
-    { book: 'zwissler', chapter: 'Kap. 127 Postoperative Schmerztherapie: Physiologische Konsequenzen unbehandelter Schmerzen' },
-    { book: 'zwissler', chapter: 'Kap. 126 Postoperative Schmerztherapie: Neurophysiologische Aspekte von Schmerz' },
-    { book: 'zwissler', chapter: 'Kap. 131 Postoperative Schmerztherapie bei opioidgewöhnten Patienten', pages: '1925–1928' },
+    { book: 'zwissler', chapter: 'Kap. 127 Postoperative Schmerztherapie: Physiologische Konsequenzen unbehandelter Schmerzen', pages: '1838–1841' },
+    { book: 'zwissler', chapter: 'Kap. 126 Postoperative Schmerztherapie: Neurophysiologische Aspekte von Schmerz', pages: '1829–1837' },
+    { book: 'zwissler', chapter: 'Kap. 131 Postoperative Schmerztherapie bei opioidgewöhnten Patienten', pages: '1879–1882' },
   ],
   minutes: 70,
   version: 2,

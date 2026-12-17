@@ -6,8 +6,8 @@ const meta: ChapterMeta = {
   summary: 'Anatomie und Physiologie des Kindes, Nüchternheit, Rechenregeln, Einleitung, Laryngospasmus, Frühgeborene, Kaudalblock und Fehlbildungen',
   syllabus: ['special.paediatric'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 89 Anästhesie bei Kindern', pages: '1507–1546' },
-    { book: 'zwissler', chapter: 'Kap. 62 Periphere Regionalanästhesie im Kindesalter', pages: '943–946' },
+    { book: 'zwissler', chapter: 'Kap. 89 Anästhesie bei Kindern', pages: '1489–1527' },
+    { book: 'zwissler', chapter: 'Kap. 62 Periphere Regionalanästhesie im Kindesalter', pages: '939–942' },
     { book: 'morgan', chapter: 'Kap. 42 Pediatric Anesthesia' },
   ],
   minutes: 60,

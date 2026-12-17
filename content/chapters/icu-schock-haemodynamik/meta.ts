@@ -6,9 +6,9 @@ const meta: ChapterMeta = {
   summary: 'Schockformen, Sauerstoffangebot und Laktat, venöse Sättigung und CO₂-Differenz, Monitoring, Volumenreagibilität, Vasopressoren, kardiogener Schock und Anaphylaxie',
   syllabus: ['icu.shock'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 137–141 Kreislaufinsuffizienz', pages: '2007–2040' },
-    { book: 'zwissler', chapter: 'Kap. 27 Kardiozirkulatorisches und respiratorisches Monitoring', pages: '489–520' },
-    { book: 'zwissler', chapter: 'Kap. 24 Herz-Kreislauf-wirksame Medikamente', pages: '417–442' },
+    { book: 'zwissler', chapter: 'Kap. 137–141 Kreislaufinsuffizienz', pages: '1957–1987' },
+    { book: 'zwissler', chapter: 'Kap. 27 Kardiozirkulatorisches und respiratorisches Monitoring', pages: '503–534' },
+    { book: 'zwissler', chapter: 'Kap. 24 Herz-Kreislauf-wirksame Medikamente', pages: '433–458' },
     { book: 'morgan', chapter: 'Kap. 5 Cardiovascular Monitoring; Kap. 14 Adrenergic Agonists; Kap. 57 Critical Care' },
     {
       book: 'deranged',

@@ -7,7 +7,7 @@ const meta: ChapterMeta = {
     'Flüssigkeitsräume, Nephron und Autoregulation, Filtration und Clearance, Harnkonzentrierung, Harnstoff und Glukose, Natrium- und Kaliumhaushalt, akute Nierenschädigung',
   syllabus: ['physio.renal'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 2 Physiologie: Niere und Wasser-Elektrolyt-Haushalt' },
+    { book: 'zwissler', chapter: 'Kap. 7 Anästhesiologische Beurteilung des Patienten: Urogenitalsystem', pages: '153–162' },
     { book: 'morgan', chapter: 'Kap. 29–31 Renal Physiology, Anesthesia for Patients with Kidney Disease, Fluid Management' },
     { book: 'striebel', chapter: 'Kap. 9 Wasser- und Elektrolythaushalt, Kap. 10 Infusionstherapie' },
     {

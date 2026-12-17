@@ -8,8 +8,8 @@ const meta: ChapterMeta = {
   syllabus: ['physio.resp', 'physio.blood'],
   sources: [
     { book: 'morgan', chapter: 'Kap. 23 Respiratory Physiology & Anesthesia' },
-    { book: 'zwissler', chapter: 'Kap. 9 Blutgasanalyse und Säure-Basen-Haushalt' },
-    { book: 'zwissler', chapter: 'Kap. 48 Lungenphysiologie und Beatmung in Allgemeinanästhesie' },
+    { book: 'zwissler', chapter: 'Kap. 9 Blutgasanalyse und Säure-Basen-Haushalt', pages: '179–198' },
+    { book: 'zwissler', chapter: 'Kap. 48 Lungenphysiologie und Beatmung in Allgemeinanästhesie', pages: '745–775' },
     {
       book: 'deranged',
       chapter: "West's zones of the lung",

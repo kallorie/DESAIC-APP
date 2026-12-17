@@ -37,8 +37,8 @@ const meta: ChapterMeta = {
       chapter: 'Bedside-Tests zur Vorhersage des schwierigen Atemwegs: 133 Studien, 844 206 Patienten',
       url: 'https://www.cochrane.org/CD008874',
     },
-    { book: 'zwissler', chapter: 'Kap. 12 Atemwegsmanagement' },
-    { book: 'zwissler', chapter: 'Kap. 43 Endotracheale Intubation', pages: '707–717' },
+    { book: 'zwissler', chapter: 'Kap. 41–47 Atemwegssicherung: Masken, Larynxmasken, Intubation und schwieriger Atemweg', pages: '704–744' },
+    { book: 'zwissler', chapter: 'Kap. 43 Endotracheale Intubation', pages: '713–723' },
     { book: 'striebel', chapter: 'Kap. 13 Freihalten der Atemwege und Intubation' },
     { book: 'morgan', chapter: 'Kap. 19 Airway Management' },
     {

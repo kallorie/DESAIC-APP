@@ -8,8 +8,8 @@ const meta: ChapterMeta = {
   syllabus: ['physics.gases'],
   sources: [
     { book: 'davis', chapter: 'Gases, vapours and flow' },
-    { book: 'zwissler', chapter: 'Kap. 26 Anästhesiesysteme und Beatmungsgeräte' },
-    { book: 'zwissler', chapter: 'Kap. 33 Ausstattung des Anästhesiearbeitsplatzes' },
+    { book: 'zwissler', chapter: 'Kap. 26 Anästhesiesysteme und Beatmungsgeräte', pages: '491–502' },
+    { book: 'zwissler', chapter: 'Kap. 33 Ausstattung des Anästhesiearbeitsplatzes', pages: '633–641' },
     { book: 'morgan', chapter: 'Kap. 4 The Anesthesia Workstation' },
     { book: 'morgan', chapter: 'Kap. 3 Breathing Systems' },
   ],

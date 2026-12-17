@@ -7,7 +7,7 @@ const meta: ChapterMeta = {
     'Zusammensetzung und Rheologie des Blutes, Erythropoese und Anämieformen, primäre Hämostase, das zellbasierte Modell der Gerinnung, Globaltests, Fibrinolyse und Tranexamsäure, viskoelastische Diagnostik, Gerinnungsstörungen, AB0-System, Transfusionstrigger, Transfusionsreaktionen und die perioperative Anaphylaxie',
   syllabus: ['physio.blood'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 3 Physiologie: Blut und Hämostase' },
+    { book: 'zwissler', chapter: 'Kap. 10 Anästhesiologische Beurteilung des Patienten: Blut und Blutgerinnung', pages: '199–210' },
     { book: 'morgan', chapter: 'Kap. 51 Fluid Management and Blood Component Therapy' },
     { book: 'striebel', chapter: 'Kap. 11 Blutgerinnung, Blutprodukte und Transfusion' },
     {

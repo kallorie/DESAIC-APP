@@ -7,7 +7,7 @@ const meta: ChapterMeta = {
     'Adrenozeptoren und Signalwege, Katecholamine und ihre Dosisabhängigkeit, Vasopressoren, Inotropika und Inodilatatoren, Betablocker, Antiarrhythmika und Vasodilatatoren',
   syllabus: ['pharm.cvs'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 24 Kardiovaskulär wirksame Medikamente' },
+    { book: 'zwissler', chapter: 'Kap. 24 Herz-Kreislauf-wirksame Medikamente in der Anästhesiologie', pages: '433–458' },
     { book: 'morgan', chapter: 'Kap. 15 Adrenergic Agonists and Antagonists' },
   ],
   minutes: 60,

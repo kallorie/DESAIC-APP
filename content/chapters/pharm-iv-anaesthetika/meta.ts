@@ -7,7 +7,7 @@ const meta: ChapterMeta = {
     'GABA-A und NMDA als Angriffspunkte, Umverteilung als Ende der Einzeldosis, Propofol und das Infusionssyndrom, Thiopental und Etomidat, Ketamin, Benzodiazepine und Remimazolam, TIVA und Zielsteuerung',
   syllabus: ['pharm.iv'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 6 Intravenöse Anästhetika' },
+    { book: 'zwissler', chapter: 'Kap. 14 Hypnotika in der Anästhesiologie: Barbiturate, Propofol, Etomidat', pages: '260–273' },
     { book: 'striebel', chapter: 'Kap. 4 Injektionsanästhetika' },
     { book: 'morgan', chapter: 'Kap. 9 Intravenous Anesthetics' },
     {

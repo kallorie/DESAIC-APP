@@ -7,7 +7,7 @@ const meta: ChapterMeta = {
     'Akute Nierenschädigung auf der Intensivstation: Verlauf und Diagnostik, konservative Therapie, Indikation und Zeitpunkt der Nierenersatztherapie, Verfahren, Dosis, Antikoagulation, Kontrastmittel und Rhabdomyolyse',
   syllabus: ['icu.renal'],
   sources: [
-    { book: 'zwissler', chapter: 'Kap. 144 Akutes Nierenversagen und Nierenersatzverfahren', pages: '2073–2098' },
+    { book: 'zwissler', chapter: 'Kap. 144 Akutes Nierenversagen und Nierenersatzverfahren', pages: '2018–2042' },
     { book: 'morgan', chapter: 'Kap. 30 Kidney Physiology & Anesthesia' },
     { book: 'morgan', chapter: 'Kap. 31 Anesthesia for Patients with Kidney Disease' },
   ],
