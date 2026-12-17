@@ -161,6 +161,76 @@ const cards: Flashcard[] = [
     front: 'Trisomie 21: anästhesiologische Probleme?',
     back: 'Große Zunge, enge Atemwege, subglottische Stenose, AV-Septumdefekt, atlantoaxiale Instabilität, Bradykardie unter Sevofluran.',
   },
+  {
+    id: 'bg-anaemie-praeop',
+    front: 'Präoperative Anämie: Grenzwerte und Vorgehen?',
+    back: 'Hb < 13 g/dl (Männer), < 12 g/dl (Frauen).\n3–4 Wochen vorher abklären: Ferritin, Transferrinsättigung, B₁₂, Folsäure, Niere.\nEisenmangel: i.v. Eisen.',
+  },
+  {
+    id: 'bg-anaemie-kompensation',
+    front: 'Wie kompensiert der Körper eine chronische Anämie?',
+    back: 'Höheres Herzzeitvolumen.\nRechtsverschiebung der O₂-Bindungskurve (2,3-BPG).\nHöhere O₂-Extraktion.',
+  },
+  {
+    id: 'bg-polyzythaemie',
+    front: 'Polycythaemia vera perioperativ?',
+    back: 'Hohe Viskosität, Thrombosen, Infarkte.\nVor elektiven Eingriffen Aderlass auf Hkt < 45 %.\nHydratation, Thromboseprophylaxe.',
+  },
+  {
+    id: 'bg-methb-klinik',
+    front: 'Methämoglobinämie: Schwellen?',
+    back: 'Normal ≤ 1 %.\nAb 15 %: Zyanose.\n30–40 %: Gewebehypoxie.\n> 70 %: meist letal.',
+  },
+  {
+    id: 'bg-methb-diagnose',
+    front: 'Methämoglobinämie: Messung?',
+    back: 'Pulsoxymetrie bleibt um 85 %, paO₂ normal.\nDiagnose durch Kooxymetrie der Blutgasanalyse.',
+  },
+  {
+    id: 'bg-methb-therapie',
+    front: 'Methämoglobinämie: Therapie?',
+    back: 'Auslöser absetzen, O₂.\nMethylenblau 1–2 mg/kg über 5 min bei Symptomen oder > 20–30 %.\nG6PD-Mangel: Ascorbinsäure, Austauschtransfusion.',
+  },
+  {
+    id: 'bg-g6pd',
+    front: 'G6PD-Mangel: Auslöser einer Hämolyse?',
+    back: 'Infektion, Azidose, Favabohnen.\nPrimaquin, Dapson, Sulfonamide, Nitrofurantoin, Rasburicase, Prilocain, Methylenblau.',
+  },
+  {
+    id: 'bg-tx-allgemein',
+    front: 'Transplantierte Patienten: allgemeine Regeln?',
+    back: 'Immunsuppression ohne Pause, Spiegel.\nAsepsis; Infektzeichen abgeschwächt.\nSteroid-Stressdosis; nephrotoxische Substanzen meiden.',
+  },
+  {
+    id: 'bg-htx-physiologie',
+    front: 'Physiologie des transplantierten Herzens?',
+    back: 'Denerviert, Ruhefrequenz 90–100/min.\nHZV über Frank-Starling, Katecholamine erst nach Minuten.\nKeine Angina bei Ischämie.',
+  },
+  {
+    id: 'bg-htx-medikamente',
+    front: 'Herztransplantat: welche Medikamente wirken auf die Frequenz?',
+    back: 'Unwirksam: Atropin, Glycopyrrolat, Neostigmin, Pancuronium.\nWirksam: Adrenalin, Isoprenalin, Orciprenalin, Dobutamin.',
+  },
+  {
+    id: 'bg-ltx',
+    front: 'Besonderheiten nach Lungentransplantation?',
+    back: 'Kein Hustenreflex unter der Anastomose.\nGestörte Clearance, fehlende Lymphdrainage: Flüssigkeit restriktiv.\nTubus nicht über die Anastomose.',
+  },
+  {
+    id: 'bg-child-pugh-letalitaet',
+    front: 'Child-Pugh: Kriterien und Letalität abdomineller Eingriffe?',
+    back: 'Bilirubin, Albumin, INR, Aszites, Enzephalopathie (je 1–3).\nA (5–6): ~10 %.\nB (7–9): ~30 %.\nC (10–15): 75–80 %.',
+  },
+  {
+    id: 'bg-dialyse-timing',
+    front: 'Dialysepatient: zeitliche Planung?',
+    back: 'Eingriff etwa 24 h nach der letzten Dialyse.\nKalium < 5,5 mmol/l, Trockengewicht dokumentieren.\nShuntarm schonen.',
+  },
+  {
+    id: 'bg-alkoholentzug',
+    front: 'Alkoholentzug: Zeitverlauf und Therapie?',
+    back: 'Entzug 6–24 h, Krampfanfälle 12–48 h, Delirium tremens 48–96 h.\nBenzodiazepine, Clonidin/Dexmedetomidin, Haloperidol.\nThiamin vor Glukose.',
+  },
 ]
 
 export default cards

@@ -106,6 +106,48 @@ const entries: GlossaryEntry[] = [
     section: 'systemerkrankungen-rheuma-sichelzellkrankheit-porphyrie-und-trisomie-21',
     short: 'Chromosomenanomalie mit Atemwegsbesonderheiten, Herzfehlern und atlantoaxialer Instabilität.',
   },
+  {
+    term: 'Präoperative Anämie',
+    aliases: ['preoperative anaemia'],
+    chapter: 'begleiterkrankungen',
+    section: 'anämie-polyzythämie-und-methämoglobinämie',
+    short: 'Hämoglobin unter 13 g/dl (Männer) bzw. 12 g/dl (Frauen) vor dem Eingriff; unabhängiger Risikofaktor, vor elektiven Eingriffen abklären und behandeln.',
+  },
+  {
+    term: 'Polycythaemia vera',
+    aliases: ['Polyzythämia rubra vera', 'PRV'],
+    chapter: 'begleiterkrankungen',
+    section: 'anämie-polyzythämie-und-methämoglobinämie',
+    short: 'Myeloproliferative Erkrankung mit erhöhter Erythrozytenmasse, hoher Viskosität und Thromboserisiko; vor elektiven Eingriffen Aderlass auf Hämatokrit unter 45 %.',
+  },
+  {
+    term: 'G6PD-Mangel',
+    aliases: ['Glukose-6-Phosphat-Dehydrogenase-Mangel', 'Favismus'],
+    chapter: 'begleiterkrankungen',
+    section: 'anämie-polyzythämie-und-methämoglobinämie',
+    short: 'X-chromosomaler Enzymdefekt mit Hämolyse durch oxidierende Substanzen; Methylenblau ist wirkungslos und hämolytisch.',
+  },
+  {
+    term: 'Thalassämie',
+    aliases: ['Thalassaemia'],
+    chapter: 'begleiterkrankungen',
+    section: 'anämie-polyzythämie-und-methämoglobinämie',
+    short: 'Erbliche Störung der Globinsynthese mit ineffektiver Erythropoese; Transfusionen führen zu Eisenüberladung mit Kardiomyopathie.',
+  },
+  {
+    term: 'Denerviertes Herz',
+    aliases: ['Herztransplantat', 'denervated heart'],
+    chapter: 'begleiterkrankungen',
+    section: 'patienten-nach-organtransplantation',
+    short: 'Herz nach Transplantation ohne autonome Innervation: Ruhefrequenz 90–100/min, vorlastabhängig, keine Wirkung von Atropin und Neostigmin auf die Frequenz.',
+  },
+  {
+    term: 'Delirium tremens',
+    aliases: ['Alkoholentzugsdelir'],
+    chapter: 'begleiterkrankungen',
+    section: 'neurologische-und-psychiatrische-erkrankungen-substanzgebrauch',
+    short: 'Schwerste Form des Alkoholentzugs 48–96 h nach dem letzten Konsum mit Halluzinationen und vegetativer Entgleisung; Therapie mit Benzodiazepinen.',
+  },
 ]
 
 export default entries

@@ -526,6 +526,75 @@ const questions: Question[] = [
     answer: 1,
     explanation: 'Wirkt nur in ventilierten Lungenarealen und wird rasch inaktiviert.',
   },
+  {
+    id: 'bg-mtf-16',
+    type: 'mtf',
+    stem: 'Zur Methämoglobinämie:',
+    items: [
+      { text: 'Methämoglobin enthält dreiwertiges Eisen und bindet keinen Sauerstoff.', correct: true, explanation: 'Durch Oxidation zu Fe³⁺ fällt die Hämgruppe für den Sauerstofftransport aus; die übrigen binden fester.' },
+      { text: 'Die Pulsoxymetrie zeigt bei hohen Methämoglobinanteilen Werte nahe 0 %.', correct: false, explanation: 'Die Anzeige bleibt bei etwa 85 % stehen; die tatsächliche Oxyhämoglobinfraktion misst nur die Kooxymetrie.' },
+      { text: 'Prilocain und Benzocain sind typische anästhesiologische Auslöser.', correct: true, explanation: 'Ebenso Nitrate, Nitroprussid, NO, Dapson und Sulfonamide; Säuglinge sind besonders empfindlich.' },
+      { text: 'Methylenblau ist beim G6PD-Mangel das Mittel der Wahl.', correct: false, explanation: 'Es braucht NADPH, das beim G6PD-Mangel fehlt, und löst dort eine Hämolyse aus; Alternativen sind Ascorbinsäure und Austauschtransfusion.' },
+      { text: 'Eine Zyanose tritt ab etwa 15 % Methämoglobin auf.', correct: true, explanation: 'Ab 30–40 % folgen Zeichen der Gewebehypoxie, über 70 % ist der Zustand unbehandelt meist tödlich.' },
+    ],
+  },
+  {
+    id: 'bg-mtf-17',
+    type: 'mtf',
+    stem: 'Zu Anämie und Polyzythämie:',
+    items: [
+      { text: 'Nach WHO liegt bei Frauen ab einem Hämoglobin unter 12 g/dl eine Anämie vor.', correct: true, explanation: 'Bei Männern gilt ein Grenzwert von 13 g/dl.' },
+      { text: 'Ein Eisenmangel vor elektiven Eingriffen wird bevorzugt intravenös ausgeglichen.', correct: true, explanation: 'Intravenöses Eisen wirkt schneller und zuverlässiger als orales; der Hämoglobinanstieg beginnt nach etwa einer Woche.' },
+      { text: 'Hypothermie und Alkalose verbessern die Sauerstoffabgabe an das Gewebe.', correct: false, explanation: 'Beide verschieben die Bindungskurve nach links und erschweren die Abgabe.' },
+      { text: 'Bei Polycythaemia vera wird der Hämatokrit vor elektiven Eingriffen unter 45 % gesenkt.', correct: true, explanation: 'Die erhöhte Viskosität steigert das Risiko für Thrombosen, Infarkte und Schlaganfälle.' },
+      { text: 'Bei Kälteagglutininen ist eine kontrollierte Hypothermie zur Organprotektion sinnvoll.', correct: false, explanation: 'Abkühlung löst die Agglutination und Hämolyse aus; Infusionen und Patient werden konsequent gewärmt.' },
+    ],
+  },
+  {
+    id: 'bg-mtf-18',
+    type: 'mtf',
+    stem: 'Zu Patienten nach Organtransplantation:',
+    items: [
+      { text: 'Das transplantierte Herz hat eine Ruhefrequenz von etwa 90–100/min.', correct: true, explanation: 'Der Vagotonus fehlt; die Frequenz entspricht der Eigenfrequenz des Sinusknotens.' },
+      { text: 'Atropin steigert beim herztransplantierten Patienten zuverlässig die Herzfrequenz.', correct: false, explanation: 'Atropin wirkt über den Vagus; bei Denervierung bleibt es ohne Frequenzwirkung. Direkt wirkende Substanzen wie Adrenalin oder Isoprenalin sind nötig.' },
+      { text: 'Das Herzzeitvolumen des Transplantats ist stark von der Vorlast abhängig.', correct: true, explanation: 'Ohne sympathische Innervation steigt es zunächst nur über den Frank-Starling-Mechanismus.' },
+      { text: 'Immunsuppressiva werden am Operationstag pausiert, um Wundheilungsstörungen zu vermeiden.', correct: false, explanation: 'Sie werden ohne Unterbrechung weitergegeben, notfalls intravenös und nach Spiegel.' },
+      { text: 'Nach Lungentransplantation fehlt unterhalb der Anastomose der Hustenreflex.', correct: true, explanation: 'Dazu kommen eine gestörte mukoziliäre Clearance und eine unterbrochene Lymphdrainage.' },
+    ],
+  },
+  {
+    id: 'bg-sba-6',
+    type: 'sba',
+    stem: 'Nach einer axillären Plexusanästhesie mit 800 mg Prilocain ist eine Patientin zyanotisch, die SpO₂ liegt bei 86 %, der paO₂ bei 280 mmHg unter Sauerstoff. Was ist der nächste Schritt?',
+    options: [
+      'Intubation und Beatmung mit PEEP',
+      'Kooxymetrie und bei Bestätigung Methylenblau 1–2 mg/kg i.v.',
+      'Lipidemulsion 1,5 ml/kg',
+      'Bronchodilatator inhalativ',
+      'Erhöhung der FiO₂ und Abwarten',
+    ],
+    answer: 1,
+    explanation:
+      'Die Diskrepanz zwischen hohem paO₂ und einer Pulsoxymetrie um 85 % bei Prilocain in hoher Dosis spricht für eine Methämoglobinämie. Die Kooxymetrie sichert die Diagnose; bei Symptomen oder Werten über 20–30 % wird Methylenblau 1–2 mg/kg gegeben. Lipidemulsion behandelt die systemische Lokalanästhetikatoxizität, nicht die Methämoglobinämie.',
+  },
+  {
+    id: 'bg-sba-7',
+    type: 'sba',
+    stem: 'Ein Patient drei Jahre nach Herztransplantation wird unter Spinalanästhesie bradykard und hypoton (45/min, 75/40 mmHg). Was ist am wirksamsten?',
+    options: ['Atropin 0,5 mg', 'Glycopyrrolat 0,2 mg', 'Adrenalin titriert und Volumengabe', 'Neostigmin 0,5 mg', 'Karotissinusmassage'],
+    answer: 2,
+    explanation:
+      'Das transplantierte Herz ist denerviert; Atropin und Glycopyrrolat wirken über den Vagus und steigern die Frequenz nicht zuverlässig. Direkt wirkende Katecholamine wie Adrenalin oder Isoprenalin sowie die Wiederherstellung der Vorlast sind wirksam. Eine Bradykardie im Verlauf kann Zeichen beginnender Reinnervation sein.',
+  },
+  {
+    id: 'bg-sba-8',
+    type: 'sba',
+    stem: 'Eine Patientin mit Leberzirrhose (Bilirubin 3,5 mg/dl, Albumin 2,6 g/dl, INR 2,0, geringer Aszites, keine Enzephalopathie) soll elektiv cholezystektomiert werden. Welche Child-Pugh-Klasse liegt vor?',
+    options: ['Klasse A, 6 Punkte', 'Klasse B, 8 Punkte', 'Klasse C, 11 Punkte', 'Klasse C, 13 Punkte', 'Klasse B, 9 Punkte'],
+    answer: 2,
+    explanation:
+      'Bilirubin über 3 mg/dl 3 Punkte, Albumin unter 2,8 g/dl 3 Punkte, INR 1,7–2,3 2 Punkte, geringer Aszites 2 Punkte, keine Enzephalopathie 1 Punkt: 11 Punkte, Klasse C. Die perioperative Letalität abdomineller Eingriffe liegt hier um 75–80 %; elektive Eingriffe werden nicht durchgeführt.',
+  },
 ]
 
 export default questions
