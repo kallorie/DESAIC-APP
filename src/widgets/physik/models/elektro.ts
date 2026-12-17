@@ -93,3 +93,74 @@ export const LASERS: Laser[] = [
   { name: 'KTP-Laser', wellenlaenge: '532 nm', eindringtiefe: 'gering, von Hämoglobin absorbiert', einsatz: 'gefäßreiche Läsionen, HNO' },
   { name: 'Argon-Laser', wellenlaenge: '488/514 nm', eindringtiefe: 'gering, von Hämoglobin absorbiert', einsatz: 'Ophthalmologie, Dermatologie' },
 ]
+
+/* ---------------------------------------------------------------------------
+ * Wechselstrom: Effektivwert, Impedanz und kapazitive Kopplung
+ * ------------------------------------------------------------------------- */
+
+/** Effektivwert einer sinusförmigen Wechselspannung aus dem Scheitelwert. */
+export function rmsFromPeak(peak: number): number {
+  return peak / Math.SQRT2
+}
+
+/** Scheitelwert aus dem Effektivwert; aus 230 V folgen etwa 325 V. */
+export function peakFromRms(rms: number): number {
+  return rms * Math.SQRT2
+}
+
+/** Kapazitiver Blindwiderstand in Ohm: Xc = 1 / (2 π f C), C in Farad. */
+export function capacitiveReactance(freqHz: number, capacitanceF: number): number {
+  if (freqHz <= 0 || capacitanceF <= 0) return Infinity
+  return 1 / (2 * Math.PI * freqHz * capacitanceF)
+}
+
+/** Induktiver Blindwiderstand in Ohm: XL = 2 π f L, L in Henry. */
+export function inductiveReactance(freqHz: number, inductanceH: number): number {
+  return 2 * Math.PI * freqHz * inductanceH
+}
+
+/** Impedanz einer Reihenschaltung aus Wirkwiderstand und Blindwiderständen. */
+export function impedance(resistance: number, xc: number, xl: number): number {
+  return Math.sqrt(resistance ** 2 + (xl - xc) ** 2)
+}
+
+/**
+ * Kapazitiver Ableitstrom in Mikroampere: Ein Gerätekabel bildet gegen Erde
+ * einen Kondensator, über den bei Wechselspannung ein Strom fließt, auch ohne
+ * jeden Isolationsfehler. Er steigt mit Frequenz und Kapazität.
+ */
+export function leakageCurrentUa(voltage: number, freqHz: number, capacitanceNf: number): number {
+  const xc = capacitiveReactance(freqHz, capacitanceNf * 1e-9)
+  return (voltage / xc) * 1e6
+}
+
+/* ---------------------------------------------------------------------------
+ * Elektromagnetische Störung implantierter Geräte
+ * ------------------------------------------------------------------------- */
+
+export interface InterferenceSource {
+  id: string
+  label: string
+  /** Relatives Störpotenzial, monopolare Elektrochirurgie = 1. */
+  risk: number
+  note: string
+}
+
+/** Störquellen im Operationssaal, nach abnehmendem Störpotenzial geordnet. */
+export const INTERFERENCE_SOURCES: InterferenceSource[] = [
+  { id: 'monopolar', label: 'monopolare Elektrochirurgie', risk: 1, note: 'Strompfad verläuft durch den Körper, Störsignal im Bereich der Eigenaktion' },
+  { id: 'bipolar', label: 'bipolare Elektrochirurgie', risk: 0.15, note: 'Strom fließt nur zwischen den Branchen der Pinzette' },
+  { id: 'mrt', label: 'Magnetresonanztomographie', risk: 1, note: 'nur mit MR-tauglichem System und besonderem Programmiermodus' },
+  { id: 'nervenstimulator', label: 'Nervenstimulator', risk: 0.2, note: 'niederfrequente Impulse, Abstand zum Aggregat einhalten' },
+  { id: 'lithotripsie', label: 'extrakorporale Stoßwellenlithotripsie', risk: 0.5, note: 'Triggerung auf die R-Zacke, Abstand zum Aggregat' },
+]
+
+/**
+ * Störwirkung in Abhängigkeit vom Abstand zwischen Strompfad und Aggregat.
+ * Die Feldstärke nimmt näherungsweise mit dem Quadrat des Abstands ab; ab etwa
+ * 15 cm gilt eine Störung als unwahrscheinlich.
+ */
+export function interferenceRisk(source: InterferenceSource, distanceCm: number): number {
+  const d = Math.max(1, distanceCm)
+  return Math.min(1, source.risk * (15 / d) ** 2)
+}

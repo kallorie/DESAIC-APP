@@ -83,6 +83,24 @@ bei der Netzfrequenz. Gleichstrom ist bei gleicher Stärke weniger gefährlich, 
 von etwa 1 kHz steigt die Schwelle steil an, weil die Membranen der Zellen den schnellen Polaritätswechseln nicht mehr folgen. Darauf beruht
 die **Hochfrequenzchirurgie**, die mit Strömen im Ampere-Bereich bei 0,3 bis 3 MHz arbeitet, ohne das Herz zu erregen; ihre Wirkung ist
 ausschließlich thermisch.
+<Vertiefung title="Stromdichte: warum dieselbe Stromstärke harmlos oder zerstörend ist">
+
+Für die Wirkung im Gewebe zählt nicht die Stromstärke, sondern die **Stromdichte** – Strom je Fläche. Die Wärmeentwicklung wächst mit
+ihrem Quadrat, weshalb eine Halbierung der Kontaktfläche die Erwärmung vervierfacht.
+
+Das erklärt mehrere scheinbar verschiedene Beobachtungen mit einem Satz. Die aktive Elektrode der Hochfrequenzchirurgie schneidet,
+weil derselbe Strom, der an der Neutralelektrode von etwa 100 cm² keine spürbare Wärme erzeugt, an einer Spitze von wenigen
+Quadratmillimetern Zellwasser verdampft. Eine zu einem Viertel abgelöste Neutralelektrode erzeugt bei gleicher Generatoreinstellung
+die sechzehnfache Wärme je Fläche. Beim Mikroschock wirkt derselbe Strom tödlich, der an der Hand nicht einmal gespürt wird, weil die
+Kontaktfläche eines Katheterendes winzig ist und die gesamte Stromdichte am Erregungsleitungssystem anliegt. Und bei der
+Defibrillation sorgen große, gut haftende Klebeelektroden dafür, dass die Energie auf viel Myokard und wenig Haut wirkt; schlechter
+Kontakt erzeugt Hautverbrennungen und senkt zugleich die am Herzen ankommende Energie.
+
+Praktisch folgt daraus eine einfache Prüfregel vor jeder Anwendung: Wo soll die Stromdichte hoch sein, und ist überall sonst eine
+ausreichend große Fläche gesichert?
+
+</Vertiefung>
+
 
 </Lang>
 
@@ -118,6 +136,24 @@ Impuls weniger wirksam ist. Moderne Geräte geben **biphasische** Impulse ab, de
 bei geringerer Energie (typisch 120–200 J) mindestens so wirksam wie monophasische Impulse mit 360 J und schädigen das Myokard weniger.
 Die Geräte messen die **Thoraximpedanz** und passen Spannung und Dauer an. Ein Teil der gespeicherten Energie geht im Gerät und an der
 Grenzfläche zur Haut verloren; gute Elektrodenhaftung senkt die Impedanz und verhindert Verbrennungen.
+<Vertiefung title="Biphasische Impulsformen und Impedanzkompensation">
+
+Ein monophasischer Impuls treibt den Strom nur in eine Richtung und benötigt dafür bis zu 360 J. Der **biphasische** Impuls kehrt
+nach wenigen Millisekunden die Polarität um. Er depolarisiert dadurch mehr Myokard bei geringerer Energie: Die zweite Phase erreicht
+Zellen, die in der ersten noch refraktär oder ungünstig zur Feldrichtung ausgerichtet waren, und senkt zugleich die Schwelle für die
+Defibrillation. Typisch sind 120–200 J, bei gleicher oder besserer Erfolgsrate und weniger Myokardschädigung, weniger
+postinterventioneller ST-Hebung und geringerer Häufigkeit einer Asystolie nach dem Schock.
+
+Die **Thoraximpedanz** eines Erwachsenen liegt zwischen etwa 25 und 150 Ω und hängt von Körperbau, Elektrodengröße, Anpressdruck,
+Kontaktmittel und der Atemlage ab – in Exspiration ist sie niedriger als in Inspiration. Da nach dem Ohmschen Gesetz bei fester
+Spannung der Strom mit steigender Impedanz fällt, würde eine feste Energievorgabe bei hoher Impedanz zu wenig Strom liefern. Moderne
+Geräte messen die Impedanz in den ersten Millisekunden der Entladung und passen **Dauer und Verlauf** des Impulses an
+(Impedanzkompensation): Bei hoher Impedanz wird der Impuls verlängert, bei niedriger verkürzt. Praktische Folgerungen bleiben
+trotzdem wichtig: Klebeelektroden fest andrücken, kein Gel zwischen den Positionen verschmieren, Schock in der Exspiration abgeben
+und bei behaarter Brust rasieren.
+
+</Vertiefung>
+
 
 </Lang>
 
@@ -190,6 +226,27 @@ schützt gegen Makroschock, unterbricht aber die Versorgung und ist deshalb für
 Ein **Potenzialausgleich** verbindet alle leitfähigen Teile eines Raumes, damit zwischen ihnen keine Spannung entstehen kann. Gegen
 Mikroschock hilft keine dieser Maßnahmen allein; dort schützen nur die Grenzwerte der Anwendungsteile und sorgfältiger Umgang mit
 intrakardialen Zugängen.
+<Vertiefung title="Das IT-Netz in Zahlen">
+
+Die Isolationsüberwachung eines IT-Netzes misst den Widerstand zwischen dem ungeerdeten Sekundärkreis und der Erde. Als Grenzwert
+gilt **50 kΩ**: Unterschreitet der Isolationswiderstand diesen Wert, meldet das Gerät optisch und akustisch, ohne die Versorgung zu
+unterbrechen. Zugleich wird der Ableitstrom des Transformators begrenzt und die Belastung überwacht, weil ein überlasteter
+Trenntransformator seine Schutzwirkung verliert.
+
+Der Zahlenwert ist kein Zufall: Bei 230 V und 50 kΩ fließen rund 5 mA – weniger als die Loslassschwelle. Ein einzelner
+Isolationsfehler führt also noch nicht zu einem gefährlichen Strom, weil es keinen geschlossenen Weg über die Erde gibt. Gefährlich
+wird erst der **zweite** Fehler an einem anderen Leiter: Dann existiert ein Kreis, und es fließt ein Kurzschlussstrom über den
+Patienten oder das Personal. Darum ist die Meldung nicht nur eine Information, sondern ein Auftrag – der erste Fehler muss behoben
+werden, bevor der laufende Betrieb fortgesetzt wird. Ergänzt wird das Konzept durch den Potenzialausgleich, der alle berührbaren
+leitfähigen Teile auf dasselbe Potenzial legt, und durch eine unterbrechungsfreie Stromversorgung für die Geräte der Lebenserhaltung.
+
+Für den Mikroschock leistet das IT-Netz nichts. Ein Ableitstrom von einigen Mikroampere ist kein Isolationsfehler und wird von keiner
+Überwachung erfasst. Dort schützen allein die Grenzwerte der Anwendungsteile vom Typ CF, der Potenzialausgleich und der sorgfältige
+Umgang mit intrakardialen Leitern: Niemals gleichzeitig ein Katheterende und ein Gerätegehäuse berühren, keine feuchten Handschuhe,
+keine behelfsmäßigen Verlängerungen.
+
+</Vertiefung>
+
 
 </Lang>
 
@@ -234,6 +291,24 @@ Bei der **bipolaren** Technik fließt der Strom nur zwischen den beiden Branchen
 der Stromweg ist auf das gefasste Gewebe begrenzt. Sie ist bei Patienten mit **Herzschrittmachern** und implantierten Defibrillatoren zu
 bevorzugen. Monopolarer Strom kann von diesen Geräten als Eigenaktion fehlgedeutet werden und sie hemmen, reprogrammieren oder eine
 Schockabgabe auslösen; die Neutralelektrode wird deshalb so platziert, dass der Stromweg das Aggregat und die Sonden nicht kreuzt.
+<Vertiefung title="Schnitt, Koagulation und der Crest-Faktor">
+
+Beide Betriebsarten der Hochfrequenzchirurgie liefern dieselbe mittlere Leistung auf verschiedene Weise. Der **Schnittmodus**
+verwendet eine ununterbrochene Sinusschwingung mit niedriger Spitzenspannung; die Energie wird gleichmäßig zugeführt, das Zellwasser
+verdampft explosionsartig, und die Zelle platzt – daraus entsteht der Schnitt mit schmalem Nekrosesaum. Der
+**Koagulationsmodus** arbeitet mit kurzen Impulspaketen bei hoher Spitzenspannung und einem Tastverhältnis von nur etwa 6 %. Das
+Gewebe hat zwischen den Paketen Zeit, die Wärme zu verteilen; es trocknet aus und schrumpft, statt zu platzen.
+
+Das Verhältnis von Spitzen- zu Effektivspannung heißt **Crest-Faktor**: Er liegt beim reinen Schneiden bei etwa 1,4, bei der
+Koagulation bei 6 oder mehr. Daraus folgen drei praktische Punkte. Erstens erzeugt die hohe Spitzenspannung der Koagulation leichter
+Funkenüberschläge und damit eine Zündquelle – bei Sauerstoffanreicherung unter Tüchern ist das die typische Brandursache. Zweitens
+stört die starke Modulation implantierte Geräte deutlich mehr als der unmodulierte Schnittstrom. Drittens koaguliert der
+Mischmodus durch eine mittlere Modulation; er ist der gebräuchliche Kompromiss. Die **Argon-Plasma-Koagulation** nutzt eine
+Besonderheit: Ionisiertes Argon leitet den Strom berührungslos zur Gewebeoberfläche und koaguliert flächig, dringt aber nur wenige
+Millimeter ein.
+
+</Vertiefung>
+
 
 </Lang>
 
@@ -268,6 +343,23 @@ Zusätzlich begrenzen **Filter** die Bandbreite. Ein Hochpass entfernt langsame 
 Tiefpass hochfrequentes Muskelrauschen. Der **Monitormodus** des EKG arbeitet mit einer engen Bandbreite und liefert eine ruhige Kurve,
 kann aber ST-Strecken verfälschen; für die Ischämiediagnostik ist der **diagnostische Modus** mit weiterer Bandbreite nötig. Die
 Hochfrequenzchirurgie stört das EKG trotz aller Maßnahmen erheblich.
+<Vertiefung title="Netzbrummen, Filter und Elektrodenimpedanz">
+
+Der Differenzverstärker unterdrückt das Gleichtaktsignal nur, solange es an beiden Elektroden gleich anliegt. Das setzt gleiche
+**Übergangswiderstände** voraus. Eine ausgetrocknete oder schlecht haftende Elektrode hat einen deutlich höheren Widerstand; die
+eingestreute Spannung teilt sich dann ungleich auf, aus dem Gleichtakt wird teilweise ein Differenzsignal, und das Brummen erscheint
+in der Kurve. Die Fehlersuche beginnt deshalb bei den Elektroden und nicht am Gerät: Haut entfetten, leicht abrasieren, frische
+Elektroden verwenden, Kabel nicht parallel zu Netzleitungen führen und Kabelschleifen vermeiden, die als Antennen wirken.
+
+Filter verbessern das Bild, verändern aber das Signal. Ein **Kerbfilter** bei 50 Hz entfernt das Brummen gezielt, dämpft aber auch
+Signalanteile in diesem Bereich und kann nach einem steilen QRS-Komplex ein nachschwingendes Artefakt erzeugen. Der **Monitormodus**
+des Elektrokardiogramms begrenzt die Bandbreite auf etwa 0,5–40 Hz und liefert eine ruhige Kurve; die enge untere Grenzfrequenz
+verfälscht jedoch die ST-Strecke, sodass eine Ischämie maskiert oder vorgetäuscht werden kann. Der **diagnostische Modus** mit
+0,05–100 Hz gibt die ST-Strecke korrekt wieder, zeigt dafür mehr Grundlinienschwankung. Wer ST-Strecken beurteilen will, muss
+deshalb umschalten – eine der häufigsten stillen Fehlerquellen im perioperativen Monitoring.
+
+</Vertiefung>
+
 
 </Lang>
 
@@ -303,5 +395,116 @@ gefärbter Kochsalzlösung geblockt, damit eine Perforation sichtbar wird, die *
 vertretbar gehalten und auf **Lachgas** verzichtet, das ebenfalls die Verbrennung unterhält. Bei einem Atemwegsbrand werden Gaszufuhr und
 Beatmung sofort unterbrochen, der Tubus entfernt, der Brand mit Kochsalzlösung gelöscht und der Atemweg anschließend endoskopisch
 beurteilt.
+
+</Lang>
+
+## Wechselstrom: Effektivwert, Impedanz und Kapazität
+
+<Kurz>
+- Angegeben wird bei Wechselspannung der Effektivwert; 230 V entsprechen einem Scheitelwert von 230 · √2, also etwa 325 V.
+- Der Effektivwert ist derjenige Gleichspannungswert, der an einem Widerstand dieselbe Wärmeleistung erzeugt.
+- An die Stelle des Widerstands tritt die Impedanz aus Wirkwiderstand und Blindwiderständen von Kondensator und Spule.
+- Der kapazitive Blindwiderstand sinkt mit steigender Frequenz (Xc = 1/2πfC), der induktive steigt mit ihr.
+- Daraus folgt der kapazitive Ableitstrom: Jedes Kabel bildet gegen Erde einen Kondensator, über den auch bei intakter Isolation Strom fließt.
+- Dasselbe Prinzip erklärt die kapazitive Kopplung in der Hochfrequenzchirurgie: Bei Megahertz genügt Nähe statt Kontakt.
+</Kurz>
+
+<AcImpedance
+  nr="43.11"
+  legend="Kapazitiver Blindwiderstand und daraus folgender Ableitstrom einer Kabelkapazität von 1 nF gegen Erde, doppelt logarithmisch aufgetragen."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+/>
+
+<Lang>
+
+Netzspannung wird als **Effektivwert** angegeben, weil nur er die Wärmewirkung beschreibt: Er ist diejenige Gleichspannung, die an
+einem Widerstand dieselbe Leistung umsetzt. Bei einer Sinusschwingung ist er um den Faktor √2 kleiner als der Scheitelwert; die
+Isolation eines Gerätes am 230-V-Netz muss deshalb gegen 325 V ausgelegt sein. Derselbe Unterschied begegnet in der Monitoring-Technik
+wieder, etwa beim Vergleich von Spitzen- und Mittelwerten eines Signals.
+
+Im Wechselstromkreis genügt das Ohmsche Gesetz allein nicht mehr. Ein **Kondensator** lässt Ladung nur dann fließen, wenn sich die
+Spannung ändert; sein **Blindwiderstand** fällt deshalb mit steigender Frequenz. Eine **Spule** wirkt umgekehrt: Sie setzt der
+Änderung des Stroms eine induzierte Gegenspannung entgegen, ihr Blindwiderstand steigt mit der Frequenz. Beide verbrauchen keine
+Wirkleistung, sondern verschieben Strom und Spannung gegeneinander; die Gesamtgröße aus Wirk- und Blindwiderstand heißt **Impedanz**.
+
+<Vertiefung title="Woher Ableitströme kommen">
+
+Ein Ableitstrom ist kein Zeichen eines Defekts. Er entsteht zwangsläufig, weil jedes Netzkabel, jeder Transformator und jedes Gehäuse
+gegenüber Erde eine Kapazität von einigen Nanofarad besitzt. Bei 50 Hz beträgt der Blindwiderstand einer Kapazität von 1 nF etwa
+3 MΩ, sodass an 230 V rund 70 µA fließen – unbedenklich an der Haut, aber in der Größenordnung der Mikroschockschwelle, wenn der Weg
+direkt zum Herzen führt.
+
+Daraus folgen die Grenzwerte: Ein Anwendungsteil vom **Typ B** darf im Normalzustand höchstens 100 µA Patientenableitstrom abgeben,
+**Typ BF** ebenfalls 100 µA, ist aber vom Netz galvanisch getrennt (floating), und **Typ CF** – für die direkte Anwendung am Herzen –
+nur 10 µA, im ersten Fehlerfall 50 µA. Weil die Kapazität mit der Kabellänge wächst, addieren sich die Ableitströme mehrerer Geräte an
+einem Patienten; der Potenzialausgleich im Operationssaal sorgt dafür, dass zwischen allen berührbaren Metallteilen keine Spannung
+entstehen kann, die einen solchen Strom durch den Patienten treibt.
+
+</Vertiefung>
+
+<Vertiefung title="Kapazitive Kopplung in der Hochfrequenzchirurgie">
+
+Bei 0,3 bis 3 MHz fällt der kapazitive Blindwiderstand um vier bis fünf Größenordnungen gegenüber der Netzfrequenz. Dann genügt die
+Kapazität zwischen zwei Leitern, um Strom zu übertragen, ohne dass sie sich berühren. In der Laparoskopie hat das drei bekannte
+Folgen.
+
+Erstens kann der Schaft eines monopolaren Instruments Strom auf einen metallischen Trokar und von dort auf die Bauchwand übertragen,
+auch wenn die Isolation intakt ist – deshalb sind gemischte Systeme aus Metalltrokar und Kunststoffhülse gefährlich, weil die Hülse
+den Strom am Abfließen über die Bauchwand hindert und ihn auf eine kleine Fläche zwingt. Zweitens kann der Strom über ein benachbartes
+Instrument oder das Optiksystem auf Darmwand oder Gefäß gelangen; solche Verletzungen liegen außerhalb des Blickfelds und werden oft
+erst Tage später durch eine Perforation auffällig. Drittens genügt ein kleiner Isolationsdefekt am Schaft, um bei langer Aktivierung
+eine tiefe Nekrose zu erzeugen, weil die gesamte Leistung auf wenige Quadratmillimeter wirkt.
+
+Vorbeugend werden das Instrument nur unter Sicht und mit kurzen Aktivierungen betrieben, die niedrigste wirksame Leistung gewählt, die
+Isolation vor Gebrauch geprüft und möglichst bipolar gearbeitet, weil dort der Strom nur zwischen den beiden Branchen fließt.
+
+</Vertiefung>
+
+</Lang>
+
+## Elektromagnetische Störung implantierter Geräte
+
+<Kurz>
+- Herzschrittmacher und implantierbare Defibrillatoren sind Verstärker mit Wahrnehmungsfunktion; Störsignale im Frequenzbereich der Eigenaktion werden als Herzaktion fehlgedeutet.
+- Monopolare Elektrochirurgie ist die häufigste Störquelle, weil ihr Strompfad durch den Körper verläuft; bipolare Technik stört kaum.
+- Die Störwirkung fällt mit dem Quadrat des Abstands zwischen Strompfad und Aggregat; ab etwa 15 cm gilt sie als unwahrscheinlich.
+- Praktische Konsequenzen: Neutralelektrode so platzieren, dass der Pfad nicht am Aggregat vorbeiführt, kurze Aktivierungen, niedrige Leistung, Schnittmodus bevorzugen.
+- Ein Magnet schaltet die meisten Schrittmacher asynchron, bei einem ICD unterdrückt er nur die Tachykardietherapie.
+- Das klinische Vorgehen ist im Kapitel zu den Begleiterkrankungen beschrieben; hier geht es um die physikalische Ursache.
+</Kurz>
+
+<IcuColumns
+  nr="43.12"
+  title="Störquellen im Operationssaal und ihre Wirkung"
+  legend="Geordnet nach dem Störpotenzial für implantierte Geräte. Entscheidend sind Frequenzbereich, Lage des Strompfads und Abstand zum Aggregat."
+  source="Davis & Kenny, Basic Physics and Measurement in Anaesthesia"
+  cols={[
+    { head: 'Monopolar', tone: 'art', items: ['Strompfad durch den Körper', 'Störsignal um 10–100 Hz moduliert', 'Inhibition oder inadäquater Schock', 'kurze Aktivierung, niedrige Leistung'] },
+    { head: 'Bipolar', tone: 'ven', items: ['Strom nur zwischen den Branchen', 'kaum Störung', 'Verfahren der Wahl beim Geräteträger'] },
+    { head: 'Weitere Quellen', tone: 'cond', items: ['Magnetresonanztomographie', 'Stoßwellenlithotripsie', 'Nervenstimulator', 'Ablation, Elektrokrampftherapie'] },
+    { head: 'Grundregeln', tone: 'neutral', items: ['Abstand über 15 cm', 'Neutralelektrode strompfadgerecht', 'externe Defibrillationselektroden kleben', 'Puls taktil oder plethysmographisch überwachen'] },
+  ]}
+/>
+
+<Lang>
+
+Ein implantiertes Gerät unterscheidet eine Herzaktion von einem Störsignal allein nach Amplitude und Frequenzbereich. Die
+Hochfrequenzchirurgie arbeitet zwar bei Megahertz, doch ihr Ausgangssignal ist mit der Pulsfolge des Generators moduliert, besonders
+im Koagulationsmodus; genau diese Hüllkurve liegt im Bereich der Eigenaktion und wird deshalb wahrgenommen. Ein Schrittmacher
+interpretiert sie als Eigenaktion und **inhibiert** – was beim abhängigen Patienten zur Asystolie führt. Ein Defibrillator deutet sie
+als Kammerflimmern und gibt einen **inadäquaten Schock** ab.
+
+Physikalisch folgt daraus alles Weitere. Weil die eingestreute Spannung mit dem Abstand zum Strompfad rasch abnimmt, entscheidet die
+Geometrie: Die Neutralelektrode wird so geklebt, dass die gedachte Verbindung zwischen Aktiv- und Neutralelektrode das Aggregat und die
+Sonden nicht kreuzt, also bei einem Aggregat links pektoral etwa am Oberschenkel der Gegenseite statt an der Schulter. Weil die
+Störwirkung von der Dauer abhängt, wird in kurzen Intervallen von wenigen Sekunden aktiviert; weil der **Schnittmodus** eine
+unmodulierte Schwingung verwendet, stört er weniger als die stark modulierte Koagulation. Und weil das Elektrokardiogramm während der
+Aktivierung ohnehin unbrauchbar ist, wird der Kreislauf zusätzlich über Pulsoxymetrie oder arterielle Druckkurve überwacht – beides
+Verfahren, die nicht auf elektrische Signale angewiesen sind.
+
+<Pruefung>
+Die Hochfrequenzchirurgie selbst erregt wegen ihrer Frequenz kein Myokard. Gefährlich ist nicht der Trägerstrom, sondern seine
+niederfrequente Modulation, die von implantierten Geräten als Herzaktion gelesen wird.
+</Pruefung>
 
 </Lang>

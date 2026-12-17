@@ -6,6 +6,7 @@ import type { GlossaryEntry } from '../glossary.ts'
  */
 
 const CHAPTER = 'physik-elektrizitaet'
+const SW = 'wechselstrom-effektivwert-impedanz-und-kapazität'
 
 export const entries: GlossaryEntry[] = [
   {
@@ -158,5 +159,68 @@ export const entries: GlossaryEntry[] = [
     section: 'laser-und-brandschutz',
     short:
       'Brand im Atemweg durch Zusammentreffen von Brennstoff (Tubus), Oxidationsmittel (O₂, N₂O) und Zündquelle (Laser, HF-Chirurgie).',
+  },
+  {
+    term: 'Effektivwert',
+    aliases: ['root mean square', 'RMS-Wert'],
+    chapter: CHAPTER,
+    section: SW,
+    short: 'Derjenige Gleichspannungswert, der dieselbe Wärmeleistung erzeugt; beim Sinus um √2 kleiner als der Scheitelwert.',
+  },
+  {
+    term: 'Kapazitiver Blindwiderstand',
+    aliases: ['kapazitive Reaktanz'],
+    chapter: CHAPTER,
+    section: SW,
+    short: 'Xc = 1/(2πfC): Widerstand eines Kondensators für Wechselstrom, der mit steigender Frequenz fällt.',
+  },
+  {
+    term: 'Kapazitive Kopplung',
+    aliases: ['capacitive coupling'],
+    chapter: CHAPTER,
+    section: SW,
+    short: 'Stromübertragung zwischen zwei Leitern ohne Kontakt; bei Megahertz die Ursache unbemerkter Verletzungen in der Laparoskopie.',
+  },
+  {
+    term: 'Stromdichte',
+    aliases: ['current density'],
+    chapter: CHAPTER,
+    section: 'hochfrequenzchirurgie',
+    short: 'Strom je Fläche; die Wärmeentwicklung wächst mit ihrem Quadrat, weshalb halbe Kontaktfläche vierfache Erwärmung bedeutet.',
+  },
+  {
+    term: 'Crest-Faktor',
+    aliases: ['Scheitelfaktor'],
+    chapter: CHAPTER,
+    section: 'hochfrequenzchirurgie',
+    short: 'Verhältnis von Spitzen- zu Effektivspannung: etwa 1,4 beim Schneiden, 6 oder mehr bei der Koagulation.',
+  },
+  {
+    term: 'Argon-Plasma-Koagulation',
+    aliases: ['Argonbeamer'],
+    chapter: CHAPTER,
+    section: 'hochfrequenzchirurgie',
+    short: 'Berührungslose Koagulation über ionisiertes Argon; wirkt flächig, aber nur wenige Millimeter tief.',
+  },
+  {
+    term: 'Impedanzkompensation',
+    aliases: ['impedance compensation'],
+    chapter: CHAPTER,
+    section: 'kondensator-und-defibrillation',
+    short: 'Anpassung von Dauer und Verlauf des Defibrillationsimpulses an die gemessene Thoraximpedanz.',
+  },
+  {
+    term: 'Kerbfilter',
+    aliases: ['Notch-Filter'],
+    chapter: CHAPTER,
+    section: 'biosignale-und-störungen',
+    short: 'Schmalbandiger Filter gegen das 50-Hz-Netzbrummen, der zugleich Signalanteile in diesem Bereich dämpft.',
+  },
+  {
+    term: 'Diagnostischer Modus',
+    aliases: ['diagnostische Bandbreite'],
+    chapter: CHAPTER,
+    section: 'biosignale-und-störungen',
+    short: 'EKG-Bandbreite von 0,05–100 Hz, die die ST-Strecke korrekt wiedergibt; der Monitormodus verfälscht sie.',
   },
 ]

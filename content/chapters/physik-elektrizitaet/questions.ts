@@ -232,6 +232,141 @@ const questions: Question[] = [
     explanation:
       'E = ½ · C · U² = 0,5 · 100 · 10⁻⁶ F · (2000 V)² = 0,5 · 10⁻⁴ · 4 · 10⁶ = 200 J. Die Energie wächst mit dem Quadrat der Spannung; bei 4000 V wären es 800 J.',
   },
+  {
+    id: 'elektro-mtf-7',
+    type: 'mtf',
+    stem: 'Zu Wechselstrom, Impedanz und Ableitströmen:',
+    items: [
+      {
+        text: 'Der Scheitelwert der 230-V-Netzspannung beträgt etwa 325 V.',
+        correct: true,
+        explanation: '230 V · √2; die Isolation muss gegen diesen Wert ausgelegt sein.',
+      },
+      {
+        text: 'Der kapazitive Blindwiderstand steigt mit der Frequenz.',
+        correct: false,
+        explanation: 'Er fällt: Xc = 1/(2πfC). Der induktive Blindwiderstand steigt mit der Frequenz.',
+      },
+      {
+        text: 'Ein Ableitstrom von einigen Mikroampere zeigt stets einen Isolationsfehler an.',
+        correct: false,
+        explanation: 'Er entsteht zwangsläufig über die Kapazität von Kabeln und Gehäusen gegen Erde.',
+      },
+      {
+        text: 'Ein Anwendungsteil vom Typ CF darf im Normalzustand höchstens 10 µA Patientenableitstrom abgeben.',
+        correct: true,
+        explanation: 'Im ersten Fehlerfall 50 µA; Typ B und BF dürfen 100 µA abgeben.',
+      },
+      {
+        text: 'Blindwiderstände setzen keine Wirkleistung um.',
+        correct: true,
+        explanation: 'Sie verschieben Strom und Spannung gegeneinander; die Energie pendelt zwischen Feld und Kreis.',
+      },
+    ],
+  },
+  {
+    id: 'elektro-mtf-8',
+    type: 'mtf',
+    stem: 'Zur Betriebsart der Hochfrequenzchirurgie:',
+    items: [
+      {
+        text: 'Der Schnittmodus verwendet eine ununterbrochene Sinusschwingung mit niedriger Spitzenspannung.',
+        correct: true,
+        explanation: 'Das Zellwasser verdampft schlagartig, der Nekrosesaum bleibt schmal.',
+      },
+      {
+        text: 'Der Koagulationsmodus arbeitet mit einem Tastverhältnis von etwa 6 % und hoher Spitzenspannung.',
+        correct: true,
+        explanation: 'Das Gewebe trocknet aus und schrumpft, statt zu platzen.',
+      },
+      {
+        text: 'Der Crest-Faktor ist beim Schneiden höher als bei der Koagulation.',
+        correct: false,
+        explanation: 'Umgekehrt: etwa 1,4 beim Schneiden, 6 oder mehr bei der Koagulation.',
+      },
+      {
+        text: 'Die hohe Spitzenspannung der Koagulation begünstigt Funkenüberschläge und damit Brände.',
+        correct: true,
+        explanation: 'Zusammen mit Sauerstoffanreicherung unter Tüchern die typische Brandursache.',
+      },
+      {
+        text: 'Die Argon-Plasma-Koagulation dringt mehrere Zentimeter tief ein.',
+        correct: false,
+        explanation: 'Sie koaguliert flächig, aber nur wenige Millimeter tief.',
+      },
+    ],
+  },
+  {
+    id: 'elektro-mtf-9',
+    type: 'mtf',
+    stem: 'Zur Störung implantierter Geräte und zum Biosignalmonitoring:',
+    items: [
+      {
+        text: 'Nicht der Trägerstrom, sondern seine niederfrequente Modulation wird als Herzaktion fehlgedeutet.',
+        correct: true,
+        explanation: 'Die Hüllkurve liegt im Frequenzbereich der Eigenaktion.',
+      },
+      {
+        text: 'Ein Magnet unterdrückt beim implantierbaren Defibrillator nur die Tachykardietherapie.',
+        correct: true,
+        explanation: 'Die Stimulation bleibt unverändert; schrittmacherabhängige Träger werden deshalb umprogrammiert.',
+      },
+      {
+        text: 'Der Monitormodus des Elektrokardiogramms gibt die ST-Strecke korrekt wieder.',
+        correct: false,
+        explanation: 'Seine enge Bandbreite (etwa 0,5–40 Hz) verfälscht sie; dafür ist der diagnostische Modus nötig.',
+      },
+      {
+        text: 'Ungleiche Übergangswiderstände der Elektroden verschlechtern die Gleichtaktunterdrückung.',
+        correct: true,
+        explanation: 'Aus dem Gleichtaktsignal wird teilweise ein Differenzsignal, das Brummen erscheint in der Kurve.',
+      },
+      {
+        text: 'Die Störwirkung auf ein Aggregat nimmt linear mit dem Abstand ab.',
+        correct: false,
+        explanation: 'Näherungsweise mit dem Quadrat des Abstands; ab etwa 15 cm gilt eine Störung als unwahrscheinlich.',
+      },
+    ],
+  },
+  {
+    id: 'elektro-sba-4',
+    type: 'sba',
+    stem: 'Bei einem Patienten mit linkspektoral implantiertem Schrittmacher ist eine monopolare Elektrochirurgie am rechten Unterschenkel geplant. Wo wird die Neutralelektrode am sinnvollsten platziert?',
+    options: [
+      'Am rechten Oberschenkel',
+      'An der linken Schulter',
+      'Am Rücken zwischen den Schulterblättern',
+      'Am linken Oberarm',
+      'Direkt über dem Aggregat, um den Strom abzuleiten',
+    ],
+    answer: 0,
+    explanation:
+      'Die gedachte Verbindung zwischen aktiver Elektrode und Neutralelektrode soll das Aggregat und die Sonden nicht kreuzen und möglichst kurz sein. Bei einem Eingriff am rechten Unterschenkel liegt sie am rechten Oberschenkel vollständig außerhalb des Thorax.',
+  },
+  {
+    id: 'elektro-sba-5',
+    type: 'sba',
+    stem: 'Eine Neutralelektrode löst sich während eines Eingriffs zur Hälfte ab, die Generatoreinstellung bleibt gleich. Wie ändert sich die Wärmeentwicklung je Flächeneinheit unter der verbliebenen Kontaktfläche?',
+    options: ['Sie vervierfacht sich', 'Sie verdoppelt sich', 'Sie bleibt gleich', 'Sie halbiert sich', 'Sie steigt um die Hälfte'],
+    answer: 0,
+    explanation:
+      'Die Stromdichte verdoppelt sich, und die Wärme wächst mit ihrem Quadrat: vierfache Erwärmung je Fläche. Deshalb überwachen geteilte Neutralelektroden die Impedanz zwischen ihren Hälften und schalten den Generator ab.',
+  },
+  {
+    id: 'elektro-sba-6',
+    type: 'sba',
+    stem: 'Die Isolationsüberwachung eines IT-Netzes im Operationssaal alarmiert. Was ist die richtige Reaktion?',
+    options: [
+      'Betrieb fortsetzen, aber die fehlerhafte Einheit suchen und beheben, bevor ein zweiter Fehler auftritt',
+      'Sofort alle Geräte vom Netz trennen, weil ein gefährlicher Strom fließt',
+      'Den Alarm quittieren, da ein einzelner Fehler im IT-Netz folgenlos bleibt',
+      'Den Fehlerstromschutzschalter auslösen, um den Stromkreis zu trennen',
+      'Den Potenzialausgleich lösen, damit kein Rückweg über die Erde entsteht',
+    ],
+    answer: 0,
+    explanation:
+      'Das IT-Netz hält die Versorgung beim ersten Isolationsfehler bewusst aufrecht, damit lebenswichtige Geräte weiterlaufen. Gefährlich wird erst der zweite Fehler, weil dann ein geschlossener Kreis entsteht. Der Alarm ist deshalb ein Arbeitsauftrag und keine bloße Information.',
+  },
 ]
 
 export default questions
