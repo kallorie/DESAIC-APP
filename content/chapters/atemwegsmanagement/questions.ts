@@ -276,6 +276,146 @@ const questions: Question[] = [
     explanation:
       'Die Nadel wird durch das Lig. cricothyroideum in die Trachea vorgeschoben; der Hustenstoß verteilt das Lokalanästhetikum unter und über die Stimmlippen. Die Membrana thyrohyoidea ist der Ort des Blocks des R. internus des N. laryngeus superior.',
   },
+  {
+    id: 'aw-mtf-tubus',
+    type: 'mtf',
+    stem: 'Zu Tubus und Cuff:',
+    items: [
+      {
+        text: 'Der Atemwegswiderstand steigt bei laminarer Strömung mit der vierten Potenz des Radius.',
+        correct: true,
+        explanation: 'Ein Tubus mit 6,0 mm hat gegenüber 8,0 mm etwa den dreifachen Widerstand.',
+      },
+      {
+        text: 'Ein möglichst großer Tubus ist beim Erwachsenen grundsätzlich vorteilhaft.',
+        correct: false,
+        explanation: 'Er erhöht Halsschmerzen, Heiserkeit und Schleimhautschäden; 7,0 bis 8,0 mm genügen.',
+      },
+      {
+        text: 'Der Cuffdruck soll zwischen 20 und 30 cmH₂O liegen.',
+        correct: true,
+        explanation: 'Darüber droht Schleimhautischämie, darunter läuft Sekret vorbei.',
+      },
+      {
+        text: 'Unter Lachgas bleibt der Cuffdruck konstant.',
+        correct: false,
+        explanation: 'Lachgas diffundiert in den Cuff; der Druck erreicht binnen einer Stunde das Zwei- bis Dreifache.',
+      },
+      {
+        text: 'Das Tasten des Kontrollballons ersetzt die Messung mit dem Manometer.',
+        correct: false,
+        explanation: 'Die Schätzung liegt regelmäßig daneben, in beide Richtungen.',
+      },
+    ],
+  },
+  {
+    id: 'aw-mtf-lage',
+    type: 'mtf',
+    stem: 'Zur Lage des Tubus:',
+    items: [
+      {
+        text: 'Nur die anhaltende Kapnographie schließt eine ösophageale Lage sicher aus.',
+        correct: true,
+        explanation: 'Fehlendes Kohlendioxid über mehrere Atemzüge bedeutet ösophageale Lage, bis das Gegenteil bewiesen ist.',
+      },
+      {
+        text: 'Eine zu tiefe Intubation führt meist in den linken Hauptbronchus.',
+        correct: false,
+        explanation: 'Der rechte zweigt flacher ab; die einseitige Intubation ist fast immer rechts.',
+      },
+      {
+        text: 'Beugung des Kopfes schiebt den Tubus tiefer.',
+        correct: true,
+        explanation: 'Bis zu zwei Zentimeter; Streckung zieht ihn heraus, beim Kind bis zur Extubation.',
+      },
+      {
+        text: 'Eine Cuffhernie bessert sich nach Entblocken.',
+        correct: true,
+        explanation: 'Der überblähte Cuff fällt über die Spitze und verlegt das Lumen.',
+      },
+      {
+        text: 'Nach einer Umlagerung in Bauchlage ist eine erneute Lagekontrolle entbehrlich.',
+        correct: false,
+        explanation: 'Jede Umlagerung verschiebt die Lage; Kapnographie, Auskultation und Drücke werden erneut geprüft.',
+      },
+    ],
+  },
+  {
+    id: 'aw-mtf-kind',
+    type: 'mtf',
+    stem: 'Zum Atemweg beim Kind:',
+    items: [
+      {
+        text: 'Beim Säugling wird eine Rolle unter die Schultern statt eines Kissens unter den Kopf gelegt.',
+        correct: true,
+        explanation: 'Der große Hinterkopf beugt den Hals ohnehin; ein Kissen verschlechtert die Sicht.',
+      },
+      {
+        text: 'Geblockte Tuben sind beim Kind unter acht Jahren kontraindiziert.',
+        correct: false,
+        explanation: 'Moderne Niederdruck-Cuffs mit Druckmessung sind heute Standard.',
+      },
+      {
+        text: 'Der Sauerstoffverbrauch liegt beim Säugling bei 6 bis 8 ml/kg/min.',
+        correct: true,
+        explanation: 'Gegenüber 3 bis 4 beim Erwachsenen, bei kleinerer funktioneller Residualkapazität.',
+      },
+      {
+        text: 'Für geblockte Tuben gilt die Formel Alter/4 + 3,5 mm.',
+        correct: true,
+        explanation: 'Die Einführtiefe entspricht etwa dem dreifachen Innendurchmesser.',
+      },
+      {
+        text: 'Die Koniotomie ist beim Kind unter acht Jahren das Verfahren der Wahl beim nicht beherrschbaren Atemweg.',
+        correct: false,
+        explanation: 'Die Membran ist zu klein; eingesetzt wird die Kanülentechnik, und chirurgische Hilfe wird sofort geholt.',
+      },
+    ],
+  },
+  {
+    id: 'aw-sba-cuff',
+    type: 'sba',
+    stem: 'Nach 45 min Narkose mit 60 % Lachgas klagt die Beatmung über keinen Alarm, der Cuff wurde initial auf 25 cmH₂O eingestellt. Was ist zu erwarten?',
+    options: [
+      'Ein Cuffdruck um 60 cmH₂O mit drohender Schleimhautischämie',
+      'Ein unveränderter Cuffdruck',
+      'Ein Druckabfall durch Diffusion aus dem Cuff',
+      'Eine Cuffruptur',
+      'Keine Relevanz, da der Druck nur bei Beatmungsdrücken über 30 cmH₂O zählt',
+    ],
+    answer: 0,
+    explanation: 'Lachgas diffundiert in den Cuff; der Druck überschreitet den Kapillardruck der Schleimhaut. Kontrolle mit dem Manometer.',
+  },
+  {
+    id: 'aw-sba-blutung',
+    type: 'sba',
+    stem: 'Bei einer Nachblutung nach Tonsillektomie soll ein Kind notfallmäßig intubiert werden. Was ist am wichtigsten?',
+    options: [
+      'Zwei großlumige Sauger und direkte Laryngoskopie mit Absaugen unter Sicht',
+      'Videolaryngoskopie als erste Wahl',
+      'Flexible Endoskopie am wachen Kind',
+      'Larynxmaske als definitiver Atemweg',
+      'Nüchternheit abwarten',
+    ],
+    answer: 0,
+    explanation:
+      'Blut macht Optiken unbrauchbar. Das Kind gilt als nicht nüchtern; Seiten- und Kopftieflage werden erwogen, der Zugang von außen früh bedacht.',
+  },
+  {
+    id: 'aw-sba-hws',
+    type: 'sba',
+    stem: 'Ein Traumapatient mit angelegter Halskrause muss intubiert werden. Wie wird vorgegangen?',
+    options: [
+      'Vorderschale öffnen, manuelle In-Line-Stabilisierung, Videolaryngoskop',
+      'Halskrause belassen und mit direktem Laryngoskop intubieren',
+      'Halskrause entfernen und den Kopf frei überstrecken',
+      'Blinde nasale Intubation',
+      'Primär Koniotomie',
+    ],
+    answer: 0,
+    explanation:
+      'Die geschlossene Vorderschale begrenzt die Mundöffnung. Eine Person hält den Kopf, das Videolaryngoskop braucht weniger Bewegung der Halswirbelsäule.',
+  },
 ]
 
 export default questions

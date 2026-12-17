@@ -8,8 +8,13 @@ import {
   CORMACK_GRADES,
   EXTUBATION_RISKS,
   RSI_DRUGS,
+  MUCOSAL_PERFUSION_PRESSURE,
   VL_EVIDENCE,
   alveolarPo2,
+  cuffPressure,
+  tubeDepth,
+  tubeResistance,
+  tubeSizeByAge,
   blockFraction,
   cuffLeakReassuring,
   desaturationCurve,
@@ -234,5 +239,32 @@ describe('Extubation', () => {
   it('wertet den Leckagetest ab etwa 110 ml als beruhigend', () => {
     expect(cuffLeakReassuring(60)).toBe(false)
     expect(cuffLeakReassuring(150)).toBe(true)
+  })
+})
+
+describe('Tubus und Cuff', () => {
+  it('rechnet die Tubusgröße nach dem Alter', () => {
+    expect(tubeSizeByAge(6, true)).toBeCloseTo(5, 5)
+    expect(tubeSizeByAge(10, true)).toBeCloseTo(6, 5)
+    expect(tubeSizeByAge(6, false)).toBeCloseTo(5.5, 5)
+    expect(tubeSizeByAge(0.5, true)).toBe(3)
+  })
+
+  it('die Einführtiefe entspricht dem dreifachen Innendurchmesser', () => {
+    expect(tubeDepth(5)).toBe(15)
+    expect(tubeDepth(4)).toBe(12)
+  })
+
+  it('der Widerstand steigt mit der vierten Potenz', () => {
+    expect(tubeResistance(8)).toBeCloseTo(1, 5)
+    expect(tubeResistance(6)).toBeCloseTo((8 / 6) ** 4, 5)
+    expect(tubeResistance(6, true)).toBeGreaterThan(tubeResistance(6))
+  })
+
+  it('Lachgas hebt den Cuffdruck über den Kapillardruck', () => {
+    expect(cuffPressure(25, 0, 60)).toBeCloseTo(25, 5)
+    const mitLachgas = cuffPressure(25, 60, 60)
+    expect(mitLachgas).toBeGreaterThan(MUCOSAL_PERFUSION_PRESSURE)
+    expect(mitLachgas).toBeGreaterThan(cuffPressure(25, 60, 15))
   })
 })

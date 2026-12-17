@@ -407,3 +407,41 @@ export function extubationIsAtRisk(ids: string[]): boolean {
 export function cuffLeakReassuring(leakMl: number): boolean {
   return leakMl > 110
 }
+
+/* ---------------------------------------------------------------------------
+ * Tubus, Cuff und Atemwegswiderstand
+ * ------------------------------------------------------------------------ */
+
+/** Innendurchmesser des Tubus in mm nach dem Alter in Jahren (ungeblockt: Alter/4 + 4). */
+export function tubeSizeByAge(years: number, cuffed: boolean): number {
+  if (years < 1) return cuffed ? 3 : 3.5
+  const raw = years / 4 + (cuffed ? 3.5 : 4)
+  return Math.round(raw * 2) / 2
+}
+
+/** Einführtiefe ab Zahnreihe in cm: etwa dreifacher Innendurchmesser. */
+export function tubeDepth(innerDiameterMm: number): number {
+  return Math.round(innerDiameterMm * 3 * 2) / 2
+}
+
+/**
+ * Relativer Atemwegswiderstand eines Tubus, bezogen auf 8,0 mm.
+ * Bei laminarer Strömung geht der Radius in der vierten Potenz ein.
+ */
+export function tubeResistance(innerDiameterMm: number, turbulent = false): number {
+  const exponent = turbulent ? 5 : 4
+  return (8 / innerDiameterMm) ** exponent
+}
+
+/**
+ * Cuffdruck in cmH₂O nach Minuten unter Lachgas. Lachgas diffundiert in den
+ * Cuff, bis dessen Partialdruck dem der Narkosegasmischung entspricht.
+ */
+export function cuffPressure(initial: number, nitrousPercent: number, minutes: number): number {
+  const equilibrium = initial + nitrousPercent * 0.8
+  const tau = 25
+  return equilibrium - (equilibrium - initial) * Math.exp(-minutes / tau)
+}
+
+/** Kapillardruck der Trachealschleimhaut in cmH₂O; darüber wird die Perfusion vermindert. */
+export const MUCOSAL_PERFUSION_PRESSURE = 30
