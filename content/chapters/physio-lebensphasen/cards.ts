@@ -39,6 +39,61 @@ const cards: Flashcard[] = [
   { id: 'phasen-c36', front: 'Biologisches vs. kalendarisches Alter', back: 'Das biologische Alter (Funktion, Begleiterkrankungen) ist aussagekräftiger als die Jahreszahl für die Risikoeinschätzung.' },
   { id: 'phasen-c37', front: 'CO₂-Beatmung der Schwangeren', back: 'Niedriger CO₂-Sollwert (~32 mmHg). Normoventilation nach Nichtschwangeren-Werten = relative Hyperkapnie; starke Hyperventilation senkt die uteroplazentare Perfusion.' },
   { id: 'phasen-c38', front: 'Perioperative Führung des alten Menschen', back: 'Engmaschige Kreislaufüberwachung, Wärmeerhaltung, reduzierte/titrierte Dosierung, Delirprävention, gute Analgesie unter Vermeidung riskanter Substanzen.' },
+  {
+    id: 'phasen-c39',
+    front: 'Die drei fetalen Kurzschlüsse?',
+    back: 'Ductus venosus: V. umbilicalis → V. cava inferior (an der Leber vorbei).\nForamen ovale: rechter → linker Vorhof.\nDuctus arteriosus: Truncus pulmonalis → Aorta descendens.',
+  },
+  {
+    id: 'phasen-c40',
+    front: 'Was treibt die Kreislaufumstellung nach der Geburt?',
+    back: 'Lungenentfaltung und steigender alveolärer pO₂ senken den Lungenwiderstand.\nAbnabelung erhöht den Systemwiderstand.\nDruck links > rechts: Foramen ovale schließt.',
+  },
+  {
+    id: 'phasen-c41',
+    front: 'Verschlusszeiten der fetalen Shunts?',
+    back: 'Foramen ovale: funktionell sofort, bei ~25 % anatomisch offen.\nDuctus arteriosus: funktionell 10–15 h, anatomisch 2–3 Wochen.\nDuctus venosus: 1–3 Tage.',
+  },
+  {
+    id: 'phasen-c42',
+    front: 'Persistierende pulmonale Hypertonie des Neugeborenen?',
+    back: 'Auslöser: Hypoxie, Azidose, Hypothermie, Hyperkapnie, Sepsis.\nRechts-links-Shunt, sauerstoffrefraktäre Hypoxämie.\nHinweis: prä- (rechte Hand) zu postduktale SpO₂-Differenz.',
+  },
+  {
+    id: 'phasen-c43',
+    front: 'Ductusabhängige Herzfehler?',
+    back: 'System: hypoplastisches Linksherz, kritische Aortenstenose, unterbrochener Bogen.\nLunge: Pulmonalatresie, kritische Pulmonalstenose.\nDuctus mit Prostaglandin E₁ offen halten; Sauerstoff zurückhaltend.',
+  },
+  {
+    id: 'phasen-c44',
+    front: 'Was bestimmt den Übertritt über die Plazenta?',
+    back: 'Diffusion: klein (< 500 g/mol), lipophil, nicht ionisiert, wenig proteingebunden.\nFaustregel: Was die Blut-Hirn-Schranke passiert, passiert auch die Plazenta.\nRelaxanzien, Heparin, Insulin, Glycopyrronium kaum.',
+  },
+  {
+    id: 'phasen-c45',
+    front: 'Ion Trapping an der Plazenta?',
+    back: 'Lokalanästhetika sind schwache Basen (pKa ≈ 8).\nIm azidotischen Feten mehr ionisiert → keine Rückdiffusion → Anreicherung.\nBesonders bei vorbestehender fetaler Azidose relevant.',
+  },
+  {
+    id: 'phasen-c46',
+    front: 'Uteroplazentare Durchblutung?',
+    back: 'Am Termin 700–900 ml/min, nicht autoreguliert.\nFluss = (arteriell − venös)/Widerstand.\nGefahren: Hypotonie, hoher Venendruck, Katecholamine, Hypokapnie, Dauerkontraktion.',
+  },
+  {
+    id: 'phasen-c47',
+    front: 'Warum reicht dem Feten ein pO₂ von 30 mmHg?',
+    back: 'HbF mit höherer Affinität (p50 ≈ 19 mmHg).\nHohe Hb-Konzentration (~170 g/l), hohes HZV.\nDoppelter Bohr-Effekt an der Plazenta.',
+  },
+  {
+    id: 'phasen-c48',
+    front: 'Pharmakokinetik in der Schwangerschaft?',
+    back: 'Größeres Verteilungsvolumen, niedrigeres Albumin (mehr freier Anteil).\nGFR um ~50 % erhöht, Pseudocholinesterase ~25 % niedriger.\nBedarf an Lokalanästhetikum und MAC um etwa 30 % geringer.',
+  },
+  {
+    id: 'phasen-c49',
+    front: 'Stillen nach Anästhesie?',
+    back: 'Sobald die Mutter wach und orientiert ist; kein Abpumpen und Verwerfen.\nParacetamol und Ibuprofen bevorzugt.\nVorsicht bei wiederholtem Codein/Tramadol und langwirksamen Benzodiazepinen.',
+  },
 ]
 
 export default cards

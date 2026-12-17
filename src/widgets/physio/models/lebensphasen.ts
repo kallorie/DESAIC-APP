@@ -141,3 +141,74 @@ export const AGING_CHANGES = [
 export function macByAge(age: number): number {
   return +Math.pow(10, -0.00269 * (age - 40)).toFixed(3)
 }
+
+// --- Fetaler Kreislauf und Umstellung ---------------------------------------
+
+export const FETAL_SHUNTS = [
+  { name: 'Ductus venosus', verlauf: 'V. umbilicalis zur V. cava inferior, unter Umgehung der Leber', verschluss: 'funktionell in 1–3 Tagen, anatomisch nach etwa 1 Woche (Lig. venosum)' },
+  { name: 'Foramen ovale', verlauf: 'rechter zu linkem Vorhof', verschluss: 'funktionell mit den ersten Atemzügen, bei etwa 25 % der Erwachsenen anatomisch offen' },
+  { name: 'Ductus arteriosus', verlauf: 'Truncus pulmonalis zur Aorta descendens', verschluss: 'funktionell in 10–15 h, anatomisch nach 2–3 Wochen (Lig. arteriosum)' },
+] as const
+
+export type TransitionState = 'fetal' | 'Übergangskreislauf' | 'adult'
+
+export interface NeonatalCirculation {
+  /** relativer Lungengefäßwiderstand, fetal = 1 */
+  pvr: number
+  /** Anteil des rechtsventrikulären Auswurfs, der über den Ductus nach rechts-links fließt, in % */
+  ductalShunt: number
+  state: TransitionState
+}
+
+/**
+ * Vereinfachtes Modell der Kreislaufumstellung: Mit der Entfaltung der Lunge und dem Anstieg
+ * des alveolären Sauerstoffpartialdrucks fällt der Lungengefäßwiderstand rasch ab; Hypoxie,
+ * Azidose und Hypothermie halten ihn hoch und können den Rechts-links-Shunt wieder öffnen
+ * (persistierende pulmonale Hypertonie des Neugeborenen).
+ */
+export function neonatalTransition(hoursAfterBirth: number, pao2mmHg: number, ph: number): NeonatalCirculation {
+  const t = Math.max(hoursAfterBirth, 0)
+  const base = 0.2 + 0.8 * Math.exp(-t / 6)
+  const oxygen = pao2mmHg < 60 ? 1 + (60 - Math.max(pao2mmHg, 20)) / 40 : 1
+  const acid = ph < 7.3 ? 1 + (7.3 - Math.max(ph, 6.9)) * 2.5 : 1
+  const pvr = Math.min(base * oxygen * acid, 1.3)
+  const ductalShunt = Math.max(0, Math.min(60, (pvr - 0.35) * 85))
+  const state: TransitionState = pvr > 0.8 ? 'fetal' : ductalShunt > 5 ? 'Übergangskreislauf' : 'adult'
+  return { pvr, ductalShunt, state }
+}
+
+// --- Plazentare Übertragung ---------------------------------------------------
+
+export interface PlacentalDrug {
+  name: string
+  /** Molekülmasse in g/mol */
+  mw: number
+  /** Ionisierung bei physiologischem pH: true, wenn überwiegend ionisiert */
+  ionised: boolean
+  lipophil: boolean
+  /** Verhältnis fetale zu maternaler Konzentration (Nabelvene/Mutter) */
+  fm: number
+}
+
+export const PLACENTAL_DRUGS: PlacentalDrug[] = [
+  { name: 'Thiopental', mw: 264, ionised: false, lipophil: true, fm: 0.9 },
+  { name: 'Propofol', mw: 178, ionised: false, lipophil: true, fm: 0.7 },
+  { name: 'Fentanyl', mw: 336, ionised: false, lipophil: true, fm: 0.6 },
+  { name: 'Lidocain', mw: 234, ionised: false, lipophil: true, fm: 0.55 },
+  { name: 'Bupivacain', mw: 288, ionised: false, lipophil: true, fm: 0.3 },
+  { name: 'Midazolam', mw: 326, ionised: false, lipophil: true, fm: 0.76 },
+  { name: 'Rocuronium', mw: 530, ionised: true, lipophil: false, fm: 0.16 },
+  { name: 'Succinylcholin', mw: 290, ionised: true, lipophil: false, fm: 0.1 },
+  { name: 'Glycopyrronium', mw: 398, ionised: true, lipophil: false, fm: 0.1 },
+  { name: 'Heparin', mw: 15000, ionised: true, lipophil: false, fm: 0.05 },
+]
+
+/**
+ * Ion Trapping: Verhältnis der Gesamtkonzentrationen einer schwachen Base beidseits der
+ * Plazenta nach Henderson-Hasselbalch. Bei fetaler Azidose reichert sich die Substanz
+ * im Feten an.
+ */
+export function ionTrapping(pKa: number, maternalPh: number, fetalPh: number): number {
+  const ratio = (p: number) => 1 + Math.pow(10, pKa - p)
+  return ratio(fetalPh) / ratio(maternalPh)
+}

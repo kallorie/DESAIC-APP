@@ -238,6 +238,81 @@ const questions: Question[] = [
     explanation:
       'Die MAC fällt um etwa 6 % je Lebensjahrzehnt und steht stellvertretend für den allgemein geringeren Anästhetikabedarf im Alter. Auch intravenöse Hypnotika und Opioide sind zu reduzieren und langsamer zu titrieren.',
   },
+  {
+    id: 'phasen-mtf-7',
+    type: 'mtf',
+    stem: 'Zum fetalen Kreislauf:',
+    items: [
+      { text: 'Der Ductus venosus leitet Nabelvenenblut an der Leber vorbei.', correct: true, explanation: 'Etwa die Hälfte des oxygenierten Blutes erreicht so direkt die untere Hohlvene.' },
+      { text: 'Über den Ductus arteriosus fließt Blut aus der Aorta in den Truncus pulmonalis.', correct: false, explanation: 'Fetal fließt es umgekehrt, vom Truncus pulmonalis in die Aorta descendens, weil der Lungenwiderstand hoch ist.' },
+      { text: 'Das Foramen ovale lenkt sauerstoffreiches Blut zum linken Vorhof.', correct: true, explanation: 'So erhalten Herz und Gehirn das am besten gesättigte Blut.' },
+      { text: 'Fetal arbeiten beide Ventrikel in Reihe wie beim Erwachsenen.', correct: false, explanation: 'Sie arbeiten über die Shunts parallel in ein gemeinsames Stromgebiet (kombiniertes Herzzeitvolumen).' },
+      { text: 'Der Ductus arteriosus verschließt sich funktionell innerhalb von etwa 10 bis 15 Stunden.', correct: true, explanation: 'Anatomisch dauert es zwei bis drei Wochen; er wird zum Lig. arteriosum.' },
+    ],
+  },
+  {
+    id: 'phasen-mtf-8',
+    type: 'mtf',
+    stem: 'Zur plazentaren Übertragung von Medikamenten:',
+    items: [
+      { text: 'Muskelrelaxanzien erreichen den Feten nur in geringem Umfang.', correct: true, explanation: 'Sie sind quartäre, geladene Moleküle und passieren die Membran kaum.' },
+      { text: 'Der Übertritt erfolgt überwiegend durch aktiven Transport.', correct: false, explanation: 'Für Anästhetika ist die einfache Diffusion entlang des Konzentrationsgefälles maßgeblich.' },
+      { text: 'Bei fetaler Azidose reichern sich Lokalanästhetika im Feten an.', correct: true, explanation: 'Als schwache Basen liegen sie dort vermehrt ionisiert vor und können nicht zurückdiffundieren (Ion Trapping).' },
+      { text: 'Glycopyrronium passiert die Plazenta besser als Atropin.', correct: false, explanation: 'Umgekehrt: Atropin ist tertiär und plazentagängig, Glycopyrronium als quartäres Ammonium kaum.' },
+      { text: 'Was die Blut-Hirn-Schranke überwindet, überwindet in der Regel auch die Plazenta.', correct: true, explanation: 'Beide Barrieren verlangen kleine, lipophile, nicht ionisierte Moleküle.' },
+    ],
+  },
+  {
+    id: 'phasen-mtf-9',
+    type: 'mtf',
+    stem: 'Zur uteroplazentaren Durchblutung und zum Sauerstofftransport:',
+    items: [
+      { text: 'Der uterine Blutfluss beträgt am Termin etwa 700–900 ml/min.', correct: true, explanation: 'Das entspricht rund einem Zehntel des mütterlichen Herzzeitvolumens.' },
+      { text: 'Die uteroplazentaren Gefäße sind gut autoreguliert.', correct: false, explanation: 'Sie sind weitgehend maximal dilatiert; der Fluss folgt passiv dem Perfusionsdruck.' },
+      { text: 'Fetales Hämoglobin hat einen niedrigeren Halbsättigungsdruck als Hämoglobin A.', correct: true, explanation: 'Etwa 19 statt 27 mmHg, weil 2,3-Bisphosphoglycerat schlechter bindet.' },
+      { text: 'Eine ausgeprägte mütterliche Hyperventilation verbessert die fetale Oxygenierung.', correct: false, explanation: 'Hypokapnie senkt die uteroplazentare Durchblutung und verschiebt die Bindungskurve nach links.' },
+      { text: 'Während einer Wehe fällt der uterine Blutfluss vorübergehend stark ab.', correct: true, explanation: 'Die Spiralarterien durchziehen das Myometrium und werden komprimiert.' },
+    ],
+  },
+  {
+    id: 'phasen-sba-4',
+    type: 'sba',
+    stem: 'Ein Neugeborenes ist 12 h nach der Geburt zyanotisch; die Sättigung beträgt an der rechten Hand 95 %, am Fuß 80 %, die Gabe von Sauerstoff bessert sie kaum. Was erklärt den Befund am ehesten?',
+    options: [
+      'Methämoglobinämie',
+      'Rechts-links-Shunt über den Ductus arteriosus bei hohem Lungengefäßwiderstand',
+      'Aspiration',
+      'Pneumothorax links',
+      'Anämie',
+    ],
+    answer: 1,
+    explanation:
+      'Die prä- zu postduktale Differenz spricht für einen Rechts-links-Shunt über den Ductus arteriosus, wie er bei persistierender pulmonaler Hypertonie des Neugeborenen entsteht. Auslöser sind Hypoxie, Azidose, Hypothermie und Sepsis; behandelt wird mit Wärme, Normoxie, Normokapnie und gegebenenfalls inhalativem Stickstoffmonoxid.',
+  },
+  {
+    id: 'phasen-sba-5',
+    type: 'sba',
+    stem: 'Eine Mutter fragt nach einer Allgemeinanästhesie für eine Handoperation, wann sie wieder stillen darf. Was ist richtig?',
+    options: [
+      'Nach 24 Stunden',
+      'Nach zweimaligem Abpumpen und Verwerfen der Milch',
+      'Sobald sie wach und orientiert ist',
+      'Erst nach Abklingen aller Opioidwirkungen über 48 Stunden',
+      'Stillen ist nach einer Allgemeinanästhesie nicht mehr möglich',
+    ],
+    answer: 2,
+    explanation:
+      'Die über die Milch übertragenen Mengen der üblichen Anästhetika liegen weit unter einer relativen Säuglingsdosis von 10 %. Sobald die Mutter wach und orientiert ist, kann sie stillen; Abpumpen und Verwerfen ist nicht nötig. Zurückhaltung gilt für wiederholte Gaben von Codein und Tramadol.',
+  },
+  {
+    id: 'phasen-sba-6',
+    type: 'sba',
+    stem: 'Welcher Vasopressor wird bei Hypotonie nach Spinalanästhesie zur Sectio bevorzugt?',
+    options: ['Ephedrin', 'Phenylephrin', 'Dopamin', 'Dobutamin', 'Adrenalin'],
+    answer: 1,
+    explanation:
+      'Phenylephrin (alternativ Noradrenalin) hält den mütterlichen Druck und damit die druckpassive uteroplazentare Durchblutung, ohne über eine β-Stimulation den fetalen Stoffwechsel anzuregen. Ephedrin passiert die Plazenta stärker und führt häufiger zu einer fetalen Azidose.',
+  },
 ]
 
 export default questions
