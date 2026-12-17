@@ -270,6 +270,28 @@ Der Pulmonalarterienkatheter hat in großen Studien die Letalität weder gesenkt
 Rechtsherzversagen, pulmonaler Hypertonie, nach Herzoperationen und im kardiogenen Schock unter mechanischer Kreislaufunterstützung.
 </Klinik>
 
+<Vertiefung title="Indikatorverdünnung: das Prinzip hinter der Thermodilution">
+
+Alle Thermodilutionsverfahren beruhen auf derselben Überlegung: Wird eine bekannte Menge eines Indikators in den Kreislauf gegeben und
+stromabwärts seine Konzentration über die Zeit gemessen, so ist der Fluss umgekehrt proportional zur Fläche unter dieser Kurve. Bei der
+Thermodilution ist der Indikator Kälte, und die Fläche ist die Temperaturänderung über die Zeit. Ein hoher Fluss verdünnt den Kältebolus
+rasch und erzeugt eine kleine, schmale Kurve; ein niedriger Fluss eine große, breite.
+
+Daraus folgen die Fehlerquellen unmittelbar. Geht Indikator auf dem Weg verloren, wird die Fläche zu klein und das Herzzeitvolumen zu hoch
+gemessen: Das geschieht bei zu langsamer Injektion, bei zu warmem Injektat und bei einem Links-rechts-Shunt. Gelangt Indikator mehrfach oder
+verzögert an den Messort, wird die Fläche zu groß und der Wert zu niedrig: so bei Trikuspidal- oder Aortenklappeninsuffizienz, bei der ein
+Teil des Bolus pendelt. Eine laufende ECMO entzieht dem Kreislauf einen Teil des Indikators und macht beide Verfahren unbrauchbar. Weil die
+Atmung den Fluss im rechten Herzen moduliert, werden beim Pulmonalarterienkatheter drei Messungen gemittelt und immer in derselben
+Atemphase ausgelöst.
+
+Die **Pulskonturanalyse** misst dagegen nicht, sondern rechnet: Aus der Fläche unter dem systolischen Teil der arteriellen Druckkurve wird
+unter Annahme einer bestimmten Gefäßcompliance auf das Schlagvolumen geschlossen. Ändert sich die Compliance – unter Vasopressoren, bei
+Aortensklerose, im raschen Wechsel der Kreislaufverhältnisse – stimmt die Annahme nicht mehr, und das Verfahren driftet. Kalibrierte Systeme
+gleichen diese Drift regelmäßig durch eine Thermodilution aus, unkalibrierte nicht; letztere eignen sich deshalb für den Verlauf eines
+stabilen Patienten, nicht für die Steuerung im akuten Schock.
+
+</Vertiefung>
+
 </Lang>
 
 ## Volumenreagibilität und Flüssigkeitstherapie
@@ -441,5 +463,150 @@ Abklärung nach 4 bis 6 Wochen identifiziert den Auslöser.
 Unter β-Blockade kann die Anaphylaxie adrenalinrefraktär sein; Glucagon (1 bis 5 mg i. v.) wirkt über eigene Rezeptoren und steigert
 cAMP unabhängig von β-Rezeptoren. Eine Bradykardie schließt eine Anaphylaxie nicht aus.
 </Pruefung>
+
+</Lang>
+
+## Echokardiographie im Schock
+
+<Kurz>
+- Die fokussierte Echokardiographie beantwortet vier Fragen: Pumpfunktion, Füllung, rechter Ventrikel, Perikarderguss.
+- Das Herzzeitvolumen ergibt sich als Schlagdistanz mal Querschnitt: Geschwindigkeits-Zeit-Integral im Ausflusstrakt × Fläche × Herzfrequenz.
+- Der Durchmesser des Ausflusstrakts geht quadratisch ein und ist die größte Fehlerquelle; im Verlauf genügt das Integral allein.
+- Ein Integral unter 15 cm spricht für ein niedriges Schlagvolumen, über 22 cm für einen hyperdynamen Kreislauf.
+- Die Variabilität des Durchmessers der V. cava inferior ist nur unter kontrollierter Beatmung und bei normalem Bauchdruck verwertbar.
+- Das Verfahren ist nicht kontinuierlich: Es stellt die Diagnose, ersetzt aber die Verlaufsüberwachung nicht.
+</Kurz>
+
+<IcuEchoOutput
+  nr="20.15"
+  legend="Schlagvolumen und Herzindex aus dem linksventrikulären Ausflusstrakt. Der quadratische Einfluss des Durchmessers erklärt, warum im Verlauf nur das Geschwindigkeits-Zeit-Integral gemessen wird."
+  source="Zwißler, Kap. 27"
+/>
+
+<Lang>
+
+Die Echokardiographie ist im unklaren Schock das Verfahren der ersten Wahl, weil sie als einzige Methode die Schockform unmittelbar zeigt
+statt sie aus abgeleiteten Zahlen zu erschließen. Ein kleiner, kräftig kontrahierender linker Ventrikel mit kollabierender V. cava spricht
+für Hypovolämie, ein dilatierter, schlecht kontrahierender für die kardiogene Form, ein dilatierter rechter Ventrikel mit septaler
+Abflachung für eine Druckbelastung, und ein Perikarderguss mit diastolischem Kollaps des rechten Vorhofs für eine Tamponade.
+
+### Das Herzzeitvolumen
+
+Durch den Ausflusstrakt bewegt sich das Blut mit jedem Schlag um eine bestimmte Strecke vorwärts. Diese Strecke ist das
+**Geschwindigkeits-Zeit-Integral**, also die Fläche unter dem Dopplerprofil, und wird im apikalen Fünfkammerblick gemessen. Multipliziert
+mit dem Querschnitt des Ausflusstrakts ergibt sich das Schlagvolumen, multipliziert mit der Herzfrequenz das Herzzeitvolumen. Der
+Querschnitt wird aus dem Durchmesser berechnet, der in der parasternal langen Achse unmittelbar unterhalb der Aortenklappe gemessen wird.
+
+<Merke>
+SV = VTI × π × (d/2)²; HZV = SV × HF. Der Durchmesser geht quadratisch ein: Ein Messfehler von 10 % erzeugt einen Fehler von etwa 20 %.
+</Merke>
+
+<Vertiefung title="Die Variabilität der V. cava inferior und ihre Grenzen">
+
+Der Durchmesser der V. cava inferior schwankt mit der Atmung, weil sich der intrathorakale Druck auf den rechten Vorhof überträgt. Unter
+kontrollierter Beatmung weitet die Inspiration die Vene, bei Spontanatmung lässt sie sie kollabieren – die Richtung ist also umgekehrt, was
+bei der Auswertung regelmäßig verwechselt wird. Als Grenzwerte gelten unter kontrollierter Beatmung eine Distensibilität über 18 % und bei
+Spontanatmung ein Kollapsindex über 40 %.
+
+Die Einschränkungen sind erheblich. Ein erhöhter intraabdomineller Druck presst die Vene zusammen und täuscht Volumenbedarf vor; ein
+Rechtsherzversagen, eine Trikuspidalinsuffizienz und eine pulmonale Hypertonie halten sie unabhängig vom Volumenstatus weit. Bei flacher
+Atmung überträgt sich zu wenig Druck, bei kräftiger Spontanatmung kollabiert auch die gefüllte Vene. Verwertbar sind deshalb nur die
+Extreme: Eine durchgehend weite, nicht atemvariable Vene schließt relevante Hypovolämie praktisch aus, eine vollständig kollabierende Vene
+macht sie sehr wahrscheinlich. Dazwischen entscheidet ein dynamischer Test.
+
+</Vertiefung>
+
+<Vertiefung title="Was die fokussierte Untersuchung nicht leistet">
+
+Die fokussierte Echokardiographie ist eine Notfalluntersuchung mit klar begrenzter Fragestellung. Sie beurteilt die globale Pumpfunktion
+visuell, nicht quantitativ, und sie beantwortet keine Fragen zu Klappenvitien, intrakardialen Shunts, Endokarditis oder diastolischer
+Funktion; dafür ist eine vollständige Untersuchung durch einen entsprechend ausgebildeten Untersucher nötig. Die transösophageale
+Untersuchung ergänzt sie, wenn die transthorakalen Schallfenster versagen – unter Beatmung, nach Thorakotomie, bei Adipositas und
+Lungenemphysem – und ist unter Reanimation die einzige Methode, die ohne Unterbrechung der Kompressionen Bilder liefert.
+
+Zwei systematische Fehler sind häufig. Erstens die Verwechslung von Kontraktilität und Auswurffraktion: Unter starker Vasodilatation sieht
+ein geschwächter Ventrikel gut aus, weil die Nachlast niedrig ist. Zweitens die Beurteilung des rechten Ventrikels aus einem einzigen
+Schnitt: Sein Querschnitt ist nicht kreisförmig, sodass eine Dilatation je nach Schnittebene über- oder unterschätzt wird.
+
+</Vertiefung>
+
+</Lang>
+
+## Mechanische Kreislaufunterstützung
+
+<Kurz>
+- Indikation ist der therapierefraktäre kardiogene Schock als Überbrückung bis zur Erholung, zur Entscheidung oder bis zur Transplantation.
+- Die intraaortale Ballonpumpe steigert den diastolischen Koronardruck und senkt die Nachlast, erhöht das Herzzeitvolumen aber nur um etwa 0,5 l/min.
+- Die Mikroaxialpumpe fördert aktiv aus dem linken Ventrikel in die Aorta und entlastet ihn dabei.
+- Die veno-arterielle ECMO ersetzt Herz und Lunge, erhöht jedoch die linksventrikuläre Nachlast und kann den Ventrikel überdehnen.
+- Beim femoralen Zugang mit erhaltener Eigenleistung wird der Oberkörper vom schlecht oxygenierten Eigenblut versorgt (Harlekin-Phänomen).
+- Antikoagulation, Beinischämie, Blutung und Hämolyse begrenzen alle Verfahren.
+</Kurz>
+
+<IcuColumns
+  nr="20.16"
+  title="Verfahren der mechanischen Kreislaufunterstützung"
+  legend="Fluss, Wirkung auf die linksventrikuläre Nachlast und typische Probleme. Nur die ECMO erhöht die Nachlast des linken Ventrikels."
+  source="Zwißler, Kap. 139"
+  cols={[
+    {
+      head: 'Intraaortale Ballonpumpe',
+      tone: 'neutral',
+      items: ['etwa 0,5 l/min', 'Nachlast sinkt', 'Diastolischer Koronardruck steigt', 'kein Überlebensvorteil im Infarktschock'],
+    },
+    {
+      head: 'Mikroaxialpumpe',
+      tone: 'ven',
+      items: ['bis etwa 5 l/min', 'Ventrikel wird entlastet', 'Hämolyse, Lage im Ventrikel', 'Aortenklappe muss passierbar sein'],
+    },
+    {
+      head: 'Veno-arterielle ECMO',
+      tone: 'art',
+      items: ['bis etwa 6 l/min', 'Nachlast steigt', 'Harlekin-Phänomen, Überdehnung', 'ersetzt auch die Lunge'],
+    },
+    {
+      head: 'Linksherzunterstützungssystem',
+      tone: 'cond',
+      items: ['bis etwa 8 l/min', 'Ventrikel wird entlastet', 'kein tastbarer Puls', 'dauerhaft implantiert'],
+    },
+  ]}
+/>
+
+<Lang>
+
+Reicht die medikamentöse Unterstützung im kardiogenen Schock nicht aus, kann der Kreislauf mechanisch unterstützt werden. Die Indikation
+wird immer mit einem Ziel gestellt: Überbrückung bis zur Erholung des Herzens, bis zu einer Entscheidung über das weitere Vorgehen, bis zu
+einem definitiven Verfahren oder bis zur Transplantation. Ohne ein solches Ziel entsteht eine Situation, aus der es keinen Ausweg gibt.
+
+Die **intraaortale Ballonpumpe** wird in die Aorta descendens eingelegt und EKG- oder druckgetriggert in der Diastole gefüllt und
+unmittelbar vor der Systole entleert. Sie hebt dadurch den diastolischen Druck und damit die Koronarperfusion und senkt die Nachlast; der
+Zugewinn an Herzzeitvolumen ist mit etwa einem halben Liter je Minute gering. Im Infarkt-bedingten kardiogenen Schock hat sie in einer
+großen Studie die Sterblichkeit nicht gesenkt, weshalb sie dort nicht mehr routinemäßig eingesetzt wird; bei mechanischen
+Infarktkomplikationen wie Ventrikelseptumdefekt oder akuter Mitralinsuffizienz bleibt sie sinnvoll.
+
+<Vertiefung title="Veno-arterielle ECMO: Nachlast, Überdehnung und Harlekin-Phänomen">
+
+Die veno-arterielle ECMO entnimmt Blut aus dem rechten Vorhof und gibt es oxygeniert in das arterielle System zurück, meist über die A.
+femoralis. Sie ersetzt damit Herz und Lunge zugleich – und erzeugt dabei zwei Probleme, die der Pumpenfluss nicht löst.
+
+Erstens strömt das Blut bei femoralem Zugang **retrograd** in die Aorta und steht damit dem Auswurf des linken Ventrikels entgegen. Die
+Nachlast steigt. Ein geschwächter Ventrikel kann die Klappe dann nicht mehr öffnen, das Blut staut sich, der enddiastolische Druck steigt,
+es entsteht ein Lungenödem, und im stehenden Ventrikel können sich Thromben bilden. Zeichen sind eine flache arterielle Druckkurve ohne
+Pulsation und ein zunehmendes Lungenödem im Röntgenbild. Behandelt wird mit Entlastung des Ventrikels: Senkung des Pumpenflusses,
+Inotropika, Vorhofseptostomie oder eine zusätzliche Mikroaxialpumpe.
+
+Zweitens trifft bei erhaltener Eigenleistung und gleichzeitig schlechter Lungenfunktion das schlecht oxygenierte Eigenblut aus dem linken
+Ventrikel auf das gut oxygenierte Blut der Maschine. Die Wasserscheide liegt in der Aorta; Kopf, rechter Arm und die Koronarien werden dann
+vom Eigenblut versorgt, die untere Körperhälfte von der Maschine. Dieses **Harlekin-Phänomen** wird nur erkannt, wenn die Sättigung an der
+**rechten** Hand und die Blutgase am rechten Arm gemessen werden. Behandelt wird mit besserer Beatmung oder der Umwandlung in eine
+veno-arteriell-venöse Konfiguration mit einem zusätzlichen venösen Rückgabeschenkel.
+
+</Vertiefung>
+
+<Klinik>
+Bei einem Patienten mit kontinuierlich arbeitendem Linksherzunterstützungssystem ist der Puls nicht tastbar und die nichtinvasive
+Blutdruckmessung unzuverlässig. Gemessen wird invasiv oder mit Doppler über der A. brachialis; der dort hörbare Wert entspricht etwa dem
+mittleren arteriellen Druck. Die Pulsoxymetrie versagt ebenfalls.
+</Klinik>
 
 </Lang>

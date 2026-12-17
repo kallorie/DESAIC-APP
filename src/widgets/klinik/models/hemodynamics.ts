@@ -99,3 +99,51 @@ export const PERFUSION_CASES: PerfusionCase[] = [
   { key: 'hypermetabolism', label: 'erhöhter Verbrauch', co: 6, hb: 12, vo2: 450, sao2: 0.98, lactate: 2, hint: 'Fieber, Agitation, Atemarbeit: Der Verbrauch übersteigt die Steigerung des Angebots.' },
   { key: 'cytopathic', label: 'Sepsis, gestörte Verwertung', co: 7.5, hb: 10, vo2: 160, sao2: 0.98, lactate: 5, hint: 'Hohe Sättigung trotz hohem Laktat: Der Sauerstoff kommt an, wird aber nicht genutzt.' },
 ]
+
+/* ---------------------------------------------------------------------------
+ * Echokardiographische Bestimmung des Herzzeitvolumens
+ * ------------------------------------------------------------------------ */
+
+/** Querschnitt des linksventrikulären Ausflusstrakts in cm², aus dem Durchmesser in cm. */
+export function lvotArea(diameterCm: number): number {
+  return Math.PI * (diameterCm / 2) ** 2
+}
+
+/** Schlagvolumen in ml aus Querschnitt (cm²) und Geschwindigkeits-Zeit-Integral (cm). */
+export function echoStrokeVolume(diameterCm: number, vtiCm: number): number {
+  return lvotArea(diameterCm) * vtiCm
+}
+
+/** Herzzeitvolumen in l/min. */
+export function echoCardiacOutput(diameterCm: number, vtiCm: number, heartRate: number): number {
+  return (echoStrokeVolume(diameterCm, vtiCm) * heartRate) / 1000
+}
+
+/** Herzindex in l/min/m². */
+export function echoCardiacIndex(diameterCm: number, vtiCm: number, heartRate: number, bsa: number): number {
+  return echoCardiacOutput(diameterCm, vtiCm, heartRate) / bsa
+}
+
+/**
+ * Relativer Fehler des Herzzeitvolumens bei fehlerhaft gemessenem Durchmesser.
+ * Weil der Durchmesser quadratisch eingeht, verdoppelt sich ein Messfehler.
+ */
+export function diameterErrorEffect(trueDiameter: number, measuredDiameter: number): number {
+  return lvotArea(measuredDiameter) / lvotArea(trueDiameter) - 1
+}
+
+export interface SupportDevice {
+  id: 'iabp' | 'impella' | 'va-ecmo' | 'lvad'
+  label: string
+  /** Zusätzlicher Fluss in l/min, obere Grenze der gebräuchlichen Größen. */
+  flow: number
+  /** Wirkung auf die linksventrikuläre Nachlast: negativ entlastet, positiv belastet. */
+  afterload: number
+}
+
+export const SUPPORT_DEVICES: SupportDevice[] = [
+  { id: 'iabp', label: 'Intraaortale Ballonpumpe', flow: 0.5, afterload: -1 },
+  { id: 'impella', label: 'Mikroaxialpumpe', flow: 5, afterload: -2 },
+  { id: 'va-ecmo', label: 'Veno-arterielle ECMO', flow: 6, afterload: 2 },
+  { id: 'lvad', label: 'Implantierbares Linksherzunterstützungssystem', flow: 8, afterload: -2 },
+]
