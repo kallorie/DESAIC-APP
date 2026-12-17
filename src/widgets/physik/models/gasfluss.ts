@@ -106,3 +106,34 @@ export const TRANSPORT_LAWS = [
   { gesetz: 'Fick (Diffusion)', aussage: 'Fluss proportional zu Fläche und Konzentrationsgradient, umgekehrt zur Dicke', bedeutung: 'Gasaustausch an der Alveolarmembran' },
   { gesetz: 'Henry (Löslichkeit)', aussage: 'gelöste Gasmenge proportional zum Partialdruck über der Flüssigkeit', bedeutung: 'Aufnahme von Anästhesiegasen ins Blut' },
 ] as const
+
+// --- Druckeinheiten ---------------------------------------------------------
+
+export type PressureUnit = 'kPa' | 'mmHg' | 'cmH2O' | 'bar' | 'atm' | 'psi'
+
+/** Pascal je Einheit */
+export const PRESSURE_UNITS: Record<PressureUnit, number> = {
+  kPa: 1000,
+  mmHg: 133.322,
+  cmH2O: 98.0665,
+  bar: 100000,
+  atm: 101325,
+  psi: 6894.76,
+}
+
+export function convertPressure(value: number, from: PressureUnit, to: PressureUnit): number {
+  return (value * PRESSURE_UNITS[from]) / PRESSURE_UNITS[to]
+}
+
+// --- Feuchte ------------------------------------------------------------------
+
+/** Sättigungsdampfdruck von Wasser in kPa nach der Magnus-Formel (−45 bis 60 °C). */
+export function saturationVapourPressure(tempC: number): number {
+  return 0.6112 * Math.exp((17.62 * tempC) / (243.12 + tempC))
+}
+
+/** Absolute Feuchte in mg/l (= g/m³) bei gegebener Temperatur und relativer Feuchte in %. */
+export function absoluteHumidity(tempC: number, relativePercent: number): number {
+  const e = saturationVapourPressure(tempC) * 1000 * (relativePercent / 100)
+  return ((e * 0.018015) / (8.314 * (tempC + 273.15))) * 1000
+}

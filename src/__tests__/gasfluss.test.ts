@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { boyleVolume, n2oCylinderPressure, o2CylinderPressure, poiseuilleRelative, reynolds } from '../widgets/physik/models/gasfluss'
+import { absoluteHumidity, boyleVolume, convertPressure, n2oCylinderPressure, o2CylinderPressure, poiseuilleRelative, reynolds, saturationVapourPressure } from '../widgets/physik/models/gasfluss'
 
 describe('boyleVolume', () => {
   it('halbiert das Volumen bei doppeltem Druck', () => {
@@ -55,5 +55,20 @@ describe('reynolds', () => {
 
   it('ist bei Viskosität null unkritisch', () => {
     expect(reynolds(1000, 2, 0.01, 0)).toBe(0)
+  })
+})
+
+describe('Druckeinheiten und Feuchte', () => {
+  it('rechnet Druckeinheiten um', () => {
+    expect(convertPressure(1, 'kPa', 'mmHg')).toBeCloseTo(7.5, 1)
+    expect(convertPressure(1, 'kPa', 'cmH2O')).toBeCloseTo(10.2, 1)
+    expect(convertPressure(1, 'atm', 'mmHg')).toBeCloseTo(760, 0)
+    expect(convertPressure(1, 'bar', 'kPa')).toBeCloseTo(100, 6)
+  })
+  it('liefert die Lehrbuchwerte der absoluten Feuchte', () => {
+    expect(saturationVapourPressure(37)).toBeCloseTo(6.27, 1)
+    expect(absoluteHumidity(37, 100)).toBeCloseTo(44, 0)
+    expect(absoluteHumidity(21, 100)).toBeCloseTo(18, 0)
+    expect(absoluteHumidity(37, 50)).toBeCloseTo(22, 0)
   })
 })
