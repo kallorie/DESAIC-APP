@@ -201,7 +201,7 @@ export const DIVALENT_IONS: DivalentIon[] = [
     proximal: 0.65,
     thickAscending: 0.25,
     distal: 0.08,
-    reference: 'Serum 2,2–2,6 mmol/l, ionisiert 1,1–1,3 mmol/l',
+    reference: 'ionisiert 1,1–1,3 mmol/l',
   },
   {
     id: 'magnesium',

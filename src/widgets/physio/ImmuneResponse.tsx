@@ -66,13 +66,13 @@ export default function ImmuneResponse(props: FigureProps) {
         <path d={path((h) => lymphocyteCourse(insult, h), yRight)} stroke="var(--brand)" strokeWidth={2.2} fill="none" strokeDasharray="6 3" />
         <line x1={x(hours)} x2={x(hours)} y1={PAD.t} y2={H - PAD.b} stroke="var(--fig-line)" strokeDasharray="2 4" />
 
-        <text x={PAD.l + 8} y={PAD.t + 14} className="fig-note" style={{ fill: 'var(--fig-art)' }}>
+        <text x={x(58)} y={yLeft(420)} className="fig-note" style={{ fill: 'var(--fig-art)' }}>
           Interleukin 6
         </text>
-        <text x={PAD.l + 8} y={PAD.t + 30} className="fig-note" style={{ fill: 'var(--fig-ven)' }}>
+        <text x={x(58)} y={yLeft(370)} className="fig-note" style={{ fill: 'var(--fig-ven)' }}>
           C-reaktives Protein
         </text>
-        <text x={PAD.l + 8} y={PAD.t + 46} className="fig-note" style={{ fill: 'var(--brand)' }}>
+        <text x={x(58)} y={yLeft(320)} className="fig-note" style={{ fill: 'var(--brand)' }}>
           Lymphozyten
         </text>
 

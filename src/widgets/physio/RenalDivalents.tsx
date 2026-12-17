@@ -10,7 +10,7 @@ import { DIVALENT_IONS, divalentHandling } from './models/renal'
  */
 
 const W = 720
-const H = 400
+const H = 330
 const X0 = 150
 const BAR = 440
 const TOP = 96

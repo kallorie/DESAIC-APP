@@ -10,8 +10,8 @@ import { co2Removal, vvEcmo } from './models/ventilation'
  */
 
 const W = 700
-const H = 330
-const PAD = { l: 56, r: 20, t: 24, b: 80 }
+const H = 348
+const PAD = { l: 56, r: 20, t: 24, b: 98 }
 const CO_MAX = 10
 
 const de = (v: number, d = 0) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d })
@@ -66,13 +66,15 @@ export default function VentEcmo(props: FigureProps) {
         <path d={curve(Math.max(1, flow - 2))} className="fig-dash" />
         <circle cx={x(cardiacOutput)} cy={y(res.sao2)} r={5} fill={low ? 'var(--bad)' : 'var(--brand)'} />
 
-        <text x={PAD.l} y={H - 26} className="fig-note" style={{ fill: low ? 'var(--bad)' : 'var(--text)' }}>
+        <text x={PAD.l} y={H - 44} className="fig-note" style={{ fill: low ? 'var(--bad)' : 'var(--text)' }}>
           {de(flow, 1)} l/min Blutfluss, {de(recirculation)} % Rezirkulation · wirksam {de(res.effectiveFlow, 1)} l/min ={' '}
           {de(res.effectiveFraction * 100)} % des Herzzeitvolumens · SaO₂ {de(res.sao2 * 100)} %, SvO₂ {de(res.svo2 * 100)} %
         </text>
+        <text x={PAD.l} y={H - 26} className="fig-note">
+          Gestrichelt: derselbe Patient mit {de(Math.max(1, flow - 2), 1)} l/min Blutfluss
+        </text>
         <text x={PAD.l} y={H - 8} className="fig-note">
-          Gestrichelt: derselbe Patient mit {de(Math.max(1, flow - 2), 1)} l/min · Kohlendioxid wird schon bei{' '}
-          {de(co2Removal(1, 8))} ml/min durch 1 l/min Blutfluss entfernt, etwa die Hälfte der Produktion
+          Kohlendioxid wird schon bei {de(co2Removal(1, 8))} ml/min durch 1 l/min Blutfluss entfernt, etwa die Hälfte der Produktion
         </text>
       </svg>
       <div className="controls">

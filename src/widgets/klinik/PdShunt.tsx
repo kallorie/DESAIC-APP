@@ -95,13 +95,13 @@ export default function PdShunt(props: FigureProps) {
           ))}
         </div>
         <Slider
-          label="Systemischer Gefäßwiderstand"
+          label="Änderung des systemischen Gefäßwiderstands"
           min={-30}
           max={30}
           step={5}
           value={svr}
           onChange={setSvr}
-          format={(v) => `${v > 0 ? '+' : ''}${v} %`}
+          format={(v) => (v === 0 ? 'unverändert' : `${v > 0 ? '+' : '−'}${Math.abs(v)} %`)}
         />
         <p className="muted small">
           Beim Rechts-links-Shunt wird der systemische Widerstand gehalten oder angehoben – mit Volumen, Noradrenalin oder Phenylephrin – und
