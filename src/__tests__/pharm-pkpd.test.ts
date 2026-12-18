@@ -1,3 +1,4 @@
+import { CYP2D6_GROUPS, DRUG_INTERACTIONS, morphineFromCodeine, PHARMACOGENETIC_VARIANTS } from '../widgets/pharm/models/pkpd'
 import { describe, expect, it } from 'vitest'
 import {
   adjustedBodyWeight,
@@ -202,5 +203,38 @@ describe('Gewichtsmaße', () => {
   it('angepasstes Gewicht fällt bei Normalgewicht mit dem Idealgewicht zusammen', () => {
     expect(adjustedBodyWeight(60, 172, 'm')).toBeCloseTo(idealBodyWeight(172, 'm'), 6)
     expect(adjustedBodyWeight(140, 172, 'm', 0)).toBeCloseTo(idealBodyWeight(172, 'm'), 6)
+  })
+})
+
+describe('Pharmakogenetik und Interaktionen', () => {
+  it('bildet aus Codein je nach Phänotyp sehr verschiedene Morphinmengen', () => {
+    expect(morphineFromCodeine(60, 'langsam')).toBeLessThan(1)
+    expect(morphineFromCodeine(60, 'normal')).toBeCloseTo(6, 1)
+    expect(morphineFromCodeine(60, 'ultraschnell')).toBeGreaterThan(2 * morphineFromCodeine(60, 'normal'))
+  })
+
+  it('ordnet die Phänotypen nach steigender Aktivität', () => {
+    const activities = CYP2D6_GROUPS.map((g) => g.activity)
+    expect(activities).toEqual([...activities].sort((a, b) => a - b))
+  })
+
+  it('verteilt die Bevölkerungsanteile auf etwa eins', () => {
+    const sum = CYP2D6_GROUPS.reduce((acc, g) => acc + g.share, 0)
+    expect(sum).toBeCloseTo(1, 1)
+  })
+
+  it('nennt zu jeder Variante Gen, Wirkung und Konsequenz', () => {
+    expect(PHARMACOGENETIC_VARIANTS.length).toBeGreaterThanOrEqual(5)
+    for (const v of PHARMACOGENETIC_VARIANTS) {
+      expect(v.gen.length).toBeGreaterThan(2)
+      expect(v.konsequenz.length).toBeGreaterThan(10)
+    }
+  })
+
+  it('kennt alle drei Ebenen der Interaktion', () => {
+    const kinds = new Set(DRUG_INTERACTIONS.map((i) => i.kind))
+    expect(kinds.has('pharmazeutisch')).toBe(true)
+    expect(kinds.has('pharmakokinetisch')).toBe(true)
+    expect(kinds.has('pharmakodynamisch')).toBe(true)
   })
 })
