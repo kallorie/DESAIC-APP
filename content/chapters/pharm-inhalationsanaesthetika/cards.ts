@@ -161,6 +161,17 @@ const cards: Flashcard[] = [
     front: 'Treibhauspotenzial und Verbrauch: Richtwerte und Konsequenz?',
     back: 'GWP₁₀₀ (Richtwerte): Desfluran ≈ 2500 · Isofluran ≈ 500 · Lachgas ≈ 265 · Sevofluran ≈ 130.\nVerbrauch ∝ Frischgasfluss; 1 ml flüssiges Sevofluran ≈ 183 ml Dampf.\nKonsequenz: Niedrigflussnarkose, Verzicht auf Lachgas, Zurückhaltung bei Desfluran.',
   },
+  { id: 'volatile-sectio', front: 'Volatile Anästhetika bei Sectio: welche Grenze und warum?', back: 'Vor der Entwicklung höchstens 0,5–0,75 MAC.\nDarüber dosisabhängige Uterusrelaxation mit mehr Blutverlust und schlechterer Oxytocinwirkung.\nLachgas relaxiert nicht und ergänzt.' },
+  { id: 'mac-schwangerschaft', front: 'Wie verändert sich die MAC in der Schwangerschaft?', back: 'Sie sinkt um etwa 30 %.\nVermeintlich niedrige Konzentrationen wirken deshalb bereits ausreichend tief.' },
+  { id: 'uterusrelaxation-nutzen', front: 'Wann ist die Uterusrelaxation durch Volatile erwünscht?', back: 'Plazentaretention und Uterusinversion.\nKurzzeitig hohe Konzentration, bis der Eingriff abgeschlossen ist.' },
+  { id: 'sevo-vs-des-atemweg', front: 'Sevofluran oder Desfluran bei reagiblen Atemwegen?', back: 'Sevofluran: nicht reizend, bronchodilatatorisch, Mittel der Wahl zur Inhalationseinleitung.\nDesfluran: reizt besonders über 1 MAC und bei rascher Steigerung (Husten, Laryngospasmus, Widerstandsanstieg).' },
+  { id: 'volatile-hirndruck', front: 'Welche Grenze gilt für Volatile bei erhöhtem Hirndruck?', back: 'Höchstens 1 MAC. Darüber überwiegt die Vasodilatation über die Kopplung an den gesunkenen Verbrauch, die Autoregulation wird aufgehoben.\nBei schlechter Compliance: TIVA.' },
+  { id: 'mh-geraetevorbereitung', front: 'Gerätevorbereitung bei MH-Verdacht?', back: 'Vapor abnehmen, Schläuche und Atemkalk wechseln, nach Herstellerangabe spülen (moderne Geräte bis 90 min).\nAlternativ Aktivkohlefilter in beide Schenkel: unter 5 ppm in 2 min, Frischgasfluss über 10 l/min.' },
+  { id: 'praekond-endstrecke', front: 'Endstrecke der anästhetischen Präkonditionierung?', back: 'Mitochondrialer ATP-abhängiger Kaliumkanal und Hemmung der Permeabilitätspore bei der Reperfusion.\nTrigger: Adenosin-A1- und δ-Opioidrezeptoren, geringe Mengen freier Radikale; Mediator: Proteinkinase C.' },
+  { id: 'praekond-fenster', front: 'Die zwei Zeitfenster der Präkonditionierung?', back: 'Frühes Fenster: 1–2 Stunden nach dem Reiz.\nSpätes Fenster: ab 12–24 Stunden, Wirkung über 2–3 Tage, beruht auf Proteinneusynthese.' },
+  { id: 'praekond-aufhebung', front: 'Was hebt die Präkonditionierung auf?', back: 'Sulfonylharnstoffe (blockieren den K-ATP-Kanal), Hyperglykämie, höheres Lebensalter; Propofol schwächt den Signalweg ab.' },
+  { id: 'myriad-ericca', front: 'Was zeigten MYRIAD, ERICCA und RIPHeart?', back: 'MYRIAD: kein Unterschied in der Einjahresletalität zwischen volatiler Anästhesie und Propofol in der Herzchirurgie.\nERICCA und RIPHeart: kein Vorteil der ischämischen Fernpräkonditionierung, überwiegend unter Propofol anästhesiert.' },
+  { id: 'lachgas-bilanz', front: 'Lachgas: Vorteile und Gegenargumente?', back: 'Für: rasche An- und Abflutung (λ 0,47), additive MAC-Wirkung, Analgesie über NMDA-Hemmung, keine Uterusrelaxation.\nGegen: Diffusion in luftgefüllte Räume, Vitamin-B12-Oxidation, PONV, Diffusionshypoxie, Klimawirkung über 100 Jahre.' },
 ]
 
 export default cards

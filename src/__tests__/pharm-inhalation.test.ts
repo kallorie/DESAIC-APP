@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
   AGENTS,
+  sectioBlutverlust,
+  uterusTonus,
+  VOLATILE_SITUATIONS,
   agentByKey,
   co2AequivalentProMacStunde,
   dampfVolumen,
@@ -186,5 +189,30 @@ describe('Verbrauch und Klimawirkung', () => {
     expect(d / s).toBeGreaterThan(20)
     expect(s).toBeLessThan(5)
     expect(d).toBeGreaterThan(30)
+  })
+})
+
+describe('Uteruswirkung und besondere Situationen', () => {
+  it('lässt den Uterustonus mit der Narkosetiefe fallen', () => {
+    expect(uterusTonus(0)).toBeCloseTo(100, 0)
+    expect(uterusTonus(0.75)).toBeLessThan(uterusTonus(0.5))
+    expect(uterusTonus(1.5)).toBeLessThan(uterusTonus(0.75))
+  })
+
+  it('hält den Tonus bis 0,5 MAC weitgehend', () => {
+    expect(uterusTonus(0.5)).toBeGreaterThan(80)
+  })
+
+  it('lässt den Blutverlust mit sinkendem Tonus steigen', () => {
+    expect(sectioBlutverlust(1.5)).toBeGreaterThan(sectioBlutverlust(0.75))
+    expect(sectioBlutverlust(0.5)).toBeCloseTo(100, 0)
+  })
+
+  it('nennt für jede Situation Empfehlung und Begründung', () => {
+    expect(VOLATILE_SITUATIONS.length).toBeGreaterThanOrEqual(5)
+    for (const s of VOLATILE_SITUATIONS) {
+      expect(s.empfehlung.length).toBeGreaterThan(10)
+      expect(s.grund.length).toBeGreaterThan(10)
+    }
   })
 })
