@@ -305,8 +305,8 @@ export const ALKALOSIS_CAUSES: AlkalosisCause[] = [
     label: 'Schleifendiuretika oder Thiazide',
     type: 'chloridsensibel',
     urineChloride: 30,
-    mechanism: 'Chlorid- und Kaliumverlust, Kontraktion des Extrazellulärraums; unter laufender Therapie ist das Urinchlorid trotzdem hoch',
-    therapy: 'Dosis senken, Chlorid und Kalium ersetzen, Acetazolamid erwägen',
+    mechanism: 'Chlorid- und Kaliumverlust, Kontraktion des Extrazellulärraums (unter laufender Therapie Urinchlorid hoch)',
+    therapy: 'Dosis senken, Chlorid und Kalium ersetzen, Acetazolamid',
   },
   {
     id: 'posthyperkapnisch',
@@ -321,7 +321,7 @@ export const ALKALOSIS_CAUSES: AlkalosisCause[] = [
     label: 'Hyperaldosteronismus',
     type: 'chloridresistent',
     urineChloride: 40,
-    mechanism: 'gesteigerte Protonen- und Kaliumsekretion im Sammelrohr bei eher vermehrtem Volumen',
+    mechanism: 'gesteigerte Protonen- und Kaliumsekretion im Sammelrohr',
     therapy: 'Aldosteronantagonist, Ursache klären; Kochsalz nützt nicht',
   },
   {
@@ -329,7 +329,7 @@ export const ALKALOSIS_CAUSES: AlkalosisCause[] = [
     label: 'Schwere Hypokaliämie',
     type: 'chloridresistent',
     urineChloride: 35,
-    mechanism: 'Verschiebung von Protonen nach intrazellulär und gesteigerte renale Protonensekretion',
+    mechanism: 'Protonen wandern nach intrazellulär, die renale Protonensekretion steigt',
     therapy: 'Kalium und Magnesium ersetzen',
   },
   {

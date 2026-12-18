@@ -19,7 +19,7 @@ export default function UterusTonus(props: FigureProps) {
   const [mac, setMac] = useState(0.75)
 
   const x = (m: number) => PAD.l + (m / MAX) * (W - PAD.l - PAD.r)
-  const y = (p: number) => PAD.t + (1 - (p - 80) / 100) * (H - PAD.t - PAD.b)
+  const y = (p: number) => PAD.t + (1 - p / 180) * (H - PAD.t - PAD.b)
 
   const curve = (f: (m: number) => number) => {
     const pts: string[] = []
@@ -33,7 +33,7 @@ export default function UterusTonus(props: FigureProps) {
   return (
     <Figure title="Uterustonus unter volatilen Anästhetika" interactive {...props}>
       <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Uterustonus und Blutverlust in Abhängigkeit von der Narkosetiefe">
-        {[100, 140, 180].map((p) => (
+        {[0, 60, 120, 180].map((p) => (
           <g key={p}>
             <line x1={PAD.l} x2={W - PAD.r} y1={y(p)} y2={y(p)} className="grid" />
             <text x={PAD.l - 8} y={y(p) + 4} textAnchor="end" className="tick">
@@ -55,10 +55,10 @@ export default function UterusTonus(props: FigureProps) {
 
         <path d={curve(uterusTonus)} className="fig-ven" />
         <path d={curve(sectioBlutverlust)} className="fig-art" />
-        <text x={x(1.45)} y={y(uterusTonus(1.45)) - 10} className="fig-note" style={{ fill: 'var(--fig-ven)' }}>
+        <text x={x(0.25)} y={y(uterusTonus(0.25)) - 12} className="fig-note" style={{ fill: 'var(--fig-ven)' }}>
           Uterustonus
         </text>
-        <text x={x(1.2)} y={y(sectioBlutverlust(1.2)) - 10} className="fig-note" style={{ fill: 'var(--fig-art)' }}>
+        <text x={x(1.25)} y={y(sectioBlutverlust(1.25)) - 12} className="fig-note" style={{ fill: 'var(--fig-art)' }}>
           relativer Blutverlust
         </text>
 

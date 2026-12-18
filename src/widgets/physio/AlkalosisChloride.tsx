@@ -55,21 +55,21 @@ export default function AlkalosisChloride(props: FigureProps) {
         </text>
 
         {matching.map((c, i) => {
-          const y = 118 + i * 54
+          const y = 116 + i * 68
           return (
             <g key={c.id}>
-              <rect x={16} y={y} width={W - 32} height={46} rx={6} fill="none" stroke="var(--fig-line)" strokeWidth={0.5} />
-              <text x={28} y={y + 19} className="fig-value">
+              <rect x={16} y={y} width={W - 32} height={60} rx={6} fill="none" stroke="var(--fig-line)" strokeWidth={0.5} />
+              <text x={28} y={y + 20} className="fig-value">
                 {c.label}
               </text>
-              <text x={28} y={y + 36} className="fig-note">
-                {c.mechanism}
-              </text>
-              <text x={W - 28} y={y + 19} textAnchor="end" className="fig-note" style={{ fill: 'var(--brand)' }}>
+              <text x={W - 28} y={y + 20} textAnchor="end" className="fig-note" style={{ fill: 'var(--brand)' }}>
                 Urinchlorid etwa {de(c.urineChloride)} mmol/l
               </text>
-              <text x={W - 28} y={y + 36} textAnchor="end" className="fig-note">
-                {c.therapy}
+              <text x={28} y={y + 38} className="fig-note">
+                {c.mechanism}
+              </text>
+              <text x={28} y={y + 54} className="fig-note" style={{ fill: 'var(--muted)' }}>
+                Behandlung: {c.therapy}
               </text>
             </g>
           )

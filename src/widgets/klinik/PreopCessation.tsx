@@ -55,7 +55,7 @@ export default function PreopCessation(props: FigureProps) {
         </text>
 
         <line x1={PAD.l} x2={W - PAD.r} y1={y(1)} y2={y(1)} stroke="var(--fig-line)" strokeDasharray="4 4" />
-        <text x={W - PAD.r} y={y(1) - 6} textAnchor="end" className="fig-note">
+        <text x={PAD.l + 6} y={y(1) - 6} className="fig-note">
           Niveau des Nichtrauchers
         </text>
 
@@ -64,7 +64,7 @@ export default function PreopCessation(props: FigureProps) {
         <text x={x(8.4)} y={y(smokingPulmonaryRisk(8.4)) - 10} className="fig-note" style={{ fill: 'var(--fig-art)' }}>
           pulmonale Komplikationen
         </text>
-        <text x={x(5.6)} y={y(smokingWoundRisk(5.6)) - 10} className="fig-note" style={{ fill: 'var(--fig-ven)' }}>
+        <text x={x(7.5)} y={y(smokingWoundRisk(7.5)) + 18} className="fig-note" style={{ fill: 'var(--fig-ven)' }}>
           Wundheilungsstörungen
         </text>
 
