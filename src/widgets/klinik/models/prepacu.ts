@@ -169,3 +169,58 @@ export function naloxoneBlock(t: number, tn: number): number {
 export function netDepression(t: number, halfLife: number, tn: number): number {
   return opioidEffect(t, halfLife) * (1 - Math.min(1, 1.2 * naloxoneBlock(t, tn)))
 }
+
+/* ---------------------------------------------------------------------------
+ * Risikomodifikation vor dem Eingriff
+ * ------------------------------------------------------------------------ */
+
+export interface CessationStep {
+  weeks: number
+  label: string
+  detail: string
+}
+
+/** Was sich nach dem Rauchstopp in welcher Zeit ändert. */
+export const CESSATION_STEPS: CessationStep[] = [
+  { weeks: 0, label: 'nach 12 bis 24 Stunden', detail: 'Kohlenmonoxid und Nikotin sind eliminiert, das Sauerstoffangebot steigt' },
+  { weeks: 1, label: 'nach 1 bis 2 Wochen', detail: 'Sekretproduktion und bronchiale Reagibilität nehmen vorübergehend zu' },
+  { weeks: 4, label: 'nach 4 Wochen', detail: 'Zilienfunktion und Wundheilung bessern sich, die Komplikationsrate fällt messbar' },
+  { weeks: 8, label: 'nach 8 Wochen und mehr', detail: 'das pulmonale Risiko nähert sich dem des Nichtrauchers' },
+]
+
+/**
+ * Relatives Risiko pulmonaler Komplikationen nach Dauer der Nikotinkarenz,
+ * bezogen auf den Nichtraucher (1,0). Der frühe, leicht ungünstige Verlauf in
+ * den ersten Wochen bildet die vorübergehend vermehrte Sekretion ab.
+ */
+export function smokingPulmonaryRisk(weeksAbstinent: number): number {
+  const start = 1.8
+  if (weeksAbstinent <= 0) return start
+  if (weeksAbstinent <= 2) return start + 0.1 * weeksAbstinent
+  const fromTwo = weeksAbstinent - 2
+  const risk = 1 + (start + 0.2 - 1) * Math.exp(-fromTwo / 5)
+  return Math.max(1, risk)
+}
+
+/** Relatives Risiko von Wundheilungsstörungen nach Dauer der Karenz. */
+export function smokingWoundRisk(weeksAbstinent: number): number {
+  const start = 2.1
+  return Math.max(1, 1 + (start - 1) * Math.exp(-Math.max(0, weeksAbstinent) / 4))
+}
+
+export interface ModificationMeasure {
+  id: string
+  label: string
+  lead: string
+  effect: string
+}
+
+/** Maßnahmen vor einem elektiven Eingriff, nach benötigtem Vorlauf geordnet. */
+export const MODIFICATION_MEASURES: ModificationMeasure[] = [
+  { id: 'anaemie', label: 'Anämie abklären und behandeln', lead: '4 Wochen', effect: 'intravenöses Eisen wirkt in 2 bis 3 Wochen; halbiert die Transfusionswahrscheinlichkeit' },
+  { id: 'nikotin', label: 'Nikotinkarenz', lead: '4 bis 8 Wochen', effect: 'weniger pulmonale Komplikationen und Wundheilungsstörungen' },
+  { id: 'alkohol', label: 'Alkoholkarenz', lead: '4 Wochen', effect: 'weniger Infektionen, Blutungen und kardiopulmonale Komplikationen' },
+  { id: 'ernaehrung', label: 'Ernährungstherapie bei Mangelernährung', lead: '7 bis 14 Tage', effect: 'weniger Wundinfektionen und Anastomoseninsuffizienzen' },
+  { id: 'training', label: 'Körperliches Training', lead: '2 bis 4 Wochen', effect: 'bessere Belastbarkeit, weniger pulmonale Komplikationen' },
+  { id: 'diabetes', label: 'Blutzuckereinstellung prüfen', lead: '2 bis 4 Wochen', effect: 'HbA1c über 8,5 % spricht für eine Verschiebung bei elektiven Eingriffen' },
+]

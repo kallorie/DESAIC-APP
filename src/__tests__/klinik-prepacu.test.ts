@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
   aldreteReady,
+  CESSATION_STEPS,
+  MODIFICATION_MEASURES,
+  smokingPulmonaryRisk,
+  smokingWoundRisk,
   aldreteTotal,
   apfelRisk,
   coreTemp,
@@ -161,5 +165,43 @@ describe('Remorphinisierung', () => {
     const spaeter = netDepression(150, halfLife, tn)
     expect(unterNaloxon).toBeLessThanOrEqual(0)
     expect(spaeter).toBeGreaterThan(0.3)
+  })
+})
+
+describe('Risikomodifikation vor dem Eingriff', () => {
+  it('beginnt beim Raucher mit deutlich erhöhtem Risiko', () => {
+    expect(smokingPulmonaryRisk(0)).toBeGreaterThan(1.5)
+    expect(smokingWoundRisk(0)).toBeGreaterThan(2)
+  })
+
+  it('senkt das pulmonale Risiko in den ersten zwei Wochen noch nicht', () => {
+    expect(smokingPulmonaryRisk(2)).toBeGreaterThanOrEqual(smokingPulmonaryRisk(0))
+  })
+
+  it('senkt das Risiko für Wundheilungsstörungen von Beginn an', () => {
+    expect(smokingWoundRisk(2)).toBeLessThan(smokingWoundRisk(0))
+  })
+
+  it('nähert das pulmonale Risiko nach acht Wochen dem des Nichtrauchers an', () => {
+    expect(smokingPulmonaryRisk(8)).toBeLessThan(smokingPulmonaryRisk(4))
+    expect(smokingPulmonaryRisk(12)).toBeLessThan(1.2)
+  })
+
+  it('bleibt nie unter dem Niveau des Nichtrauchers', () => {
+    expect(smokingPulmonaryRisk(40)).toBeGreaterThanOrEqual(1)
+    expect(smokingWoundRisk(40)).toBeGreaterThanOrEqual(1)
+  })
+
+  it('beschreibt die Zeitachse nach dem Rauchstopp aufsteigend', () => {
+    const weeks = CESSATION_STEPS.map((s) => s.weeks)
+    expect(weeks).toEqual([...weeks].sort((a, b) => a - b))
+  })
+
+  it('nennt für jede Maßnahme Vorlauf und Wirkung', () => {
+    expect(MODIFICATION_MEASURES.length).toBeGreaterThanOrEqual(5)
+    for (const m of MODIFICATION_MEASURES) {
+      expect(m.lead.length).toBeGreaterThan(3)
+      expect(m.effect.length).toBeGreaterThan(10)
+    }
   })
 })
