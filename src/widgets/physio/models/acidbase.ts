@@ -274,3 +274,93 @@ export function lactateFor(scenario: LactateScenario, baseline = 1) {
   const s = LACTATE_SCENARIOS[scenario]
   return lactateSteadyState(s.production, s.clearance, baseline)
 }
+
+/* ---------------------------------------------------------------------------
+ * Metabolische Alkalose: Entstehung, Unterhaltung, Einordnung
+ * ------------------------------------------------------------------------ */
+
+export type AlkalosisType = 'chloridsensibel' | 'chloridresistent'
+
+export interface AlkalosisCause {
+  id: string
+  label: string
+  type: AlkalosisType
+  /** Typisches Urinchlorid in mmol/l. */
+  urineChloride: number
+  mechanism: string
+  therapy: string
+}
+
+export const ALKALOSIS_CAUSES: AlkalosisCause[] = [
+  {
+    id: 'erbrechen',
+    label: 'Erbrechen, Magensonde',
+    type: 'chloridsensibel',
+    urineChloride: 8,
+    mechanism: 'Verlust von Salzsäure, dazu Volumen- und Kaliumverlust',
+    therapy: 'NaCl 0,9 % und Kalium, Protonenpumpenhemmer',
+  },
+  {
+    id: 'diuretika',
+    label: 'Schleifendiuretika oder Thiazide',
+    type: 'chloridsensibel',
+    urineChloride: 30,
+    mechanism: 'Chlorid- und Kaliumverlust, Kontraktion des Extrazellulärraums; unter laufender Therapie ist das Urinchlorid trotzdem hoch',
+    therapy: 'Dosis senken, Chlorid und Kalium ersetzen, Acetazolamid erwägen',
+  },
+  {
+    id: 'posthyperkapnisch',
+    label: 'Posthyperkapnische Alkalose',
+    type: 'chloridsensibel',
+    urineChloride: 10,
+    mechanism: 'renal angehobenes Bikarbonat bleibt nach rascher Senkung des PaCO₂ bestehen',
+    therapy: 'auf den gewohnten PaCO₂ beatmen, Chlorid ersetzen',
+  },
+  {
+    id: 'hyperaldosteronismus',
+    label: 'Hyperaldosteronismus',
+    type: 'chloridresistent',
+    urineChloride: 40,
+    mechanism: 'gesteigerte Protonen- und Kaliumsekretion im Sammelrohr bei eher vermehrtem Volumen',
+    therapy: 'Aldosteronantagonist, Ursache klären; Kochsalz nützt nicht',
+  },
+  {
+    id: 'hypokaliaemie',
+    label: 'Schwere Hypokaliämie',
+    type: 'chloridresistent',
+    urineChloride: 35,
+    mechanism: 'Verschiebung von Protonen nach intrazellulär und gesteigerte renale Protonensekretion',
+    therapy: 'Kalium und Magnesium ersetzen',
+  },
+  {
+    id: 'zitrat',
+    label: 'Zitrat aus Transfusion oder Nierenersatzverfahren',
+    type: 'chloridresistent',
+    urineChloride: 30,
+    mechanism: 'Zitrat wird in der Leber zu Bikarbonat verstoffwechselt',
+    therapy: 'Zufuhr begrenzen, Leberfunktion beachten',
+  },
+]
+
+/** Einordnung nach Urinchlorid: unter 20 mmol/l chloridsensibel. */
+export function alkalosisType(urineChloride: number): AlkalosisType {
+  return urineChloride < 20 ? 'chloridsensibel' : 'chloridresistent'
+}
+
+/**
+ * Chloriddefizit in mmol: 0,2 · Körpergewicht entspricht dem
+ * Extrazellulärvolumen, multipliziert mit der Differenz zum Zielchlorid.
+ */
+export function chlorideDeficit(weightKg: number, chloride: number, target = 100) {
+  return Math.max(0, 0.2 * weightKg * (target - chloride))
+}
+
+/**
+ * Erwarteter PaCO₂ in kPa bei metabolischer Alkalose: Je 1 mmol/l Bikarbonat
+ * über der Norm steigt der PaCO₂ um etwa 0,09 kPa (0,7 mmHg). Die Kompensation
+ * ist begrenzt, weil Hypoxie die Hypoventilation bremst.
+ */
+export function expectedPaco2Alkalosis(hco3: number) {
+  const rise = Math.max(0, hco3 - 24) * 0.09
+  return Math.min(5.3 + rise, 7.5)
+}

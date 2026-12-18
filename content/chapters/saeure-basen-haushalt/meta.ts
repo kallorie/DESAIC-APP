@@ -4,7 +4,7 @@ const meta: ChapterMeta = {
   id: 'saeure-basen-haushalt',
   title: 'Säure-Basen-Haushalt',
   summary:
-    'Puffersysteme, respiratorische und renale Regulation, die vier Primärstörungen mit ihrer Kompensation, Anionenlücke, Stewart-Ansatz, Laktatstoffwechsel, Alpha-stat und die Befundung der Blutgasanalyse',
+    'Puffersysteme, respiratorische und renale Regulation, die vier Primärstörungen mit ihrer Kompensation, Anionenlücke, Stewart-Ansatz, Laktatstoffwechsel, Alpha-stat, die metabolische Alkalose und die Befundung der Blutgasanalyse',
   syllabus: ['physio.acidbase'],
   sources: [
     { book: 'zwissler', chapter: 'Kap. 9 Anästhesiologische Beurteilung des Patienten: Blutgasanalyse und Säure-Basen-Haushalt', pages: '179–198' },
@@ -36,8 +36,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/acid-base-physiology/Chapter-803/causes-acidosis-hyperlactataemia',
     },
   ],
-  minutes: 70,
-  version: 2,
+  minutes: 100,
+  version: 3,
 }
 
 export default meta

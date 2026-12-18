@@ -161,6 +161,14 @@ const cards: Flashcard[] = [
     front: 'Alpha-stat gegen pH-stat?',
     back: 'Gerät misst immer bei 37 °C. Je °C Abkühlung: pH + 0,015, PaCO₂ − 4 %, PaO₂ − 7 %.\nAlpha-stat: Zielwerte im Gerätewert (pH 7,40, PaCO₂ 5,3 kPa); konstanter Protonierungsgrad des Imidazols; Standard in der Erwachsenen-Herzchirurgie.\npH-stat: pH 7,40 beim Patienten, verlangt CO₂-Zufuhr, erhöht die Hirndurchblutung.',
   },
+  { id: 'alkalose-zwei-faktoren', front: 'Warum besteht eine metabolische Alkalose fort?', back: 'Erzeugung und Unterhaltung sind zweierlei. Die gesunde Niere scheidet überschüssiges Bikarbonat aus.\nUnterhaltend wirken: Volumenmangel, Chloridmangel, Kaliummangel, Mineralokortikoidüberschuss.' },
+  { id: 'urinchlorid-einteilung', front: 'Wie teilt das Urinchlorid die metabolische Alkalose ein?', back: 'Unter 20 mmol/l: chloridsensibel (Erbrechen, Magensonde, Diuretika, posthyperkapnisch) → NaCl und Kalium.\nÜber 20 mmol/l: chloridresistent (Hyperaldosteronismus, Hypokaliämie, Zitrat) → Ursache behandeln.' },
+  { id: 'urinchlorid-statt-natrium', front: 'Warum Urinchlorid und nicht Urinnatrium?', back: 'Bei Erbrechen wird Bikarbonat zusammen mit Natrium ausgeschieden; das Urinnatrium ist dann trotz Volumenmangel hoch.\nDas Chlorid bleibt niedrig und zeigt den Mangel zuverlässig. Unter laufenden Diuretika nicht verwertbar.' },
+  { id: 'alkalose-kompensation', front: 'Respiratorische Kompensation der metabolischen Alkalose?', back: 'PaCO₂ steigt um etwa 0,09 kPa je mmol/l Bikarbonat über 24 mmol/l.\nObergrenze etwa 7,5 kPa, weil die Hypoxie die Hypoventilation bremst.' },
+  { id: 'alkalose-therapie', front: 'Therapie der chloridsensiblen Alkalose beim Beatmeten?', back: 'Natriumchlorid 0,9 % (SID null) und Kaliumausgleich, Schleifendiuretika reduzieren.\nReicht das nicht: Acetazolamid 250–500 mg, Wirkung nach Stunden, 1–2 Tage anhaltend.\nSalzsäure zentral nur in Extremfällen.' },
+  { id: 'posthyperkapnisch', front: 'Posthyperkapnische Alkalose: Entstehung und Vorbeugung?', back: 'Bei rascher Normalisierung des PaCO₂ bleibt das über Tage angehobene Bikarbonat bestehen.\nFolgen: Linksverschiebung, Hypokaliämie, niedriges ionisiertes Kalzium, Rhythmusstörungen, Krampfanfälle.\nVorbeugung: auf den gewohnten PaCO₂ beatmen; die Niere braucht 1–3 Tage.' },
+  { id: 'zitrat-leber', front: 'Zitrat: Alkalose oder Azidose?', back: 'Erhaltene Leberfunktion: Zitrat wird zu Bikarbonat → Alkalose.\nLeberversagen: Zitratakkumulation → Azidose, Hypokalzämie, Verhältnis Gesamt- zu ionisiertem Kalzium über 2,5.' },
+  { id: 'alkalose-schaden', front: 'Warum ist eine Alkalose nicht harmlos?', back: 'Linksverschiebung der O₂-Bindungskurve, zerebrale Vasokonstriktion, Hypokaliämie (0,4 mmol/l je 0,1 pH), niedriges ionisiertes Kalzium, gesenkte Krampfschwelle.\nAm Respirator: verlängerte Beatmung durch verminderten Atemantrieb.' },
 ]
 
 export default cards
