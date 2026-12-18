@@ -232,3 +232,73 @@ export function kreislauf(agentKey: string, mac: number): Kreislauf {
   const hzv = hf * sv
   return { hf, svr, kontraktilitaet, hzv, map: hzv * svr }
 }
+
+/* ---------------------------------------------------------------------------
+ * Wirkung auf den Uterus und besondere Anwendungssituationen
+ * ------------------------------------------------------------------------ */
+
+/**
+ * Uterustonus in Prozent des Ausgangswerts in Abhängigkeit von der
+ * Narkosetiefe in Vielfachen der MAC. Volatile Anästhetika relaxieren den
+ * Uterus dosisabhängig; bis etwa 0,5 MAC ist der Effekt gering, ab 1,5 MAC
+ * deutlich. Lachgas wirkt nicht relaxierend.
+ */
+export function uterusTonus(macVielfaches: number) {
+  const m = Math.max(0, macVielfaches)
+  return Math.max(10, 100 * Math.exp(-0.62 * m * m))
+}
+
+/**
+ * Relativer Blutverlust bei Sectio, bezogen auf 0,5 MAC. Er folgt dem
+ * Tonusverlust, weil die Uteruskontraktion die wichtigste Blutstillung nach
+ * der Entwicklung ist.
+ */
+export function sectioBlutverlust(macVielfaches: number) {
+  return 100 + (uterusTonus(0.5) - uterusTonus(macVielfaches)) * 0.9
+}
+
+export interface VolatileSituation {
+  id: string
+  label: string
+  empfehlung: string
+  grund: string
+}
+
+export const VOLATILE_SITUATIONS: VolatileSituation[] = [
+  {
+    id: 'sectio',
+    label: 'Sectio vor der Entwicklung',
+    empfehlung: 'höchstens 0,5 bis 0,75 MAC, danach Umstieg auf Opioid und Lachgas oder TIVA',
+    grund: 'dosisabhängige Uterusrelaxation mit stärkerem Blutverlust und schlechterer Oxytocinwirkung',
+  },
+  {
+    id: 'retention',
+    label: 'Plazentaretention, Uterusinversion',
+    empfehlung: 'kurzzeitig hohe Konzentration erwünscht',
+    grund: 'genau dieselbe Relaxation wird hier zum Therapieziel',
+  },
+  {
+    id: 'asthma',
+    label: 'Asthma, Bronchospasmus',
+    empfehlung: 'Sevofluran bevorzugt, Desfluran meiden',
+    grund: 'bronchodilatatorische Wirkung; Desfluran reizt die Atemwege, besonders über 1 MAC',
+  },
+  {
+    id: 'neuro',
+    label: 'Erhöhter Hirndruck',
+    empfehlung: 'höchstens 1 MAC, besser total intravenös',
+    grund: 'über 1 MAC überwiegt die Vasodilatation, die Autoregulation wird aufgehoben',
+  },
+  {
+    id: 'kind',
+    label: 'Inhalationseinleitung beim Kind',
+    empfehlung: 'Sevofluran, Herzfrequenz überwachen',
+    grund: 'nicht atemwegsreizend; Bradykardie vor allem bei Trisomie 21, Emergence Delirium beachten',
+  },
+  {
+    id: 'mh',
+    label: 'Verdacht auf maligne Hyperthermie',
+    empfehlung: 'triggerfrei: kein volatiles Anästhetikum, kein Succinylcholin',
+    grund: 'Vapor entfernen, Aktivkohlefilter oder gespültes Gerät, Dantrolen bereit',
+  },
+]

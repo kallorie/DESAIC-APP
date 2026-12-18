@@ -309,6 +309,58 @@ const questions: Question[] = [
     explanation:
       'Boston rechnet mit dem aktuellen Bikarbonat, Kopenhagen mit dem auf 5,3 kPa bezogenen Standard-Basenüberschuss. Setzt man letzteren in eine Boston-Formel ein, wird die CO₂-Korrektur doppelt gerechnet, und der Fehler wächst mit der Abweichung des PaCO₂. Umgekehrt sind die Boston-Formeln die empirischen, aus Messreihen gewonnenen, die Kopenhagener die rechnerisch abgeleiteten.',
   },
+  {
+    id: 'mtf-metabolische-alkalose',
+    type: 'mtf',
+    stem: 'Metabolische Alkalose:',
+    items: [
+      { text: 'Sie besteht nur fort, wenn ein Faktor die renale Bikarbonatausscheidung verhindert.', correct: true, explanation: 'Volumenmangel, Chloridmangel, Kaliummangel oder Mineralokortikoidüberschuss unterhalten sie.' },
+      { text: 'Ein Urinchlorid unter 20 mmol/l spricht für die chloridsensible Form.', correct: true, explanation: 'Erbrechen, Magensonde, posthyperkapnisch; sie spricht auf Natriumchlorid und Kalium an.' },
+      { text: 'Das Urinnatrium ist bei Erbrechen zuverlässiger als das Urinchlorid.', correct: false, explanation: 'Natrium wird zusammen mit Bikarbonat ausgeschieden und kann trotz Volumenmangel hoch sein.' },
+      { text: 'Der PaCO₂ steigt kompensatorisch um etwa 0,09 kPa je mmol/l Bikarbonat über der Norm.', correct: true, explanation: 'Oberhalb von etwa 7,5 kPa wird kaum kompensiert, weil die Hypoxie die Hypoventilation bremst.' },
+      { text: 'Natriumchlorid 0,9 % ist bei metabolischer Alkalose kontraindiziert.', correct: false, explanation: 'Es ist beim chloridsensiblen Typ die Behandlung: SID von null, Ausgleich des Chloridmangels.' },
+    ],
+  },
+  {
+    id: 'sba-alkalose-ursache',
+    type: 'sba',
+    stem: 'Beatmeter Patient, pH 7,52, HCO₃⁻ 36 mmol/l, Kalium 2,9 mmol/l, Urinchlorid 42 mmol/l, kein Diuretikum seit Tagen. Welche Einordnung passt?',
+    options: [
+      'Chloridresistente Alkalose; Kalium und Magnesium ersetzen, Mineralokortikoidüberschuss klären.',
+      'Chloridsensible Alkalose; Natriumchlorid 0,9 % behebt die Störung.',
+      'Respiratorische Alkalose mit metabolischer Kompensation.',
+      'Zu erwarten ist ein PaCO₂ von 4,0 kPa.',
+      'Der Befund ist ohne klinische Bedeutung.',
+    ],
+    answer: 0,
+    explanation: 'Ein Urinchlorid über 20 mmol/l ohne laufende Diuretikatherapie spricht für die chloridresistente Form, hier bei schwerer Hypokaliämie. Erwartet wird ein erhöhter PaCO₂ um 6,4 kPa. Die Alkalose erschwert die Entwöhnung und verschiebt die Sauerstoffbindungskurve nach links.',
+  },
+  {
+    id: 'mtf-alkalose-folgen',
+    type: 'mtf',
+    stem: 'Folgen einer ausgeprägten Alkalose:',
+    items: [
+      { text: 'Die Sauerstoffbindungskurve verschiebt sich nach links.', correct: true, explanation: 'Das Hämoglobin gibt im Gewebe weniger Sauerstoff ab.' },
+      { text: 'Der zerebrale Blutfluss nimmt bei respiratorischer Alkalose ab.', correct: true, explanation: 'Der Blutfluss folgt dem PaCO₂; genau das nutzt die Hyperventilation beim erhöhten Hirndruck.' },
+      { text: 'Das Serumkalium steigt.', correct: false, explanation: 'Kalium wandert gegen Protonen nach intrazellulär, je 0,1 pH-Einheiten um etwa 0,4 mmol/l.' },
+      { text: 'Das ionisierte Kalzium fällt.', correct: true, explanation: 'Albumin gibt Protonen ab und bindet dafür Kalzium; es drohen Parästhesien und Tetanie.' },
+      { text: 'Die Krampfschwelle steigt.', correct: false, explanation: 'Sie sinkt; zusammen mit der Vasokonstriktion begünstigt das zerebrale Krampfanfälle.' },
+    ],
+  },
+  {
+    id: 'sba-zitrat',
+    type: 'sba',
+    stem: 'Zitrat aus Transfusion oder regionaler Antikoagulation: Welche Aussage trifft zu?',
+    options: [
+      'Bei erhaltener Leberfunktion entsteht eine Alkalose, bei Leberversagen eine Zitratakkumulation mit Azidose und Hypokalzämie.',
+      'Zitrat führt immer zur Azidose.',
+      'Zitrat wird renal unverändert ausgeschieden.',
+      'Ein Verhältnis von Gesamt- zu ionisiertem Kalzium über 2,5 schließt eine Zitratakkumulation aus.',
+      'Die Leberfunktion spielt für den Zitratstoffwechsel keine Rolle.',
+    ],
+    answer: 0,
+    explanation: 'Zitrat wird in der Leber zu Bikarbonat verstoffwechselt, je drei Millimol zu drei Millimol. Versagt dieser Abbau, akkumuliert Zitrat, bindet ionisiertes Kalzium und erzeugt eine Azidose; das Verhältnis von Gesamt- zu ionisiertem Kalzium über 2,5 ist der Hinweis darauf.',
+  },
 ]
 
 export default questions

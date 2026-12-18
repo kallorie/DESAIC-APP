@@ -1,3 +1,4 @@
+import { breathingWork, equilibrated, laplacePressure, optimalRate, timeConstant, type WorkInput } from '../widgets/physio/models/physiology'
 import { describe, expect, it } from 'vitest'
 import {
   cardiacFunction,
@@ -321,5 +322,50 @@ describe('Venöser Rückstrom und Herzfunktion', () => {
     const beatmet = operatingPoint(8, VENOUS_RESISTANCE, 1, 4)
     const beatmetVoll = operatingPoint(13, VENOUS_RESISTANCE, 1, 4)
     expect(beatmetVoll.flow).toBeGreaterThan(beatmet.flow)
+  })
+})
+
+describe('Atemmechanik', () => {
+  const normal: WorkInput = { alveolarVentilation: 5, compliance: 0.1, resistance: 0.2, deadSpace: 0.15 }
+
+  it('erzeugt in der kleinen Alveole den höheren Druck', () => {
+    expect(laplacePressure(0.03, 0.0001)).toBeGreaterThan(laplacePressure(0.03, 0.0003))
+  })
+
+  it('rechnet die Zeitkonstante als Produkt von Resistance und Compliance', () => {
+    expect(timeConstant(5, 0.05)).toBeCloseTo(0.25, 3)
+  })
+
+  it('gleicht nach einer Zeitkonstante 63 % und nach drei 95 % aus', () => {
+    expect(equilibrated(1, 1)).toBeCloseTo(0.63, 2)
+    expect(equilibrated(1, 3)).toBeCloseTo(0.95, 2)
+    expect(equilibrated(1, 4)).toBeGreaterThan(0.98)
+  })
+
+  it('lässt die elastische Arbeit mit der Frequenz fallen und die resistive steigen', () => {
+    const langsam = breathingWork(8, normal)
+    const schnell = breathingWork(24, normal)
+    expect(schnell.elastic).toBeLessThan(langsam.elastic)
+    expect(schnell.resistive).toBeGreaterThan(langsam.resistive)
+  })
+
+  it('findet beim Gesunden ein Minimum im üblichen Bereich', () => {
+    const best = optimalRate(normal)
+    expect(best).toBeGreaterThanOrEqual(8)
+    expect(best).toBeLessThanOrEqual(16)
+  })
+
+  it('verschiebt das Minimum bei steifer Lunge nach oben und bei Obstruktion nach unten', () => {
+    const steif = optimalRate({ ...normal, compliance: 0.04 })
+    const obstruktiv = optimalRate({ ...normal, resistance: 1.2 })
+    expect(steif).toBeGreaterThan(optimalRate(normal))
+    expect(obstruktiv).toBeLessThan(optimalRate(normal))
+  })
+
+  it('behält die alveoläre Ventilation bei jeder Frequenz', () => {
+    for (const f of [8, 12, 20]) {
+      const r = breathingWork(f, normal)
+      expect((r.tidalVolume - normal.deadSpace) * f).toBeCloseTo(normal.alveolarVentilation, 6)
+    }
   })
 })

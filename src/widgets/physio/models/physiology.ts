@@ -174,3 +174,75 @@ export function co2TransportShares() {
   const total = d.dissolved + d.bicarbonate + d.carbamate
   return { ...d, total, share: { dissolved: d.dissolved / total, bicarbonate: d.bicarbonate / total, carbamate: d.carbamate / total } }
 }
+
+/* ---------------------------------------------------------------------------
+ * Atemmechanik: Compliance, Resistance, Zeitkonstante und Atemarbeit
+ * ------------------------------------------------------------------------ */
+
+/** Transmuraler Druck einer Alveole nach Laplace: P = 2 · γ / r. */
+export function laplacePressure(surfaceTension: number, radiusM: number) {
+  return (2 * surfaceTension) / radiusM
+}
+
+/**
+ * Zeitkonstante in Sekunden: τ = R · C. Nach einer Zeitkonstante sind 63 %
+ * des Volumenausgleichs erfolgt, nach drei 95 %, nach vier 98 %.
+ * Resistance in mbar · s/l, Compliance in l/mbar.
+ */
+export function timeConstant(resistance: number, complianceLPerMbar: number) {
+  return resistance * complianceLPerMbar
+}
+
+/** Anteil des ausgeglichenen Volumens nach n Zeitkonstanten. */
+export function equilibrated(tau: number, seconds: number) {
+  return 1 - Math.exp(-seconds / tau)
+}
+
+export interface WorkInput {
+  /** Alveoläre Ventilation in Litern je Minute; sie wird konstant gehalten. */
+  alveolarVentilation: number
+  /** Compliance des Atemapparats in l/mbar. */
+  compliance: number
+  /** Resistance in mbar · s/l. */
+  resistance: number
+  /** Totraum in Litern. */
+  deadSpace: number
+}
+
+export interface WorkResult {
+  elastic: number
+  resistive: number
+  total: number
+  tidalVolume: number
+  minuteVolume: number
+}
+
+/**
+ * Atemarbeit je Minute nach dem Ansatz von Otis, bei konstanter alveolärer
+ * Ventilation. Die elastische Arbeit fällt mit steigender Frequenz, weil das
+ * Atemzugvolumen kleiner wird; die resistive steigt, weil mehr Totraum
+ * bewegt und schneller geströmt wird. Dazwischen liegt das Minimum, das der
+ * Körper selbst wählt.
+ */
+export function breathingWork(rate: number, input: WorkInput): WorkResult {
+  const f = Math.max(1, rate)
+  const tidalVolume = input.alveolarVentilation / f + input.deadSpace
+  const minuteVolume = tidalVolume * f
+  const elastic = (f * tidalVolume * tidalVolume) / (2 * input.compliance)
+  const resistive = ((Math.PI * Math.PI) / 2) * input.resistance * minuteVolume * minuteVolume * (f / 60)
+  return { elastic, resistive, total: elastic + resistive, tidalVolume, minuteVolume }
+}
+
+/** Atemfrequenz mit der geringsten Gesamtarbeit, in Schritten von 1/min. */
+export function optimalRate(input: WorkInput, min = 5, max = 40) {
+  let best = min
+  let bestWork = Infinity
+  for (let f = min; f <= max; f++) {
+    const w = breathingWork(f, input).total
+    if (w < bestWork) {
+      bestWork = w
+      best = f
+    }
+  }
+  return best
+}

@@ -96,6 +96,76 @@ const cards: Flashcard[] = [
     front: 'Elektive Operation nach Schlaganfall?',
     back: 'Abstand > 9 Monate (DGAI 2024). Autoregulation vor allem in den ersten 3 Monaten gestört.\nTIA/Schlaganfall < 6 Monate: neurologisches Konsil, Bildgebung, Gefäßdiagnostik.',
   },
+  {
+    id: 'nikotin-zeitachse',
+    front: 'Nikotinkarenz: was passiert wann?',
+    back: '12–24 h: CO und Nikotin eliminiert.\n1–2 Wochen: Sekretion und bronchiale Reagibilität vorübergehend erhöht.\n4 Wochen: Zilienfunktion und Wundheilung besser.\n8 Wochen: pulmonales Risiko nahe dem des Nichtrauchers.',
+  },
+  {
+    id: 'nikotin-kurzfristig',
+    front: 'Ist ein kurzfristiger Rauchstopp vor der Operation schädlich?',
+    back: 'Nein. Metaanalysen haben das nicht bestätigt.\nEs gibt keinen Zeitpunkt, zu dem vom Rauchstopp abzuraten wäre; das Risiko für Wundheilungsstörungen fällt von Beginn an.',
+  },
+  {
+    id: 'alkoholkarenz-nutzen',
+    front: 'Welchen Nutzen bringt Alkoholkarenz vor großen Eingriffen?',
+    back: 'Vier Wochen bessern Immunfunktion und Gerinnung nachweislich.\nRiskanter Konsum verdoppelt bis verdreifacht die Komplikationsrate (Immunsuppression, Gerinnungsstörung, kardiale Dysfunktion, Entzugsdelir).',
+  },
+  {
+    id: 'mangelernaehrung-praeop',
+    front: 'Mangelernährung präoperativ: Erkennung und Konsequenz?',
+    back: 'Unbeabsichtigter Gewichtsverlust, niedriger BMI, verminderte Nahrungsaufnahme; strukturiert mit NRS 2002.\n7–14 Tage orale oder enterale Supplementierung vor großen abdominellen Eingriffen senken Wundinfektionen und Anastomoseninsuffizienzen.',
+  },
+  {
+    id: 'vorlaufzeiten-praeop',
+    front: 'Vorlaufzeiten der präoperativen Maßnahmen?',
+    back: 'Anämieabklärung 4 Wochen (i.v. Eisen wirkt in 2–3 Wochen).\nNikotinkarenz 4–8 Wochen.\nAlkoholkarenz 4 Wochen.\nErnährungstherapie 7–14 Tage.\nTraining 2–4 Wochen.',
+  },
+  {
+    id: 'blutdruck-grenze',
+    front: 'Ab welchem Blutdruck wird ein elektiver Eingriff verschoben?',
+    back: 'Unter 180 mmHg systolisch und 110 mmHg diastolisch nicht wegen der Hypertonie.\nDarüber individuell; entscheidend sind Endorganschäden, nicht der Einzelwert.\nEine am Vortag begonnene Therapie bringt keinen Nutzen.',
+  },
+  {
+    id: 'hba1c-grenze',
+    front: 'Welche Rolle spielt der HbA1c präoperativ?',
+    back: 'Über 8,5–9 % spricht bei elektiven Eingriffen für eine Verschiebung zugunsten besserer Einstellung.\nAm OP-Tag zählt der aktuelle Wert: unter 4 mmol/l behandeln, über etwa 10 mmol/l korrigieren, Ketoazidose immer verschieben.',
+  },
+  {
+    id: 'narkoseanamnese-fragen',
+    front: 'Welche fünf Fragen gehören in die Anästhesieanamnese?',
+    back: 'Schwierigkeiten bei Beatmung oder Intubation · ungewöhnlich langes Aufwachen · Wachheitserlebnisse · schweres Erbrechen · ungeklärtes Fieber oder dunkler Urin nach einer Operation.\nJede bejahte Frage führt zur Suche nach dem Protokoll.',
+  },
+  {
+    id: 'familiaere-risiken',
+    front: 'Welche familiären Narkoserisiken werden erfragt?',
+    back: 'Maligne Hyperthermie (ungeklärte Zwischenfälle, Fieber).\nPseudocholinesterasemangel (verlängerte Wirkung von Succinylcholin oder Mivacurium).\nPorphyrie (Bauchschmerzattacken, Neuropathie, dunkler Urin).\nMuskelerkrankungen.',
+  },
+  {
+    id: 'triggerfrei-vorgehen',
+    front: 'Was heißt triggerfreie Narkose?',
+    back: 'Keine volatilen Anästhetika, kein Succinylcholin.\nDantrolen vorbereitet, gespültes oder dafür vorgesehenes Narkosegerät.\nIn-vitro-Kontrakturtestung im Verlauf, sie hält den Eingriff nicht auf.',
+  },
+  {
+    id: 'allergie-dreiteilung',
+    front: 'Wie wird eine angegebene „Allergie“ eingeordnet?',
+    back: 'Nebenwirkung (z. B. Übelkeit nach Opioid) · Unverträglichkeit · echte Allergie.\nNur die echte Soforttypreaktion (Urtikaria, Bronchospasmus, Kreislaufreaktion innerhalb von Minuten) ändert die Substanzwahl.',
+  },
+  {
+    id: 'perioperative-ausloeser',
+    front: 'Häufigste Auslöser perioperativer Anaphylaxie?',
+    back: 'Muskelrelaxanzien, Latex, Chlorhexidin, Antibiotika.\nAbklärung: Tryptase sofort und nach 1–2 h, Ausgangswert nach Tagen, Hauttestung nach etwa 6 Wochen.',
+  },
+  {
+    id: 'penicillinlabel-folgen',
+    front: 'Warum ist ein unkritisches Penicillinlabel schädlich?',
+    back: 'Es führt zu Reserveantibiotika mit schlechterer Wirksamkeit und mehr Nebenwirkungen, damit zu mehr Wundinfektionen.\nÜber 90 % dieser Patienten vertragen Betalaktame nach Abklärung.',
+  },
+  {
+    id: 'patient-ohne-vorgeschichte',
+    front: 'Patient ohne jede Vorgeschichte und ohne Befunde: welche Diagnostik?',
+    back: 'Keine Routinediagnostik, auch nicht vor größeren Eingriffen, wenn Anamnese und körperliche Untersuchung unauffällig sind.\nEine Untersuchung ohne Fragestellung erzeugt Zufallsbefunde, keine Sicherheit.',
+  },
 ]
 
 export default cards

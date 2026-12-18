@@ -85,11 +85,11 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 | 45 | blut-gerinnung | 4.715 | 10 | 9 | 38 | Immunsystem und perioperative Immunreaktion (Zwißler Kap. 65); zu wenige Fragen | vertieft 17.12.2026, #85, 4.962 Wörter |
 | 46 | kinderanaesthesie | 5.020 | 9 | 13 | 22 | Abgleich mit Zwißler Kap. 89 | vertieft 17.12.2026, #85, 5.161 Wörter |
 | 47 | niere-wasser-elektrolyte | 5.031 | 8 | 12 | 30 | Abgleich mit Zwißler Kap. 7–8; Kalzium, Magnesium, Phosphat | vertieft 17.12.2026, #85, 5.765 Wörter |
-| 48 | praeop-evaluation | 5.086 | 9 | 12 | 19 | Abgleich mit Zwißler Kap. 1–11; zu wenige Karten | prüfen |
-| 49 | saeure-basen-haushalt | 5.147 | 8 | 13 | 32 | Abgleich mit Zwißler Kap. 9 | prüfen |
-| 50 | pharm-inhalationsanaesthetika | 5.162 | 9 | 15 | 33 | Abgleich mit Zwißler Kap. 21 | prüfen |
-| 51 | pharm-pk-pd | 5.184 | 11 | 12 | 32 | Abgleich mit Zwißler Kap. 13 | prüfen |
-| 52 | atmung-sauerstofftransport | 5.362 | 10 | 11 | 25 | Atemmechanik (Compliance, Resistance, Surfactant, Atemarbeit) und Atemregulation (CO₂-Antwortkurve) laut Abgleichsbericht nur gestreift | prüfen |
+| 48 | praeop-evaluation | 5.086 | 9 | 12 | 19 | Abgleich mit Zwißler Kap. 1–11; zu wenige Karten | vertieft 18.12.2026, #86, 5.689 Wörter |
+| 49 | saeure-basen-haushalt | 5.147 | 8 | 13 | 32 | Abgleich mit Zwißler Kap. 9 | vertieft 18.12.2026, #86, 5.584 Wörter |
+| 50 | pharm-inhalationsanaesthetika | 5.162 | 9 | 15 | 33 | Abgleich mit Zwißler Kap. 21 | vertieft 18.12.2026, #86, 5.755 Wörter |
+| 51 | pharm-pk-pd | 5.184 | 11 | 12 | 32 | Abgleich mit Zwißler Kap. 13 | vertieft 18.12.2026, #86, 5.783 Wörter |
+| 52 | atmung-sauerstofftransport | 5.362 | 10 | 11 | 25 | Atemmechanik (Compliance, Resistance, Surfactant, Atemarbeit) und Atemregulation (CO₂-Antwortkurve) laut Abgleichsbericht nur gestreift | vertieft 18.12.2026, #86, 6.479 Wörter |
 | 53 | narkosetiefe-eeg | 5.949 | 7 | 9 | 29 | Abgleich mit Zwißler Kap. 28; zu wenige Fragen | prüfen |
 | 54 | innere-lunge | 2.559 | 6 | 11 | 19 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 24, Zwißler); Schlafapnoe, pulmonale Hypertonie, Lungenfunktion präoperativ vertiefen; zu wenige Fragen und Karten | offen |
 | 55 | innere-herz-kreislauf | 2.589 | 5 | 14 | 21 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 21, ESC/ESAIC-Leitlinie 2022); Klappenvitien, Herzinsuffizienz, Schrittmacher und ICD | offen |

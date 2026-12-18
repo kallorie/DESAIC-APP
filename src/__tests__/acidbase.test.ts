@@ -1,3 +1,4 @@
+import { ALKALOSIS_CAUSES, alkalosisType, chlorideDeficit, expectedPaco2Alkalosis } from '../widgets/physio/models/acidbase'
 import { describe, expect, it } from 'vitest'
 import {
   anionGap,
@@ -236,5 +237,40 @@ describe('Laktatumsatz', () => {
 
   it('kennt bei fehlender Clearance kein Gleichgewicht', () => {
     expect(lactateSteadyState(1, 0, 1)).toBe(Number.POSITIVE_INFINITY)
+  })
+})
+
+describe('Metabolische Alkalose', () => {
+  it('trennt nach dem Urinchlorid bei 20 mmol/l', () => {
+    expect(alkalosisType(10)).toBe('chloridsensibel')
+    expect(alkalosisType(19.9)).toBe('chloridsensibel')
+    expect(alkalosisType(20)).toBe('chloridresistent')
+    expect(alkalosisType(45)).toBe('chloridresistent')
+  })
+
+  it('ordnet jeder Ursache Mechanismus und Behandlung zu', () => {
+    expect(ALKALOSIS_CAUSES.length).toBeGreaterThanOrEqual(5)
+    for (const c of ALKALOSIS_CAUSES) {
+      // Unter laufender Diuretikatherapie ist das Urinchlorid hoch, obwohl die
+      // Alkalose chloridsensibel ist; das ist die bekannte Ausnahme der Regel.
+      if (c.id !== 'diuretika') expect(alkalosisType(c.urineChloride)).toBe(c.type)
+      expect(c.mechanism.length).toBeGreaterThan(10)
+      expect(c.therapy.length).toBeGreaterThan(10)
+    }
+  })
+
+  it('erwartet bei steigendem Bikarbonat einen höheren PaCO₂', () => {
+    expect(expectedPaco2Alkalosis(24)).toBeCloseTo(5.3, 2)
+    expect(expectedPaco2Alkalosis(36)).toBeGreaterThan(expectedPaco2Alkalosis(30))
+  })
+
+  it('begrenzt die Kompensation nach oben', () => {
+    expect(expectedPaco2Alkalosis(60)).toBeLessThanOrEqual(7.5)
+    expect(expectedPaco2Alkalosis(80)).toBeLessThanOrEqual(7.5)
+  })
+
+  it('berechnet das Chloriddefizit aus dem Extrazellulärvolumen', () => {
+    expect(chlorideDeficit(70, 100)).toBe(0)
+    expect(chlorideDeficit(70, 85)).toBeCloseTo(210, 0)
   })
 })

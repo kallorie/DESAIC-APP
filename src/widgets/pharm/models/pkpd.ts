@@ -267,3 +267,70 @@ export function adjustedBodyWeight(weightKg: number, heightCm: number, sex: Sex,
 
 /** Körperoberfläche nach Mosteller in m². */
 export const bodySurfaceArea = (weightKg: number, heightCm: number) => Math.sqrt((heightCm * weightKg) / 3600)
+
+/* ---------------------------------------------------------------------------
+ * Pharmakogenetik
+ * ------------------------------------------------------------------------ */
+
+export type Cyp2d6Phenotype = 'langsam' | 'intermediär' | 'normal' | 'ultraschnell'
+
+export interface Cyp2d6Group {
+  id: Cyp2d6Phenotype
+  label: string
+  /** Anteil in einer mitteleuropäischen Bevölkerung. */
+  share: number
+  /** Aktivität, bezogen auf den normalen Metabolisierer. */
+  activity: number
+  folge: string
+}
+
+export const CYP2D6_GROUPS: Cyp2d6Group[] = [
+  { id: 'langsam', label: 'langsamer Metabolisierer', share: 0.07, activity: 0.05, folge: 'Codein und Tramadol wirken kaum; Analgesie fehlt' },
+  { id: 'intermediär', label: 'intermediärer Metabolisierer', share: 0.12, activity: 0.5, folge: 'abgeschwächte Wirkung der Prodrugs' },
+  { id: 'normal', label: 'normaler Metabolisierer', share: 0.76, activity: 1, folge: 'erwartete Wirkung' },
+  { id: 'ultraschnell', label: 'ultraschneller Metabolisierer', share: 0.05, activity: 2.5, folge: 'hohe Morphinspiegel, Atemdepression möglich' },
+]
+
+/**
+ * Aus Codein gebildetes Morphin in Milligramm. Normale Metabolisierer wandeln
+ * etwa 10 % der Dosis über CYP2D6 um; die Aktivität skaliert diesen Anteil.
+ */
+export function morphineFromCodeine(doseMg: number, phenotype: Cyp2d6Phenotype) {
+  const group = CYP2D6_GROUPS.find((g) => g.id === phenotype) ?? CYP2D6_GROUPS[2]
+  return doseMg * 0.1 * group.activity
+}
+
+export interface PharmacogeneticVariant {
+  id: string
+  gen: string
+  wirkung: string
+  konsequenz: string
+}
+
+export const PHARMACOGENETIC_VARIANTS: PharmacogeneticVariant[] = [
+  { id: 'cyp2d6', gen: 'CYP2D6', wirkung: 'Aktivierung von Codein und Tramadol zu den wirksamen Metaboliten', konsequenz: 'kein Codein bei Kindern und Stillenden; bei fehlender Wirkung an langsame Metabolisierer denken' },
+  { id: 'bche', gen: 'BCHE (Butyrylcholinesterase)', wirkung: 'Abbau von Succinylcholin und Mivacurium', konsequenz: 'verlängerte Blockade über Stunden; Dibucainzahl sichert die Diagnose' },
+  { id: 'ryr1', gen: 'RYR1 und CACNA1S', wirkung: 'Kalziumfreisetzung aus dem sarkoplasmatischen Retikulum', konsequenz: 'maligne Hyperthermie; triggerfreie Narkose, Testung der Familie' },
+  { id: 'cyp2c19', gen: 'CYP2C19', wirkung: 'Aktivierung von Clopidogrel', konsequenz: 'bei langsamen Metabolisierern unzureichende Plättchenhemmung' },
+  { id: 'porphyrie', gen: 'Enzyme der Hämsynthese', wirkung: 'akute hepatische Porphyrien', konsequenz: 'Barbiturate und Etomidat meiden, Propofol ist sicher' },
+  { id: 'g6pd', gen: 'G6PD', wirkung: 'Schutz der Erythrozyten vor oxidativem Stress', konsequenz: 'Hämolyse unter bestimmten Substanzen, Methämoglobinämie bei Prilocain beachten' },
+]
+
+export type InteractionKind = 'pharmazeutisch' | 'pharmakokinetisch' | 'pharmakodynamisch'
+
+export interface DrugInteraction {
+  id: string
+  kind: InteractionKind
+  beispiel: string
+  mechanismus: string
+}
+
+export const DRUG_INTERACTIONS: DrugInteraction[] = [
+  { id: 'faellung', kind: 'pharmazeutisch', beispiel: 'Thiopental und Rocuronium in einer Leitung', mechanismus: 'Ausfällung im Schlauch, noch bevor der Patient erreicht wird' },
+  { id: 'induktion', kind: 'pharmakokinetisch', beispiel: 'Rifampicin, Carbamazepin, Johanniskraut', mechanismus: 'Enzyminduktion über Tage, verminderte Wirkung der Substrate' },
+  { id: 'hemmung', kind: 'pharmakokinetisch', beispiel: 'Erythromycin, Azolantimykotika, Grapefruitsaft', mechanismus: 'Enzymhemmung innerhalb von Stunden, erhöhte Spiegel' },
+  { id: 'bindung', kind: 'pharmakokinetisch', beispiel: 'Verdrängung aus der Albuminbindung', mechanismus: 'kurzfristig höherer freier Anteil, meist klinisch gering' },
+  { id: 'synergie', kind: 'pharmakodynamisch', beispiel: 'Propofol und Remifentanil', mechanismus: 'überadditive Wirkung; die Dosis beider Substanzen sinkt deutlich' },
+  { id: 'additiv', kind: 'pharmakodynamisch', beispiel: 'volatiles Anästhetikum und Lachgas', mechanismus: 'additive Wirkung, die MAC-Anteile addieren sich' },
+  { id: 'antagonismus', kind: 'pharmakodynamisch', beispiel: 'Naloxon und Opioid, Sugammadex und Rocuronium', mechanismus: 'Antagonismus am Rezeptor oder durch Einschluss des Moleküls' },
+]

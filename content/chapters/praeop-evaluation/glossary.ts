@@ -94,6 +94,48 @@ const entries: GlossaryEntry[] = [
     section: 'prämedikation-aufklärung-und-einwilligung',
     short: 'Medikamentöse Vorbereitung, vor allem Anxiolyse, meist mit Midazolam p. o.',
   },
+  {
+    term: 'Alkoholkarenz',
+    aliases: ['alcohol abstinence'],
+    chapter: C,
+    section: 'risikomodifikation-vor-dem-eingriff',
+    short: 'Vier Wochen vor großen Eingriffen bessern Immunfunktion und Gerinnung und senken die Komplikationsrate.',
+  },
+  {
+    term: 'NRS 2002',
+    aliases: ['Nutritional Risk Screening', 'Ernährungsscreening'],
+    chapter: C,
+    section: 'risikomodifikation-vor-dem-eingriff',
+    short: 'Screening auf Mangelernährung aus Gewichtsverlust, Body-Mass-Index, Nahrungsaufnahme und Schwere der Erkrankung.',
+  },
+  {
+    term: 'Prähabilitation',
+    aliases: ['prehabilitation', 'Prähabilitationsprogramm'],
+    chapter: C,
+    section: 'risikomodifikation-vor-dem-eingriff',
+    short: 'Training, Ernährungstherapie, Nikotin- und Alkoholkarenz sowie psychologische Begleitung vor einem elektiven Eingriff.',
+  },
+  {
+    term: 'Penicillinlabel',
+    aliases: ['Penicillinallergie-Label', 'penicillin allergy label'],
+    chapter: C,
+    section: 'anästhesieanamnese-vorerfahrungen-allergien-und-familiäre-risiken',
+    short: 'Nicht geprüfte Allergieangabe; über 90 % dieser Patienten vertragen Betalaktame nach Abklärung.',
+  },
+  {
+    term: 'Pseudocholinesterasemangel',
+    aliases: ['Butyrylcholinesterasemangel', 'atypische Cholinesterase'],
+    chapter: C,
+    section: 'anästhesieanamnese-vorerfahrungen-allergien-und-familiäre-risiken',
+    short: 'Familiär verlängerte Wirkung von Succinylcholin und Mivacurium; Nachweis über Dibucainzahl.',
+  },
+  {
+    term: 'Anästhesieanamnese',
+    aliases: ['anaesthetic history', 'Narkoseanamnese'],
+    chapter: C,
+    section: 'anästhesieanamnese-vorerfahrungen-allergien-und-familiäre-risiken',
+    short: 'Gezielte Frage nach früheren Narkoseproblemen, familiären Zwischenfällen und Allergien; Protokolle werden angefordert, nicht nacherzählt.',
+  },
 ]
 
 export default entries

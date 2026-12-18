@@ -161,6 +161,17 @@ const cards: Flashcard[] = [
     front: 'Welches Gewicht für welche Substanz bei Adipositas?',
     back: 'Tatsächliches Gewicht: Succinylcholin, Propofol zur Erhaltung\nFettfreie Masse: Propofol zur Einleitung, Remifentanil, Fentanyl\nIdealgewicht: Rocuronium, Vecuronium, Paracetamol, Atemzugvolumen\nMerksatz: aufsättigen nach Verteilungsvolumen, erhalten nach Clearance.',
   },
+  { id: 'codein-prodrug', front: 'Warum ist Codein ein Prodrug, und was folgt daraus?', back: 'Erst CYP2D6 bildet Morphin, etwa 10 % der Dosis.\nLangsame Metabolisierer (≈ 7 %): keine Analgesie.\nUltraschnelle (≈ 5 %): Atemdepression.\nDeshalb bei Kindern und Stillenden nicht zugelassen; dasselbe gilt für Tramadol.' },
+  { id: 'opioide-ohne-aktivierung', front: 'Welche Opioide sind vom CYP2D6-Polymorphismus unabhängig?', back: 'Morphin, Hydromorphon und weitgehend Oxycodon, weil sie selbst wirksam sind.\nSie sind die Alternative, wenn Codein oder Tramadol nicht wirken.' },
+  { id: 'bche-vorgehen', front: 'Verlängerte Blockade nach Succinylcholin: Vorgehen?', back: 'Narkose und Beatmung fortführen, Relaxometrie, keine Antagonisierung.\nDanach Aufklärung, Ausweis, Dibucainzahl, Familienuntersuchung.' },
+  { id: 'dibucainzahl-werte', front: 'Was misst die Dibucainzahl, und welche Werte gelten?', back: 'Die Hemmbarkeit des Enzyms durch Dibucain, nicht seine Menge.\nNormal etwa 80 · heterozygot 50–60 · homozygot atypisch etwa 20.' },
+  { id: 'mh-genetik', front: 'Genetik der malignen Hyperthermie?', back: 'Varianten von RYR1, seltener CACNA1S; autosomal dominant.\nFolge: triggerfreie Narkose und Beratung der Angehörigen.' },
+  { id: 'induktion-hemmung', front: 'Enzyminduktion und Enzymhemmung: Zeitachse und Richtung?', back: 'Induktion (Rifampicin, Carbamazepin, Phenytoin, Johanniskraut): Tage bis Wochen, Wirkung sinkt, wirkt nach Absetzen nach.\nHemmung (Makrolide, Azole, Amiodaron, Grapefruitsaft): Stunden, Spiegel steigen.' },
+  { id: 'proteinbindung-verdraengung', front: 'Warum ist die Verdrängung aus der Proteinbindung meist unbedeutend?', back: 'Mit dem freien Anteil steigt auch die Elimination, ein neues Gleichgewicht stellt sich rasch ein.\nRelevant nur bei hoher Bindung, kleinem Verteilungsvolumen und schmaler therapeutischer Breite.' },
+  { id: 'additiv-ueberadditiv', front: 'Additiv oder überadditiv: zwei Beispiele?', back: 'Additiv: volatiles Anästhetikum und Lachgas, MAC-Anteile addieren sich.\nÜberadditiv: Propofol und Remifentanil; im Isobologramm unter der Verbindungsgeraden.\nFolge: beide Dosen senken.' },
+  { id: 'serotonerge-interaktion', front: 'Welche Substanzen werden unter SSRI oder MAO-Hemmern gemieden?', back: 'Pethidin, Tramadol, Methylenblau.\nSerotoninsyndrom: Fieber, Agitation, Hyperreflexie, Klonus, Rigor; Verwechslung mit maligner Hyperthermie oder Entzug möglich.' },
+  { id: 'mao-sympathomimetika', front: 'Welches Sympathomimetikum unter MAO-Hemmern?', back: 'Ein direktes, etwa Phenylephrin oder Noradrenalin, in reduzierter Dosis titriert.\nIndirekte wie Ephedrin setzen gespeichertes Noradrenalin frei: hypertensive Krise.' },
+  { id: 'johanniskraut', front: 'Warum ist Johanniskraut perioperativ relevant?', back: 'Kräftiger Enzyminduktor: senkt die Wirkung von Ciclosporin, Antikoagulanzien, oralen Kontrazeptiva.\nZwei Wochen vor dem Eingriff absetzen.' },
 ]
 
 export default cards

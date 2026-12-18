@@ -384,6 +384,58 @@ const questions: Question[] = [
       },
     ],
   },
+  {
+    id: 'mtf-volatile-geburtshilfe',
+    type: 'mtf',
+    stem: 'Volatile Anästhetika in der Geburtshilfe:',
+    items: [
+      { text: 'Sie relaxieren den Uterus dosisabhängig.', correct: true, explanation: 'Direkte Wirkung an der glatten Muskulatur; vor der Entwicklung höchstens 0,5 bis 0,75 MAC.' },
+      { text: 'Lachgas relaxiert den Uterus ebenso stark wie Sevofluran.', correct: false, explanation: 'Lachgas beeinflusst den Tonus nicht und eignet sich deshalb zur Ergänzung vor der Entwicklung.' },
+      { text: 'Die MAC sinkt in der Schwangerschaft um etwa 30 %.', correct: true, explanation: 'Vermeintlich niedrige Konzentrationen wirken deshalb bereits ausreichend tief.' },
+      { text: 'Bei Plazentaretention ist die Relaxation erwünscht.', correct: true, explanation: 'Dieselbe Eigenschaft wird dort zum Therapieziel, ebenso bei der Uterusinversion.' },
+      { text: 'Oxytocin wirkt am relaxierten Uterus unverändert gut.', correct: false, explanation: 'Die Wirkung ist schlechter; Blutverlust und Bedarf an Uterotonika steigen.' },
+    ],
+  },
+  {
+    id: 'sba-desfluran-atemweg',
+    type: 'sba',
+    stem: 'Kind mit Asthma zur Inhalationseinleitung. Welche Wahl ist richtig?',
+    options: [
+      'Sevofluran, weil es nicht atemwegsreizend ist und bronchodilatatorisch wirkt.',
+      'Desfluran, weil es am schnellsten anflutet.',
+      'Isofluran, weil es den geringsten Blut-Gas-Verteilungskoeffizienten hat.',
+      'Desfluran, weil es die Atemwege am wenigsten reizt.',
+      'Lachgas allein, weil es keine Atemwegsreizung verursacht.',
+    ],
+    answer: 0,
+    explanation: 'Desfluran reizt die Atemwege, besonders über 1 MAC und bei rascher Steigerung, und kann Husten, Laryngospasmus und einen Anstieg des Atemwegswiderstands auslösen. Isofluran hat einen höheren Blut-Gas-Koeffizienten als Sevofluran und Desfluran. Lachgas allein reicht zur Einleitung nicht aus.',
+  },
+  {
+    id: 'mtf-praekonditionierung',
+    type: 'mtf',
+    stem: 'Anästhetische Präkonditionierung:',
+    items: [
+      { text: 'Die Endstrecke ist der mitochondriale ATP-abhängige Kaliumkanal und die Hemmung der Permeabilitätspore.', correct: true, explanation: 'Dort entscheidet sich bei der Reperfusion, ob die Zelle überlebt.' },
+      { text: 'Es gibt ein frühes Fenster über ein bis zwei Stunden und ein spätes nach zwölf bis vierundzwanzig Stunden.', correct: true, explanation: 'Das späte Fenster beruht auf Neusynthese von Proteinen und hält zwei bis drei Tage an.' },
+      { text: 'Sulfonylharnstoffe verstärken den Effekt.', correct: false, explanation: 'Sie blockieren denselben Kaliumkanal und heben den Schutz auf.' },
+      { text: 'Wird das volatile Anästhetikum erst bei Reperfusion gegeben, ist kein Effekt mehr möglich.', correct: false, explanation: 'Dann greift die Postkonditionierung an derselben Endstrecke.' },
+      { text: 'Die MYRIAD-Studie zeigte keinen Unterschied in der Einjahresletalität.', correct: true, explanation: 'Der Mechanismus ist belegt, der klinische Vorteil in der Herzchirurgie nicht.' },
+    ],
+  },
+  {
+    id: 'sba-mh-geraet',
+    type: 'sba',
+    stem: 'Patient mit Verdacht auf maligne Hyperthermie, Narkose steht an. Welches Vorgehen am Gerät ist richtig?',
+    options: [
+      'Vapor abnehmen, Schläuche und Atemkalk wechseln, Gerät nach Herstellerangabe spülen oder Aktivkohlefilter einsetzen.',
+      'Gerät für fünf Minuten mit 2 l/min spülen, das reicht bei modernen Geräten.',
+      'Es genügt, den Vapor geschlossen zu halten.',
+      'Nur ein Gerät ohne Kreissystem ist zulässig.',
+      'Aktivkohlefilter sind obsolet, weil sie den Widerstand zu stark erhöhen.',
+    ],
+    answer: 0,
+    explanation: 'Moderne Geräte binden volatile Anästhetika in Kunststoffteilen und brauchen bis zu 90 Minuten Spülzeit. Aktivkohlefilter in In- und Exspirationsschenkel senken die Konzentration innerhalb von zwei Minuten unter 5 ppm; der Frischgasfluss muss dann über 10 l/min bleiben.',
+  },
 ]
 
 export default questions

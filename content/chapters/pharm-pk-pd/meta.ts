@@ -3,7 +3,7 @@ import type { ChapterMeta } from '../../../src/content/types'
 const meta: ChapterMeta = {
   id: 'pharm-pk-pd',
   title: 'Pharmakokinetik und Pharmakodynamik',
-  summary: 'Bioverfügbarkeit, Verteilung, Ionisation, Clearance, nichtlineare Kinetik, Dosierung bei Adipositas, Kompartimentmodelle, kontextsensitive Halbwertszeit, Effektkompartiment, Rezeptortheorie und Interaktionen',
+  summary: 'Bioverfügbarkeit, Verteilung, Ionisation, Clearance, nichtlineare Kinetik, Dosierung bei Adipositas, Kompartimentmodelle, kontextsensitive Halbwertszeit, Effektkompartiment, Rezeptortheorie, Pharmakogenetik und Interaktionen',
   syllabus: ['pharm.general'],
   sources: [
     { book: 'zwissler', chapter: 'Kap. 13 Pharmakologische Grundlagen in der Anästhesiologie', pages: '239–259' },
@@ -24,8 +24,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/required-reading/variability-drug-response/Chapter%20321/changes-drug-response-due-obesity',
     },
   ],
-  minutes: 72,
-  version: 2,
+  minutes: 105,
+  version: 3,
 }
 
 export default meta

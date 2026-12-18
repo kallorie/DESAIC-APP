@@ -271,6 +271,58 @@ const questions: Question[] = [
     explanation:
       'Eine feste Sperrfrist gibt es nicht. Bis sechs Wochen gilt die Einwilligung als wirksam, ab drei Monaten kritisch, nach mehr als sechs Monaten ist eine vollständig neue Aufklärung nötig. Bei einfachen Eingriffen ist eine Fernaufklärung möglich.',
   },
+  {
+    id: 'mtf-nikotinkarenz',
+    type: 'mtf',
+    stem: 'Nikotinkarenz vor einem elektiven Eingriff:',
+    items: [
+      { text: 'Kohlenmonoxid und Nikotin sind nach 12 bis 24 Stunden eliminiert.', correct: true, explanation: 'Damit bessert sich das Sauerstoffangebot schon am ersten Tag.' },
+      { text: 'In den ersten ein bis zwei Wochen nimmt die Sekretproduktion vorübergehend zu.', correct: true, explanation: 'Deshalb fällt das pulmonale Risiko in dieser Zeit noch nicht.' },
+      { text: 'Ein kurzfristiger Rauchstopp ist schädlicher als Weiterrauchen.', correct: false, explanation: 'Metaanalysen haben das nicht bestätigt; es gibt keinen Zeitpunkt, zu dem vom Rauchstopp abzuraten wäre.' },
+      { text: 'Nach etwa vier Wochen bessern sich Zilienfunktion und Wundheilung messbar.', correct: true, explanation: 'Nach acht Wochen nähert sich das pulmonale Risiko dem des Nichtrauchers.' },
+      { text: 'Eine Nikotinersatztherapie ist perioperativ kontraindiziert.', correct: false, explanation: 'Sie wird bei Abhängigkeit angeboten und unterstützt die Karenz.' },
+    ],
+  },
+  {
+    id: 'sba-verschiebung',
+    type: 'sba',
+    stem: 'Welche Aussage zur präoperativen Risikomodifikation trifft zu?',
+    options: [
+      'Eine Verschiebung nützt nur, wenn in der gewonnenen Zeit tatsächlich behandelt wird.',
+      'Eine am Aufnahmetag begonnene antihypertensive Therapie senkt das perioperative Risiko.',
+      'Ein elektiver Eingriff wird bei einem Blutdruck von 165/95 mmHg wegen der Hypertonie verschoben.',
+      'Orales Eisen ist bei entzündlicher Grunderkrankung das Mittel der Wahl.',
+      'Eine Ernährungstherapie wirkt erst nach mehreren Monaten.',
+    ],
+    answer: 0,
+    explanation: 'Unter 180/110 mmHg wird nicht wegen der Hypertonie verschoben, und eine am Vortag begonnene Therapie bringt keinen Nutzen. Bei Entzündung blockiert Hepcidin die enterale Eisenaufnahme, sodass intravenöses Eisen nötig ist; es wirkt in zwei bis drei Wochen. Sieben bis vierzehn Tage Ernährungstherapie senken bereits die Komplikationsrate.',
+  },
+  {
+    id: 'mtf-anaesthesieanamnese',
+    type: 'mtf',
+    stem: 'Anästhesieanamnese in der Prämedikationsambulanz:',
+    items: [
+      { text: 'Ein Anästhesieausweis über einen schwierigen Atemweg ist ein Befund und ändert die Planung.', correct: true, explanation: 'Er benennt idealerweise das gescheiterte und das erfolgreiche Verfahren.' },
+      { text: 'Eine familiäre Häufung ungeklärter Narkosezwischenfälle spricht für eine maligne Hyperthermie.', correct: true, explanation: 'Bis zur Klärung wird triggerfrei anästhesiert, mit vorbereitetem Dantrolen.' },
+      { text: 'Übelkeit nach einem Opioid ist eine Allergie.', correct: false, explanation: 'Das ist eine Nebenwirkung; nur die echte Soforttypreaktion ändert die Substanzwahl.' },
+      { text: 'Eine verlängerte Wirkung von Succinylcholin in der Familie spricht für einen Pseudocholinesterasemangel.', correct: true, explanation: 'Nachweis über die Dibucainzahl; auch Mivacurium wirkt verlängert.' },
+      { text: 'Ein angegebenes Penicillinlabel sollte unverändert übernommen werden.', correct: false, explanation: 'Über 90 % dieser Patienten vertragen Betalaktame; das Label führt sonst zu schlechteren Antibiotika und mehr Wundinfektionen.' },
+    ],
+  },
+  {
+    id: 'sba-anaphylaxie-abklaerung',
+    type: 'sba',
+    stem: 'Nach einer perioperativen Anaphylaxie: Welches Vorgehen ist richtig?',
+    options: [
+      'Tryptase unmittelbar und ein bis zwei Stunden nach dem Ereignis, Ausgangswert nach Tagen, allergologische Abklärung nach etwa sechs Wochen.',
+      'Eine Abklärung erübrigt sich, wenn der Patient den Zwischenfall überlebt hat.',
+      'Die Tryptase wird nur als Ausgangswert vor der nächsten Narkose bestimmt.',
+      'Die Hauttestung erfolgt am Tag nach dem Ereignis.',
+      'Muskelrelaxanzien sind als Auslöser praktisch ausgeschlossen.',
+    ],
+    answer: 0,
+    explanation: 'Ohne Identifikation des Auslösers wiederholt sich das Ereignis bei der nächsten Narkose. Die Hauttestung braucht Abstand, weil die Mediatorspeicher erschöpft sind. Muskelrelaxanzien gehören zusammen mit Latex, Chlorhexidin und Antibiotika zu den häufigsten Auslösern.',
+  },
 ]
 
 export default questions

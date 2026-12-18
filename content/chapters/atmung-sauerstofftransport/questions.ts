@@ -241,6 +241,58 @@ const questions: Question[] = [
     explanation:
       'Die alveoläre Ventilation steigt von 16 · 200 = 3200 ml/min auf 11 · 350 = 3850 ml/min, also um ein Fünftel, und der PaCO₂ ist ihr umgekehrt proportional. Das Minutenvolumen allein sagt nichts über den Gasaustausch, weil der Totraum je Atemzug anfällt und bei kleinen Hüben einen größeren Anteil ausmacht. Der Totraum selbst ändert sich dabei nicht wesentlich.',
   },
+  {
+    id: 'mtf-atemmechanik',
+    type: 'mtf',
+    stem: 'Compliance und Resistance:',
+    items: [
+      { text: 'Die Compliance des Gesamtsystems ist kleiner als die von Lunge und Thorax einzeln.', correct: true, explanation: 'Beide sind in Reihe geschaltet, die Kehrwerte addieren sich: aus 200 und 200 werden 100 ml/mbar.' },
+      { text: 'Die statische Compliance wird am Spitzendruck gemessen.', correct: false, explanation: 'Sie wird am Plateaudruck nach inspiratorischer Pause gemessen; der Spitzendruck enthält den resistiven Anteil.' },
+      { text: 'Der größte Anteil des Atemwegswiderstands liegt in den kleinen Bronchiolen.', correct: false, explanation: 'Wegen der enormen Summe paralleler Querschnitte liegt er in den mittelgroßen Bronchien.' },
+      { text: 'Die Zeitkonstante ist das Produkt aus Resistance und Compliance.', correct: true, explanation: 'Nach einer Zeitkonstante sind 63 %, nach drei 95 %, nach vier 98 % des Volumenausgleichs erfolgt.' },
+      { text: 'Beim Emphysem ist die Compliance vermindert.', correct: false, explanation: 'Sie ist erhöht, weil elastische Fasern verloren gehen; vermindert ist sie bei ARDS, Ödem und Fibrose.' },
+    ],
+  },
+  {
+    id: 'sba-surfactant',
+    type: 'sba',
+    stem: 'Warum entleeren sich kleine Alveolen nicht in große?',
+    options: [
+      'Surfactant wirkt flächenabhängig und senkt die Oberflächenspannung in der kleinen Alveole stärker.',
+      'Der Druck ist nach Laplace in der großen Alveole höher.',
+      'Die kleinen Alveolen sind durch Knorpelspangen stabilisiert.',
+      'Surfactant erhöht die Oberflächenspannung gleichmäßig in allen Alveolen.',
+      'Die Alveolen sind untereinander nicht verbunden.',
+    ],
+    answer: 0,
+    explanation: 'Nach P = 2 γ / r erzeugt die kleine Alveole bei gleicher Oberflächenspannung den höheren Druck. Weil die Surfactantmoleküle in der zusammengedrückten Alveole dichter liegen, sinkt dort die Spannung stärker, und benachbarte Alveolen bleiben stabil.',
+  },
+  {
+    id: 'mtf-atemregulation',
+    type: 'mtf',
+    stem: 'Atemregulation:',
+    items: [
+      { text: 'Die zentralen Chemorezeptoren messen den pH der Hirnflüssigkeit.', correct: true, explanation: 'CO₂ passiert die Blut-Hirn-Schranke frei, H⁺ und HCO₃⁻ kaum; sie tragen etwa 80 % der CO₂-Antwort.' },
+      { text: 'Der hypoxische Antrieb setzt schon bei einem PaO₂ von 12 kPa ein.', correct: false, explanation: 'Deutlich erst unterhalb von etwa 8 kPa, dann aber steil.' },
+      { text: 'Inhalationsanästhetika hemmen die peripheren Chemorezeptoren bereits bei 0,1 MAC.', correct: true, explanation: 'Ein wesentliches Argument für die Überwachung im Aufwachraum.' },
+      { text: 'Opioide flachen die CO₂-Antwortkurve ab, ohne sie zu verschieben.', correct: false, explanation: 'Sie verschieben sie nach rechts; Inhalationsanästhetika und Propofol flachen sie ab.' },
+      { text: 'Nach Hyperventilation unter Narkose entsteht eine Apnoe.', correct: true, explanation: 'Der PaCO₂ fällt unter die unter Narkose erhöhte Apnoeschwelle.' },
+    ],
+  },
+  {
+    id: 'sba-atemarbeit',
+    type: 'sba',
+    stem: 'Warum atmet der Patient mit Lungenfibrose schnell und flach, der mit COPD langsam und tief?',
+    options: [
+      'Beide minimieren die Atemarbeit: Bei niedriger Compliance überwiegt der elastische, bei hoher Resistance der resistive Anteil.',
+      'Die Fibrose erhöht die Resistance, die COPD senkt sie.',
+      'Das Atemmuster folgt der Sauerstoffsättigung, nicht der Mechanik.',
+      'Beide Muster sind pathologisch und bringen keinen Vorteil.',
+      'Die elastische Atemarbeit steigt mit der Atemfrequenz.',
+    ],
+    answer: 0,
+    explanation: 'Bei konstanter alveolärer Ventilation fällt die elastische Arbeit mit steigender Frequenz, weil das Atemzugvolumen kleiner wird, und die resistive steigt. Eine steife Lunge verschiebt das Minimum zu höheren, eine Obstruktion zu niedrigeren Frequenzen.',
+  },
 ]
 
 export default questions

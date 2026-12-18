@@ -280,6 +280,58 @@ const questions: Question[] = [
     explanation:
       'Mit dem Gewicht steigen Extrazellulärraum und Pseudocholinesteraseaktivität, deshalb folgt Succinylcholin dem tatsächlichen Gewicht. Rocuronium ist hydrophil und folgt dem Idealgewicht, Paracetamol ebenfalls bei unveränderter Tageshöchstdosis, die Propofoleinleitung der fettfreien Masse.',
   },
+  {
+    id: 'mtf-cyp2d6',
+    type: 'mtf',
+    stem: 'CYP2D6 und die Prodrugs Codein und Tramadol:',
+    items: [
+      { text: 'Codein wirkt erst nach Umwandlung zu Morphin.', correct: true, explanation: 'Etwa ein Zehntel der Dosis wird beim normalen Metabolisierer umgewandelt.' },
+      { text: 'Langsame Metabolisierer erhalten kaum Analgesie.', correct: true, explanation: 'Etwa 7 % der Bevölkerung; der Bericht „wirkt bei mir nicht“ ist ein Befund.' },
+      { text: 'Bei ultraschnellen Metabolisierern droht eine Atemdepression.', correct: true, explanation: 'Deshalb ist Codein bei Kindern und Stillenden nicht mehr zugelassen.' },
+      { text: 'Morphin und Hydromorphon sind in gleicher Weise betroffen.', correct: false, explanation: 'Sie sind selbst wirksam und brauchen keine Aktivierung; sie sind die Alternative.' },
+      { text: 'Eine Dosiserhöhung gleicht den Polymorphismus zuverlässig aus.', correct: false, explanation: 'Der Faktor zwischen den Gruppen bleibt; gewechselt wird auf ein Opioid ohne Aktivierung.' },
+    ],
+  },
+  {
+    id: 'sba-dibucain',
+    type: 'sba',
+    stem: 'Nach einer Einzeldosis Succinylcholin besteht nach 45 Minuten weiterhin eine vollständige Blockade. Welches Vorgehen ist richtig?',
+    options: [
+      'Narkose und Beatmung fortführen, Relaxometrie nutzen, keine Antagonisierung; später Dibucainzahl bestimmen.',
+      'Neostigmin geben, um die Blockade zu durchbrechen.',
+      'Sugammadex geben, weil es Succinylcholin einschließt.',
+      'Extubation im Aufwachraum, sobald Spontanatmung einsetzt.',
+      'Die Dibucainzahl gibt die Enzymkonzentration an und ist sofort zu bestimmen.',
+    ],
+    answer: 0,
+    explanation: 'Bei atypischer Butyrylcholinesterase dauert die Blockade Stunden. Neostigmin verlängert sie eher, Sugammadex bindet nur steroidale Relaxanzien. Die Dibucainzahl beschreibt die Hemmbarkeit des Enzyms, nicht seine Menge: normal etwa 80, heterozygot 50 bis 60, homozygot atypisch etwa 20.',
+  },
+  {
+    id: 'mtf-interaktionen',
+    type: 'mtf',
+    stem: 'Arzneimittelinteraktionen:',
+    items: [
+      { text: 'Enzyminduktion braucht Tage bis Wochen und senkt die Wirkung der Substrate.', correct: true, explanation: 'Rifampicin, Carbamazepin, Phenytoin, Johanniskraut; der Effekt hält nach dem Absetzen ebenso lange an.' },
+      { text: 'Enzymhemmung wirkt innerhalb von Stunden.', correct: true, explanation: 'Das vorhandene Enzym wird blockiert; Spiegel steigen rasch an.' },
+      { text: 'Propofol und Remifentanil wirken additiv.', correct: false, explanation: 'Sie wirken überadditiv; im Isobologramm liegt die Kombination unter der Verbindungsgeraden.' },
+      { text: 'Die MAC-Anteile von volatilem Anästhetikum und Lachgas dürfen addiert werden.', correct: true, explanation: 'Diese Kombination wirkt additiv.' },
+      { text: 'Die Verdrängung aus der Proteinbindung ist regelmäßig klinisch bedeutsam.', correct: false, explanation: 'Meist nicht, weil mit dem freien Anteil auch die Elimination steigt; relevant nur bei hoher Bindung, kleinem Verteilungsvolumen und schmaler Breite.' },
+    ],
+  },
+  {
+    id: 'sba-mao-ephedrin',
+    type: 'sba',
+    stem: 'Patient unter einem MAO-Hemmer wird hypoton. Welche Substanz ist geeignet?',
+    options: [
+      'Phenylephrin in reduzierter Dosis, titriert.',
+      'Ephedrin in üblicher Dosis.',
+      'Pethidin zur Analgesie und Kreislaufstützung.',
+      'Tramadol, weil es sympathomimetisch wirkt.',
+      'Methylenblau bei ausbleibender Wirkung.',
+    ],
+    answer: 0,
+    explanation: 'Indirekte Sympathomimetika wie Ephedrin setzen gespeichertes Noradrenalin frei und können unter MAO-Hemmern eine hypertensive Krise auslösen; verwendet wird ein direktes Sympathomimetikum in reduzierter Dosis. Pethidin, Tramadol und Methylenblau sind serotonerg und können ein Serotoninsyndrom auslösen.',
+  },
 ]
 
 export default questions
