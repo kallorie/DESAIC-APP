@@ -4,7 +4,7 @@ const meta: ChapterMeta = {
   id: 'atmung-sauerstofftransport',
   title: 'Sauerstofftransport: von der Alveole zur Zelle',
   summary:
-    'O₂-Kaskade, alveoläre Gasgleichung, West-Zonen und V̇/Q̇, Totraum, Hypoxämie, Bindungskurve, CO₂-Transport, O₂-Gehalt und O₂-Angebot',
+    'O₂-Kaskade, alveoläre Gasgleichung, West-Zonen und V̇/Q̇, Totraum, Hypoxämie, Bindungskurve, CO₂-Transport, O₂-Gehalt und O₂-Angebot, Atemmechanik und Atemregulation',
   syllabus: ['physio.resp', 'physio.blood'],
   sources: [
     { book: 'morgan', chapter: 'Kap. 23 Respiratory Physiology & Anesthesia' },
@@ -31,8 +31,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/respiratory-system/Chapter-1144/erythrocyte-chloride-shift-hamburger-effect',
     },
   ],
-  minutes: 55,
-  version: 2,
+  minutes: 105,
+  version: 3,
 }
 
 export default meta
