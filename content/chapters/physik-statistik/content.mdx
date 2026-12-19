@@ -279,6 +279,143 @@ Publikationsbias ab, bei großen Effekten oder Dosis-Wirkungs-Beziehungen auf.
 
 </Lang>
 
+## Analyse von Überlebenszeiten
+
+<Kurz>
+- Die Überlebenszeitanalyse wertet aus, **ob** und **wann** ein Ereignis eintritt; sie verwertet auch Patienten, deren Beobachtung vorzeitig
+  endet.
+- Diese unvollständigen Beobachtungen heißen **zensiert**; sie verlassen die Risikomenge, ohne als Ereignis zu zählen.
+- Die Kaplan-Meier-Kurve ist eine Treppenfunktion: Jede Stufe entspricht einem Ereignis, nicht einer Zensierung.
+- Der Log-Rank-Test vergleicht zwei Kurven über die gesamte Beobachtungszeit; er liefert einen p-Wert, aber kein Effektmaß.
+- Die **Hazard Ratio** aus der Cox-Regression ist das Effektmaß: ein Verhältnis von Ereignisraten, keine Zahl gewonnener Monate.
+- Das Cox-Modell setzt proportionale Hazards voraus; kreuzen sich die Kurven, ist die Voraussetzung verletzt.
+- Die mediane Überlebenszeit ist der Zeitpunkt, an dem die Kurve die 50-Prozent-Linie schneidet; sie bleibt „nicht erreicht“, solange mehr
+  als die Hälfte der Gruppe ereignisfrei ist.
+</Kurz>
+
+<SurvivalCurve
+  nr="44.10"
+  legend="Überlebenskurven von Kontroll- und Behandlungsgruppe unter konstanter Ereignisrate. Die Hazard Ratio bestimmt den Abstand der Kurven; die Punkte markieren die mediane Überlebenszeit."
+  source="Myles & Gin, Statistical Methods for Anaesthesia and Intensive Care"
+/>
+
+<Lang>
+
+Viele Fragen der Anästhesie und Intensivmedizin lauten nicht „wie viele“, sondern „wie lange bis“: bis zur Extubation, bis zur Entlassung,
+bis zum Rezidiv, bis zum Tod. Für solche Endpunkte reicht ein Vergleich von Anteilen nicht aus, denn er wirft zwei Informationen weg: die
+Zeit bis zum Ereignis und das Wissen über Patienten, die bis zum Studienende ereignisfrei geblieben sind.
+
+### Zensierung
+
+Eine Beobachtung ist **zensiert**, wenn das Ereignis bis zum Ende der Beobachtung nicht eingetreten ist – weil die Studie endete, weil der
+Patient die Nachbeobachtung verließ oder weil er an einer anderen Ursache starb. Die übliche Annahme ist, dass die Zensierung
+**nichtinformativ** ist: Wer zensiert wird, hat dasselbe weitere Risiko wie wer in Beobachtung bleibt. Verletzt wird diese Annahme, wenn
+gerade die schwerkranken Patienten die Nachbeobachtung abbrechen; dann wird das Überleben überschätzt.
+
+### Kaplan-Meier
+
+Der **Kaplan-Meier-Schätzer** berechnet die Überlebenswahrscheinlichkeit als Produkt der bedingten Wahrscheinlichkeiten, jedes
+Ereigniszeitpunkt-Intervall zu überleben. Bei jedem Ereignis fällt die Kurve um den Anteil der Ereignisse an der aktuellen Risikomenge; bei
+einer Zensierung fällt sie nicht, aber die Risikomenge wird kleiner, sodass die nächste Stufe tiefer ausfällt. Deshalb wird die Kurve gegen
+Ende steiler und unsicherer, und deshalb gehört unter jede Kaplan-Meier-Kurve die Zeile „number at risk“.
+
+### Vergleich und Effektmaß
+
+Der **Log-Rank-Test** vergleicht die beobachtete mit der unter der Nullhypothese erwarteten Zahl von Ereignissen zu jedem
+Ereigniszeitpunkt. Er nutzt die gesamte Kurve und ist deshalb empfindlicher als ein Vergleich der Überlebensrate zu einem einzelnen
+Zeitpunkt, liefert aber nur einen p-Wert. Das Effektmaß stammt aus der **Cox-Regression**, die zugleich für Begleitvariablen adjustiert.
+Ihr Ergebnis, die **Hazard Ratio**, ist das Verhältnis der momentanen Ereignisraten; eine Hazard Ratio von 0,7 bedeutet eine um 30 Prozent
+niedrigere Rate zu jedem Zeitpunkt, nicht 30 Prozent mehr Lebenszeit.
+
+<Merke>
+Eine Stufe der Kaplan-Meier-Kurve ist ein Ereignis, eine Zensierung ist keine Stufe. Die Hazard Ratio ist ein Verhältnis von Raten und
+sagt nichts darüber, wie viele Monate gewonnen wurden; dafür vergleicht man mediane Überlebenszeiten oder die Fläche unter der Kurve.
+</Merke>
+
+<Pruefung>
+Typische Fragen: Was bedeutet „median nicht erreicht“? Dass mehr als die Hälfte der Gruppe am Ende der Beobachtung ereignisfrei war.
+Welche Voraussetzung hat das Cox-Modell? Proportionale Hazards, also ein über die Zeit konstantes Verhältnis der Raten. Woran erkennt man
+eine Verletzung? An sich kreuzenden Kurven, wie sie bei Eingriffen mit hohem Frühriskio und späterem Vorteil typisch sind – etwa im
+Vergleich von Operation und konservativer Behandlung.
+</Pruefung>
+
+</Lang>
+
+## Nichtunterlegenheit und Äquivalenz
+
+<Kurz>
+- Eine Überlegenheitsstudie fragt, ob ein Unterschied besteht; ein nicht signifikantes Ergebnis beweist nicht die Gleichwertigkeit.
+- Eine Nichtunterlegenheitsstudie fragt, ob die neue Behandlung höchstens um einen vorab festgelegten Betrag schlechter ist.
+- Dieser Betrag ist die **Marge**; sie wird vor der Studie klinisch begründet und muss kleiner sein als der Effekt des Standards gegen
+  Placebo.
+- Entschieden wird über die Lage des Konfidenzintervalls zur Marge, nicht über einen p-Wert.
+- In Nichtunterlegenheitsstudien ist die Intention-to-treat-Analyse **nicht** die konservative: Protokollverletzungen verwischen
+  Unterschiede und begünstigen das gewünschte Ergebnis; deshalb werden beide Analysen gefordert.
+- Äquivalenzstudien verlangen, dass das Intervall vollständig zwischen beiden Margen liegt, also auch nach oben begrenzt ist.
+</Kurz>
+
+<NoninferiorityPlot
+  nr="44.11"
+  legend="Lage des Konfidenzintervalls zur Nichtunterlegenheitsmarge. Nichtunterlegen ist nachgewiesen, wenn die untere Grenze oberhalb der Marge liegt; liegt sie auch über null, ist die Therapie überlegen."
+  source="ICH E9 und CONSORT-Erweiterung für Nichtunterlegenheitsstudien"
+/>
+
+<Lang>
+
+Nicht jede neue Behandlung soll besser sein. Oft ist sie billiger, einfacher, nebenwirkungsärmer oder auch nur besser verfügbar, und die
+Frage lautet: Verliert man dabei zu viel Wirksamkeit? Für diese Frage ist die Überlegenheitsstudie das falsche Werkzeug, denn ihr
+nicht signifikantes Ergebnis bedeutet nur, dass ein Unterschied nicht nachgewiesen wurde – was bei kleiner Fallzahl immer passiert.
+
+### Die Marge
+
+Die **Nichtunterlegenheitsmarge** Δ ist der größte Wirksamkeitsverlust, der klinisch noch hinnehmbar wäre. Ihre Festlegung ist die
+schwierigste und angreifbarste Entscheidung solcher Studien. Zwei Bedingungen gelten: Sie muss klinisch begründet sein, und sie muss
+kleiner sein als der Effekt des Standards gegenüber Placebo. Sonst könnte eine Behandlung als nichtunterlegen gelten, die in Wahrheit
+wirkungslos ist – ein Problem, das als Verlust der **assay sensitivity** bekannt ist.
+
+### Die Entscheidung
+
+Beurteilt wird das Konfidenzintervall der Differenz. Liegt seine untere Grenze oberhalb von −Δ, ist die Nichtunterlegenheit
+nachgewiesen. Liegt sie zugleich oberhalb von null, darf zusätzlich auf Überlegenheit geschlossen werden; dieser Schritt ist erlaubt und
+erfordert keine Korrektur für multiples Testen. Umgekehrt ist der Wechsel von einer Überlegenheits- zu einer Nichtunterlegenheitsfrage
+nach Studienende nicht zulässig, weil die Marge dann nachträglich gewählt wird.
+
+### Die Analyse
+
+Hier kehren sich die gewohnten Verhältnisse um. In der Überlegenheitsstudie ist die **Intention-to-treat-Analyse** die konservative, weil
+jede Verwässerung den Unterschied verkleinert. In der Nichtunterlegenheitsstudie wirkt genau diese Verwässerung in Richtung des
+erwünschten Ergebnisses: Je mehr Patienten die Therapie wechseln oder das Protokoll verletzen, desto ähnlicher sehen die Gruppen aus. Die
+Leitlinien verlangen deshalb beide Analysen – Intention-to-treat und Per-Protocol – und einen übereinstimmenden Befund.
+
+<Merke>
+In der Überlegenheitsstudie ist Intention-to-treat konservativ, in der Nichtunterlegenheitsstudie nicht. Eine schlecht durchgeführte
+Nichtunterlegenheitsstudie findet ihr Wunschergebnis umso leichter, je unsauberer sie war.
+</Merke>
+
+<Vertiefung title="Was ein Konfidenzintervall sagt und was nicht">
+
+Das 95-Prozent-Konfidenzintervall ist die meistzitierte und meistmissverstandene Größe der medizinischen Statistik.
+
+Es besagt **nicht**, dass der wahre Wert mit 95-prozentiger Wahrscheinlichkeit darin liegt. Der wahre Wert ist eine feste Zahl; zufällig
+ist das Intervall. Die korrekte Aussage lautet: Würde man die Studie unendlich oft wiederholen, enthielten 95 Prozent der so berechneten
+Intervalle den wahren Wert. Die Aussage über die Wahrscheinlichkeit des Wertes selbst gehört in die bayesianische Statistik und heißt
+dort Kredibilitätsintervall.
+
+Praktisch nützlich ist das Intervall aus drei Gründen. Erstens zeigt es die **Präzision**: Ein Intervall von 0,95 bis 1,05 und eines von
+0,2 bis 5,0 können denselben Punktschätzer haben und sagen etwas völlig Verschiedenes. Zweitens enthält es die **Testentscheidung**:
+Schließt das Intervall den Wert ohne Effekt ein – null bei Differenzen, eins bei Verhältnissen –, ist das Ergebnis nicht signifikant.
+Drittens erlaubt es die **klinische Beurteilung**: Man prüft, ob die Grenzen klinisch relevante Werte einschließen. Ein nicht
+signifikantes Ergebnis mit engem Intervall um null spricht gegen einen relevanten Effekt; ein nicht signifikantes Ergebnis mit weitem
+Intervall spricht nur dafür, dass die Studie zu klein war.
+
+Drei Fehlschlüsse kehren regelmäßig wieder. Dass sich zwei Intervalle überlappen, heißt nicht, dass der Unterschied nicht signifikant ist
+– entscheidend ist das Intervall der Differenz. Dass ein Wert außerhalb liegt, macht ihn nicht unmöglich. Und ein Wert nahe dem
+Intervallrand ist nicht ebenso plausibel wie der Punktschätzer: Innerhalb des Intervalls sind die Werte nicht gleich wahrscheinlich.
+
+</Vertiefung>
+
+</Lang>
+
 ## Metaanalyse, Korrelation und Regression
 
 <Kurz>
@@ -290,7 +427,7 @@ Publikationsbias ab, bei großen Effekten oder Dosis-Wirkungs-Beziehungen auf.
 </Kurz>
 
 <ForestPlot
-  nr="44.10"
+  nr="44.12"
   legend="Fünf fiktive Studien mit Risk Ratio und 95-%-Konfidenzintervall auf logarithmischer Skala. Die Kästchengröße entspricht dem Gewicht nach inverser Varianz; die Raute zeigt den gepoolten Schätzer."
   source="Myles & Gin, Statistical Methods for Anaesthesia and Intensive Care"
 />

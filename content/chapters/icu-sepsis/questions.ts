@@ -270,6 +270,94 @@ const questions: Question[] = [
     explanation:
       'Wegen Aspirationsgefahr ist eine Ileuseinleitung angezeigt. Succinylcholin ist bei Hyperkaliämie kontraindiziert, daher Rocuronium. Das Hypnotikum wird wegen Vasoplegie und verzögerter Anflutung reduziert und titriert, der Kreislauf mit Noradrenalin gestützt.',
   },
+  {
+    id: 'sepsis-mtf-fokus',
+    type: 'mtf',
+    stem: 'Zur Fokussuche und Fokussanierung bei Sepsis:',
+    items: [
+      { text: 'Ein sanierungsbedürftiger Fokus soll spätestens 6 bis 12 Stunden nach der Diagnose angegangen werden.', correct: true, explanation: 'So früh wie möglich, spätestens in diesem Fenster; die nekrotisierende Fasziitis und die mesenteriale Ischämie dulden keinen Aufschub von Stunden.' },
+      { text: 'Bei gleicher Erfolgsaussicht wird die Laparotomie der perkutanen Drainage vorgezogen.', correct: false, explanation: 'Umgekehrt: Es gilt der Grundsatz der geringsten Eingriffstiefe, weil der septische Patient große Eingriffe schlecht toleriert.' },
+      { text: 'Bei einer infizierten Pankreasnekrose kann ein Abwarten von Wochen das Ergebnis verbessern.', correct: true, explanation: 'Die Demarkierung erleichtert den Eingriff; dies ist die wichtigste Ausnahme vom Grundsatz der frühen Sanierung.' },
+      { text: 'Bei etwa einem Fünftel der Patienten bleibt der Fokus unbekannt.', correct: true, explanation: 'Das ist prognostisch ungünstig und ein Grund, die Suche im Verlauf zu wiederholen.' },
+      { text: 'Bei einer Katheterinfektion durch Staphylococcus aureus kann der Katheter unter Antibiotikatherapie belassen werden.', correct: false, explanation: 'Bei Staphylococcus aureus, Candida und Pseudomonas wird der Katheter immer entfernt.' },
+    ],
+  },
+  {
+    id: 'sepsis-sba-fokus-unklar',
+    type: 'sba',
+    stem: 'Ein Patient mit abdomineller Sepsis erhält seit 72 Stunden ein wirksames Antibiotikum nach Antibiogramm, bleibt aber vasopressorpflichtig und fiebert. Was ist der nächste Schritt?',
+    options: [
+      'Das Antibiotikum auf ein Reservemittel eskalieren',
+      'Erneut nach einem nicht sanierten Fokus suchen, mit Computertomogramm und chirurgischer Mitbeurteilung',
+      'Hydrocortison auf 400 mg pro Tag erhöhen',
+      'Ein Antimykotikum empirisch hinzufügen',
+      'Immunglobuline geben',
+    ],
+    answer: 1,
+    explanation:
+      'Bleibt der Zustand unter adäquater Therapie unverändert, lautet die erste Frage nicht „welches Antibiotikum“, sondern „welcher Fokus ist nicht saniert“. Eine Eskalation ohne Erregerbefund, eine höhere Steroiddosis und Immunglobuline sind nicht begründet; ein Antimykotikum wird erst nach Risikoabschätzung erwogen.',
+  },
+  {
+    id: 'sepsis-mtf-mre',
+    type: 'mtf',
+    stem: 'Zu multiresistenten Erregern und Hygiene auf der Intensivstation:',
+    items: [
+      { text: 'MRSA ist auch gegen Cephalosporine resistent.', correct: true, explanation: 'Das veränderte Penicillin-bindende Protein PBP2a macht alle β-Laktame unwirksam, Cephalosporine eingeschlossen; Ausnahme sind die MRSA-wirksamen Ceftarolin und Ceftobiprol.' },
+      { text: 'Bei 3MRGN sind Carbapeneme noch wirksam.', correct: true, explanation: 'Erst bei 4MRGN kommt eine Carbapenemase hinzu; dann bleiben nur Reservemittel wie Ceftazidim-Avibactam oder Cefiderocol.' },
+      { text: 'Die alkoholische Händedesinfektion tötet Sporen von Clostridioides difficile ab.', correct: false, explanation: 'Sporen sind alkoholfest; nötig sind Händewaschen mit Wasser und Seife und eine sporozide Flächendesinfektion.' },
+      { text: 'Daptomycin ist zur Behandlung einer MRSA-Pneumonie geeignet.', correct: false, explanation: 'Daptomycin wird durch Surfactant inaktiviert und ist bei Pneumonie unwirksam; dort kommen Vancomycin oder Linezolid zum Einsatz.' },
+      { text: 'Die meisten nosokomialen Infektionen entstehen endogen aus der eigenen Flora.', correct: true, explanation: 'Das erklärt, warum keine Hygienemaßnahme die Rate auf null senkt und warum das Vermeiden unnötiger Zugänge und Antibiotika zur Hygiene gehört.' },
+    ],
+  },
+  {
+    id: 'sepsis-mtf-stewardship',
+    type: 'mtf',
+    stem: 'Zum Antibiotic Stewardship:',
+    items: [
+      { text: 'Eine asymptomatische Bakteriurie beim Katheterträger wird behandelt.', correct: false, explanation: 'Sie ist keine Infektion; behandelt wird nur bei Symptomen oder vor urologischen Eingriffen mit Schleimhautverletzung.' },
+      { text: 'Für die meisten Infektionen mit saniertem Fokus genügen sieben Tage.', correct: true, explanation: 'Ausnahmen sind unter anderem Endokarditis, Osteomyelitis und die Staphylococcus-aureus-Bakteriämie.' },
+      { text: 'Procalcitonin eignet sich besser zum Beenden als zum Beginnen einer Therapie.', correct: true, explanation: 'Der belegte Nutzen liegt in der Verkürzung der Therapiedauer, nicht in der Indikationsstellung.' },
+      { text: 'Deeskaliert wird in der Regel nach 48 bis 72 Stunden.', correct: true, explanation: 'Dann liegt das Antibiogramm vor; deeskaliert wird auf das schmalste wirksame Mittel.' },
+    ],
+  },
+  {
+    id: 'sepsis-mtf-candida',
+    type: 'mtf',
+    stem: 'Zu invasiven Candidainfektionen auf der Intensivstation:',
+    items: [
+      { text: 'Candida im Trachealsekret ist eine Behandlungsindikation.', correct: false, explanation: 'Das ist eine Kolonisation; beweisend ist der Nachweis aus Blut oder anderem sterilem Material.' },
+      { text: 'Beim instabilen Patienten ist ein Echinocandin das Mittel der ersten Wahl.', correct: true, explanation: 'Es wirkt auch gegen Candida glabrata und Candida krusei; Fluconazol bleibt dem stabilen Patienten ohne Azolvorbehandlung vorbehalten.' },
+      { text: 'Ein wiederholt negatives 1,3-β-D-Glucan macht eine invasive Candidainfektion unwahrscheinlich.', correct: true, explanation: 'Die Stärke des Tests liegt im hohen negativen Vorhersagewert; er erlaubt, eine empirische Therapie zu beenden.' },
+      { text: 'Zu jeder Candidämie gehört eine Spiegelung des Augenhintergrunds.', correct: true, explanation: 'Wegen der Endophthalmitis; außerdem werden zentrale Katheter entfernt und Blutkulturen bis zur Negativierung abgenommen.' },
+      { text: 'Echinocandine sind bei Candidurie mit Behandlungsindikation das Mittel der Wahl.', correct: false, explanation: 'Sie erreichen Urin und Auge schlecht; dort kommen Fluconazol oder Amphotericin B zum Einsatz.' },
+    ],
+  },
+  {
+    id: 'sepsis-sba-steroid',
+    type: 'sba',
+    stem: 'Welche Aussage zu Kortikosteroiden im septischen Schock trifft nach heutigem Stand zu?',
+    options: [
+      'Methylprednisolon 30 mg/kg verbessert das Überleben',
+      'Der ACTH-Test entscheidet darüber, wer behandelt wird',
+      'Hydrocortison verkürzt die Schockdauer; ein Überlebensvorteil zeigt sich vor allem bei hohem Vasopressorbedarf',
+      'Kortikosteroide sind bei jeder Sepsis ohne Schock indiziert',
+      'Die wichtigste Nebenwirkung ist die Hypoglykämie',
+    ],
+    answer: 2,
+    explanation:
+      'ADRENAL zeigte eine schnellere Schockumkehr ohne Letalitätsunterschied, APROCCHSS bei kränkeren Patienten einen Überlebensvorteil. Die hohe Dosis der 1980er Jahre ist wegen fehlenden Nutzens und mehr Sekundärinfektionen verlassen; der ACTH-Test grenzt seit CORTICUS keine behandelbare Gruppe ab; ohne Schock besteht keine Indikation; die typische Nebenwirkung ist die Hyperglykämie.',
+  },
+  {
+    id: 'sepsis-mtf-immunparalyse',
+    type: 'mtf',
+    stem: 'Zur sepsisinduzierten Immunparalyse:',
+    items: [
+      { text: 'Eine fallende HLA-DR-Expression auf Monozyten zeigt sie an.', correct: true, explanation: 'Die Antigenpräsentation versagt; zusätzlich fallen die Lymphozyten durch Apoptose ab.' },
+      { text: 'Sie erklärt Sekundärinfektionen und die Reaktivierung von Zytomegalie- und Herpesviren.', correct: true, explanation: 'Typisch sind Erreger geringer Virulenz und nicht heilende Wunden.' },
+      { text: 'GM-CSF und Interferon-γ haben in Studien einen Überlebensvorteil gezeigt.', correct: false, explanation: 'Sie stellen Marker der Immunfunktion wieder her, ein Überlebensvorteil ist nicht belegt.' },
+      { text: 'Der Zytokinsturm der ersten Tage erklärt den gesamten Verlauf der Sepsis.', correct: false, explanation: 'Wer die Frühphase überlebt, ist in der zweiten Phase durch die Immunsuppression gefährdet.' },
+    ],
+  },
 ]
 
 export default questions

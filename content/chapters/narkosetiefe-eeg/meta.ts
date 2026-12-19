@@ -4,7 +4,7 @@ const meta: ChapterMeta = {
   id: 'narkosetiefe-eeg',
   title: 'Narkosetiefe, EEG und Awareness',
   summary:
-    'Komponenten der Narkose, Entstehung des EEG, Spektrogramm, Signaturen der Anästhetika, Burst Suppression, Indexmonitore und ihre Grenzen, Alter und Hirnreserve, Awareness',
+    'Komponenten der Narkose, Entstehung des EEG, Spektrogramm, Signaturen der Anästhetika, Burst Suppression, Indexmonitore und ihre Grenzen, Alter und Hirnreserve, Awareness, Messung der Nozizeption',
   syllabus: ['anaes.general', 'physics.monitoring'],
   sources: [
     { book: 'eeg1', chapter: 'Teil 1: Grundlagen und Signaturen der Anästhetika', pages: '937–960' },
@@ -33,8 +33,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/required-reading/neurological-intensive-care/Chapter-441/utility-eeg-icu',
     },
   ],
-  minutes: 55,
-  version: 1,
+  minutes: 95,
+  version: 2,
 }
 
 export default meta

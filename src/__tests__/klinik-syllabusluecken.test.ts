@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { classifyQtc, classifySpirometry, flowVolumeLoop, goldGrade, heartAxis, qtc } from '../widgets/klinik/models/befund'
 import { apgar, nlsDoses, nlsSpo2Target, plsDoses, weightFromAge } from '../widgets/klinik/models/neugeborene'
-import { padss, ROBERTS, stepwiseInfusion } from '../widgets/klinik/models/narkosefuehrung'
+import {
+  ariscat,
+  ARISCAT_ITEMS,
+  idealBodyWeight,
+  LUNG_CONDITIONS,
+  padss,
+  ROBERTS,
+  stepwiseInfusion,
+  ventPressures,
+} from '../widgets/klinik/models/narkosefuehrung'
 import { asGrade, bernoulliGradient, leventhal } from '../widgets/klinik/models/innere'
 
 describe('Spirometrie', () => {
@@ -116,5 +125,81 @@ describe('Innere Medizin', () => {
   it('berechnet den Leventhal-Score', () => {
     expect(leventhal({ dauer: true, copd: true, pyridostigmin: true, vk: true }).points).toBe(34)
     expect(leventhal({ dauer: true, copd: true, pyridostigmin: false, vk: true }).highRisk).toBe(false)
+  })
+})
+
+describe('Intraoperative Beatmung', () => {
+  it('rechnet das Idealgewicht nach ARDSnet', () => {
+    expect(idealBodyWeight(175, false)).toBeCloseTo(70.57, 2)
+    expect(idealBodyWeight(165, true)).toBeCloseTo(56.97, 2)
+  })
+
+  it('bildet den Driving Pressure als VT durch Compliance ab', () => {
+    const normal = LUNG_CONDITIONS[0]
+    const r = ventPressures(70, 7, 5, 12, normal)
+    expect(r.vt).toBeCloseTo(490, 6)
+    expect(r.driving).toBeCloseTo(490 / normal.compliance, 6)
+    expect(r.plateau).toBeCloseTo(5 + r.driving, 6)
+    expect(r.peak).toBeGreaterThan(r.plateau)
+  })
+
+  it('lässt den Plateaudruck mit sinkender Compliance steigen', () => {
+    const vals = LUNG_CONDITIONS.map((c) => ventPressures(70, 7, 5, 12, c).plateau)
+    for (let i = 1; i < vals.length; i += 1) expect(vals[i]).toBeGreaterThan(vals[i - 1])
+  })
+
+  it('überschreitet die Grenze des Driving Pressure bei großem Tidalvolumen', () => {
+    const stiff = LUNG_CONDITIONS[3]
+    expect(ventPressures(70, 6, 5, 12, stiff).driving).toBeLessThan(25)
+    expect(ventPressures(70, 12, 5, 12, stiff).driving).toBeGreaterThan(15)
+  })
+
+  it('erhöht die Mechanical Power mit Frequenz und Volumen', () => {
+    const c = LUNG_CONDITIONS[0]
+    expect(ventPressures(70, 7, 5, 18, c).power).toBeGreaterThan(ventPressures(70, 7, 5, 12, c).power)
+    expect(ventPressures(70, 10, 5, 12, c).power).toBeGreaterThan(ventPressures(70, 7, 5, 12, c).power)
+  })
+
+  it('beschreibt jede Ausgangslage vollständig', () => {
+    expect(LUNG_CONDITIONS).toHaveLength(4)
+    for (const c of LUNG_CONDITIONS) {
+      expect(c.compliance).toBeGreaterThan(0)
+      expect(c.resistance).toBeGreaterThan(0)
+      expect(c.note.length).toBeGreaterThan(20)
+    }
+  })
+})
+
+describe('ARISCAT', () => {
+  it('summiert die gewählten Punkte', () => {
+    expect(ariscat(['alter51', 'dauer2']).score).toBe(19)
+    expect(ariscat([]).score).toBe(0)
+  })
+
+  it('teilt in die drei Risikoklassen ein', () => {
+    expect(ariscat([]).group).toBe('niedrig')
+    expect(ariscat([]).risk).toBeCloseTo(1.6, 2)
+    expect(ariscat(['alter51', 'dauer2', 'notfall']).group).toBe('mittel')
+    expect(ariscat(['alter80', 'thorax', 'dauer3']).group).toBe('hoch')
+    expect(ariscat(['alter80', 'thorax', 'dauer3']).risk).toBeCloseTo(42.1, 2)
+  })
+
+  it('setzt die Grenzen bei 26 und 45 Punkten', () => {
+    // Oberbauch (15) + Anämie (11) = 26
+    expect(ariscat(['oberbauch', 'anaemie']).score).toBe(26)
+    expect(ariscat(['oberbauch', 'anaemie']).group).toBe('mittel')
+    // Thorax (24) + Infekt (17) + Notfall (8) = 49
+    expect(ariscat(['thorax', 'infekt', 'notfall']).group).toBe('hoch')
+  })
+
+  it('gewichtet Sättigung und Thoraxeingriff am stärksten', () => {
+    const max = Math.max(...ARISCAT_ITEMS.map((i) => i.points))
+    const strongest = ARISCAT_ITEMS.filter((i) => i.points === max).map((i) => i.id)
+    expect(max).toBe(24)
+    expect(strongest.sort()).toEqual(['spo2_90', 'thorax'])
+  })
+
+  it('ignoriert unbekannte Kennungen', () => {
+    expect(ariscat(['gibtesnicht']).score).toBe(0)
   })
 })

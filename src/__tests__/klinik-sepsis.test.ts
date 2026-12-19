@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
+  candidaScore,
+  CANDIDA_SCORE_ITEMS,
+  RESISTANT_ORGANISMS,
   betaLactamConc,
   bundle,
   fTimeAboveMic,
@@ -43,5 +46,61 @@ describe('Sepsis', () => {
     expect(peakShort).toBeGreaterThan(peakLong)
     expect(fTimeAboveMic('verlaengert', 8)).toBeGreaterThan(fTimeAboveMic('kurz', 8))
     expect(fTimeAboveMic('kontinuierlich', 8)).toBeGreaterThan(0.95)
+  })
+})
+
+describe('Candida-Score', () => {
+  it('summiert die gewählten Punkte', () => {
+    expect(candidaScore([]).score).toBe(0)
+    expect(candidaScore(['kolonisation', 'op']).score).toBe(2)
+    expect(candidaScore(['schock']).score).toBe(2)
+    expect(candidaScore(['kolonisation', 'op', 'tpn', 'schock']).score).toBe(5)
+  })
+
+  it('empfiehlt eine Therapie erst ab drei Punkten', () => {
+    expect(candidaScore(['kolonisation', 'op']).treat).toBe(false)
+    expect(candidaScore(['kolonisation', 'schock']).treat).toBe(true)
+  })
+
+  it('erhöht die Wahrscheinlichkeit mit der Punktzahl', () => {
+    expect(candidaScore([]).probability).toBeCloseTo(2.3, 2)
+    expect(candidaScore(['kolonisation', 'schock']).probability).toBeCloseTo(13.8, 2)
+    expect(candidaScore(['kolonisation', 'op', 'tpn', 'schock']).probability).toBeGreaterThan(20)
+  })
+
+  it('wiegt den septischen Schock doppelt', () => {
+    const schock = CANDIDA_SCORE_ITEMS.find((i) => i.id === 'schock')
+    expect(schock?.points).toBe(2)
+    expect(CANDIDA_SCORE_ITEMS.reduce((a, i) => a + i.points, 0)).toBe(5)
+  })
+
+  it('ignoriert unbekannte Kennungen', () => {
+    expect(candidaScore(['gibtesnicht']).score).toBe(0)
+  })
+})
+
+describe('Multiresistente Erreger', () => {
+  it('beschreibt jede Gruppe vollständig', () => {
+    expect(RESISTANT_ORGANISMS).toHaveLength(5)
+    for (const o of RESISTANT_ORGANISMS) {
+      expect(o.mechanism.length).toBeGreaterThan(20)
+      expect(o.therapy.length).toBeGreaterThan(10)
+      expect(o.hygiene.length).toBeGreaterThan(10)
+    }
+  })
+
+  it('vergibt eindeutige Kennungen', () => {
+    const ids = RESISTANT_ORGANISMS.map((o) => o.id)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('nennt bei Clostridioides difficile das Händewaschen', () => {
+    const cd = RESISTANT_ORGANISMS.find((o) => o.id === 'cdiff')
+    expect(cd?.hygiene).toMatch(/Wasser und Seife/)
+  })
+
+  it('unterscheidet 3MRGN und 4MRGN über die Carbapenemase', () => {
+    expect(RESISTANT_ORGANISMS.find((o) => o.id === 'mrgn3')?.therapy).toMatch(/Carbapeneme/)
+    expect(RESISTANT_ORGANISMS.find((o) => o.id === 'mrgn4')?.mechanism).toMatch(/Carbapenemase/)
   })
 })

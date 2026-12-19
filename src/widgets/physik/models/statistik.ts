@@ -185,3 +185,100 @@ export const EVIDENCE_LEVELS = [
   { level: 'III', text: 'Fall-Kontroll-, Querschnittstudie, Fallserie' },
   { level: 'IV', text: 'Expertenmeinung, Konsensus' },
 ]
+
+/* --------------------------------------------------------------------------
+ * Überlebenszeitanalyse
+ * ------------------------------------------------------------------------ */
+
+export interface SurvivalPoint {
+  t: number
+  s: number
+}
+
+/**
+ * Überlebenskurve unter der Annahme einer konstanten Ereignisrate
+ * (Exponentialmodell): S(t) = exp(−λt). Die Hazard Ratio verschiebt die
+ * Rate der Behandlungsgruppe gegenüber der Kontrolle.
+ */
+export function survivalCurve(rate: number, hazardRatio: number, tMax: number, steps = 60): SurvivalPoint[] {
+  const out: SurvivalPoint[] = []
+  for (let i = 0; i <= steps; i += 1) {
+    const t = (tMax * i) / steps
+    out.push({ t, s: Math.exp(-rate * hazardRatio * t) })
+  }
+  return out
+}
+
+/** Mediane Überlebenszeit im Exponentialmodell: ln 2 geteilt durch die Rate. */
+export function medianSurvival(rate: number, hazardRatio: number): number {
+  const h = rate * hazardRatio
+  return h > 0 ? Math.LN2 / h : Infinity
+}
+
+export interface KaplanMeierInput {
+  /** Zeitpunkt des Ereignisses oder der Zensierung. */
+  t: number
+  /** true = Ereignis, false = zensiert. */
+  event: boolean
+}
+
+/**
+ * Kaplan-Meier-Schätzer als Treppenfunktion. Zensierte Beobachtungen
+ * verlassen die Risikomenge, erzeugen aber keine Stufe. Zurückgegeben
+ * werden die Stufen in zeitlicher Reihenfolge.
+ */
+export function kaplanMeier(obs: KaplanMeierInput[]): SurvivalPoint[] {
+  const sorted = [...obs].sort((a, b) => a.t - b.t)
+  let atRisk = sorted.length
+  let s = 1
+  const out: SurvivalPoint[] = [{ t: 0, s: 1 }]
+  let i = 0
+  while (i < sorted.length) {
+    const t = sorted[i].t
+    let events = 0
+    let censored = 0
+    while (i < sorted.length && sorted[i].t === t) {
+      if (sorted[i].event) events += 1
+      else censored += 1
+      i += 1
+    }
+    if (events > 0 && atRisk > 0) {
+      s *= 1 - events / atRisk
+      out.push({ t, s })
+    }
+    atRisk -= events + censored
+  }
+  return out
+}
+
+/* --------------------------------------------------------------------------
+ * Nichtunterlegenheit
+ * ------------------------------------------------------------------------ */
+
+export type TrialVerdict =
+  | 'überlegen'
+  | 'nichtunterlegen'
+  | 'nichtunterlegen und überlegen'
+  | 'nicht nachgewiesen'
+  | 'unterlegen'
+
+/**
+ * Beurteilt ein Konfidenzintervall einer Differenz (neue Therapie minus
+ * Standard, positive Werte = besser) gegen eine Nichtunterlegenheitsmarge.
+ * Die Marge wird als positive Zahl übergeben und intern als −margin
+ * verwendet.
+ */
+export function noninferiority(lower: number, upper: number, margin: number): TrialVerdict {
+  const m = -Math.abs(margin)
+  if (upper <= m) return 'unterlegen'
+  if (lower > 0) return 'nichtunterlegen und überlegen'
+  if (lower > m) return 'nichtunterlegen'
+  return 'nicht nachgewiesen'
+}
+
+/** Konfidenzintervall einer Differenz zweier Anteile (Wald-Näherung). */
+export function riskDifferenceCi(p1: number, p2: number, nPerGroup: number, z = 1.96) {
+  const diff = p1 - p2
+  const se = Math.sqrt((p1 * (1 - p1) + p2 * (1 - p2)) / nPerGroup)
+  return { diff, lower: diff - z * se, upper: diff + z * se, se }
+}

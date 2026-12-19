@@ -58,9 +58,9 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 | 18 | endokrinium-stoffwechsel | 2.769 | 10 | 9 | 38 | Diabetische Ketoazidose und hyperosmolares Syndrom, Karzinoid, Akromegalie, Glukokortikoid-Substitution mit Dosen; zu wenige Fragen | vertieft 17.12.2026, #83, 5.288 Wörter |
 | 19 | physik-elektrizitaet | 2.787 | 8 | 9 | 24 | Mikroschock und Makroschock quantitativ, Impedanz und Wechselstrom, Schrittmacher und Elektrokauter; zu wenige Fragen | vertieft 17.12.2026, #83, 4.814 Wörter |
 | 20 | physik-narkosegeraet | 2.848 | 8 | 9 | 23 | Niedrigflussnarkose und Gasbilanz, Zentrale Gasversorgung und Farbkodierung, Spülung und Gerätecheck im Detail, Beatmungsgerätetypen; zu wenige Fragen | vertieft 17.12.2026, #83, 4.777 Wörter |
-| 21 | icu-sepsis | 2.864 | 9 | 10 | 24 | Infektfokus (Pneumonie, Peritonitis, Katheterinfektion), multiresistente Erreger und Hygiene, Pilzinfektionen, Steroide, Immunparalyse | offen |
-| 22 | physik-statistik | 2.996 | 8 | 10 | 24 | Konfidenzintervalle, Überlebensanalyse, ROC-Kurve, Nichtunterlegenheit, Number Needed to Treat im Detail | offen |
-| 23 | kreislauf-herzfunktion | 3.394 | 7 | 8 | 21 | EKG-Grundlagen und Ionenströme, Kreislaufregulation (Baroreflex, RAAS), Mikrozirkulation und Starling, Lungenkreislauf; zu wenige Fragen | offen |
+| 21 | icu-sepsis | 2.864 | 9 | 10 | 24 | Infektfokus (Pneumonie, Peritonitis, Katheterinfektion), multiresistente Erreger und Hygiene, Pilzinfektionen, Steroide, Immunparalyse | vertieft 19.12.2026, #87, 4.178 Wörter |
+| 22 | physik-statistik | 2.996 | 8 | 10 | 24 | Konfidenzintervalle, Überlebensanalyse, ROC-Kurve, Nichtunterlegenheit, Number Needed to Treat im Detail | vertieft 19.12.2026, #87, 3.813 Wörter |
+| 23 | kreislauf-herzfunktion | 3.394 | 7 | 8 | 21 | EKG-Grundlagen und Ionenströme, Kreislaufregulation (Baroreflex, RAAS), Mikrozirkulation und Starling, Lungenkreislauf; zu wenige Fragen | vertieft 19.12.2026, #87, 4.733 Wörter |
 | 24 | geriatrische-patienten | 3.140 | 7 | 10 | 20 | Demenz und Einwilligung, Sturzrisiko, präoperative Optimierung (Prähabilitation) | offen |
 | 25 | neuroanaesthesie | 3.169 | 6 | 20 | 32 | Wirbelsäulen- und Rückenmarkverletzung, Epilepsiechirurgie, tiefe Hirnstimulation, Sitzende Position und Luftembolie | offen |
 | 26 | pharm-iv-anaesthetika | 3.182 | 7 | 9 | 23 | Dexmedetomidin, Pharmakokinetik-Modelle für TCI (Marsh, Schnider, Eleveld), Propofolinfusionssyndrom im Detail; zu wenige Fragen | offen |
@@ -90,14 +90,14 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 | 50 | pharm-inhalationsanaesthetika | 5.162 | 9 | 15 | 33 | Abgleich mit Zwißler Kap. 21 | vertieft 18.12.2026, #86, 5.755 Wörter |
 | 51 | pharm-pk-pd | 5.184 | 11 | 12 | 32 | Abgleich mit Zwißler Kap. 13 | vertieft 18.12.2026, #86, 5.783 Wörter |
 | 52 | atmung-sauerstofftransport | 5.362 | 10 | 11 | 25 | Atemmechanik (Compliance, Resistance, Surfactant, Atemarbeit) und Atemregulation (CO₂-Antwortkurve) laut Abgleichsbericht nur gestreift | vertieft 18.12.2026, #86, 6.479 Wörter |
-| 53 | narkosetiefe-eeg | 5.949 | 7 | 9 | 29 | Abgleich mit Zwißler Kap. 28; zu wenige Fragen | prüfen |
+| 53 | narkosetiefe-eeg | 5.949 | 7 | 9 | 29 | Abgleich mit Zwißler Kap. 28; zu wenige Fragen | vertieft 19.12.2026, #87, 6.251 Wörter |
 | 54 | innere-lunge | 2.559 | 6 | 11 | 19 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 24, Zwißler); Schlafapnoe, pulmonale Hypertonie, Lungenfunktion präoperativ vertiefen; zu wenige Fragen und Karten | offen |
 | 55 | innere-herz-kreislauf | 2.589 | 5 | 14 | 21 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 21, ESC/ESAIC-Leitlinie 2022); Klappenvitien, Herzinsuffizienz, Schrittmacher und ICD | offen |
 | 56 | innere-endokrin-neuromuskulaer | 2.642 | 6 | 13 | 20 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 34–35, Zwißler Kap. 85, 106); Schilddrüse, Phäochromozytom, Myasthenie | offen |
 | 57 | befundinterpretation | 2.851 | 6 | 14 | 21 | Neu aus PR 79: Abgleich mit EDAIC-Teil-2-Format; Blutgase, Gerinnung, Echo vertiefen | offen |
 | 58 | ethik-palliativmedizin | 3.135 | 6 | 12 | 22 | Neu aus PR 79: Lehrbuchabgleich (Zwißler, Morgan Kap. 58); Abbildungen ergänzen | offen |
 | 59 | reanimation-neugeborene-kinder | 3.206 | 6 | 12 | 21 | Neu aus PR 79: Abgleich mit ERC 2025 und Zwißler; Kinderdosierungen, Neugeborenenversorgung | offen |
-| 60 | allgemeinanaesthesie | 4.183 | 8 | 15 | 24 | Neu aus PR 79: Länge erreicht; Lehrbuchabgleich, Karten ergänzen | prüfen |
+| 60 | allgemeinanaesthesie | 4.183 | 8 | 15 | 24 | Neu aus PR 79: Länge erreicht; Lehrbuchabgleich, Karten ergänzen | vertieft 19.12.2026, #87, 4.206 Wörter |
 
 Die Kapitel aus PR 79 sind seit dem 16.12.2026 als Zeilen 54–60 aufgenommen. Spätere neue Kapitel werden nach ihrem Merge
 bewertet und hier angehängt, bevor die Liste als abgeschlossen gilt.

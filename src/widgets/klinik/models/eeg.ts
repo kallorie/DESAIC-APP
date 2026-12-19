@@ -479,3 +479,60 @@ export function expectedCases(anaesthetics: number, oneIn: number): number {
   if (oneIn <= 0) return 0
   return anaesthetics / oneIn
 }
+
+/* ---------------------------------------------------------------------------
+ * Messung der Nozizeption
+ * ------------------------------------------------------------------------ */
+
+export interface NociceptionMonitor {
+  id: string
+  label: string
+  signal: string
+  range: string
+  /** Was den Wert außerhalb der Nozizeption verändert. */
+  stoerung: string
+}
+
+export const NOCICEPTION_MONITORS: NociceptionMonitor[] = [
+  {
+    id: 'pupille',
+    label: 'Pupillometrie',
+    signal: 'Dilatationsreflex der Pupille auf einen standardisierten Reiz',
+    range: 'Zunahme des Durchmessers in Prozent',
+    stoerung: 'Opioide verengen die Pupille, Anticholinergika und Katecholamine erweitern sie',
+  },
+  {
+    id: 'ani',
+    label: 'Analgesia Nociception Index',
+    signal: 'respiratorische Schwankung der Herzfrequenz als Maß des Parasympathikotonus',
+    range: '0 bis 100, Ziel 50 bis 70',
+    stoerung: 'Vorhofflimmern, Schrittmacher, Atropin, Betablocker',
+  },
+  {
+    id: 'spi',
+    label: 'Surgical Pleth Index',
+    signal: 'Pulswelle und Herzfrequenz aus der Plethysmographie',
+    range: '0 bis 100, Ziel 20 bis 50',
+    stoerung: 'Vasopressoren, Hypovolämie, Kälte, Lagerung der Hand',
+  },
+  {
+    id: 'nol',
+    label: 'Nociception Level Index',
+    signal: 'mehrere Größen zusammengefasst: Pulswelle, Hautleitwert, Temperatur, Bewegung',
+    range: '0 bis 100, Ziel unter 25',
+    stoerung: 'Vasopressoren und Störungen einzelner Eingangsgrößen',
+  },
+]
+
+/**
+ * Vereinfachte Antwort eines Nozizeptionsindex auf einen chirurgischen Reiz,
+ * abhängig von der Opioidwirkung. Der Index steigt mit der Reizstärke und
+ * fällt mit der Opioidkonzentration; die Kurve ist sigmoid.
+ */
+export function nociceptionIndex(stimulus: number, opioidEffect: number) {
+  const balance = stimulus - opioidEffect
+  return 100 / (1 + Math.exp(-4 * balance))
+}
+
+/** Grenzen, zwischen denen ein Nozizeptionsindex als ausgeglichen gilt. */
+export const NOCICEPTION_TARGET = { low: 20, high: 50 }

@@ -136,6 +136,51 @@ const cards: Flashcard[] = [
     front: 'Vorgehen nach einem Awareness-Ereignis?',
     back: 'Zuhören und den Bericht als zutreffend behandeln · Protokoll prüfen · erklären, was geschehen ist · Bedauern aussprechen · dokumentieren und melden · psychologische Unterstützung anbieten · Nachtermin vereinbaren · Vermerk für künftige Narkosen.',
   },
+  {
+    id: 'nozizeption-grundidee',
+    front: 'Was messen Nozizeptionsmonitore?',
+    back: 'Nicht den Schmerz, sondern die vegetative Antwort auf einen Reiz unter der jeweiligen Analgesie.\nAbgebildet wird das Verhältnis von chirurgischem Reiz und Opioidwirkung.\nEEG-Indices messen dagegen die hypnotische Komponente.',
+  },
+  {
+    id: 'pupillometrie',
+    front: 'Pupillometrie zur Nozizeptionsmessung?',
+    back: 'Nutzt den Pupillendilatationsreflex auf einen standardisierten elektrischen Reiz.\nJe geringer die Opioidwirkung, desto stärker die Dilatation.\nDirektestes Verfahren, aber umständlich: Messung am geöffneten Auge.',
+  },
+  {
+    id: 'ani-index',
+    front: 'Analgesia Nociception Index (ANI): Signal und Störgrößen?',
+    back: 'Leitet aus der respiratorischen Herzfrequenzvariabilität den Parasympathikotonus ab; hoher Tonus = geringe nozizeptive Belastung.\nSetzt regelmäßigen Sinusrhythmus voraus.\nUnbrauchbar bei Vorhofflimmern, Schrittmacherstimulation, Atropin und Betablockern.',
+  },
+  {
+    id: 'spi-index',
+    front: 'Surgical Pleth Index (SPI): Signal und Störgrößen?',
+    back: 'Aus Pulswellenamplitude und Herzfrequenz der Plethysmographie.\nTechnisch anspruchslos, braucht nur einen Fingerclip.\nStörungen durch alles, was die periphere Durchblutung ändert: Vasopressoren, Hypovolämie, Kälte, Lagerung der Hand.',
+  },
+  {
+    id: 'nol-index',
+    front: 'Nociception Level Index (NOL)?',
+    back: 'Fasst Pulswelle, Hautleitwert, Hauttemperatur und kleinste Bewegungen zusammen.\nRobuster gegen den Ausfall einer einzelnen Eingangsgröße.\nAber nicht gegen Vasopressoren, die mehrere Eingangsgrößen gleichzeitig verschieben.',
+  },
+  {
+    id: 'nozizeption-niedriger-wert',
+    front: 'Was bedeutet ein niedriger Nozizeptionsindex?',
+    back: 'Nicht automatisch eine gute Einstellung.\nMöglich sind: passende Analgesie, Überdosierung des Opioids oder eine reizarme Operationsphase.\nDerselbe Wert entsteht aus sehr verschiedenen Kombinationen von Reiz und Opioidwirkung.',
+  },
+  {
+    id: 'nozizeption-evidenz',
+    front: 'Studienlage zur Steuerung nach Nozizeptionsindex?',
+    back: 'Belegt: geringerer intraoperativer Opioidverbrauch, weniger Bewegungen, stabilere Hämodynamik.\nNicht belegt: Vorteil für postoperativen Schmerz, Übelkeit, Verweildauer, Letalität.\nEmpfehlung: Zusatzinformation, keine Zielgröße, die die klinische Einschätzung ersetzt.',
+  },
+  {
+    id: 'opioidfreie-anaesthesie',
+    front: 'Opioidsparende und opioidfreie Anästhesie?',
+    back: 'Gründe zum Sparen: Übelkeit, Darmatonie, Atemdepression, Juckreiz, Harnverhalt, opioidinduzierte Hyperalgesie (v. a. nach hoch dosiertem Remifentanil).\nErsatz: Regionalverfahren, Nichtopioidanalgetika, Ketamin, Lidocain, Clonidin/Dexmedetomidin, Magnesium.\nPOFA-Studie: weniger opioidbedingte Nebenwirkungen, aber Abbruch wegen schwerer Bradykardien unter Dexmedetomidin.',
+  },
+  {
+    id: 'opioidverzicht-hypnotikabedarf',
+    front: 'Warum steigt der Hypnotikabedarf bei Opioidverzicht?',
+    back: 'Ohne die analgetische Komponente muss die hypnotische die Reizantwort allein unterdrücken.\nDas EEG zeigt das unmittelbar als flachere Narkose bei gleicher Dosierung.\nDeshalb ergänzen sich EEG- und Nozizeptionsmonitoring.',
+  },
 ]
 
 export default cards

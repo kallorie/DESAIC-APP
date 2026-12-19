@@ -238,6 +238,70 @@ const questions: Question[] = [
     explanation:
       'Unter Relaxierung sind Muskelartefakte als Erklärung unwahrscheinlich, und es fehlt jede klinische Rückmeldung. Beta und Gamma sprechen für Arousal und damit für drohende Awareness mit Erinnern; das Vorgehen ist Dosiserhöhung und gleichzeitig die Suche nach der technischen Ursache, weil bei TIVA die Verbindung vom Perfusor zum Patienten die typische Schwachstelle ist. Hohe Frequenzen bedeuten nie eine zu tiefe Narkose.',
   },
+  {
+    id: 'mtf-nozizeptionsmonitore',
+    type: 'mtf',
+    stem: 'Monitore der Nozizeption:',
+    items: [
+      { text: 'Sie messen das Verhältnis von chirurgischem Reiz und Opioidwirkung, nicht den Schmerz.', correct: true, explanation: 'Derselbe Indexwert kann aus sehr verschiedenen Kombinationen entstehen.' },
+      { text: 'Der Analgesia Nociception Index braucht einen regelmäßigen Sinusrhythmus.', correct: true, explanation: 'Vorhofflimmern, Schrittmacherstimulation, Atropin und Betablocker machen ihn unbrauchbar.' },
+      { text: 'Der Surgical Pleth Index ist unabhängig von Vasopressoren.', correct: false, explanation: 'Er beruht auf der Pulswelle und reagiert auf alles, was die periphere Durchblutung ändert.' },
+      { text: 'Die Pupillometrie nutzt den Dilatationsreflex auf einen standardisierten Reiz.', correct: true, explanation: 'Je geringer die Opioidwirkung, desto stärker die Erweiterung.' },
+      { text: 'Für Letalität und Verweildauer ist ein Vorteil belegt.', correct: false, explanation: 'Belegt sind geringerer Opioidverbrauch und weniger Bewegungen, nicht die harten Endpunkte.' },
+    ],
+  },
+  {
+    id: 'sba-index-niedrig',
+    type: 'sba',
+    stem: 'Der Nozizeptionsindex liegt seit zehn Minuten sehr niedrig. Welche Deutung ist richtig?',
+    options: [
+      'Der Wert kann eine ruhige Operationsphase oder eine Überdosierung anzeigen; beides wird klinisch eingeordnet.',
+      'Der Patient hat sicher eine ausreichende Analgesie und braucht keine weitere Beobachtung.',
+      'Ein niedriger Wert zeigt immer eine zu flache Narkose an.',
+      'Der Wert misst die Opioidkonzentration im Plasma.',
+      'Ein niedriger Wert schließt eine Awareness aus.',
+    ],
+    answer: 0,
+    explanation: 'Der Index bildet das Verhältnis von Reiz und Analgesie ab. Fällt der chirurgische Reiz weg, sinkt er ebenso wie bei einer Überdosierung. Über die hypnotische Komponente und über eine Erinnerungsbildung sagt er nichts.',
+  },
+  {
+    id: 'mtf-eeg-vs-nozizeption',
+    type: 'mtf',
+    stem: 'Hypnose- und Nozizeptionsmonitoring:',
+    items: [
+      { text: 'EEG-basierte Indices bilden die hypnotische Komponente ab.', correct: true, explanation: 'Sie sagen nichts über die Analgesie.' },
+      { text: 'Ein Verzicht auf Opioide erhöht den Hypnotikabedarf.', correct: true, explanation: 'Ohne analgetische Komponente muss die hypnotische die Reizantwort allein unterdrücken.' },
+      { text: 'Anticholinergika verändern Nozizeptionsindices nicht.', correct: false, explanation: 'Atropin hebt die Herzfrequenzvariabilität auf und erweitert die Pupille.' },
+      { text: 'Die opioidfreie Anästhesie ist in Studien ohne Risiko geblieben.', correct: false, explanation: 'Die POFA-Studie wurde wegen schwerer Bradykardien unter hoch dosiertem Dexmedetomidin vorzeitig beendet.' },
+      { text: 'Beide Monitorformen zusammen beschreiben die Narkose besser als jede für sich.', correct: true, explanation: 'Sie messen verschiedene Komponenten und ersetzen einander nicht.' },
+    ],
+  },
+  {
+    id: 'sba-opioidsparend',
+    type: 'sba',
+    stem: 'Welche Aussage zur opioidsparenden Anästhesie trifft zu?',
+    options: [
+      'Regionalverfahren, Nichtopioidanalgetika, Ketamin, Lidocain und Alpha-2-Agonisten ersetzen einen Teil der Opioidwirkung.',
+      'Opioidinduzierte Hyperalgesie ist nur nach Morphin beschrieben.',
+      'Opioidfreie Anästhesie ist der Standard bei allen großen Eingriffen.',
+      'Der Hypnotikabedarf sinkt, wenn auf Opioide verzichtet wird.',
+      'Magnesium hat in diesem Zusammenhang keine Bedeutung.',
+    ],
+    answer: 0,
+    explanation: 'Die Hyperalgesie ist vor allem nach hoch dosiertem Remifentanil beschrieben. Ein Verzicht auf Opioide erhöht den Hypnotikabedarf, und die opioidfreie Anästhesie ist kein Standard; Magnesium gehört zu den eingesetzten Koanalgetika.',
+  },
+  {
+    id: 'mtf-eeg-fragen-ergaenzung',
+    type: 'mtf',
+    stem: 'Grenzen der prozessierten Indices:',
+    items: [
+      { text: 'Ketamin und Lachgas können den Index trotz tiefer Narkose erhöhen.', correct: true, explanation: 'Sie erzeugen schnelle Frequenzen, die der Algorithmus als Wachheit deutet.' },
+      { text: 'Elektromyographische Aktivität kann den Index fälschlich anheben.', correct: true, explanation: 'Deshalb steigt er gelegentlich nach dem Abklingen der Relaxierung.' },
+      { text: 'Der Index zeigt eine Erinnerungsbildung zuverlässig an.', correct: false, explanation: 'Er ist auf das Fehlen der Erinnerung kalibriert, misst sie aber nicht.' },
+      { text: 'Die Berechnung beruht auf wenigen Sekunden zurückliegenden Daten.', correct: true, explanation: 'Daraus folgt die Verzögerung gegenüber einer plötzlichen Änderung der Narkosetiefe.' },
+      { text: 'Beim alten Patienten gelten dieselben Zielwerte wie beim jungen.', correct: false, explanation: 'Die Alphaleistung nimmt mit dem Alter ab; der Index führt dann leicht zu einer zu tiefen Narkose.' },
+    ],
+  },
 ]
 
 export default questions

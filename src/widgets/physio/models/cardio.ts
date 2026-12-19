@@ -149,3 +149,115 @@ export function operatingPoint(pmsf = PMSF_NORMAL, rvr = VENOUS_RESISTANCE, cont
 
 /** Anteil des gespannten Volumens am Blutvolumen: etwa 15 %. */
 export const STRESSED_FRACTION = 0.15
+
+/* --------------------------------------------------------------------------
+ * Mikrozirkulation: Flüssigkeitsaustausch an der Kapillare
+ * ------------------------------------------------------------------------ */
+
+export interface StarlingInput {
+  /** Hydrostatischer Druck in der Kapillare in mmHg. */
+  pc: number
+  /** Hydrostatischer Druck im Interstitium in mmHg. */
+  pi: number
+  /** Kolloidosmotischer Druck des Plasmas in mmHg. */
+  pic: number
+  /** Kolloidosmotischer Druck im subglykokalyxen Spalt in mmHg. */
+  pig: number
+  /** Reflexionskoeffizient der Glykokalyx für Albumin, 0 bis 1. */
+  sigma: number
+  /** Filtrationskoeffizient in ml/(min·mmHg). */
+  kf: number
+}
+
+export interface StarlingResult {
+  /** Hydrostatische Druckdifferenz in mmHg. */
+  deltaP: number
+  /** Wirksame onkotische Druckdifferenz in mmHg. */
+  deltaPi: number
+  /** Netto-Filtrationsdruck in mmHg. */
+  net: number
+  /** Filtration in ml/min; negative Werte bedeuten Rückresorption. */
+  flow: number
+}
+
+/**
+ * Revidierte Starling-Gleichung: Jv = Kf · [(Pc − Pi) − σ(πc − πg)].
+ * Anders als im klassischen Modell steht dem Plasmaonkotikdruck nicht der
+ * interstitielle, sondern der sehr niedrige Druck im Spalt unter der
+ * Glykokalyx gegenüber. Deshalb filtriert die Kapillare auf ganzer Länge und
+ * resorbiert im stationären Zustand nicht zurück.
+ */
+export function starlingFlow(i: StarlingInput): StarlingResult {
+  const deltaP = i.pc - i.pi
+  const deltaPi = i.sigma * (i.pic - i.pig)
+  const net = deltaP - deltaPi
+  return { deltaP, deltaPi, net, flow: i.kf * net }
+}
+
+/** Ausgangswerte einer systemischen Kapillare am arteriellen und venösen Ende. */
+export const STARLING_DEFAULTS: StarlingInput = {
+  pc: 25,
+  pi: -2,
+  pic: 25,
+  pig: 12,
+  sigma: 0.9,
+  kf: 0.01,
+}
+
+/* --------------------------------------------------------------------------
+ * Lungenkreislauf
+ * ------------------------------------------------------------------------ */
+
+export interface PvrPoint {
+  /** Lungenvolumen als Vielfaches der funktionellen Residualkapazität. */
+  volume: number
+  /** Widerstand der alveolären Gefäße, relativ. */
+  alveolar: number
+  /** Widerstand der extraalveolären Gefäße, relativ. */
+  extraalveolar: number
+  /** Summe beider Anteile. */
+  total: number
+}
+
+/**
+ * U-förmiger Verlauf des pulmonalen Gefäßwiderstands über dem Lungenvolumen.
+ * Die alveolären Gefäße werden mit zunehmendem Volumen gedehnt und komprimiert,
+ * die extraalveolären durch den radialen Zug des Lungengewebes offen gehalten.
+ * Das Minimum liegt nahe der funktionellen Residualkapazität.
+ */
+export function pvrCurve(steps = 40): PvrPoint[] {
+  const out: PvrPoint[] = []
+  for (let i = 0; i <= steps; i += 1) {
+    const volume = 0.4 + (1.6 * i) / steps
+    const alveolar = 0.3 * Math.exp(1.4 * (volume - 1))
+    const extraalveolar = 0.3 * Math.exp(-1.6 * (volume - 1))
+    out.push({ volume, alveolar, extraalveolar, total: alveolar + extraalveolar })
+  }
+  return out
+}
+
+/** Pulmonaler Gefäßwiderstand in Wood-Einheiten: (mPAP − PAWP) / HZV. */
+export function pulmonaryResistance(mpap: number, pawp: number, co: number) {
+  const wood = (mpap - pawp) / co
+  return { wood, dyn: wood * 80 }
+}
+
+export interface RvCoupling {
+  /** Kontraktilität des rechten Ventrikels (Ees) in mmHg/ml. */
+  ees: number
+  /** Arterielle Elastance (Ea) in mmHg/ml. */
+  ea: number
+  /** Verhältnis Ees/Ea; unter 0,8 gilt die Kopplung als entkoppelt. */
+  ratio: number
+  coupled: boolean
+}
+
+/**
+ * Kopplung des rechten Ventrikels an die Lungenstrombahn. Ea wird aus dem
+ * endsystolischen Druck und dem Schlagvolumen geschätzt.
+ */
+export function rvCoupling(ees: number, espRv: number, strokeVolume: number): RvCoupling {
+  const ea = espRv / strokeVolume
+  const ratio = ees / ea
+  return { ees, ea, ratio, coupled: ratio >= 0.8 }
+}

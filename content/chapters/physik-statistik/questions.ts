@@ -272,6 +272,72 @@ const questions: Question[] = [
     explanation:
       'Die Korrelation misst nur, ob zwei Größen gemeinsam steigen, nicht ob sie übereinstimmen; eine systematische Abweichung bleibt unentdeckt. Die Bland-Altman-Analyse trägt die Differenz gegen den Mittelwert beider Verfahren auf und gibt Bias und Übereinstimmungsgrenzen (Bias ± 1,96 SD der Differenzen) an.',
   },
+  {
+    id: 'stat-mtf-survival',
+    type: 'mtf',
+    stem: 'Zur Analyse von Überlebenszeiten:',
+    items: [
+      { text: 'Eine zensierte Beobachtung erzeugt keine Stufe in der Kaplan-Meier-Kurve.', correct: true, explanation: 'Sie verkleinert nur die Risikomenge, sodass die nächste Stufe tiefer ausfällt.' },
+      { text: 'Der Log-Rank-Test liefert ein Effektmaß.', correct: false, explanation: 'Er liefert nur einen p-Wert; das Effektmaß stammt aus der Cox-Regression als Hazard Ratio.' },
+      { text: 'Eine Hazard Ratio von 0,7 bedeutet 30 Prozent mehr Lebenszeit.', correct: false, explanation: 'Sie bedeutet eine um 30 Prozent niedrigere Ereignisrate zu jedem Zeitpunkt; gewonnene Zeit wird über mediane Überlebenszeiten oder die Fläche unter der Kurve beschrieben.' },
+      { text: 'Das Cox-Modell setzt ein über die Zeit konstantes Verhältnis der Ereignisraten voraus.', correct: true, explanation: 'Proportionale Hazards; sich kreuzende Kurven verletzen diese Voraussetzung.' },
+      { text: '„Median nicht erreicht“ bedeutet, dass die Studie zu kurz war, um irgendein Ereignis zu beobachten.', correct: false, explanation: 'Es bedeutet nur, dass am Ende der Beobachtung mehr als die Hälfte der Gruppe ereignisfrei war.' },
+    ],
+  },
+  {
+    id: 'stat-sba-zensierung',
+    type: 'sba',
+    stem: 'In einer Studie zur Langzeitsterblichkeit brechen überwiegend die schwerkranken Patienten die Nachbeobachtung ab. Welche Folge hat das?',
+    options: [
+      'Keine, da die Kaplan-Meier-Methode Zensierungen korrekt berücksichtigt',
+      'Die Annahme der nichtinformativen Zensierung ist verletzt und das Überleben wird überschätzt',
+      'Der Log-Rank-Test wird dadurch konservativ',
+      'Die Hazard Ratio bleibt unverzerrt, nur das Konfidenzintervall wird breiter',
+      'Die mediane Überlebenszeit wird dadurch unterschätzt',
+    ],
+    answer: 1,
+    explanation:
+      'Kaplan-Meier verarbeitet Zensierungen nur unter der Annahme, dass Zensierte dasselbe weitere Risiko tragen wie Verbleibende. Hängt die Zensierung mit der Prognose zusammen, ist sie informativ und das geschätzte Überleben zu günstig. Das betrifft Punktschätzer ebenso wie den Test.',
+  },
+  {
+    id: 'stat-mtf-nichtunterlegenheit',
+    type: 'mtf',
+    stem: 'Zu Nichtunterlegenheitsstudien:',
+    items: [
+      { text: 'Die Marge wird vor Studienbeginn festgelegt und klinisch begründet.', correct: true, explanation: 'Eine nachträgliche Festlegung oder der Wechsel von einer Überlegenheitsfrage nach Studienende ist nicht zulässig.' },
+      { text: 'Die Marge darf größer sein als der Effekt des Standards gegenüber Placebo.', correct: false, explanation: 'Dann könnte eine wirkungslose Behandlung als nichtunterlegen gelten; das ist der Verlust der assay sensitivity.' },
+      { text: 'In Nichtunterlegenheitsstudien ist die Intention-to-treat-Analyse die konservative.', correct: false, explanation: 'Umgekehrt: Protokollverletzungen verwischen Unterschiede und begünstigen das erwünschte Ergebnis. Gefordert sind beide Analysen mit übereinstimmendem Befund.' },
+      { text: 'Liegt die untere Intervallgrenze über null, darf zusätzlich auf Überlegenheit geschlossen werden.', correct: true, explanation: 'Dieser Schritt ist erlaubt und erfordert keine Korrektur für multiples Testen.' },
+      { text: 'Eine Äquivalenzstudie prüft nur die untere Grenze.', correct: false, explanation: 'Sie verlangt, dass das Intervall vollständig zwischen unterer und oberer Marge liegt.' },
+    ],
+  },
+  {
+    id: 'stat-sba-ni-intervall',
+    type: 'sba',
+    stem: 'Die Marge beträgt 5 Prozentpunkte. Das 95-%-Intervall der Differenz (neu minus Standard) reicht von −3 bis +7 Prozentpunkten. Was folgt?',
+    options: [
+      'Überlegenheit nachgewiesen',
+      'Nichtunterlegenheit nachgewiesen, Überlegenheit nicht',
+      'Unterlegenheit nachgewiesen',
+      'Weder Nichtunterlegenheit noch Überlegenheit nachgewiesen',
+      'Äquivalenz nachgewiesen',
+    ],
+    answer: 1,
+    explanation:
+      'Die untere Grenze von −3 liegt oberhalb der Marge von −5, damit ist die Nichtunterlegenheit nachgewiesen. Sie liegt aber unterhalb von null, sodass ein Unterschied nicht gesichert ist. Für Äquivalenz müsste auch die obere Grenze innerhalb der Marge liegen.',
+  },
+  {
+    id: 'stat-mtf-konfidenzintervall',
+    type: 'mtf',
+    stem: 'Zur Deutung eines 95-%-Konfidenzintervalls:',
+    items: [
+      { text: 'Der wahre Wert liegt mit 95-prozentiger Wahrscheinlichkeit im Intervall.', correct: false, explanation: 'Der wahre Wert ist fest, zufällig ist das Intervall. Bei unendlicher Wiederholung enthielten 95 % der Intervalle den wahren Wert; die Wahrscheinlichkeitsaussage über den Wert selbst heißt Kredibilitätsintervall.' },
+      { text: 'Schließt das Intervall den Wert ohne Effekt ein, ist das Ergebnis nicht signifikant.', correct: true, explanation: 'Null bei Differenzen, eins bei Verhältnissen; das Intervall enthält damit die Testentscheidung.' },
+      { text: 'Überlappen sich die Intervalle zweier Gruppen, ist der Unterschied nicht signifikant.', correct: false, explanation: 'Entscheidend ist das Konfidenzintervall der Differenz; überlappende Einzelintervalle schließen Signifikanz nicht aus.' },
+      { text: 'Ein nicht signifikantes Ergebnis mit weitem Intervall spricht gegen einen relevanten Effekt.', correct: false, explanation: 'Es spricht nur dafür, dass die Studie zu klein war. Gegen einen relevanten Effekt spricht ein enges Intervall um null.' },
+      { text: 'Innerhalb des Intervalls sind alle Werte gleich wahrscheinlich.', correct: false, explanation: 'Die Werte am Rand sind deutlich weniger gut mit den Daten vereinbar als der Punktschätzer.' },
+    ],
+  },
 ]
 
 export default questions

@@ -121,6 +121,61 @@ const cards: Flashcard[] = [
     front: 'Korrelation vs. Bland-Altman?',
     back: 'Korrelation: Stärke des Zusammenhangs (r, r²).\nBland-Altman: Übereinstimmung zweier Messverfahren, Bias ± 1,96 SD.',
   },
+  {
+    id: 'stat-zensierung',
+    front: 'Was heißt „zensiert“ in der Überlebenszeitanalyse?',
+    back: 'Die Beobachtung endet ohne Ereignis: Studienende, Verlust der Nachbeobachtung oder Tod anderer Ursache.\nAnnahme: nichtinformative Zensierung – Zensierte haben dasselbe weitere Risiko wie Verbleibende.\nBrechen gerade die Schwerkranken ab, wird das Überleben überschätzt.',
+  },
+  {
+    id: 'stat-kaplan-meier',
+    front: 'Wie entsteht die Kaplan-Meier-Kurve?',
+    back: 'Produkt der bedingten Wahrscheinlichkeiten, jedes Ereignisintervall zu überleben.\nJedes Ereignis erzeugt eine Stufe, jede Zensierung nur eine kleinere Risikomenge.\nDeshalb wird die Kurve gegen Ende steiler und unsicherer – „number at risk“ gehört darunter.\n„Median nicht erreicht“ heißt: Am Ende war über die Hälfte der Gruppe noch ereignisfrei.',
+  },
+  {
+    id: 'stat-logrank',
+    front: 'Was leistet der Log-Rank-Test?',
+    back: 'Vergleicht beobachtete und erwartete Ereigniszahlen zu jedem Ereigniszeitpunkt über die gesamte Kurve.\nEmpfindlicher als der Vergleich einer Rate zu einem Zeitpunkt.\nLiefert nur einen p-Wert, kein Effektmaß.',
+  },
+  {
+    id: 'stat-hazard-ratio',
+    front: 'Was bedeutet eine Hazard Ratio von 0,7?',
+    back: 'Die momentane Ereignisrate ist zu jedem Zeitpunkt um 30 % niedriger.\nNICHT: 30 % mehr Lebenszeit.\nGewonnene Zeit beschreibt man über mediane Überlebenszeiten oder die Fläche unter der Kurve.',
+  },
+  {
+    id: 'stat-cox',
+    front: 'Voraussetzung und Nutzen der Cox-Regression?',
+    back: 'Nutzen: Effektmaß (Hazard Ratio) mit Adjustierung für Begleitvariablen.\nVoraussetzung: proportionale Hazards, also ein über die Zeit konstantes Verhältnis der Raten.\nVerletzung erkennbar an sich kreuzenden Kurven (hohes Frührisiko, später Vorteil).',
+  },
+  {
+    id: 'stat-ni-frage',
+    front: 'Warum reicht eine Überlegenheitsstudie nicht, um Gleichwertigkeit zu zeigen?',
+    back: 'Ein nicht signifikantes Ergebnis heißt nur: Ein Unterschied wurde nicht nachgewiesen.\nBei kleiner Fallzahl tritt das immer ein.\nGleichwertigkeit verlangt eine vorab festgelegte Marge und die Beurteilung des Konfidenzintervalls.',
+  },
+  {
+    id: 'stat-ni-marge',
+    front: 'Zwei Bedingungen an die Nichtunterlegenheitsmarge?',
+    back: 'Klinisch begründet: größter noch hinnehmbarer Wirksamkeitsverlust.\nKleiner als der Effekt des Standards gegenüber Placebo – sonst gälte auch eine wirkungslose Therapie als nichtunterlegen (Verlust der assay sensitivity).',
+  },
+  {
+    id: 'stat-ni-entscheidung',
+    front: 'Wie wird über Nichtunterlegenheit entschieden?',
+    back: 'Untere Grenze des Konfidenzintervalls oberhalb von −Δ: nichtunterlegen.\nZusätzlich oberhalb von null: auch überlegen, ohne Korrektur für multiples Testen.\nObere Grenze unterhalb von −Δ: unterlegen.\nNicht über einen p-Wert.\nÄquivalenz verlangt zusätzlich, dass auch die obere Grenze innerhalb der Marge liegt.',
+  },
+  {
+    id: 'stat-ni-itt',
+    front: 'Warum ist ITT in Nichtunterlegenheitsstudien nicht konservativ?',
+    back: 'Protokollverletzungen und Therapiewechsel verwischen Unterschiede und machen die Gruppen ähnlicher – also in Richtung des erwünschten Ergebnisses.\nGefordert sind deshalb Intention-to-treat UND Per-Protocol mit übereinstimmendem Befund.',
+  },
+  {
+    id: 'stat-ki-deutung',
+    front: 'Was besagt ein 95-%-Konfidenzintervall genau?',
+    back: 'Nicht: Der wahre Wert liegt mit 95 % Wahrscheinlichkeit darin – der wahre Wert ist fest, zufällig ist das Intervall.\nSondern: Bei unendlicher Wiederholung enthielten 95 % der Intervalle den wahren Wert.\nDie Wahrscheinlichkeitsaussage über den Wert selbst heißt Kredibilitätsintervall (bayesianisch).',
+  },
+  {
+    id: 'stat-ki-fehlschluesse',
+    front: 'Drei Fehlschlüsse beim Konfidenzintervall?',
+    back: 'Überlappende Intervalle zweier Gruppen bedeuten nicht fehlende Signifikanz – entscheidend ist das Intervall der Differenz.\nEin Wert außerhalb ist nicht unmöglich.\nInnerhalb des Intervalls sind die Werte nicht gleich wahrscheinlich.',
+  },
 ]
 
 export default cards

@@ -109,6 +109,61 @@ const cards: Flashcard[] = [
   { id: 'an-koronar-gebiete', front: 'Koronargefäß und EKG-Ableitungen?', back: 'RIVA: V1–V4\nRCX: I, aVL, V5–V6\nRCA: II, III, aVF, rechtsventrikulär V4R' },
   { id: 'an-versorgungstyp', front: 'Wonach richtet sich der koronare Versorgungstyp?', back: 'Nach dem Ursprung des R. interventricularis posterior; Rechtsversorgung bei etwa 80 %.' },
   { id: 'an-knoten', front: 'Blutversorgung von Sinus- und AV-Knoten?', back: 'Sinusknoten: RCA bei etwa 60 %\nAV-Knoten: dominante Arterie, meist RCA (etwa 85 %)' },
+  {
+    id: 'kreis-starling-revidiert',
+    front: 'Revidierte Starling-Gleichung?',
+    back: 'Jv = Kf · [(Pc − Pi) − σ(πc − πg)]\nDer onkotische Gegendruck entsteht gegen den subglykokalyxen Spalt, nicht gegen das Interstitium.\nFolge: Filtration auf ganzer Kapillarlänge, Rückweg über die Lymphe (etwa 8 l/Tag).\nPc ist die wirksamste Stellschraube und hängt mehr vom venösen als vom arteriellen Druck ab.',
+  },
+  {
+    id: 'kreis-no-absorption',
+    front: 'Wo resorbiert die Kapillare dauerhaft zurück?',
+    back: 'Nur in den peritubulären Kapillaren der Niere und in den Darmzotten.\nÜberall sonst gilt das No-Absorption-Prinzip: im stationären Zustand nur Filtration.',
+  },
+  {
+    id: 'kreis-glykokalyx-abbau',
+    front: 'Was baut die Glykokalyx ab?',
+    back: 'Ischämie und Reperfusion · Entzündung und Sepsis · Hyperglykämie · atriales natriuretisches Peptid bei Hypervolämie · chirurgisches Trauma.\nFolge: σ fällt, Albumin tritt über, das Ödem verstärkt sich selbst.',
+  },
+  {
+    id: 'kreis-pulmonal-normalwerte',
+    front: 'Normalwerte des Lungenkreislaufs?',
+    back: 'Systolisch 25, diastolisch 10, Mitteldruck etwa 15 mmHg · Wedge-Druck 6–12 mmHg · PVR unter 2 Wood-Einheiten.\nPulmonale Hypertonie ab mPAP über 20 mmHg; präkapillär bei PAWP bis 15 mmHg.',
+  },
+  {
+    id: 'kreis-pvr-u-form',
+    front: 'Warum verläuft der pulmonale Widerstand U-förmig?',
+    back: 'Alveoläre Gefäße (Septumkapillaren) werden bei großem Volumen gedehnt und komprimiert – Widerstand steigt.\nExtraalveoläre Gefäße werden durch radialen Zug offen gehalten – Widerstand fällt mit dem Volumen.\nMinimum nahe der FRC; Atelektase UND Überblähung erhöhen ihn.',
+  },
+  {
+    id: 'kreis-rekrutierung-distension',
+    front: 'Warum steigt der Pulmonalisdruck bei Belastung kaum?',
+    back: 'Rekrutierung: zuvor verschlossene Kapillaren werden eröffnet.\nDistension: durchströmte Gefäße weiten sich.\nDeshalb kann das Herzzeitvolumen verdreifacht werden, ohne dass der Druck nennenswert zunimmt.',
+  },
+  {
+    id: 'kreis-rv-bauweise',
+    front: 'Warum verträgt der rechte Ventrikel Druck schlecht?',
+    back: 'Dünne Wand, halbmondförmige Geometrie, Wandspannung etwa ein Sechstel der linken, Arbeit etwa ein Viertel.\nVolumenbelastung wird gut toleriert, akute Nachlasterhöhung (Lungenembolie, hoher PEEP, Protamin) kann ihn in Minuten zum Versagen bringen.\nChronische Drucklast wird über Jahre durch Hypertrophie kompensiert.',
+  },
+  {
+    id: 'kreis-rv-spirale',
+    front: 'Spirale des akuten Rechtsherzversagens?',
+    back: 'Nachlast ↑ → Dilatation → Septumverschiebung nach links, linksventrikuläre Füllung ↓ → Mitteldruck ↓ → rechtskoronare Perfusion ↓ → Kontraktilität ↓ → weitere Dilatation.\nNormalerweise wird der rechte Ventrikel systolisch und diastolisch durchblutet; bei hohem Wanddruck entfällt die systolische Perfusion.',
+  },
+  {
+    id: 'kreis-rv-therapie',
+    front: 'Therapie des akuten Rechtsherzversagens?',
+    back: 'Nachlast senken: Oxygenierung, Normokapnie, PEEP prüfen, Azidose ausgleichen.\nPerfusionsdruck mit Noradrenalin halten.\nMit Volumen äußerst zurückhaltend sein; bei Pumpversagen Dobutamin oder Milrinon, inhalatives NO oder Iloprost.',
+  },
+  {
+    id: 'kreis-pulsus-paradoxus',
+    front: 'Pulsus paradoxus: Mechanismus?',
+    back: 'Inspiratorischer Abfall des systolischen Drucks über 10 mmHg.\nBei Tamponade oder Konstriktion kann sich der rechte Ventrikel nur auf Kosten des linken weiten.\nKein Paradoxon, sondern die Übertreibung eines normalen Vorgangs.',
+  },
+  {
+    id: 'kreis-ppv-voraussetzungen',
+    front: 'Voraussetzungen der Pulsdruckvariation?',
+    back: 'Kontrollierte Beatmung mit ausreichendem Tidalvolumen · Sinusrhythmus · geschlossener Thorax · kein stark erhöhter intraabdomineller Druck.\nÜber etwa 12 % spricht für Volumenreagibilität.\nUnter Beatmung senkt die Inspiration den venösen Rückstrom – umgekehrt zur Spontanatmung.',
+  },
 ]
 
 export default cards

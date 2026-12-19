@@ -80,6 +80,48 @@ const entries: GlossaryEntry[] = [
     section: 'gefäße-für-zentrale-und-arterielle-zugänge',
     short: 'Von lateral nach medial Nerv, Arterie, Vene; Punktion unterhalb des Leistenbands.',
   },
+  {
+    term: 'Mechanical Power',
+    aliases: ['mechanische Leistung der Beatmung'],
+    chapter: CHAPTER,
+    section: 'intraoperative-beatmung',
+    short: 'Pro Minute in die Lunge eingebrachte Energie aus Volumen, Druck und Frequenz; fasst die schädigenden Anteile der Beatmung zusammen.',
+  },
+  {
+    term: 'Resorptionsatelektase',
+    aliases: ['Denitrogenisierungsatelektase', 'absorption atelectasis'],
+    chapter: CHAPTER,
+    section: 'intraoperative-beatmung',
+    short: 'Kollaps von Alveolen, wenn bei hoher Sauerstofffraktion der Sauerstoff schneller resorbiert wird, als Gas nachströmt.',
+  },
+  {
+    term: 'Transpulmonaler Druck',
+    aliases: ['transpulmonary pressure', 'Pes-gestützte Messung'],
+    chapter: CHAPTER,
+    section: 'intraoperative-beatmung',
+    short: 'Alveolardruck minus Pleuradruck; nur dieser Anteil dehnt die Lunge, nicht der Anteil, der die Thoraxwand bewegt.',
+  },
+  {
+    term: 'PROVHILO',
+    aliases: ['PROVHILO-Studie'],
+    chapter: CHAPTER,
+    section: 'intraoperative-beatmung',
+    short: 'Randomisierte Studie: hoher PEEP von 12 cmH₂O mit Rekrutierung brachte gegenüber 2 cmH₂O keinen Vorteil, aber mehr Hypotonie.',
+  },
+  {
+    term: 'IMPROVE-Studie',
+    aliases: ['IMPROVE trial'],
+    chapter: CHAPTER,
+    section: 'intraoperative-beatmung',
+    short: 'Bauchchirurgie: Tidalvolumen 6–8 ml/kg Idealgewicht mit PEEP und Rekrutierung senkte pulmonale Komplikationen gegenüber 10–12 ml/kg.',
+  },
+  {
+    term: 'PERISCOPE-Kohorte',
+    aliases: ['PERISCOPE'],
+    chapter: CHAPTER,
+    section: 'postoperative-pulmonale-komplikationen',
+    short: 'Europäische Beobachtungsstudie zur Validierung des ARISCAT-Scores; 5 % aller und über 40 % der Hochrisikopatienten betroffen.',
+  },
 ]
 
 export default entries

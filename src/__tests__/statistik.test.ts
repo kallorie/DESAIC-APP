@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
   diagnostic,
+  kaplanMeier,
+  medianSurvival,
+  noninferiority,
+  riskDifferenceCi,
+  survivalCurve,
   lognormalCentres,
   normalCdf,
   normalQuantile,
@@ -79,5 +84,89 @@ describe('Risikomaße und Metaanalyse', () => {
     expect(p.est).toBeCloseTo(-0.2, 6)
     expect(p.i2).toBe(0)
     expect(p.se).toBeCloseTo(0.1 / Math.SQRT2, 6)
+  })
+})
+
+describe('Überlebenszeitanalyse', () => {
+  it('fällt monoton und startet bei eins', () => {
+    const c = survivalCurve(0.03, 1, 36)
+    expect(c[0].s).toBeCloseTo(1, 6)
+    for (let i = 1; i < c.length; i += 1) expect(c[i].s).toBeLessThan(c[i - 1].s)
+  })
+
+  it('lässt eine Hazard Ratio unter 1 höher verlaufen', () => {
+    const control = survivalCurve(0.03, 1, 36)
+    const treated = survivalCurve(0.03, 0.7, 36)
+    expect(treated[treated.length - 1].s).toBeGreaterThan(control[control.length - 1].s)
+  })
+
+  it('rechnet die mediane Überlebenszeit als ln 2 durch die Rate', () => {
+    expect(medianSurvival(0.03, 1)).toBeCloseTo(Math.LN2 / 0.03, 6)
+    expect(medianSurvival(0.03, 0.5)).toBeCloseTo(2 * medianSurvival(0.03, 1), 6)
+    expect(medianSurvival(0, 1)).toBe(Infinity)
+  })
+
+  it('erzeugt im Kaplan-Meier-Schätzer nur bei Ereignissen eine Stufe', () => {
+    const km = kaplanMeier([
+      { t: 2, event: true },
+      { t: 4, event: false },
+      { t: 6, event: true },
+      { t: 8, event: false },
+    ])
+    // Start plus zwei Ereignisse
+    expect(km).toHaveLength(3)
+    expect(km[1].t).toBe(2)
+    expect(km[1].s).toBeCloseTo(0.75, 6)
+    // bei t=6 sind noch 2 unter Risiko: 0,75 * (1 - 1/2)
+    expect(km[2].s).toBeCloseTo(0.375, 6)
+  })
+
+  it('fasst gleichzeitige Ereignisse zu einer Stufe zusammen', () => {
+    const km = kaplanMeier([
+      { t: 5, event: true },
+      { t: 5, event: true },
+      { t: 9, event: true },
+      { t: 9, event: false },
+    ])
+    expect(km[1].t).toBe(5)
+    expect(km[1].s).toBeCloseTo(0.5, 6)
+  })
+
+  it('bleibt ohne Ereignis bei eins', () => {
+    const km = kaplanMeier([
+      { t: 3, event: false },
+      { t: 7, event: false },
+    ])
+    expect(km).toHaveLength(1)
+    expect(km[0].s).toBe(1)
+  })
+})
+
+describe('Nichtunterlegenheit', () => {
+  it('erkennt Nichtunterlegenheit ohne Überlegenheit', () => {
+    expect(noninferiority(-0.03, 0.07, 0.05)).toBe('nichtunterlegen')
+  })
+
+  it('erkennt Nichtunterlegenheit mit Überlegenheit', () => {
+    expect(noninferiority(0.01, 0.09, 0.05)).toBe('nichtunterlegen und überlegen')
+  })
+
+  it('erkennt ein unentschiedenes Ergebnis', () => {
+    expect(noninferiority(-0.08, 0.06, 0.05)).toBe('nicht nachgewiesen')
+  })
+
+  it('erkennt Unterlegenheit', () => {
+    expect(noninferiority(-0.12, -0.06, 0.05)).toBe('unterlegen')
+  })
+
+  it('wertet das Vorzeichen der Marge nicht', () => {
+    expect(noninferiority(-0.03, 0.07, -0.05)).toBe('nichtunterlegen')
+  })
+
+  it('verengt das Intervall mit wachsender Fallzahl', () => {
+    const klein = riskDifferenceCi(0.14, 0.12, 100)
+    const gross = riskDifferenceCi(0.14, 0.12, 1600)
+    expect(gross.upper - gross.lower).toBeLessThan(klein.upper - klein.lower)
+    expect(gross.diff).toBeCloseTo(0.02, 6)
   })
 })
