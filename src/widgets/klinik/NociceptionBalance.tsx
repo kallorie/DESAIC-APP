@@ -35,7 +35,7 @@ export default function NociceptionBalance(props: FigureProps) {
     <Figure title="Nozizeption messen: Reiz gegen Analgesie" interactive {...props}>
       <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Nozizeptionsindex in Abhängigkeit von Reizstärke und Opioidwirkung">
         <rect x={PAD.l} y={y(NOCICEPTION_TARGET.high)} width={W - PAD.l - PAD.r} height={y(NOCICEPTION_TARGET.low) - y(NOCICEPTION_TARGET.high)} fill="var(--brand)" opacity={0.12} />
-        <text x={W - PAD.r - 6} y={y(NOCICEPTION_TARGET.high) + 14} textAnchor="end" className="fig-note" style={{ fill: 'var(--brand)' }}>
+        <text x={PAD.l + 8} y={y(NOCICEPTION_TARGET.high) + 16} textAnchor="start" className="fig-note" style={{ fill: 'var(--brand)' }}>
           angestrebter Korridor
         </text>
 

@@ -52,7 +52,7 @@ export default function NoninferiorityPlot(props: FigureProps) {
           kein Unterschied
         </text>
         <line className="fig-dash" x1={x(-margin)} x2={x(-margin)} y1={PAD.t} y2={PAD.t + 140} />
-        <text className="fig-note" x={x(-margin)} y={PAD.t + 136} textAnchor="middle">
+        <text className="fig-note" x={x(-margin) - 8} y={PAD.t + 136} textAnchor="end">
           Marge −{de(margin * 100, 1)}
         </text>
 

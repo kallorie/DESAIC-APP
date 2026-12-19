@@ -69,13 +69,13 @@ export default function GaIntraopVentilation(props: FigureProps) {
         </text>
 
         <text className="fig-value" x={barX + barW / 2} y={PAD.t + plotH + 22} textAnchor="middle">
-          ΔP = {r.driving.toFixed(1)} cmH₂O
+          ΔP = {r.driving.toFixed(1).replace('.', ',')} cmH₂O
         </text>
         <text className="fig-note" x={barX + barW / 2} y={PAD.t + plotH + 40} textAnchor="middle">
           Idealgewicht {ibw.toFixed(0)} kg · VT {r.vt.toFixed(0)} ml · Compliance {cond.compliance} ml/cmH₂O
         </text>
         <text className="fig-note" x={barX + barW / 2} y={PAD.t + plotH + 58} textAnchor="middle">
-          Mechanical Power {r.power.toFixed(1)} J/min
+          Mechanical Power {r.power.toFixed(1).replace('.', ',')} J/min
         </text>
       </svg>
 

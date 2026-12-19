@@ -47,10 +47,10 @@ export default function PulmonaryResistance(props: FigureProps) {
         </Axes>
         <g transform="translate(452 44)">
           <text x={0} y={0} className="fig-value" style={{ fontSize: 13, fill: 'var(--fig-art)' }}>
-            alveoläre Gefäße: bei Dehnung komprimiert
+            alveoläre Gefäße: Dehnung engt ein
           </text>
           <text x={0} y={22} className="fig-value" style={{ fontSize: 13, fill: 'var(--fig-ven)' }}>
-            extraalveoläre: bei kleinem Volumen eng
+            extraalveoläre: kleines Volumen engt ein
           </text>
           <text x={0} y={44} className="fig-value" style={{ fontSize: 13, fill: 'var(--brand)' }}>
             Summe: Minimum nahe der FRC
