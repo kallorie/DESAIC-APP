@@ -179,6 +179,71 @@ const questions: Question[] = [
       { text: 'Die linke V. jugularis interna ist wegen des geraderen Verlaufs zur V. cava superior bevorzugt.', correct: false, explanation: 'Rechts ist der Weg gerade; links liegen Ductus thoracicus und eine höher stehende Pleurakuppel.' },
     ],
   },
+  {
+    id: 'ga-mtf-intraop-beatmung',
+    type: 'mtf',
+    stem: 'Zur Beatmung während einer Allgemeinanästhesie beim lungengesunden Erwachsenen:',
+    items: [
+      { text: 'Das Tidalvolumen richtet sich nach dem Idealgewicht.', correct: true, explanation: 'Die Lungengröße wächst mit der Körpergröße, nicht mit dem Fettgewebe; 6–8 ml je kg Idealgewicht sind der Richtwert.' },
+      { text: 'Der Driving Pressure ist Plateaudruck minus PEEP.', correct: true, explanation: 'Er entspricht dem Tidalvolumen geteilt durch die Compliance und soll unter 15 cmH₂O liegen.' },
+      { text: 'Ein PEEP von 12 cmH₂O mit Rekrutierung senkt die Rate pulmonaler Komplikationen gegenüber 2 cmH₂O.', correct: false, explanation: 'PROVHILO fand keinen Unterschied, dafür mehr Hypotonie und mehr Vasopressorbedarf in der Gruppe mit hohem PEEP.' },
+      { text: 'Eine hohe Sauerstofffraktion begünstigt Atelektasen.', correct: true, explanation: 'Resorptionsatelektase: Der Sauerstoff wird schneller aufgenommen, als Gas nachströmt. Zur Präoxygenierung und Ausleitung ist eine hohe FiO₂ dennoch richtig.' },
+      { text: 'Steigt der endtidale CO₂-Wert, wird zuerst das Tidalvolumen erhöht.', correct: false, explanation: 'Angepasst wird die Atemfrequenz; das Tidalvolumen bleibt bei 6–8 ml je kg Idealgewicht.' },
+    ],
+  },
+  {
+    id: 'ga-sba-plateaudruck',
+    type: 'sba',
+    stem: 'Nach Anlage des Kapnoperitoneums und Kopftieflage steigt der Plateaudruck von 18 auf 28 cmH₂O, der Spitzendruck gleichsinnig. Die Sättigung ist unverändert 98 Prozent. Was ist richtig?',
+    options: [
+      'Das Tidalvolumen wird auf 4 ml je kg Idealgewicht gesenkt',
+      'Gestiegen ist vor allem der Anteil, der die Thoraxwand bewegt; der PEEP wird angehoben und der Driving Pressure beobachtet',
+      'Es liegt mit hoher Wahrscheinlichkeit ein Pneumothorax vor',
+      'Der Tubus ist abgeknickt oder durch Sekret verlegt',
+      'Die Beatmung wird auf druckkontrolliert umgestellt, um den Plateaudruck zu begrenzen',
+    ],
+    answer: 1,
+    explanation:
+      'Der gemessene Druck enthält Lunge und Thoraxwand. Bei Kapnoperitoneum und Kopftieflage steigt der Anteil der Thoraxwand, der transpulmonale Druck kaum. Ein Senken des Tidalvolumens verschlechtert nur die Ventilation. Ein abgeknickter Tubus würde den Spitzendruck bei gleichem Plateaudruck erhöhen; ein Pneumothorax ginge mit Sättigungsabfall und Kreislaufwirkung einher. Eine Umstellung des Modus begrenzt den Druck nur, indem sie das Volumen reduziert.',
+  },
+  {
+    id: 'ga-mtf-rekrutierung',
+    type: 'mtf',
+    stem: 'Zum Rekrutierungsmanöver im Operationssaal:',
+    items: [
+      { text: 'Ohne anschließenden PEEP fällt die Lunge wieder zusammen.', correct: true, explanation: 'Das Öffnen kostet mehr Druck als das Offenhalten (Hysterese); ohne PEEP war das Manöver nur eine Kreislaufbelastung.' },
+      { text: 'Eine schrittweise Steigerung ist kreislaufschonender als ein einmaliger hoher Druck.', correct: true, explanation: 'Der venöse Rückstrom bricht nicht abrupt weg.' },
+      { text: 'Eine Hypovolämie ist kein Grund, auf das Manöver zu verzichten.', correct: false, explanation: 'Bei Hypovolämie und Rechtsherzbelastung droht ein ausgeprägter Druckabfall; beides gilt als Kontraindikation.' },
+      { text: 'Nach einer Diskonnektion vom Beatmungsgerät ist ein Manöver sinnvoll.', correct: true, explanation: 'Die Lunge fällt beim Druckverlust rasch zusammen; dasselbe gilt nach endotrachealer Absaugung.' },
+    ],
+  },
+  {
+    id: 'ga-mtf-ariscat',
+    type: 'mtf',
+    stem: 'Zum ARISCAT-Score für postoperative pulmonale Komplikationen:',
+    items: [
+      { text: 'Eine präoperative Sättigung von 90 Prozent oder weniger an Raumluft ist einer der stärksten Einzelfaktoren.', correct: true, explanation: 'Sie bringt wie der Eingriff am Thorax 24 Punkte und ist damit der höchste Einzelwert.' },
+      { text: 'Rauchen geht mit eigenen Punkten in den Score ein.', correct: false, explanation: 'Rauchen, Adipositas und COPD sind keine eigenen Punkte; ihr Einfluss bildet sich über die Sättigung und den Atemwegsinfekt ab.' },
+      { text: 'Ein Hämoglobin von 10 g/dl oder weniger wird gewertet.', correct: true, explanation: 'Die präoperative Anämie bringt 11 Punkte und ist einer der beeinflussbaren Faktoren.' },
+      { text: 'Ab 45 Punkten liegt das Risiko bei etwa 42 Prozent.', correct: true, explanation: 'Niedriges Risiko unter 26 Punkten 1,6 %, mittleres 13,3 %, hohes ab 45 Punkten 42,1 %.' },
+      { text: 'Der Score dient der Entscheidung, ob ein Eingriff abgesagt wird.', correct: false, explanation: 'Er dient dazu, vorbeugende Maßnahmen zu bündeln, nicht dazu, Indikationen zu widerrufen.' },
+    ],
+  },
+  {
+    id: 'ga-sba-ppc-praevention',
+    type: 'sba',
+    stem: 'Welche Maßnahme senkt die Rate postoperativer pulmonaler Komplikationen am zuverlässigsten und ist zugleich am leichtesten umzusetzen?',
+    options: [
+      'Eine Sauerstofffraktion von 0,8 während des gesamten Eingriffs',
+      'Der vollständige Ausschluss einer Restrelaxierung vor der Extubation',
+      'Ein fester PEEP von 12 cmH₂O bei allen Patienten',
+      'Eine großzügige Flüssigkeitsgabe zur Sekretmobilisation',
+      'Ein Rauchstopp am Vorabend des Eingriffs',
+    ],
+    answer: 1,
+    explanation:
+      'Ein TOF-Quotient unter 0,9 verdoppelt das Risiko und ist mit quantitativer Relaxometrie und Antagonisierung sicher zu vermeiden. Eine FiO₂ von 0,8 hat sich nicht bewährt und begünstigt Atelektasen; ein fester hoher PEEP brachte in PROVHILO keinen Vorteil; eine großzügige Flüssigkeitsgabe erhöht das Risiko; ein Rauchstopp wirkt erst nach etwa vier Wochen.',
+  },
 ]
 
 export default questions
