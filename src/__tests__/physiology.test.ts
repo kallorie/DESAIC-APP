@@ -8,6 +8,11 @@ import {
   map,
   pvLoop,
   operatingPoint,
+  pulmonaryResistance,
+  pvrCurve,
+  rvCoupling,
+  starlingFlow,
+  STARLING_DEFAULTS,
   svr,
   VENOUS_RESISTANCE,
   venousReturn,
@@ -367,5 +372,76 @@ describe('Atemmechanik', () => {
       const r = breathingWork(f, normal)
       expect((r.tidalVolume - normal.deadSpace) * f).toBeCloseTo(normal.alveolarVentilation, 6)
     }
+  })
+})
+
+describe('Mikrozirkulation', () => {
+  it('rechnet den Netto-Filtrationsdruck nach der revidierten Gleichung', () => {
+    const r = starlingFlow(STARLING_DEFAULTS)
+    expect(r.deltaP).toBeCloseTo(27, 6)
+    expect(r.deltaPi).toBeCloseTo(0.9 * 13, 6)
+    expect(r.net).toBeCloseTo(27 - 11.7, 6)
+    expect(r.flow).toBeGreaterThan(0)
+  })
+
+  it('filtriert im Ausgangszustand, resorbiert also nicht zurück', () => {
+    expect(starlingFlow(STARLING_DEFAULTS).net).toBeGreaterThan(0)
+  })
+
+  it('erhöht die Filtration mit dem Kapillardruck', () => {
+    const niedrig = starlingFlow({ ...STARLING_DEFAULTS, pc: 15 })
+    const hoch = starlingFlow({ ...STARLING_DEFAULTS, pc: 35 })
+    expect(hoch.flow).toBeGreaterThan(niedrig.flow)
+    expect(hoch.flow - niedrig.flow).toBeCloseTo(STARLING_DEFAULTS.kf * 20, 6)
+  })
+
+  it('macht den onkotischen Gegendruck bei kleinem Sigma unwirksam', () => {
+    const dicht = starlingFlow({ ...STARLING_DEFAULTS, sigma: 1 })
+    const leck = starlingFlow({ ...STARLING_DEFAULTS, sigma: 0.3 })
+    expect(leck.deltaPi).toBeLessThan(dicht.deltaPi)
+    expect(leck.net).toBeGreaterThan(dicht.net)
+  })
+
+  it('verliert die Rückhaltung bei abgebauter Glykokalyx', () => {
+    const intakt = starlingFlow({ ...STARLING_DEFAULTS, pig: 4 })
+    const abgebaut = starlingFlow({ ...STARLING_DEFAULTS, pig: 22 })
+    expect(abgebaut.net).toBeGreaterThan(intakt.net)
+  })
+})
+
+describe('Lungenkreislauf', () => {
+  it('verläuft U-förmig mit dem Minimum nahe der FRC', () => {
+    const c = pvrCurve()
+    const min = c.reduce((a, b) => (b.total < a.total ? b : a))
+    expect(min.volume).toBeGreaterThan(0.8)
+    expect(min.volume).toBeLessThan(1.2)
+    expect(c[0].total).toBeGreaterThan(min.total)
+    expect(c[c.length - 1].total).toBeGreaterThan(min.total)
+  })
+
+  it('lässt alveoläre und extraalveoläre Anteile gegenläufig verlaufen', () => {
+    const c = pvrCurve()
+    expect(c[c.length - 1].alveolar).toBeGreaterThan(c[0].alveolar)
+    expect(c[c.length - 1].extraalveolar).toBeLessThan(c[0].extraalveolar)
+    for (const p of c) expect(p.total).toBeCloseTo(p.alveolar + p.extraalveolar, 10)
+  })
+
+  it('rechnet den Widerstand in Wood-Einheiten und dyn·s·cm⁻⁵', () => {
+    const r = pulmonaryResistance(16, 8, 5)
+    expect(r.wood).toBeCloseTo(1.6, 6)
+    expect(r.dyn).toBeCloseTo(128, 6)
+  })
+
+  it('trennt prä- von postkapillärer Ursache über den Wedge-Druck', () => {
+    expect(pulmonaryResistance(35, 10, 5).wood).toBeGreaterThan(2)
+    expect(pulmonaryResistance(35, 28, 5).wood).toBeLessThan(2)
+  })
+
+  it('beurteilt die Kopplung des rechten Ventrikels', () => {
+    expect(rvCoupling(0.8, 25, 70).coupled).toBe(true)
+    const entkoppelt = rvCoupling(0.4, 50, 40)
+    expect(entkoppelt.ea).toBeCloseTo(1.25, 6)
+    expect(entkoppelt.ratio).toBeLessThan(0.8)
+    expect(entkoppelt.coupled).toBe(false)
   })
 })

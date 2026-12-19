@@ -211,6 +211,86 @@ const questions: Question[] = [
     explanation:
       'Inferiore Ableitungen und AV-Block sprechen für die RCA, die bei etwa 85 % den AV-Knoten versorgt. Der RCX versorgt die Hinterwand nur beim Linksversorgungstyp. RIVA und Diagonalast zeigen sich in den Brustwandableitungen.',
   },
+  {
+    id: 'kreis-mtf-starling',
+    type: 'mtf',
+    stem: 'Zum Flüssigkeitsaustausch an der systemischen Kapillare:',
+    items: [
+      { text: 'Im stationären Zustand resorbiert die Kapillare am venösen Ende Flüssigkeit zurück.', correct: false, explanation: 'Nach dem revidierten Modell filtriert sie auf ganzer Länge; der Rückweg aus dem Gewebe führt über die Lymphe.' },
+      { text: 'Der wirksame onkotische Gegendruck entsteht zwischen Plasma und dem Spalt unter der Glykokalyx.', correct: true, explanation: 'Der Spalt wird durch den Filtrationsstrom eiweißfrei gespült, sodass der Gegendruck dort niedrig bleibt.' },
+      { text: 'Eine dauerhafte Rückresorption findet in den peritubulären Kapillaren der Niere statt.', correct: true, explanation: 'Dort und in den Darmzotten liegen die Konzentrationsverhältnisse anders; dies sind die Ausnahmen vom No-Absorption-Prinzip.' },
+      { text: 'Der Kapillardruck hängt stärker vom venösen als vom arteriellen Druck ab.', correct: true, explanation: 'Deshalb treibt ein hoher zentraler Venendruck die Filtration stärker als ein hoher Mitteldruck.' },
+      { text: 'Albumin kann bestehende Ödeme ins Gefäß zurückziehen.', correct: false, explanation: 'Es kann die Filtration verlangsamen, aber keine Rückresorption erzwingen; bei niedrigem σ wirkt es gar nicht mehr.' },
+    ],
+  },
+  {
+    id: 'kreis-sba-glykokalyx',
+    type: 'sba',
+    stem: 'Welcher Zusammenhang erklärt am besten, warum eine zu großzügige Volumentherapie sich selbst verstärkt?',
+    options: [
+      'Die Infusion verdünnt das Albumin und senkt dadurch den Filtrationskoeffizienten',
+      'Akute Hypervolämie setzt atriales natriuretisches Peptid frei, das die Glykokalyx abbaut und σ senkt',
+      'Der erhöhte Mitteldruck steigert die glomeruläre Filtration und damit den Volumenbedarf',
+      'Kristalloide erhöhen den onkotischen Druck im Interstitium',
+      'Die Hämodilution senkt die Viskosität und erhöht den Kapillardruck',
+    ],
+    answer: 1,
+    explanation:
+      'Die Dehnung der Vorhöfe setzt ANP frei, das die Glykokalyx abbaut. Der Reflexionskoeffizient fällt, Eiweiß tritt über, und der gleichzeitig erhöhte Kapillardruck treibt mehr Flüssigkeit ins Interstitium – genau die Barriere, die das ausgleichen müsste, ist geschädigt. Eine Verdünnung des Albumins senkt πc, nicht Kf.',
+  },
+  {
+    id: 'kreis-mtf-pvr',
+    type: 'mtf',
+    stem: 'Zum pulmonalen Gefäßwiderstand:',
+    items: [
+      { text: 'Er ist am niedrigsten nahe der funktionellen Residualkapazität.', correct: true, explanation: 'Die alveolären Gefäße werden bei großem, die extraalveolären bei kleinem Volumen eingeengt; die Summe hat dort ihr Minimum.' },
+      { text: 'Sowohl Atelektase als auch Überblähung erhöhen ihn.', correct: true, explanation: 'Das ist die unmittelbare Folge des U-förmigen Verlaufs und zugleich ein Argument für PEEP und gegen zu viel davon.' },
+      { text: 'Er steigt, wenn das Herzzeitvolumen zunimmt.', correct: false, explanation: 'Er fällt durch Rekrutierung und Distension; deshalb kann das Herzzeitvolumen verdreifacht werden, ohne dass der Druck nennenswert steigt.' },
+      { text: 'Ein mittlerer Pulmonalarteriendruck von 30 mmHg beweist einen erhöhten Widerstand.', correct: false, explanation: 'Steigt zugleich der Wedge-Druck, ist die Ursache postkapillär; der Widerstand errechnet sich aus (mPAP − PAWP) / HZV.' },
+      { text: 'Hypoxie, Azidose und Hyperkapnie erhöhen ihn.', correct: true, explanation: 'Dazu kommen Sympathikusaktivierung und eine Reihe von Mediatoren; die hypoxische Vasokonstriktion ist der Euler-Liljestrand-Mechanismus.' },
+    ],
+  },
+  {
+    id: 'kreis-sba-rechtsherz',
+    type: 'sba',
+    stem: 'Ein Patient entwickelt nach Protamingabe einen akuten Druckanstieg in der Pulmonalarterie mit Rechtsherzversagen. Welches Vorgehen ist richtig?',
+    options: [
+      'Großzügige Volumengabe, da der rechte Ventrikel eine Volumenpumpe ist',
+      'Nachlast senken (Oxygenierung, Normokapnie, PEEP prüfen), Perfusionsdruck mit Noradrenalin halten, mit Volumen zurückhaltend sein',
+      'PEEP erhöhen, um die Oxygenierung zu verbessern',
+      'Vasodilatatoren systemisch, um die Nachlast beider Ventrikel zu senken',
+      'Betablocker, um den Sauerstoffverbrauch des rechten Ventrikels zu senken',
+    ],
+    answer: 1,
+    explanation:
+      'Der dilatierte rechte Ventrikel verträgt kein weiteres Volumen: Es verschiebt das Septum und verschlechtert die linksventrikuläre Füllung. Hoher PEEP steigert die Nachlast. Systemische Vasodilatatoren senken den Aortendruck und damit die rechtskoronare Perfusion, die bei hohem rechtsventrikulärem Druck ohnehin nur noch diastolisch erfolgt.',
+  },
+  {
+    id: 'kreis-mtf-interdependenz',
+    type: 'mtf',
+    stem: 'Zur ventrikulären Interdependenz:',
+    items: [
+      { text: 'Der Pulsus paradoxus ist ein inspiratorischer Abfall des systolischen Drucks über 10 mmHg.', correct: true, explanation: 'Bei Tamponade oder Konstriktion kann sich der rechte Ventrikel nur auf Kosten des linken weiten.' },
+      { text: 'Unter kontrollierter Beatmung steigt der venöse Rückstrom in der Inspiration.', correct: false, explanation: 'Der positive Beatmungsdruck senkt ihn; deshalb kehrt sich das Vorzeichen gegenüber der Spontanatmung um.' },
+      { text: 'Eine Pulsdruckvariation über etwa 12 Prozent sagt eine Volumenreagibilität voraus.', correct: true, explanation: 'Voraussetzung ist, dass der Ventrikel auf dem steilen Teil der Frank-Starling-Kurve arbeitet.' },
+      { text: 'Die Pulsdruckvariation ist bei Vorhofflimmern und offenem Thorax verwertbar.', correct: false, explanation: 'Sie setzt Sinusrhythmus, kontrollierte Beatmung mit ausreichendem Tidalvolumen, geschlossenen Thorax und normalen intraabdominellen Druck voraus.' },
+    ],
+  },
+  {
+    id: 'kreis-sba-rv-perfusion',
+    type: 'sba',
+    stem: 'Warum verliert der rechte Ventrikel bei akuter Drucksteigerung seine systolische Koronarperfusion?',
+    options: [
+      'Weil die rechte Koronararterie bei Tachykardie nicht mehr ausreichend gefüllt wird',
+      'Weil sein Wanddruck normalerweise unter dem Aortendruck liegt und bei Drucksteigerung diesen erreicht',
+      'Weil die Sauerstoffextraktion rechts bereits maximal ist',
+      'Weil der Koronarsinus bei Dilatation komprimiert wird',
+      'Weil der rechte Ventrikel überwiegend aus dem Ramus circumflexus versorgt wird',
+    ],
+    answer: 1,
+    explanation:
+      'Der rechte Ventrikel wird im Gegensatz zum linken normalerweise in Systole und Diastole durchblutet, weil sein Wanddruck niedrig ist. Steigt der rechtsventrikuläre Druck, fällt die systolische Perfusion weg; das ist ein Glied der Spirale aus Dilatation, Septumverschiebung, Mitteldruckabfall und weiterem Pumpversagen.',
+  },
 ]
 
 export default questions

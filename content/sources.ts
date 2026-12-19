@@ -217,4 +217,8 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     title: 'Piaggio et al.: Reporting of Noninferiority and Equivalence Randomized Trials (CONSORT-Erweiterung), JAMA 2012',
     short: 'CONSORT Non-Inferiority',
   },
+  starling_revised: {
+    title: 'Woodcock & Woodcock: Revised Starling equation and the glycocalyx model of transvascular fluid exchange, Br J Anaesth 2012',
+    short: 'Woodcock & Woodcock 2012',
+  },
 }
