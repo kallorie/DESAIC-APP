@@ -6,6 +6,8 @@ import {
   DEPTH_ENDPOINTS,
   EEG_STATES,
   INDEX_CASES,
+  NOCICEPTION_MONITORS,
+  NOCICEPTION_TARGET,
   alphaPowerForAge,
   burstSuppressionTrace,
   courseWeight,
@@ -13,6 +15,7 @@ import {
   expectedCases,
   hill,
   jetRgb,
+  nociceptionIndex,
   powerSpectrum,
   rng,
   spectralDensity,
@@ -208,5 +211,43 @@ describe('Awareness', () => {
     expect(expectedCases(19600, 19600)).toBeCloseTo(1, 6)
     expect(expectedCases(20000, 670)).toBeCloseTo(29.85, 1)
     expect(expectedCases(0, 8200)).toBe(0)
+  })
+})
+
+describe('Messung der Nozizeption', () => {
+  it('beschreibt jeden Monitor vollständig', () => {
+    expect(NOCICEPTION_MONITORS).toHaveLength(4)
+    for (const m of NOCICEPTION_MONITORS) {
+      expect(m.label.length).toBeGreaterThan(3)
+      expect(m.signal.length).toBeGreaterThan(10)
+      expect(m.range.length).toBeGreaterThan(3)
+      expect(m.stoerung.length).toBeGreaterThan(10)
+    }
+    const ids = NOCICEPTION_MONITORS.map((m) => m.id)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('steigt mit der Reizstärke und fällt mit der Opioidwirkung', () => {
+    expect(nociceptionIndex(1, 0.5)).toBeGreaterThan(nociceptionIndex(0.5, 0.5))
+    expect(nociceptionIndex(1, 1)).toBeLessThan(nociceptionIndex(1, 0.5))
+  })
+
+  it('liegt bei ausgeglichener Bilanz in der Mitte', () => {
+    expect(nociceptionIndex(0.6, 0.6)).toBeCloseTo(50, 6)
+  })
+
+  it('bleibt zwischen 0 und 100', () => {
+    expect(nociceptionIndex(0, 2)).toBeGreaterThan(0)
+    expect(nociceptionIndex(2, 0)).toBeLessThan(100)
+  })
+
+  it('erreicht denselben Wert aus verschiedenen Kombinationen', () => {
+    expect(nociceptionIndex(0.9, 0.7)).toBeCloseTo(nociceptionIndex(0.5, 0.3), 6)
+  })
+
+  it('setzt einen sinnvollen Zielkorridor', () => {
+    expect(NOCICEPTION_TARGET.low).toBeLessThan(NOCICEPTION_TARGET.high)
+    expect(NOCICEPTION_TARGET.low).toBeGreaterThan(0)
+    expect(NOCICEPTION_TARGET.high).toBeLessThan(100)
   })
 })

@@ -198,6 +198,34 @@ const entries: GlossaryEntry[] = [
     section: S7,
     short: 'Strukturiertes Nachfragen nach der letzten Erinnerung vor und ersten nach der Narkose; findet deutlich mehr Episoden als Spontanmeldungen.',
   },
+  {
+    term: 'Pupillometrie',
+    aliases: ['Pupillendilatationsreflex', 'pupillometry'],
+    chapter: C,
+    section: 'messung-der-nozizeption',
+    short: 'Misst die Erweiterung der Pupille auf einen standardisierten Reiz als Maß der verbleibenden Nozizeption.',
+  },
+  {
+    term: 'Analgesia Nociception Index',
+    aliases: ['ANI'],
+    chapter: C,
+    section: 'messung-der-nozizeption',
+    short: 'Leitet aus der respiratorischen Herzfrequenzschwankung den Parasympathikotonus ab; unbrauchbar bei Vorhofflimmern und unter Atropin.',
+  },
+  {
+    term: 'Surgical Pleth Index',
+    aliases: ['SPI', 'Surgical Stress Index'],
+    chapter: C,
+    section: 'messung-der-nozizeption',
+    short: 'Aus Pulswellenamplitude und Herzfrequenz; reagiert auf alles, was die periphere Durchblutung ändert.',
+  },
+  {
+    term: 'Nociception Level Index',
+    aliases: ['NOL-Index', 'NOL'],
+    chapter: C,
+    section: 'messung-der-nozizeption',
+    short: 'Fasst Pulswelle, Hautleitwert, Temperatur und Bewegung zusammen; robuster gegen den Ausfall einzelner Größen.',
+  },
 ]
 
 export default entries
