@@ -121,6 +121,81 @@ const cards: Flashcard[] = [
     front: 'Post-Intensive-Care-Syndrom?',
     back: 'Körperliche, kognitive und psychische Folgen nach Intensivtherapie.\nNachsorge, Rehabilitation, psychische Unterstützung.',
   },
+  {
+    id: 'sepsis-fokus-haeufigkeit',
+    front: 'Häufigkeit der Sepsisfoki?',
+    back: 'Lunge etwa 40 % · Abdomen etwa 30 % · Harnwege etwa 10 % · Haut, Weichteile und Katheter der Rest.\nBei etwa einem Fünftel bleibt der Fokus unbekannt – prognostisch ungünstig.',
+  },
+  {
+    id: 'sepsis-sanierung-zeit',
+    front: 'Zeitfenster der Fokussanierung?',
+    back: 'So früh wie möglich, spätestens 6 bis 12 Stunden nach der Diagnose.\nKein Aufschub: nekrotisierende Weichteilinfektion, mesenteriale Ischämie.\nAusnahme in die andere Richtung: infizierte Pankreasnekrose, bei der Abwarten die Demarkierung abwartet.',
+  },
+  {
+    id: 'sepsis-sanierung-verfahren',
+    front: 'Welches Sanierungsverfahren wird gewählt?',
+    back: 'Das am wenigsten eingreifende mit gleicher Erfolgsaussicht: perkutane Drainage vor Laparotomie.\nBeim instabilen Patienten Damage Control – kurze erste Operation, geplante Revision.',
+  },
+  {
+    id: 'sepsis-katheterinfekt',
+    front: 'Wann ist der zentrale Venenkatheter der Fokus?',
+    back: 'Rötung der Einstichstelle, Fieberschübe nach Konnektion, differential time to positivity über 2 Stunden (Katheterblutkultur früher positiv als die periphere).\nBei Staphylococcus aureus, Candida und Pseudomonas wird der Katheter immer entfernt.',
+  },
+  {
+    id: 'sepsis-noso-orte',
+    front: 'Die vier Orte nosokomialer Infektionen auf der Intensivstation?',
+    back: 'Beatmungsassoziierte Pneumonie · katheterassoziierte Blutstrominfektion · katheterassoziierte Harnwegsinfektion · postoperative Wundinfektion.\nSie entstehen überwiegend endogen aus der eigenen, durch Antibiotika verschobenen Flora.',
+  },
+  {
+    id: 'sepsis-mrsa',
+    front: 'MRSA: Mechanismus und Therapie?',
+    back: 'Verändertes Penicillin-bindendes Protein PBP2a: alle β-Laktame unwirksam, Cephalosporine eingeschlossen.\nVancomycin, Linezolid, Daptomycin – Daptomycin NICHT bei Pneumonie, da es durch Surfactant inaktiviert wird.\nSanierung von Nase und Haut möglich.',
+  },
+  {
+    id: 'sepsis-mrgn',
+    front: '3MRGN gegen 4MRGN?',
+    back: 'Vier Leitgruppen: Acylureidopenicilline, Cephalosporine der 3./4. Gruppe, Carbapeneme, Fluorchinolone.\n3MRGN: resistent gegen drei – Carbapeneme bleiben wirksam (meist ESBL).\n4MRGN: resistent gegen alle vier, Carbapenemase (KPC, OXA-48, NDM, VIM) – Reserve: Ceftazidim-Avibactam, Meropenem-Vaborbactam, Cefiderocol.',
+  },
+  {
+    id: 'sepsis-cdiff',
+    front: 'Clostridioides difficile: Therapie und Hygiene?',
+    back: 'Vancomycin oral oder Fidaxomicin; Metronidazol nur als Ausweichmittel.\nSporen sind alkoholfest: Hände mit Wasser und Seife waschen, Flächen sporozid desinfizieren.',
+  },
+  {
+    id: 'sepsis-stewardship',
+    front: 'Die fünf Hebel des Antibiotic Stewardship?',
+    back: 'Indikation (Kolonisation ist keine Infektion) · Deeskalation nach 48–72 h · Dauer (meist 7 Tage bei saniertem Fokus) · therapeutisches Drug Monitoring · Procalcitonin zum Beenden, nicht zum Beginnen.',
+  },
+  {
+    id: 'sepsis-candida-score',
+    front: 'Candida-Score nach León?',
+    back: 'Kolonisation an mehreren Orten (1) · Operation bei Aufnahme (1) · parenterale Ernährung (1) · schwere Sepsis oder Schock (2).\nAb 3 Punkten Antimykotikum erwägen; darunter etwa 2 %, darüber etwa 14 % invasive Infektion.',
+  },
+  {
+    id: 'sepsis-candida-therapie',
+    front: 'Therapie der invasiven Candidainfektion?',
+    back: 'Instabiler Patient oder Azolvorbehandlung: Echinocandin (Caspofungin, Anidulafungin, Micafungin) – wirkt auch gegen C. glabrata und C. krusei.\nStabiler Patient ohne Vorbehandlung: Fluconazol; C. krusei ist primär resistent.\nEchinocandine erreichen Urin und Auge schlecht.',
+  },
+  {
+    id: 'sepsis-candidaemie-pflicht',
+    front: 'Was gehört zu jeder Candidämie?',
+    back: 'Spiegelung des Augenhintergrunds (Endophthalmitis) · Entfernung oder Wechsel zentraler Katheter · tägliche Blutkulturen bis zur Negativierung.\nAb der ersten negativen Kultur zählen zwei Wochen Therapiedauer.',
+  },
+  {
+    id: 'sepsis-aspergillose',
+    front: 'Invasive Aspergillose beim Intensivpatienten?',
+    back: 'Nicht nur bei Neutropenie: auch unter Steroidtherapie, bei fortgeschrittener COPD, nach Lebertransplantation sowie influenza- und COVID-19-assoziiert.\nDiagnostik: Galaktomannan aus der bronchoalveolären Lavage, Kultur, CT.\nTherapie: Voriconazol (mit Drug Monitoring) oder Isavuconazol.',
+  },
+  {
+    id: 'sepsis-steroid-studien',
+    front: 'Studienlage zu Kortikosteroiden im septischen Schock?',
+    back: 'Hohe Dosis (30 mg/kg Methylprednisolon): kein Nutzen, mehr Sekundärinfektionen – verlassen.\nCORTICUS: ACTH-Test grenzt keine behandelbare Gruppe ab.\nADRENAL: schnellere Schockumkehr, keine Letalitätsdifferenz. APROCCHSS: Überlebensvorteil bei hohem Vasopressorbedarf.\nNebenwirkung: Hyperglykämie.',
+  },
+  {
+    id: 'sepsis-immunparalyse-marker',
+    front: 'Woran erkennt man die Immunparalyse?',
+    back: 'Abfall der HLA-DR-Expression auf Monozyten · Lymphopenie durch Apoptose · Zunahme regulatorischer T-Zellen und von Interleukin-10.\nKlinisch: Sekundärinfektion mit Erregern geringer Virulenz, Reaktivierung von CMV und HSV, nicht heilende Wunden.',
+  },
 ]
 
 export default cards

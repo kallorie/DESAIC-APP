@@ -125,3 +125,97 @@ export function fTimeAboveMic(mode: InfusionMode, mic: number): number {
   }
   return above / n
 }
+
+/* --------------------------------------------------------------------------
+ * Invasive Candidainfektion
+ * ------------------------------------------------------------------------ */
+
+export interface CandidaItem {
+  id: string
+  label: string
+  points: number
+}
+
+/**
+ * Candida-Score nach León: ab 3 Punkten steigt die Wahrscheinlichkeit einer
+ * invasiven Candidainfektion so weit, dass eine antimykotische Therapie
+ * erwogen wird.
+ */
+export const CANDIDA_SCORE_ITEMS: CandidaItem[] = [
+  { id: 'kolonisation', label: 'Candidakolonisation an mehreren Orten', points: 1 },
+  { id: 'op', label: 'Operation bei Aufnahme auf die Intensivstation', points: 1 },
+  { id: 'tpn', label: 'parenterale Ernährung', points: 1 },
+  { id: 'schock', label: 'schwere Sepsis oder septischer Schock', points: 2 },
+]
+
+export interface CandidaResult {
+  score: number
+  /** Schwelle des Originalscores. */
+  treat: boolean
+  /** Ungefähre Wahrscheinlichkeit einer invasiven Infektion in Prozent. */
+  probability: number
+}
+
+/**
+ * Summe des Candida-Scores mit der Empfehlung, eine antimykotische Therapie
+ * zu erwägen. Die Wahrscheinlichkeiten folgen der Originalkohorte: unter
+ * 3 Punkten etwa 2,3 %, ab 3 Punkten etwa 13,8 %, bei 5 Punkten über 25 %.
+ */
+export function candidaScore(selected: string[]): CandidaResult {
+  const score = CANDIDA_SCORE_ITEMS.filter((i) => selected.includes(i.id)).reduce((a, i) => a + i.points, 0)
+  const probability = score < 3 ? 2.3 : score < 5 ? 13.8 : 26
+  return { score, treat: score >= 3, probability }
+}
+
+/* --------------------------------------------------------------------------
+ * Multiresistente Erreger
+ * ------------------------------------------------------------------------ */
+
+export interface ResistantOrganism {
+  id: string
+  label: string
+  /** Was die Resistenz ausmacht. */
+  mechanism: string
+  /** Mittel der Wahl. */
+  therapy: string
+  /** Maßnahme über die Standardhygiene hinaus. */
+  hygiene: string
+}
+
+export const RESISTANT_ORGANISMS: ResistantOrganism[] = [
+  {
+    id: 'mrsa',
+    label: 'MRSA',
+    mechanism: 'verändertes Penicillin-bindendes Protein PBP2a: alle β-Laktame unwirksam, Cephalosporine eingeschlossen',
+    therapy: 'Vancomycin, Linezolid, Daptomycin (nicht bei Pneumonie, da es durch Surfactant inaktiviert wird)',
+    hygiene: 'Einzelzimmer oder Kohortierung, Kittel und Handschuhe, Sanierung von Nase und Haut',
+  },
+  {
+    id: 'vre',
+    label: 'VRE',
+    mechanism: 'vanA- oder vanB-Gen verändert die Zielstruktur der Zellwandsynthese',
+    therapy: 'Linezolid, Tigecyclin, Daptomycin in Kombination',
+    hygiene: 'Einzelzimmer, Flächendesinfektion, da Enterokokken auf Oberflächen lange überleben',
+  },
+  {
+    id: 'mrgn3',
+    label: '3MRGN',
+    mechanism: 'meist ESBL: unwirksam gegen Acylureidopenicilline, Cephalosporine der 3. und 4. Gruppe und Fluorchinolone',
+    therapy: 'Carbapeneme; bei Harnwegsinfekt auch Fosfomycin oder Nitrofurantoin',
+    hygiene: 'Einzelzimmer auf der Intensivstation, Handschuhe und Kittel, Screening bei Risiko',
+  },
+  {
+    id: 'mrgn4',
+    label: '4MRGN',
+    mechanism: 'zusätzlich Carbapenemasen (KPC, OXA-48, NDM, VIM)',
+    therapy: 'Ceftazidim-Avibactam, Meropenem-Vaborbactam, Cefiderocol, je nach Carbapenemase',
+    hygiene: 'immer Einzelzimmer, eigenes Personal nach Möglichkeit, Meldung und Ausbruchsmanagement',
+  },
+  {
+    id: 'cdiff',
+    label: 'Clostridioides difficile',
+    mechanism: 'Toxin A und B nach Störung der Darmflora durch Antibiotika',
+    therapy: 'Vancomycin oral oder Fidaxomicin; Metronidazol nur als Ausweichmittel',
+    hygiene: 'Händewaschen mit Wasser und Seife, weil Sporen alkoholfest sind, Flächendesinfektion mit sporoziden Mitteln',
+  },
+]
