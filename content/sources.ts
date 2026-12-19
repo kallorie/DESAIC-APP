@@ -213,4 +213,8 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'GOLD 2026',
     url: 'https://goldcopd.org/wp-content/uploads/2025/11/GOLD-Pocket-Guide-2026-v1.1-20Nov2025_WMV.pdf',
   },
+  consort_ni: {
+    title: 'Piaggio et al.: Reporting of Noninferiority and Equivalence Randomized Trials (CONSORT-Erweiterung), JAMA 2012',
+    short: 'CONSORT Non-Inferiority',
+  },
 }
