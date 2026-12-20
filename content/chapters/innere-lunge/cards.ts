@@ -20,6 +20,36 @@ const cards: Flashcard[] = [
   { id: 'il-infekt', front: 'Infekt der oberen Atemwege vor Narkose?', back: 'Erhöhte Reagibilität für 2–6 Wochen; verschieben bei Fieber, eitrigem Sekret, unterer Atemwegsbeteiligung; bei Kindern höheres Risiko.' },
   { id: 'il-atelektase', front: 'Ursachen von Atelektasen in Narkose?', back: 'Kompression, Resorption bei hoher FiO₂, Verlust des Muskeltonus; Gegenmaßnahmen PEEP, Rekrutierung, niedrige FiO₂.' },
   { id: 'il-ppc-bundle', front: 'Bündel gegen pulmonale Komplikationen?', back: 'Rauchstopp, Optimierung, lungenprotektive Beatmung, Relaxierung messen und aufheben, Regionalanalgesie, Oberkörperhochlage, Mobilisation, Atemtherapie, CPAP.' },
+  {
+    id: 'il-ph-definition',
+    front: 'Pulmonale Hypertonie: Definition und Gruppen?',
+    back: 'Mittlerer Pulmonalisdruck über 20 mmHg und Widerstand über 2 Wood-Einheiten im Rechtsherzkatheter.\n1 pulmonalarteriell · 2 Linksherz · 3 Lunge und Hypoxie · 4 chronisch thromboembolisch · 5 unklar.\nVerschlussdruck über 15 mmHg: postkapillär, also linkes Herz.',
+  },
+  {
+    id: 'il-ph-gruppe2',
+    front: 'Warum keine gezielte Vasodilatation bei Gruppe 2?',
+    back: 'Das linke Herz kann den vermehrten Rückfluss nicht aufnehmen: Der Verschlussdruck steigt weiter, es entsteht ein Lungenödem. Behandelt wird die Grunderkrankung.',
+  },
+  {
+    id: 'il-ph-periop',
+    front: 'Narkose bei pulmonaler Hypertonie?',
+    back: 'Pulmonalen Widerstand senken, systemischen Druck halten: Normoxie, eher niedriges CO₂, keine Azidose, keine Hypothermie, maßvolle Beatmungsdrücke, Sinusrhythmus erhalten, früh Noradrenalin oder Vasopressin, Volumen sparen.\nGezielte Therapie nie pausieren; postoperativ überwachen.',
+  },
+  {
+    id: 'il-light',
+    front: 'Light-Kriterien?',
+    back: 'Eiweißquotient Erguss/Serum über 0,5\nLDH-Quotient über 0,6\nLDH im Erguss über zwei Dritteln der oberen Serumnorm\nEin erfülltes Kriterium genügt für ein Exsudat. Unter Diuretika hilft die Albumindifferenz über 12 g/l für das Transsudat.',
+  },
+  {
+    id: 'il-erguss-praktisch',
+    front: 'Erguss: wann Drainage, wie viel ablassen?',
+    back: 'pH unter 7,2, niedrige Glukose, Eiter oder Keimnachweis: Drainage und Antibiotika, Punktion genügt nicht.\nHöchstens etwa 1,5 l je Sitzung, sonst Reexpansionsödem; bei Husten oder Druckgefühl abbrechen.',
+  },
+  {
+    id: 'il-drainage',
+    front: 'Thoraxdrainage: Schwingen und Blubbern?',
+    back: 'Schwingen: Drainage offen und mit dem Pleuraraum verbunden. Hört es auf: verstopft, abgeknickt oder Lunge liegt an.\nBlubbern: Luftfluss – nur beim Husten kleines Leck, dauernd anhaltendes Leck oder Undichtigkeit.\nBei Luftleck nie abklemmen (Spannungspneumothorax).',
+  },
 ]
 
 export default cards

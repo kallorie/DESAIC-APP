@@ -136,6 +136,100 @@ const questions: Question[] = [
     explanation:
       'Die dynamische Überblähung behindert den venösen Rückfluss. Diskonnektion entleert die Lunge, eine niedrigere Frequenz verlängert die Exspiration. Ein hoher externer PEEP über dem intrinsischen PEEP und ein größeres Tidalvolumen verschärfen die Überblähung.',
   },
+  {
+    id: 'il-mtf-ph',
+    type: 'mtf',
+    stem: 'Zur pulmonalen Hypertonie:',
+    items: [
+      {
+        text: 'Ein mittlerer Pulmonalisdruck über 20 mmHg mit einem Widerstand über 2 Wood-Einheiten erfüllt die Definition.',
+        correct: true,
+        explanation: 'So lautet die hämodynamische Definition seit 2022; gemessen wird im Rechtsherzkatheter.',
+      },
+      {
+        text: 'Ein Verschlussdruck über 15 mmHg spricht für eine Ursache im linken Herzen.',
+        correct: true,
+        explanation: 'Damit liegt eine postkapilläre Form vor, meist Gruppe 2.',
+      },
+      {
+        text: 'Bei Gruppe 2 ist eine gezielte pulmonale Vasodilatation angezeigt.',
+        correct: false,
+        explanation: 'Das linke Herz kann den vermehrten Rückfluss nicht aufnehmen; es droht ein Lungenödem.',
+      },
+      {
+        text: 'Die gezielte Therapie wird vor einem Eingriff pausiert.',
+        correct: false,
+        explanation: 'Sie wird fortgeführt; das Absetzen von intravenösem Prostazyklin ist lebensgefährlich.',
+      },
+      {
+        text: 'Eine hohe Spinalanästhesie ist wegen der Sympathikolyse gefährlich.',
+        correct: true,
+        explanation: 'Der systemische Druck bricht weg, während der pulmonale Widerstand bleibt; dann beginnt die Spirale aus Ischämie des rechten Ventrikels.',
+      },
+    ],
+  },
+  {
+    id: 'il-sba-ph',
+    type: 'sba',
+    stem: 'Welche Maßnahme senkt den pulmonalen Gefäßwiderstand am zuverlässigsten?',
+    options: [
+      'Höherer PEEP zur Rekrutierung.',
+      'Behebung von Hypoxie, Hyperkapnie und Azidose.',
+      'Großzügige Volumengabe.',
+      'Milde Hypothermie.',
+      'Lachgas in höherer Konzentration.',
+    ],
+    answer: 1,
+    explanation:
+      'Hypoxie ist über die hypoxische pulmonale Vasokonstriktion der stärkste Reiz, Hyperkapnie und Azidose verstärken ihn. Hoher PEEP, Hypothermie und Lachgas steigern den Widerstand, Volumen überdehnt den rechten Ventrikel.',
+  },
+  {
+    id: 'il-mtf-pleura',
+    type: 'mtf',
+    stem: 'Zu Pleuraerguss und Pneumothorax:',
+    items: [
+      {
+        text: 'Für ein Exsudat müssen alle drei Light-Kriterien erfüllt sein.',
+        correct: false,
+        explanation: 'Ein erfülltes Kriterium genügt; die Regel ist bewusst empfindlich.',
+      },
+      {
+        text: 'Ein pH unter 7,2 im Erguss spricht für einen komplizierten Verlauf.',
+        correct: true,
+        explanation: 'Zusammen mit niedriger Glukose oder Keimnachweis ist eine Drainage nötig, eine Punktion genügt nicht.',
+      },
+      {
+        text: 'Es können gefahrlos drei Liter in einer Sitzung abgelassen werden.',
+        correct: false,
+        explanation: 'Oberhalb von etwa 1,5 Litern droht ein Reexpansionsödem; abgelassen wird langsam und in Portionen.',
+      },
+      {
+        text: 'Vorhandenes Pleuragleiten im Ultraschall schließt einen Pneumothorax an dieser Stelle praktisch aus.',
+        correct: true,
+        explanation: 'Fehlendes Gleiten mit Lungenpunkt beweist ihn umgekehrt.',
+      },
+      {
+        text: 'Bei einem Luftleck wird die Drainage zum Transport abgeklemmt.',
+        correct: false,
+        explanation: 'Dann kann ein Spannungspneumothorax entstehen; die Drainage bleibt offen und das System unterhalb des Brustkorbs.',
+      },
+    ],
+  },
+  {
+    id: 'il-sba-pleura',
+    type: 'sba',
+    stem: 'Ein einseitiger Erguss zeigt einen Eiweißquotienten von 0,42, einen LDH-Quotienten von 0,71 und eine LDH von 180 U/l bei einer oberen Serumnorm von 250 U/l. Wie ordnen Sie ihn ein?',
+    options: [
+      'Transsudat, weil der Eiweißquotient unter 0,5 liegt.',
+      'Exsudat, weil der LDH-Quotient über 0,6 liegt.',
+      'Transsudat, weil die LDH im Erguss unter der Serumnorm liegt.',
+      'Nicht beurteilbar ohne Zytologie.',
+      'Exsudat, weil alle drei Kriterien erfüllt sind.',
+    ],
+    answer: 1,
+    explanation:
+      'Ein erfülltes Kriterium genügt. Der LDH-Quotient von 0,71 liegt über 0,6, also handelt es sich um ein Exsudat; die beiden anderen Kriterien sind nicht erfüllt (180 U/l liegen unter zwei Dritteln von 250 U/l).',
+  },
 ]
 
 export default questions

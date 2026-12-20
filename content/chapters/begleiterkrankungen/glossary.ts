@@ -2,13 +2,6 @@ import type { GlossaryEntry } from '../../glossary.ts'
 
 const entries: GlossaryEntry[] = [
   {
-    term: 'Pulmonale Hypertonie',
-    aliases: ['pulmonary hypertension', 'PH', 'Lungenhochdruck'],
-    chapter: 'begleiterkrankungen',
-    section: 'herzinsuffizienz-pulmonale-hypertonie-und-rhythmusimplantate',
-    short: 'Pulmonalarterieller Mitteldruck über 20 mmHg in Ruhe.',
-  },
-  {
     term: 'Kardiales implantierbares elektronisches Gerät',
     aliases: ['CIED', 'cardiac implantable electronic device'],
     chapter: 'begleiterkrankungen',
