@@ -47,7 +47,7 @@ export default function TraumaChildShock(props: FigureProps) {
         </text>
 
         <line x1={x(knee)} y1={Y1} x2={x(knee)} y2={Y0} stroke="var(--fig-cond)" strokeWidth={1.2} strokeDasharray="4 3" />
-        <text x={x(knee) + 6} y={Y1 + 14} className="fig-note">
+        <text x={x(knee) + 6} y={Y0 - 10} className="fig-note">
           Kind: Dekompensation ab etwa {knee} %
         </text>
 
@@ -58,16 +58,16 @@ export default function TraumaChildShock(props: FigureProps) {
         <circle cx={x(loss)} cy={y(c.sys)} r={5} fill="var(--fig-art)" />
         <circle cx={x(loss)} cy={y(c.hr)} r={5} fill="var(--fig-ven)" />
 
-        <text x={X1 - 230} y={Y1 + 4} className="fig-note">
+        <text x={84} y={Y0 - 72} className="fig-note">
           durchgezogen: Kind · gestrichelt: Erwachsener
         </text>
-        <text x={X1 - 230} y={Y1 + 20} className="fig-value" style={{ fontSize: 13, fill: 'var(--fig-art)' }}>
+        <text x={84} y={Y0 - 54} className="fig-value" style={{ fontSize: 13, fill: 'var(--fig-art)' }}>
           Kind systolisch {Math.round(c.sys)} mmHg
         </text>
-        <text x={X1 - 230} y={Y1 + 38} className="fig-value" style={{ fontSize: 13, fill: 'var(--fig-ven)' }}>
+        <text x={84} y={Y0 - 36} className="fig-value" style={{ fontSize: 13, fill: 'var(--fig-ven)' }}>
           Kind Herzfrequenz {Math.round(c.hr)} /min
         </text>
-        <text x={X1 - 230} y={Y1 + 56} className="fig-note">
+        <text x={84} y={Y0 - 18} className="fig-note">
           Erwachsener: {Math.round(a.sys)} mmHg, {Math.round(a.hr)} /min
         </text>
       </svg>

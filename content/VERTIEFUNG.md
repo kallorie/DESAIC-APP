@@ -71,10 +71,10 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 | 31 | thoraxanaesthesie | 3.316 | 6 | 20 | 32 | Mediastinoskopie und Mediastinaltumor, Bronchoskopie und Stents, Lungentransplantation, Ösophaguschirurgie | vertieft 20.12.2026, #90, 4.187 Wörter |
 | 32 | notfall-reanimation | 3.328 | 10 | 10 | 24 | Reanimation in Sondersituationen (Schwangerschaft, Hypothermie, Trauma), eCPR, Atemwegsstrategie | vertieft 20.12.2026, #90, 3.817 Wörter |
 | 33 | regionalanaesthesie-peripher | 3.328 | 7 | 10 | 24 | Kopf- und Halsblockaden, Blockaden an Fuß und Knie, Kinder | vertieft 20.12.2026, #90, 4.154 Wörter |
-| 34 | pharm-herz-kreislauf | 3.489 | 9 | 9 | 37 | Antihypertensiva, Nitrate und Phosphodiesterasehemmer, Levosimendan; zu wenige Fragen | offen |
-| 35 | anaesthesie-geburtshilfe | 3.493 | 7 | 10 | 24 | Neugeborenenversorgung, Uterotonika und Tokolytika, Fetales Monitoring | offen |
-| 36 | trauma-verbrennungen | 3.496 | 7 | 20 | 37 | Kinder- und Alterstrauma, Damage Control Surgery | offen |
-| 37 | herz-gefaesschirurgie | 3.572 | 8 | 11 | 22 | Herztransplantation und Assist-Systeme, angeborene Herzfehler bei Erwachsenen, TAVI und Hybrid-OP, endovaskuläre Aortenchirurgie | offen |
+| 34 | pharm-herz-kreislauf | 3.489 | 9 | 9 | 37 | Antihypertensiva, Nitrate und Phosphodiesterasehemmer, Levosimendan; zu wenige Fragen | vertieft 20.12.2026, #91, 4.104 Wörter |
+| 35 | anaesthesie-geburtshilfe | 3.493 | 7 | 10 | 24 | Neugeborenenversorgung, Uterotonika und Tokolytika, Fetales Monitoring | vertieft 20.12.2026, #91, 3.841 Wörter |
+| 36 | trauma-verbrennungen | 3.496 | 7 | 20 | 37 | Kinder- und Alterstrauma, Damage Control Surgery | vertieft 20.12.2026, #91, 3.940 Wörter |
+| 37 | herz-gefaesschirurgie | 3.572 | 8 | 11 | 22 | Herztransplantation und Assist-Systeme, angeborene Herzfehler bei Erwachsenen, TAVI und Hybrid-OP, endovaskuläre Aortenchirurgie | vertieft 20.12.2026, #91, 4.049 Wörter |
 | 38 | fluessigkeit-transfusion | 3.730 | 7 | 14 | 30 | Albumin, balancierte Lösungen im Detail, Transfusionstrigger nach Leitlinie | vertieft 17.12.2026, #84, 4.332 Wörter |
 | 39 | icu-schock-haemodynamik | 3.784 | 7 | 10 | 23 | Messprinzipien des Herzzeitvolumens, Echokardiographie auf der Intensivstation, mechanische Kreislaufunterstützung | vertieft 17.12.2026, #84, 4.434 Wörter |
 | 40 | aufwachraum | 4.191 | 8 | 15 | 29 | Abgleich mit Zwißler Kap. 71 | vertieft 17.12.2026, #84, 5.101 Wörter |
@@ -91,7 +91,7 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 | 51 | pharm-pk-pd | 5.184 | 11 | 12 | 32 | Abgleich mit Zwißler Kap. 13 | vertieft 18.12.2026, #86, 5.783 Wörter |
 | 52 | atmung-sauerstofftransport | 5.362 | 10 | 11 | 25 | Atemmechanik (Compliance, Resistance, Surfactant, Atemarbeit) und Atemregulation (CO₂-Antwortkurve) laut Abgleichsbericht nur gestreift | vertieft 18.12.2026, #86, 6.479 Wörter |
 | 53 | narkosetiefe-eeg | 5.949 | 7 | 9 | 29 | Abgleich mit Zwißler Kap. 28; zu wenige Fragen | vertieft 19.12.2026, #87, 6.251 Wörter |
-| 54 | innere-lunge | 2.559 | 6 | 11 | 19 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 24, Zwißler); Schlafapnoe, pulmonale Hypertonie, Lungenfunktion präoperativ vertiefen; zu wenige Fragen und Karten | offen |
+| 54 | innere-lunge | 2.559 | 6 | 11 | 19 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 24, Zwißler); Schlafapnoe, pulmonale Hypertonie, Lungenfunktion präoperativ vertiefen; zu wenige Fragen und Karten | vertieft 20.12.2026, #91, 3.205 Wörter |
 | 55 | innere-herz-kreislauf | 2.589 | 5 | 14 | 21 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 21, ESC/ESAIC-Leitlinie 2022); Klappenvitien, Herzinsuffizienz, Schrittmacher und ICD | offen |
 | 56 | innere-endokrin-neuromuskulaer | 2.642 | 6 | 13 | 20 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 34–35, Zwißler Kap. 85, 106); Schilddrüse, Phäochromozytom, Myasthenie | offen |
 | 57 | befundinterpretation | 2.851 | 6 | 14 | 21 | Neu aus PR 79: Abgleich mit EDAIC-Teil-2-Format; Blutgase, Gerinnung, Echo vertiefen | offen |

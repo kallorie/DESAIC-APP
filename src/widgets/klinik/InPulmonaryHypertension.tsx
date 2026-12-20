@@ -3,7 +3,7 @@ import Figure, { type FigureProps } from '../../components/Figure'
 import { PH_DEFINITION, PH_GROUPS, PVR_RAISERS, type PhRiskInput, phRisk } from './models/innere'
 
 const W = 720
-const ROW = 30
+const ROW = 46
 
 const SURGERY: { id: PhRiskInput['surgery']; label: string }[] = [
   { id: 'klein', label: 'kleiner Eingriff' },
@@ -43,7 +43,10 @@ export default function InPulmonaryHypertension(props: FigureProps) {
                 {g.label}
               </text>
               <text x={260} y={y + 18} className="fig-note">
-                {g.examples.length > 86 ? `${g.examples.slice(0, 84)}…` : g.examples}
+                {g.examples.length > 76 ? `${g.examples.slice(0, 74)}…` : g.examples}
+              </text>
+              <text x={42} y={y + 34} className="fig-note">
+                Therapie: {g.treatment.length > 104 ? `${g.treatment.slice(0, 102)}…` : g.treatment}
               </text>
             </g>
           )

@@ -103,10 +103,10 @@ export interface CtgResult {
  */
 export function ctgCategory({ baseline, variability, decelerations }: CtgInput): CtgResult {
   const reasons: string[] = []
-  let score: 0 | 1 | 2 = 0
+  const levels: (1 | 2)[] = []
   const worsen = (level: 1 | 2, why: string) => {
     reasons.push(why)
-    if (level > score) score = level
+    levels.push(level)
   }
   if (baseline < 100) worsen(2, 'Basisfrequenz unter 100/min')
   else if (baseline < 110) worsen(1, 'Basisfrequenz 100 bis 110/min')
@@ -119,6 +119,7 @@ export function ctgCategory({ baseline, variability, decelerations }: CtgInput):
   if (decelerations === 'spät') worsen(2, 'späte Dezelerationen')
   else if (decelerations === 'variabel') worsen(1, 'variable Dezelerationen')
 
+  const score = levels.length > 0 ? Math.max(...levels) : 0
   const category: CtgCategory = score === 2 ? 'pathologisch' : score === 1 ? 'suspekt' : 'normal'
   const action =
     category === 'pathologisch'
