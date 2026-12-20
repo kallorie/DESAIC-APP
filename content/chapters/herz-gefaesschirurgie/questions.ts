@@ -263,6 +263,100 @@ const questions: Question[] = [
     answer: 0,
     explanation: 'Ohne nachweisbare Antikörper ist eine kurze Heparinexposition vertretbar; eine erneute Antikörperbildung braucht Tage, bis dahin ist Heparin eliminiert. Postoperativ wird kein Heparin gegeben.',
   },
+  {
+    id: 'cs-mtf-lvad',
+    type: 'mtf',
+    stem: 'Zum Patienten mit implantiertem linksventrikulärem Unterstützungssystem:',
+    items: [
+      {
+        text: 'Ein fehlender tastbarer Puls spricht für eine Fehlfunktion der Pumpe.',
+        correct: false,
+        explanation: 'Der kontinuierliche Fluss erzeugt kaum eine Druckamplitude; der fehlende Puls ist der Normalzustand.',
+      },
+      {
+        text: 'Zielgröße ist der mittlere arterielle Druck von etwa 70 bis 90 mmHg.',
+        correct: true,
+        explanation: 'Gemessen wird invasiv oder mit Manschette und Dopplergerät.',
+      },
+      {
+        text: 'Bei einem Saugereignis wird die Drehzahl erhöht.',
+        correct: false,
+        explanation: 'Der Ventrikel kollabiert um die Kanüle; die Antwort ist Volumen und die Beseitigung der Ursache, die Drehzahl wird eher gesenkt.',
+      },
+      {
+        text: 'Hypoxie, Hyperkapnie und hoher PEEP gefährden den rechten Ventrikel.',
+        correct: true,
+        explanation: 'Er ist nicht unterstützt und muss die Pumpe füllen; der pulmonale Widerstand wird niedrig gehalten.',
+      },
+      {
+        text: 'Eine Defibrillation ist bei liegendem System verboten.',
+        correct: false,
+        explanation: 'Sie ist möglich, das Gerät bleibt angeschlossen.',
+      },
+    ],
+  },
+  {
+    id: 'cs-sba-ecmo',
+    type: 'sba',
+    stem: 'Unter femoraler veno-arterieller ECMO erholt sich das Herz, die Lunge bleibt krank. Wo messen Sie Sättigung und Blutgase?',
+    options: [
+      'An der linken Hand, weil dort das Maschinenblut ankommt.',
+      'An der rechten Hand, weil dort das Eigenblut aus der kranken Lunge ankommt.',
+      'Am Fuß, weil die Perfusion dort am besten ist.',
+      'An der Ohrmuschel, weil sie zentral liegt.',
+      'Der Messort spielt keine Rolle, solange der Fluss konstant ist.',
+    ],
+    answer: 1,
+    explanation:
+      'Beim Harlekin-Phänomen versorgt das eigene, schlecht oxygenierte Blut den Oberkörper, während die Maschine von unten einströmt. Die rechte Hand liegt am weitesten stromaufwärts und zeigt die Hypoxämie zuerst.',
+  },
+  {
+    id: 'cs-mtf-tavi',
+    type: 'mtf',
+    stem: 'Zur kathetergestützten Aortenklappenimplantation:',
+    items: [
+      {
+        text: 'Der transfemorale Zugang wird heute meist in Analgosedierung durchgeführt.',
+        correct: true,
+        explanation: 'Das hält den oft betagten Patienten kreislaufstabiler und erlaubt die neurologische Beurteilung während des Eingriffs.',
+      },
+      {
+        text: 'Beim Rapid Pacing wird mit 160 bis 200/min stimuliert.',
+        correct: true,
+        explanation: 'Der Auswurf sinkt nahezu auf null, damit die Klappe beim Entfalten nicht verschoben wird.',
+      },
+      {
+        text: 'Ein neuer Linksschenkelblock nach Entfaltung ist ohne Bedeutung.',
+        correct: false,
+        explanation: 'Er kündigt einen atrioventrikulären Block an; der passagere Schrittmacher bleibt liegen, etwa jeder zehnte Patient braucht einen dauerhaften.',
+      },
+      {
+        text: 'Bleibt der Blutdruck nach dem Pacing niedrig, kommen Tamponade, Koronarverschluss und Zugangsblutung infrage.',
+        correct: true,
+        explanation: 'Die Unterscheidung gelingt mit Echokardiographie, EKG und Angiographie innerhalb von Minuten.',
+      },
+      {
+        text: 'Eine arterielle Druckmessung ist bei Analgosedierung entbehrlich.',
+        correct: false,
+        explanation: 'Sie wird vor dem ersten Schritt angelegt, weil der Druck sich schlagartig ändern kann.',
+      },
+    ],
+  },
+  {
+    id: 'cs-sba-tavi',
+    type: 'sba',
+    stem: 'Unmittelbar nach Entfaltung einer ballonexpandierbaren Aortenklappe fällt der Druck auf 50 mmHg, im Echokardiogramm zeigt sich ein neuer Perikarderguss. Was liegt vor?',
+    options: [
+      'Paravalvuläre Insuffizienz.',
+      'Anulusruptur mit Perikardtamponade.',
+      'Atrioventrikulärer Block dritten Grades.',
+      'Verlegung des linken Koronarostiums.',
+      'Reaktion auf das Kontrastmittel.',
+    ],
+    answer: 1,
+    explanation:
+      'Der neue Perikarderguss mit Druckabfall unmittelbar nach dem Entfalten spricht für die Anulusruptur. Sie erfordert sofortige Entlastung, Volumen, Vasopressoren und in der Regel den Umstieg auf die offene Operation.',
+  },
 ]
 
 export default questions

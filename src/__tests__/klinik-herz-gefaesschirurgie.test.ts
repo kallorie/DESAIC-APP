@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { act, protamine, spinalPerfusionPressure, CLAMP_EFFECTS } from '../widgets/klinik/models/cs'
+import {
+  act,
+  CLAMP_EFFECTS,
+  harlequinRisk,
+  LVAD_ANAESTHESIA,
+  MECHANICAL_SUPPORTS,
+  protamine,
+  spinalPerfusionPressure,
+  TAVI_COMPLICATIONS,
+  TAVI_STEPS,
+} from '../widgets/klinik/models/cs'
 
 describe('Herz- und Gefäßchirurgie', () => {
   it('ACT erreicht mit 300–400 IE/kg den Zielbereich um 480 s', () => {
@@ -91,5 +101,66 @@ describe('Spinaler Perfusionsdruck', () => {
   })
   it('kann negativ werden, wenn der Gegendruck den Perfusionsdruck übersteigt', () => {
     expect(spinalPerfusionPressure(20, 30, 10)).toBeLessThan(0)
+  })
+})
+
+describe('Mechanische Unterstützung', () => {
+  const by = (k: string) => MECHANICAL_SUPPORTS.find((m) => m.key === k)!
+
+  it('entlastet mit der Mikroaxialpumpe stärker als mit der Ballonpumpe', () => {
+    expect(by('impella').unloading).toBeGreaterThan(by('iabp').unloading)
+  })
+
+  it('schreibt der veno-arteriellen ECMO keine Entlastung, aber Oxygenierung zu', () => {
+    expect(by('va-ecmo').unloading).toBe(0)
+    expect(by('va-ecmo').oxygenation).toBe(1)
+    expect(by('va-ecmo').rvSupport).toBe(1)
+  })
+
+  it('nennt beim implantierten System den rechten Ventrikel als Voraussetzung', () => {
+    expect(by('lvad').requirement).toMatch(/rechten Ventrikels/)
+    expect(by('lvad').oxygenation).toBe(0)
+  })
+
+  it('hält alle Skalen zwischen null und eins', () => {
+    for (const m of MECHANICAL_SUPPORTS) {
+      for (const v of [m.unloading, m.rvSupport, m.oxygenation]) {
+        expect(v).toBeGreaterThanOrEqual(0)
+        expect(v).toBeLessThanOrEqual(1)
+      }
+    }
+  })
+
+  it('erkennt das Harlekin-Phänomen nur bei kranker Lunge und eigenem Auswurf', () => {
+    expect(harlequinRisk(2.5, 3, false)).toBe(true)
+    expect(harlequinRisk(2.5, 3, true)).toBe(false)
+    expect(harlequinRisk(0.5, 3, false)).toBe(false)
+  })
+
+  it('nennt für den Operationssaal den mittleren Druck und das Saugereignis', () => {
+    const text = LVAD_ANAESTHESIA.join(' ')
+    expect(text).toMatch(/mittlere/)
+    expect(text).toMatch(/Saugereignis/)
+  })
+})
+
+describe('Kathetergestützte Klappeneingriffe', () => {
+  it('beschreibt fünf Schritte, darunter das Rapid Pacing', () => {
+    expect(TAVI_STEPS).toHaveLength(5)
+    expect(TAVI_STEPS.map((s) => s.step)).toContain('Rapid Pacing')
+    expect(TAVI_STEPS.find((s) => s.step === 'Rapid Pacing')!.detail).toMatch(/160/)
+  })
+
+  it('nennt zu jeder Komplikation ein Zeichen und eine Maßnahme', () => {
+    expect(TAVI_COMPLICATIONS.length).toBeGreaterThanOrEqual(5)
+    for (const c of TAVI_COMPLICATIONS) {
+      expect(c.sign.length).toBeGreaterThan(15)
+      expect(c.action.length).toBeGreaterThan(15)
+    }
+  })
+
+  it('verbindet den atrioventrikulären Block mit dem Schrittmacher', () => {
+    const avb = TAVI_COMPLICATIONS.find((c) => c.label.startsWith('Atrioventrikulärer'))!
+    expect(avb.action).toMatch(/Schrittmacher/)
   })
 })
