@@ -273,4 +273,9 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     title: 'Low et al.: Guidelines for Perioperative Care in Esophagectomy – Enhanced Recovery After Surgery (ERAS) Society Recommendations, World J Surg 2019',
     short: 'ERAS Ösophagektomie 2019',
   },
+  erc_special2021: {
+    title: 'Lott et al.: European Resuscitation Council Guidelines 2021 – Cardiac arrest in special circumstances. Resuscitation 2021;161:152–219',
+    short: 'ERC 2021 Sondersituationen',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/33773826/',
+  },
 }

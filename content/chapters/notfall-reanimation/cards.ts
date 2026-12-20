@@ -121,6 +121,46 @@ const cards: Flashcard[] = [
     front: 'Medikamentenzugang in der Reanimation?',
     back: 'Peripher-venös, sonst intraossär.\nEndotracheal nicht mehr empfohlen.',
   },
+  {
+    id: 'rea-tca',
+    front: 'Traumatischer Kreislaufstillstand: Vorgehen?',
+    back: 'Die vier Ursachen parallel behandeln (HOTT): Hypovolämie, Oxygenierung, Spannungspneumothorax, Tamponade.\nKompression hat keinen Vorrang, weil ein leerer Kreislauf kaum Auswurf erzeugt.',
+  },
+  {
+    id: 'rea-tca-volumen',
+    front: 'Traumatischer Kreislaufstillstand: Volumen und Medikamente?',
+    back: 'Erythrozyten und Plasma ausgewogen, Tranexamsäure innerhalb von 3 h, Azidose, Hypothermie und Hypokalzämie behandeln.\nKeine großen Kristalloidmengen, Adrenalin zurückhaltend: Es füllt kein Gefäßbett.',
+  },
+  {
+    id: 'rea-thorakostomie',
+    front: 'Spannungspneumothorax beim beatmeten Traumapatienten?',
+    back: 'Beidseitige Thorakostomie mit Schnitt und Finger, danach Drainagen. Die Nadeldekompression ist zu kurz, knickt ab und verlegt sich.',
+  },
+  {
+    id: 'rea-thorakotomie',
+    front: 'Notfallthorakotomie: Zeitfenster und Zweck?',
+    back: 'Bis etwa 15 min nach Pulsverlust beim penetrierenden Thoraxtrauma, bis etwa 10 min sonst.\nZweck: Perikard eröffnen, Blutung stillen, offene Herzdruckmassage, Aorta descendens abklemmen. Alternative unterhalb des Zwerchfells: REBOA.',
+  },
+  {
+    id: 'rea-herzchirurgie',
+    front: 'Kreislaufstillstand nach Herzchirurgie: erste Schritte?',
+    back: 'Kammerflimmern: drei Schocks hintereinander vor der Kompression.\nAsystolie oder Bradykardie: Schrittmacher auf DOO oder VVO, Kabel prüfen.\nDann reversible Ursachen: Tamponade, Blutung, Graftverschluss, Pneumothorax.',
+  },
+  {
+    id: 'rea-resternotomie',
+    front: 'Resternotomie nach Herzchirurgie: Zeitziel?',
+    back: 'Etwa 5 min nach erfolglosen Erstmaßnahmen, am Bett mit bereitliegendem Set und verteilten Rollen. Danach offene Herzdruckmassage, Blutstillung, ggf. ECMO.',
+  },
+  {
+    id: 'rea-adrenalin-herzchir',
+    front: 'Warum Adrenalin nach Herzchirurgie zurückhalten?',
+    back: 'Der schlagartige Widerstandsanstieg belastet frische Anastomosen und kann eine Blutung auslösen; außerdem verschleiert er die Beurteilung der Füllung. Katecholamine klein und titriert unter arterieller Druckmessung.',
+  },
+  {
+    id: 'rea-commotio',
+    front: 'Commotio cordis?',
+    back: 'Kammerflimmern durch stumpfen Thoraxschlag in der vulnerablen Phase der Repolarisation. Behandlung nach gewöhnlichem ALS-Algorithmus mit sofortiger Defibrillation.',
+  },
 ]
 
 export default cards
