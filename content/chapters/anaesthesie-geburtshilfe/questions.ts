@@ -262,6 +262,100 @@ const questions: Question[] = [
     answer: 0,
     explanation: 'Nach Versagen der konservativen Therapie wird ein periduraler Blutpatch mit 15–25 ml Eigenblut angelegt.',
   },
+  {
+    id: 'ob-mtf-ctg',
+    type: 'mtf',
+    stem: 'Zur Beurteilung des Kardiotokogramms:',
+    items: [
+      {
+        text: 'Eine Basisfrequenz von 145/min ist normal.',
+        correct: true,
+        explanation: 'Der Normbereich liegt zwischen 110 und 160 Schlägen je Minute.',
+      },
+      {
+        text: 'Frühe Dezelerationen sprechen für eine uteroplazentare Minderversorgung.',
+        correct: false,
+        explanation: 'Sie verlaufen spiegelbildlich zur Wehe, beruhen auf der Kopfkompression und sind harmlos; gefährlich sind späte Dezelerationen.',
+      },
+      {
+        text: 'Eine fehlende Variabilität kann auch durch Opioide oder Magnesium bedingt sein.',
+        correct: true,
+        explanation: 'Ebenso durch den Schlaf des Kindes für bis zu 40 Minuten; die Azidose ist die gefährliche Ursache.',
+      },
+      {
+        text: 'Ein pH-Wert aus der kindlichen Kopfhaut unter 7,20 erlaubt das Abwarten.',
+        correct: false,
+        explanation: 'Unter 7,20 besteht die Indikation zur raschen Entbindung; 7,20 bis 7,25 wird nach 30 Minuten kontrolliert.',
+      },
+      {
+        text: 'Ein auffälliges Kardiotokogramm nach Spinalanästhesie beruht häufig auf einer mütterlichen Hypotonie.',
+        correct: true,
+        explanation: 'Sie ist die häufigste behebbare Ursache und wird sofort mit einem Vasopressor behandelt.',
+      },
+    ],
+  },
+  {
+    id: 'ob-sba-intrauterin',
+    type: 'sba',
+    stem: 'Fünf Minuten nach Spinalanästhesie zur Sectio treten späte Dezelerationen auf, der systolische Druck beträgt 85 mmHg. Was tun Sie zuerst?',
+    options: [
+      'Sauerstoff über eine Maske mit Reservoir geben.',
+      'Den Blutdruck mit einem Vasopressor anheben und den Uterus nach links verlagern.',
+      'Sofort in Allgemeinanästhesie umsteigen.',
+      'Eine Mikroblutuntersuchung veranlassen.',
+      'Die Oxytocininfusion erhöhen.',
+    ],
+    answer: 1,
+    explanation:
+      'Die Hypotonie nach Spinalanästhesie ist die häufigste und am schnellsten behebbare Ursache. Sauerstoff hat ohne mütterliche Hypoxämie keinen belegten Nutzen, eine Mikroblutuntersuchung ist hier nicht möglich, und Oxytocin würde die Lage verschlechtern.',
+  },
+  {
+    id: 'ob-mtf-tokolyse',
+    type: 'mtf',
+    stem: 'Zu Tokolyse, Lungenreife und Neuroprotektion:',
+    items: [
+      {
+        text: 'Atosiban ist bei kardial kranker Mutter das Mittel der Wahl.',
+        correct: true,
+        explanation: 'Als Oxytocinrezeptor-Antagonist ist es kaum kreislaufwirksam.',
+      },
+      {
+        text: 'Unter β₂-Mimetika droht ein Lungenödem, besonders mit Kortikosteroiden und viel Volumen.',
+        correct: true,
+        explanation: 'Deshalb sind sie heute Reservemittel und die Infusionstherapie wird zurückhaltend geführt.',
+      },
+      {
+        text: 'Magnesium zur Neuroprotektion wird bis zur 37. Woche gegeben.',
+        correct: false,
+        explanation: 'Der Nutzen ist für die Geburt vor der 32. Woche belegt.',
+      },
+      {
+        text: 'Magnesium verlängert die Wirkung nichtdepolarisierender Relaxanzien.',
+        correct: true,
+        explanation: 'Die Dosis wird reduziert und die Relaxometrie ist Pflicht; Succinylcholin bleibt weitgehend unbeeinflusst.',
+      },
+      {
+        text: 'Die Tokolyse verlängert die Schwangerschaft um mehrere Wochen.',
+        correct: false,
+        explanation: 'Sie gewinnt Tage; der Nutzen liegt in Lungenreife, Transport und Neuroprotektion.',
+      },
+    ],
+  },
+  {
+    id: 'ob-sba-nitro',
+    type: 'sba',
+    stem: 'Bei Beckenendlage ist der kindliche Kopf eingeklemmt, der Uterus kontrahiert kräftig. Welche Maßnahme erschlafft ihn am schnellsten?',
+    options: [
+      'Atosiban als Bolus intravenös.',
+      'Nitroglycerin 50 bis 100 µg intravenös.',
+      'Nifedipin 20 mg oral.',
+      'Magnesiumsulfat 4 g über 20 Minuten.',
+      'Indometacin rektal.',
+    ],
+    answer: 1,
+    explanation:
+      'Nitroglycerin wirkt innerhalb etwa einer Minute und nur wenige Minuten lang. Auf den Blutdruckabfall muss man vorbereitet sein, und anschließend droht eine Atonie, weshalb Oxytocin bereitliegt.',
+  },
 ]
 
 export default questions

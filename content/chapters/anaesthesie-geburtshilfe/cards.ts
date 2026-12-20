@@ -121,6 +121,41 @@ const cards: Flashcard[] = [
     front: 'Fruchtwasserembolie?',
     back: 'Etwa 1:50 000, meist bei der Kindsentwicklung. Hypoxie, Hypotonie, Krampfanfall, Kreislaufstillstand, DIC. Letalität 11–43 %. Supportiv, bei Reanimation sofortige Entbindung.',
   },
+  {
+    id: 'ob-ctg-normal',
+    front: 'Kardiotokogramm: Normwerte?',
+    back: 'Basisfrequenz 110–160/min, Variabilität 5–25/min, keine oder frühe Dezelerationen.\nSuspekt: ein Kriterium abweichend. Pathologisch: Variabilität unter 5/min über 50 min, Basisfrequenz unter 100 oder über 180/min, späte Dezelerationen.',
+  },
+  {
+    id: 'ob-dezelerationen',
+    front: 'Drei Arten von Dezelerationen?',
+    back: 'Früh: spiegelbildlich zur Wehe, Kopfkompression, harmlos.\nVariabel: wechselnd, Nabelschnurkompression.\nSpät: nach dem Wehengipfel, uteroplazentare Minderversorgung – das Warnmuster.',
+  },
+  {
+    id: 'ob-intrauterin',
+    front: 'Intrauterine Reanimation?',
+    back: 'Linksseitenlage bzw. Uterus verlagern, Oxytocin stoppen, Hypotonie mit Vasopressor beheben, Nabelschnurvorfall ausschließen, bei Überstimulation akute Tokolyse.\nSauerstoff nur bei mütterlicher Hypoxämie.',
+  },
+  {
+    id: 'ob-mbu',
+    front: 'Mikroblutuntersuchung: Grenzwerte?',
+    back: 'pH über 7,25 normal, 7,20–7,25 Kontrolle nach 30 min, unter 7,20 rasche Entbindung. Setzt eröffneten Muttermund voraus, im Notfall nicht verfügbar.',
+  },
+  {
+    id: 'ob-tokolytika',
+    front: 'Tokolytika und Anästhesie?',
+    back: 'Atosiban: kreislaufneutral, Mittel der Wahl bei Herzerkrankung.\nNifedipin: Hypotonie, Reflextachykardie, verstärkt Magnesium.\nIndometacin: nur vor der 32. Woche, Ductusverschluss.\nβ₂-Mimetika: Tachykardie, Hypokaliämie, Lungenödem.',
+  },
+  {
+    id: 'ob-lungenreife',
+    front: 'Lungenreife und Neuroprotektion?',
+    back: 'Betamethason 2 × 12 mg im Abstand von 24 h, 24.–34. Woche: weniger Atemnotsyndrom, Hirnblutung, Sterblichkeit; Blutzucker der Mutter steigt.\nMagnesiumsulfat vor der 32. Woche: weniger Zerebralparese; verstärkt Relaxanzien, senkt den Blutdruck.',
+  },
+  {
+    id: 'ob-akuttokolyse',
+    front: 'Akute Tokolyse im Kreißsaal?',
+    back: 'Nitroglycerin 50–100 µg i.v. oder sublingual, Wirkung nach etwa 1 min für wenige Minuten; Alternative Terbutalin 250 µg s.c.\nVorbereiten: Vasopressor gegen den Blutdruckabfall, Oxytocin gegen die anschließende Atonie.',
+  },
 ]
 
 export default cards
