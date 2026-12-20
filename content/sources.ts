@@ -221,4 +221,8 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     title: 'Woodcock & Woodcock: Revised Starling equation and the glycocalyx model of transvascular fluid exchange, Br J Anaesth 2012',
     short: 'Woodcock & Woodcock 2012',
   },
+  ewgsop2: {
+    title: 'Cruz-Jentoft et al.: Sarcopenia – revised European consensus on definition and diagnosis (EWGSOP2), Age Ageing 2019',
+    short: 'EWGSOP2',
+  },
 }

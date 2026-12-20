@@ -419,3 +419,166 @@ Blutdruck großzügig gestützt und der Operateur über die Gefährdung informie
 </Klinik>
 
 </Lang>
+
+## Demenz und Einwilligungsfähigkeit
+
+<Kurz>
+- Etwa jeder zehnte Patient über 65 Jahre und jeder dritte über 85 Jahre hat eine Demenz; ein erheblicher Teil davon ist nicht
+  diagnostiziert.
+- Eine Demenz ist der stärkste Risikofaktor für ein postoperatives Delir und verschlechtert dessen Prognose.
+- Einwilligungsfähigkeit ist keine Eigenschaft des Patienten, sondern bezieht sich auf **diese** Entscheidung zu **diesem**
+  Zeitpunkt; eine Demenzdiagnose hebt sie nicht auf.
+- Geprüft werden vier Teilfähigkeiten: Verstehen, Verarbeiten, Bewerten und Äußern.
+- Fehlt die Einwilligungsfähigkeit, entscheidet der Vertreter nach dem erklärten oder mutmaßlichen Willen des Patienten; beim
+  Notfall ohne erreichbaren Vertreter wird nach mutmaßlichem Willen gehandelt.
+- Cholinesterasehemmer werden fortgeführt; sie verlängern die Wirkung von Succinylcholin und schwächen die von Rocuronium ab.
+</Kurz>
+
+<IcuFlow
+  nr="35.8"
+  title="Einwilligung beim Patienten mit kognitiver Einschränkung"
+  legend="Vier Teilfähigkeiten machen die Einwilligungsfähigkeit aus. Fehlt eine davon, führt der Weg über den Vertreter und den vorab erklärten Willen – nicht über die Angehörigen als Entscheider."
+  source="DGAI/DGCH/DGIM 2024 und § 1827 BGB"
+  steps={[
+    { t: 'Kognition erfassen', d: 'Mini-Cog oder vergleichbarer Kurztest; Fremdanamnese zum Ausgangszustand', tone: 'neutral' },
+    { t: 'Aufklärung anpassen', d: 'ruhiger Raum, Hörhilfe und Brille, kurze Sätze, Wiederholung, Angehörige dabei', tone: 'cond' },
+    {
+      t: 'Vier Teilfähigkeiten prüfen',
+      d: 'Verstehen, Verarbeiten, Bewerten, Äußern – auf diese Entscheidung bezogen',
+      tone: 'art',
+      side: 'alle vier vorhanden: der Patient entscheidet selbst, auch mit Demenzdiagnose',
+      sideTone: 'ven',
+    },
+    { t: 'Vertreter bestimmen', d: 'Bevollmächtigter, Betreuer, seit 2023 befristetes Notvertretungsrecht des Ehegatten', tone: 'cond' },
+    { t: 'Willen ermitteln', d: 'Patientenverfügung, frühere Äußerungen, mutmaßlicher Wille; Angehörige berichten, sie entscheiden nicht', tone: 'ven' },
+    { t: 'Notfall ohne Vertreter', d: 'Behandlung nach mutmaßlichem Willen, Betreuung parallel anregen', tone: 'neutral' },
+  ]}
+/>
+
+<Lang>
+
+Die Zahl der Patienten mit Demenz im Operationssaal wächst, und ein erheblicher Teil kommt ohne Diagnose. Das ist nicht nur ein
+ethisches, sondern ein unmittelbar praktisches Problem: Ohne Kenntnis des kognitiven Ausgangszustands lässt sich postoperativ nicht
+unterscheiden, ob ein verwirrter Patient ein Delir hat oder so ist wie zu Hause.
+
+### Erkennen
+
+Ein Kurztest genügt für den Anfang. Der **Mini-Cog** besteht aus dem Merken von drei Wörtern und dem Uhrentest und dauert drei
+Minuten. Ebenso wichtig ist die **Fremdanamnese**: Wer kocht, wer verwaltet die Medikamente, wer führt die Finanzen, hat sich daran im
+letzten Jahr etwas geändert? Der erhobene Befund gehört ins Protokoll, denn er ist die Vergleichsgrundlage für jede postoperative
+Beurteilung.
+
+### Einwilligen
+
+Einwilligungsfähigkeit ist **entscheidungsbezogen**. Ein Patient kann durchaus fähig sein, in eine Kataraktoperation einzuwilligen, und
+zugleich die Tragweite einer Herzoperation nicht mehr überblicken. Sie wird an vier Teilfähigkeiten geprüft: ob der Patient die
+Informationen **versteht**, ob er sie auf die eigene Lage **verarbeiten** kann, ob er Nutzen und Risiken **bewertet** und abwägt, und ob
+er eine Entscheidung **äußert**, die über das Gespräch hinweg stabil bleibt. Eine Demenzdiagnose, ein hohes Alter oder eine
+Betreuung allein nehmen die Einwilligungsfähigkeit nicht.
+
+Fehlt sie, entscheidet der Vertreter – der Bevollmächtigte, der Betreuer oder seit 2023 für sechs Monate der Ehegatte im Rahmen des
+Notvertretungsrechts – nach dem erklärten oder mutmaßlichen Willen des Patienten. Angehörige ohne Vollmacht sind wichtige
+Auskunftspersonen über diesen Willen, aber keine Entscheider. Die rechtlichen Grundlagen und der Umgang mit der Patientenverfügung sind
+im Kapitel zu Ethik und Palliativmedizin ausführlich dargestellt.
+
+### Narkose bei Demenz
+
+Für die Narkoseführung folgt daraus wenig Spektakuläres, aber einiges Konsequentes: vertraute Bezugspersonen so lange wie möglich dabei,
+Brille und Hörgerät bis in den Einleitungsraum, Prämedikation mit Benzodiazepinen vermeiden, Dosis titrieren, EEG-Monitoring nutzen,
+Regionalverfahren bevorzugen, wo sie Opioide sparen, und früh zurück in die gewohnte Umgebung. **Cholinesterasehemmer** wie Donepezil
+oder Rivastigmin werden fortgeführt; sie verlängern die Wirkung von Succinylcholin und schwächen die von nichtdepolarisierenden
+Relaxanzien ab, was sich mit Relaxometrie beherrschen lässt.
+
+<Merke>
+Eine Demenzdiagnose hebt die Einwilligungsfähigkeit nicht auf: Sie wird für jede Entscheidung einzeln an Verstehen, Verarbeiten,
+Bewerten und Äußern geprüft. Und ohne dokumentierten kognitiven Ausgangsbefund lässt sich ein postoperatives Delir nicht sicher
+erkennen.
+</Merke>
+
+<Klinik>
+Patienten mit Demenz empfinden Schmerz unverändert, äußern ihn aber oft nicht in Worten. Die Fremdbeurteilung erfolgt mit Skalen wie
+BESD oder PAINAD anhand von Atmung, Lautäußerungen, Gesichtsausdruck, Körpersprache und Trostbedürftigkeit. Unerkannter Schmerz ist
+eine der häufigsten Ursachen für eine vermeintliche Agitation – und wird dann fälschlich mit Sedativa behandelt.
+</Klinik>
+
+</Lang>
+
+## Sturz, Sarkopenie und Mobilität
+
+<Kurz>
+- Der Sturz ist beim alten Patienten häufig das Ereignis, das die Operation nötig macht, und zugleich eine häufige Komplikation
+  danach.
+- Etwa ein Drittel der über 65-Jährigen stürzt mindestens einmal im Jahr; im Krankenhaus kommen Delir, Katheter, fremde Umgebung und
+  Blockaden hinzu.
+- **Sarkopenie** – Verlust von Muskelmasse und -kraft – ist messbar über Handkraft und Ganggeschwindigkeit und mit Frailty eng
+  verwandt.
+- Sturzbegünstigende Medikamente (FRIDs) sind der am schnellsten beeinflussbare Teil des Risikos: Benzodiazepine, Z-Substanzen,
+  Antipsychotika, Antidepressiva, Opioide, Antihypertensiva und Diuretika.
+- Eine Ganggeschwindigkeit unter 0,8 m/s und eine Zeit über 12 s im Timed-up-and-go-Test markieren erhöhtes Risiko.
+- Nach rückenmarknaher Anästhesie und nach Femoralis- oder Fascia-iliaca-Block wird die erste Mobilisation begleitet.
+</Kurz>
+
+<GerFallRisk
+  nr="35.9"
+  legend="Risikofaktoren nach Patient, Medikament und Situation auf Station. Der Medikamentenanteil zeigt, welcher Teil des Risikos sich noch am selben Tag senken lässt."
+  source="Zwißler, Kap. 90, und geriatrische Assessmentinstrumente"
+/>
+
+<Lang>
+
+Beim geriatrischen Patienten steht der Sturz an zwei Stellen: als Ursache der Fraktur, die ihn in den Operationssaal bringt, und als
+Komplikation der Behandlung. Beide Male geht es um dieselben Faktoren, und ein Teil davon liegt unmittelbar in anästhesiologischer
+Hand.
+
+### Sarkopenie
+
+Mit dem Alter nimmt die Muskelmasse etwa ein Prozent pro Jahr ab, die Muskelkraft schneller. Die Kraft, nicht die Masse, bestimmt die
+Funktion, weshalb die Definition der **Sarkopenie** nach EWGSOP2 mit der Kraft beginnt: verminderte Handkraft – unter 27 kg bei Männern
+und unter 16 kg bei Frauen – und bestätigt durch eine verminderte Muskelmasse; eine Ganggeschwindigkeit unter 0,8 m/s kennzeichnet die
+schwere Form. Sarkopenie und Frailty überschneiden sich weitgehend, und beide sagen Komplikationen, Delir, Pflegebedürftigkeit und
+Letalität voraus.
+
+Zwei Messungen genügen im Alltag und dauern zusammen zwei Minuten: die Handkraft mit dem Dynamometer und der
+**Timed-up-and-go-Test** – vom Stuhl aufstehen, drei Meter gehen, umdrehen, zurück, setzen. Über 12 Sekunden gilt als auffällig, über
+20 Sekunden als deutlich eingeschränkt.
+
+### Das Risiko im Krankenhaus
+
+Zu den mitgebrachten Faktoren – früherer Sturz, Gangstörung, Sehstörung, orthostatische Hypotonie, kognitive Einschränkung – kommen im
+Krankenhaus eine fremde Umgebung, Infusionsständer und Katheter, nächtliche Toilettengänge, das Delir und die Nachwirkungen der
+Anästhesie. Besonders zu beachten ist die **Quadrizepsschwäche** nach Femoralis- oder Fascia-iliaca-Block: Der Patient fühlt sich
+schmerzfrei und steht auf, das Bein trägt aber nicht.
+
+Die **sturzbegünstigenden Medikamente** sind die dankbarste Stellschraube, weil sie sich sofort ändern lassen. Benzodiazepine und
+Z-Substanzen verdoppeln bis verdreifachen das Risiko; Antipsychotika, Antidepressiva, Opioide, Antihypertensiva und Diuretika tragen
+jeweils bei. Jede perioperativ neu angesetzte Substanz dieser Gruppen braucht eine Begründung und ein Absetzdatum.
+
+<Merke>
+Handkraft und Timed-up-and-go-Test sind zwei Minuten Aufwand und sagen mehr über das postoperative Risiko aus als das kalendarische
+Alter. Und: Ein schmerzfreies, aber motorisch blockiertes Bein ist die häufigste vermeidbare Sturzursache nach einer
+Regionalanästhesie.
+</Merke>
+
+<Vertiefung title="Prähabilitation: was sie kann und was nicht">
+
+Prähabilitation heißt, die Wochen vor einem elektiven Eingriff zu nutzen, um die Reserve zu vergrößern, statt sie nur zu beschreiben.
+Beim geriatrischen Patienten hat sie den größten theoretischen Nutzen, weil dort die Reserve am kleinsten ist.
+
+Vier Bausteine gehören dazu. Das **Training** kombiniert Ausdauer und Krafttraining, zwei bis drei Einheiten pro Woche über vier bis
+sechs Wochen; bei Sarkopenie steht das Krafttraining voran. Die **Ernährung** zielt auf 1,2 bis 1,5 g Eiweiß pro kg Körpergewicht
+täglich, gegebenenfalls mit Trinknahrung. Die **Anämiebehandlung** sucht und behandelt den Eisenmangel, möglichst intravenös, weil die
+Zeit meist zu kurz für orales Eisen ist. Die **psychische und kognitive Vorbereitung** umfasst Raucherentwöhnung,
+Alkoholreduktion, Atemtraining und das Besprechen des Ablaufs, was die Angst und damit den Analgetikabedarf senkt.
+
+Die Evidenz ist uneinheitlich. Für die Lungenfunktion vor Bauch- und Thoraxeingriffen und für die Gehstrecke nach dem Eingriff sind
+Verbesserungen gut belegt; für harte Endpunkte wie Letalität fehlen sie. Metaanalysen finden eine Verkürzung der Verweildauer um etwa
+einen Tag und weniger pulmonale Komplikationen, mit erheblicher Heterogenität. Der wahrscheinlichste Grund ist, dass vier Wochen für
+den gebrechlichsten Patienten zu kurz sind – und gerade bei ihm das Zeitfenster am engsten ist, weil die Operation meist dringlich ist.
+
+Praktisch bedeutsam ist deshalb die Verzahnung mit der Prämedikationsambulanz: Prähabilitation gelingt nur, wenn der Patient vier bis
+sechs Wochen vor dem Eingriff gesehen wird – ein organisatorisches, kein medizinisches Problem. Die allgemeinen Elemente des
+multimodalen perioperativen Managements sind im Kapitel zur präoperativen Evaluation dargestellt.
+
+</Vertiefung>
+
+</Lang>

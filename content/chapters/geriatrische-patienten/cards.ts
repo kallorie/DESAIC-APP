@@ -21,6 +21,66 @@ const cards: Flashcard[] = [
   { id: 'priscus', front: 'Was ist die PRISCUS-2.0-Liste?', back: 'Deutsche Liste potenziell inadäquater Medikation für ältere Menschen mit Alternativen (Pendant: Beers-Kriterien).' },
   { id: 'huefte', front: 'Proximale Femurfraktur: zwei Kernpunkte der Versorgung?', back: 'Operation innerhalb von 24 h nach Aufnahme.\nFrühe Regionalanalgesie (Fascia-iliaca- oder Femoralisblock) bereits in der Notaufnahme.' },
   { id: 'fascia-iliaca', front: 'Fascia-iliaca-Kompartmentblock: erreichte Nerven?', back: 'N. femoralis und N. cutaneus femoris lateralis zuverlässig, N. obturatorius inkonstant. Großes Volumen (30–40 ml) unter die Fascia iliaca.' },
+  {
+    id: 'ger-demenz-haeufigkeit',
+    front: 'Wie häufig ist Demenz beim chirurgischen Patienten?',
+    back: 'Etwa jeder zehnte über 65 Jahre, jeder dritte über 85 Jahre; ein erheblicher Teil ist nicht diagnostiziert.\nDemenz ist der stärkste Risikofaktor für ein postoperatives Delir und verschlechtert dessen Prognose.',
+  },
+  {
+    id: 'ger-vier-teilfaehigkeiten',
+    front: 'Die vier Teilfähigkeiten der Einwilligungsfähigkeit?',
+    back: 'Verstehen · Verarbeiten · Bewerten · Äußern.\nGeprüft wird entscheidungsbezogen: für diese Entscheidung zu diesem Zeitpunkt.\nEine Demenzdiagnose, hohes Alter oder eine Betreuung heben sie nicht auf.',
+  },
+  {
+    id: 'ger-vertreter',
+    front: 'Wer entscheidet, wenn die Einwilligungsfähigkeit fehlt?',
+    back: 'Bevollmächtigter, Betreuer oder seit 2023 für sechs Monate der Ehegatte (Notvertretungsrecht).\nMaßstab ist der erklärte oder mutmaßliche Wille des Patienten.\nAngehörige ohne Vollmacht berichten über diesen Willen, sie entscheiden nicht.',
+  },
+  {
+    id: 'ger-mini-cog',
+    front: 'Wozu dient der Mini-Cog vor der Operation?',
+    back: 'Drei Merkwörter plus Uhrentest, etwa drei Minuten.\nLiefert den kognitiven Ausgangsbefund, ohne den sich ein postoperatives Delir nicht sicher erkennen lässt.\nErgänzt durch die Fremdanamnese zu Kochen, Medikamenten und Finanzen.',
+  },
+  {
+    id: 'ger-demenz-narkose',
+    front: 'Narkoseführung bei Demenz?',
+    back: 'Bezugspersonen lange dabei, Brille und Hörgerät bis in den Einleitungsraum.\nKeine Benzodiazepinprämedikation, Dosis titrieren, EEG-Monitoring, Regionalverfahren zum Opioidsparen.\nFrüh zurück in die gewohnte Umgebung.',
+  },
+  {
+    id: 'ger-cholinesterasehemmer',
+    front: 'Cholinesterasehemmer perioperativ?',
+    back: 'Donepezil, Rivastigmin, Galantamin werden fortgeführt.\nSuccinylcholin wirkt länger (Hemmung der Plasmacholinesterase), nichtdepolarisierende Relaxanzien schwächer.\nBeherrschbar mit quantitativer Relaxometrie.',
+  },
+  {
+    id: 'ger-schmerz-demenz',
+    front: 'Schmerzerfassung bei Demenz?',
+    back: 'Der Schmerz ist unverändert, wird aber oft nicht in Worten geäußert.\nFremdbeurteilung über Atmung, Lautäußerungen, Gesichtsausdruck, Körpersprache und Trostbedürftigkeit.\nUnerkannter Schmerz ist eine häufige Ursache vermeintlicher Agitation – und wird dann fälschlich sediert.',
+  },
+  {
+    id: 'ger-sarkopenie-definition',
+    front: 'Sarkopenie nach EWGSOP2?',
+    back: 'Beginnt mit der Kraft: Handkraft unter 27 kg (Männer) bzw. 16 kg (Frauen), bestätigt durch verminderte Muskelmasse.\nSchwere Form ab Ganggeschwindigkeit unter 0,8 m/s.\nMuskelmasse nimmt etwa 1 % pro Jahr ab, die Kraft schneller.',
+  },
+  {
+    id: 'ger-tug',
+    front: 'Timed-up-and-go-Test?',
+    back: 'Vom Stuhl aufstehen, drei Meter gehen, umdrehen, zurück, hinsetzen.\nÜber 12 s auffällig, über 20 s deutlich eingeschränkt.\nZusammen mit der Handkraft zwei Minuten Aufwand und aussagekräftiger als das kalendarische Alter.',
+  },
+  {
+    id: 'ger-frids',
+    front: 'Sturzbegünstigende Medikamente (FRIDs)?',
+    back: 'Benzodiazepine und Z-Substanzen (Risiko zwei- bis dreifach) · Antipsychotika · Antidepressiva · Opioide · Antihypertensiva · Diuretika.\nJede perioperativ neu angesetzte Substanz dieser Gruppen braucht eine Begründung und ein Absetzdatum.',
+  },
+  {
+    id: 'ger-sturz-station',
+    front: 'Welche Sturzursachen kommen im Krankenhaus hinzu?',
+    back: 'Fremde Umgebung, Infusionsständer und Katheter, nächtliche Toilettengänge, Delir, Nachwirkung der Anästhesie.\nBesonders: Quadrizepsschwäche nach Femoralis- oder Fascia-iliaca-Block – der Patient ist schmerzfrei, das Bein trägt nicht.',
+  },
+  {
+    id: 'ger-praehabilitation',
+    front: 'Die vier Bausteine der Prähabilitation?',
+    back: 'Training (Ausdauer und Kraft, 2–3 Einheiten/Woche über 4–6 Wochen) · Ernährung (1,2–1,5 g Eiweiß/kg/Tag) · Anämiebehandlung (Eisen möglichst i. v.) · psychische und kognitive Vorbereitung.\nBelegt: bessere Lungenfunktion und Gehstrecke, etwa ein Tag kürzere Verweildauer. Nicht belegt: Letalität.',
+  },
 ]
 
 export default cards

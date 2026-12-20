@@ -113,6 +113,70 @@ const questions: Question[] = [
     answer: 2,
     explanation: 'Reduzierte, titrierte Dosis mit Abwarten der verlängerten Kreislaufzeit und vorbereitetem Vasopressor verhindert Überdosierung und Hypotonie. Benzodiazepine erhöhen das Delirrisiko.',
   },
+  {
+    id: 'ger-mtf-einwilligung',
+    type: 'mtf',
+    stem: 'Zur Einwilligungsfähigkeit des Patienten mit Demenz:',
+    items: [
+      { text: 'Eine Demenzdiagnose hebt die Einwilligungsfähigkeit auf.', correct: false, explanation: 'Sie wird entscheidungsbezogen geprüft; ein Patient kann in eine Kataraktoperation einwilligen können und die Tragweite einer Herzoperation nicht mehr überblicken.' },
+      { text: 'Geprüft werden Verstehen, Verarbeiten, Bewerten und Äußern.', correct: true, explanation: 'Diese vier Teilfähigkeiten machen die Einwilligungsfähigkeit aus, bezogen auf die konkrete Entscheidung.' },
+      { text: 'Angehörige ohne Vollmacht entscheiden stellvertretend.', correct: false, explanation: 'Sie sind Auskunftspersonen über den Willen, keine Entscheider. Vertreter sind Bevollmächtigter, Betreuer oder seit 2023 befristet der Ehegatte.' },
+      { text: 'Ein kognitiver Ausgangsbefund gehört ins Protokoll.', correct: true, explanation: 'Ohne ihn lässt sich postoperativ nicht unterscheiden, ob ein verwirrter Patient ein Delir hat oder so ist wie zu Hause.' },
+      { text: 'Im Notfall ohne erreichbaren Vertreter wird nach mutmaßlichem Willen behandelt.', correct: true, explanation: 'Parallel wird eine Betreuung angeregt.' },
+    ],
+  },
+  {
+    id: 'ger-sba-cholinesterasehemmer',
+    type: 'sba',
+    stem: 'Eine Patientin mit Alzheimerdemenz nimmt Donepezil. Was ist perioperativ richtig?',
+    options: [
+      'Donepezil drei Tage vor dem Eingriff absetzen, um Interaktionen zu vermeiden',
+      'Fortführen; die Wirkung von Succinylcholin ist verlängert, die nichtdepolarisierender Relaxanzien abgeschwächt',
+      'Fortführen; die Wirkung von Succinylcholin ist verkürzt',
+      'Durch Neostigmin ersetzen, da derselbe Mechanismus vorliegt',
+      'Absetzen, weil das Delirrisiko unter Cholinesterasehemmern steigt',
+    ],
+    answer: 1,
+    explanation:
+      'Cholinesterasehemmer werden fortgeführt. Sie hemmen auch die Plasmacholinesterase, sodass Succinylcholin länger wirkt, und erhöhen das Acetylcholin an der Endplatte, sodass nichtdepolarisierende Relaxanzien schwächer wirken. Beides ist mit Relaxometrie zu beherrschen. Ein Absetzen kann die Kognition verschlechtern.',
+  },
+  {
+    id: 'ger-mtf-sturz',
+    type: 'mtf',
+    stem: 'Zum Sturzrisiko des alten Patienten im Krankenhaus:',
+    items: [
+      { text: 'Benzodiazepine und Z-Substanzen gehören zu den stärksten beeinflussbaren Faktoren.', correct: true, explanation: 'Sie verdoppeln bis verdreifachen das Risiko und lassen sich sofort absetzen; Sarkopenie und Gangstörung brauchen Monate.' },
+      { text: 'Nach einem Fascia-iliaca-Block ist die erste Mobilisation unbedenklich.', correct: false, explanation: 'Die Quadrizepsschwäche führt dazu, dass der schmerzfreie Patient aufsteht und das Bein nicht trägt; die Mobilisation wird begleitet.' },
+      { text: 'Ein Sturz im letzten Jahr ist einer der stärksten Prädiktoren für einen erneuten Sturz.', correct: true, explanation: 'Deshalb beginnt jede Sturzanamnese mit dieser Frage.' },
+      { text: 'Etwa ein Drittel der über 65-Jährigen stürzt mindestens einmal im Jahr.', correct: true, explanation: 'Im Krankenhaus kommen Delir, Katheter, fremde Umgebung und Blockaden hinzu.' },
+    ],
+  },
+  {
+    id: 'ger-sba-sarkopenie',
+    type: 'sba',
+    stem: 'Mit welchen zwei Untersuchungen lässt sich die funktionelle Reserve eines alten Patienten in wenigen Minuten abschätzen?',
+    options: [
+      'Body-Mass-Index und Albumin',
+      'Handkraftmessung und Timed-up-and-go-Test',
+      'Spirometrie und Blutgasanalyse',
+      'Mini-Cog und Barthel-Index',
+      'Kreatinin und geschätzte glomeruläre Filtrationsrate',
+    ],
+    answer: 1,
+    explanation:
+      'Die Handkraft ist das einfachste Maß der Muskelkraft und Bestandteil der Fried-Kriterien wie der Sarkopeniedefinition; der Timed-up-and-go-Test prüft Mobilität und Gleichgewicht (über 12 s auffällig). Mini-Cog und Barthel-Index erfassen Kognition und Alltagsfunktion, nicht die körperliche Reserve.',
+  },
+  {
+    id: 'ger-mtf-praehabilitation',
+    type: 'mtf',
+    stem: 'Zur Prähabilitation vor elektiven Eingriffen im Alter:',
+    items: [
+      { text: 'Sie umfasst Training, Ernährung, Anämiebehandlung und psychische Vorbereitung.', correct: true, explanation: 'Beim Patienten mit Sarkopenie steht das Krafttraining voran; die Eiweißzufuhr zielt auf 1,2 bis 1,5 g je kg Körpergewicht.' },
+      { text: 'Für die Letalität ist ein Vorteil gut belegt.', correct: false, explanation: 'Belegt sind Verbesserungen von Lungenfunktion und Gehstrecke sowie eine um etwa einen Tag kürzere Verweildauer; harte Endpunkte sind nicht gesichert.' },
+      { text: 'Ein Eisenmangel wird wegen der kurzen Zeit bevorzugt intravenös behandelt.', correct: true, explanation: 'Orales Eisen braucht zu lange, um vor dem Eingriff zu wirken.' },
+      { text: 'Vier bis sechs Wochen Vorlauf sind das übliche Zeitfenster.', correct: true, explanation: 'Das setzt voraus, dass der Patient entsprechend früh in der Prämedikationsambulanz gesehen wird – meist ein organisatorisches Problem.' },
+    ],
+  },
 ]
 
 export default questions

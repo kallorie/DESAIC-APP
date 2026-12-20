@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { autoregFlow, gfrForAge, hrMaxForAge, macFactor, macForAge, organReserve, pao2ForAge } from '../widgets/klinik/models/ger'
+import { autoregFlow, CAPACITY_CRITERIA, FALL_FACTORS, fallRisk, gfrForAge, hrMaxForAge, macFactor, macForAge, organReserve, pao2ForAge } from '../widgets/klinik/models/ger'
 
 describe('MAC im Alter', () => {
   it('entspricht bei 40 Jahren dem Referenzwert', () => {
@@ -76,5 +76,52 @@ describe('Zerebrale Autoregulation', () => {
   it('wird bei sehr niedrigem Druck nicht negativ', () => {
     expect(autoregFlow(0)).toBe(0)
     expect(autoregFlow(10)).toBeGreaterThanOrEqual(0)
+  })
+})
+
+describe('Sturzrisiko', () => {
+  it('summiert die Gewichte der gewählten Faktoren', () => {
+    expect(fallRisk([]).score).toBe(0)
+    expect(fallRisk(['sturz_anamnese', 'benzo']).score).toBe(6)
+  })
+
+  it('teilt in drei Risikostufen', () => {
+    expect(fallRisk([]).group).toBe('niedrig')
+    expect(fallRisk(['sturz_anamnese', 'sehen']).group).toBe('mittel')
+    expect(fallRisk(['sturz_anamnese', 'benzo', 'gang']).group).toBe('hoch')
+  })
+
+  it('weist den Medikamentenanteil aus', () => {
+    const r = fallRisk(['sturz_anamnese', 'benzo'])
+    expect(r.drugShare).toBeCloseTo(0.5, 6)
+    expect(fallRisk(['gang']).drugShare).toBe(0)
+    expect(fallRisk([]).drugShare).toBe(0)
+  })
+
+  it('gewichtet die beeinflussbaren Medikamente spürbar', () => {
+    const drugs = FALL_FACTORS.filter((f) => f.group === 'medikament')
+    expect(drugs.length).toBeGreaterThanOrEqual(5)
+    expect(drugs.reduce((a, f) => a + f.weight, 0)).toBeGreaterThanOrEqual(8)
+  })
+
+  it('vergibt eindeutige Kennungen und gültige Gruppen', () => {
+    const ids = FALL_FACTORS.map((f) => f.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const f of FALL_FACTORS) {
+      expect(['person', 'medikament', 'umgebung']).toContain(f.group)
+      expect(f.weight).toBeGreaterThan(0)
+    }
+  })
+
+  it('ignoriert unbekannte Kennungen', () => {
+    expect(fallRisk(['gibtesnicht']).score).toBe(0)
+  })
+})
+
+describe('Einwilligungsfähigkeit', () => {
+  it('führt die vier Teilfähigkeiten mit je einer Prüffrage', () => {
+    expect(CAPACITY_CRITERIA).toHaveLength(4)
+    expect(CAPACITY_CRITERIA.map((c) => c.id)).toEqual(['verstehen', 'verarbeiten', 'bewerten', 'aeussern'])
+    for (const c of CAPACITY_CRITERIA) expect(c.question.endsWith('?')).toBe(true)
   })
 })
