@@ -120,6 +120,55 @@ const entries: GlossaryEntry[] = [
     section: 'schädelbasis-hirnnerven-und-hirngefäße',
     short: 'Arterienring an der Hirnbasis, der Karotis- und Vertebralisstromgebiet verbindet; oft unvollständig.',
   },
+  {
+    term: 'Bulbocavernosus-Reflex',
+    aliases: ['Bulbokavernosusreflex'],
+    chapter: 'neuroanaesthesie',
+    section: 'eingriffe-an-wirbelsäule-und-rückenmark',
+    short: 'Seine Rückkehr markiert das Ende des spinalen Schocks und erlaubt erst dann die Einschätzung des bleibenden Defizits.',
+  },
+  {
+    term: 'Relaxansresistenz nach Denervierung',
+    aliases: ['Resistenz gegen nichtdepolarisierende Relaxanzien'],
+    chapter: 'neuroanaesthesie',
+    section: 'eingriffe-an-wirbelsäule-und-rückenmark',
+    short: 'Hochregulierte extrajunktionale Acetylcholinrezeptoren schwächen nichtdepolarisierende Relaxanzien und machen Succinylcholin gefährlich.',
+  },
+  {
+    term: 'Druckziel nach Rückenmarkverletzung',
+    aliases: ['MAP-Ziel nach Querschnittverletzung'],
+    chapter: 'neuroanaesthesie',
+    section: 'eingriffe-an-wirbelsäule-und-rückenmark',
+    short: 'Nach akuter Rückenmarkverletzung wird ein MAP von 85 bis 90 mmHg für fünf bis sieben Tage empfohlen; die Evidenz ist schwach.',
+  },
+  {
+    term: 'Elektrokortikographie',
+    aliases: ['ECoG', 'intraoperative Elektrokortikographie'],
+    chapter: 'neuroanaesthesie',
+    section: 'epilepsiechirurgie-und-funktionelle-neurochirurgie',
+    short: 'Ableitung direkt von der Hirnoberfläche zur Lokalisation des Anfallsherdes; Benzodiazepine und höhere Anästhetikadosen unterdrücken sie.',
+  },
+  {
+    term: 'Mikroelektrodenableitung',
+    aliases: ['microelectrode recording', 'MER'],
+    chapter: 'neuroanaesthesie',
+    section: 'epilepsiechirurgie-und-funktionelle-neurochirurgie',
+    short: 'Ableitung einzelner Zellentladungen zur Zielpunktbestimmung bei tiefer Hirnstimulation; verlangt wachen oder nur leicht sedierten Patienten.',
+  },
+  {
+    term: 'Enzyminduzierende Antiepileptika',
+    aliases: ['Phenytoin perioperativ', 'Carbamazepin perioperativ'],
+    chapter: 'neuroanaesthesie',
+    section: 'epilepsiechirurgie-und-funktionelle-neurochirurgie',
+    short: 'Verkürzen durch Enzyminduktion und Rezeptorhochregulation die Wirkdauer nichtdepolarisierender Relaxanzien auf etwa die Hälfte.',
+  },
+  {
+    term: 'Neurostimulator und Elektrochirurgie',
+    aliases: ['implantierter Neurostimulator', 'Vagusnervstimulator perioperativ'],
+    chapter: 'neuroanaesthesie',
+    section: 'epilepsiechirurgie-und-funktionelle-neurochirurgie',
+    short: 'Vor Eingriffen ausschalten, bipolar koagulieren, Neutralelektrode fern platzieren, danach prüfen lassen.',
+  },
 ]
 
 export default entries

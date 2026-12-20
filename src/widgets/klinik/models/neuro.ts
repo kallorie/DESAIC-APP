@@ -175,3 +175,133 @@ export const SODIUM_THERAPY: Record<SodiumDx, string> = {
     'Volumen und Natrium ersetzen (isotone oder hypertone Kochsalzlösung); keine Restriktion, sonst droht nach SAB eine Ischämie.',
   unklar: 'Befunde passen zu keinem der drei Bilder; Osmolalitäten, Bilanz und Medikamente prüfen.',
 }
+
+/* --------------------------------------------------------------------------
+ * Intraoperatives Neuromonitoring: motorisch evozierte Potenziale
+ * ------------------------------------------------------------------------ */
+
+export interface MepInput {
+  /** Volatiles Anästhetikum in MAC. */
+  mac: number
+  /** Propofol-Effektkonzentration in µg/ml. */
+  propofol: number
+  /** Lachgas in Prozent der inspiratorischen Konzentration. */
+  n2o: number
+  /** Neuromuskuläre Blockade als Anteil blockierter Rezeptoren, 0 bis 1. */
+  block: number
+}
+
+export interface MepResult {
+  /** Amplitude relativ zum unbeeinflussten Ausgangswert, 0 bis 1. */
+  amplitude: number
+  /** Ob das Signal für eine Beurteilung ausreicht. */
+  usable: boolean
+  /** Der stärkste dämpfende Einfluss. */
+  dominant: 'volatil' | 'propofol' | 'lachgas' | 'relaxans' | 'keiner'
+}
+
+/**
+ * Dämpfung der MEP-Amplitude durch die Narkose. Volatile Anästhetika wirken
+ * am stärksten auf die synaptische Übertragung im Vorderhorn, Lachgas
+ * überproportional, Propofol deutlich schwächer; eine neuromuskuläre
+ * Blockade dämpft die muskuläre Antwort unmittelbar. Ab etwa 30 Prozent der
+ * Ausgangsamplitude gilt das Signal als nicht mehr sicher beurteilbar.
+ */
+export function mepAmplitude(i: MepInput): MepResult {
+  const fVolatile = Math.exp(-1.8 * i.mac)
+  const fPropofol = Math.exp(-0.12 * i.propofol)
+  const fN2o = Math.exp(-2.4 * (i.n2o / 100))
+  const fBlock = Math.max(0, 1 - i.block)
+  const amplitude = fVolatile * fPropofol * fN2o * fBlock
+  const factors: [MepResult['dominant'], number][] = [
+    ['volatil', fVolatile],
+    ['propofol', fPropofol],
+    ['lachgas', fN2o],
+    ['relaxans', fBlock],
+  ]
+  const weakest = factors.reduce((a, b) => (b[1] < a[1] ? b : a))
+  return { amplitude, usable: amplitude >= 0.3, dominant: weakest[1] > 0.95 ? 'keiner' : weakest[0] }
+}
+
+/* --------------------------------------------------------------------------
+ * Akute Rückenmarkverletzung
+ * ------------------------------------------------------------------------ */
+
+export interface CordInjuryFeature {
+  id: string
+  label: string
+  /** Spinaler Schock: Verlust der Reflexe unmittelbar nach dem Trauma. */
+  spinalerSchock: boolean
+  /** Neurogener Schock: Verlust des Sympathikotonus oberhalb von Th6. */
+  neurogenerSchock: boolean
+}
+
+export const CORD_INJURY_FEATURES: CordInjuryFeature[] = [
+  { id: 'areflexie', label: 'schlaffe Lähmung und Areflexie', spinalerSchock: true, neurogenerSchock: false },
+  { id: 'bulbocavernosus', label: 'erloschener Bulbocavernosus-Reflex', spinalerSchock: true, neurogenerSchock: false },
+  { id: 'hypotonie', label: 'Hypotonie mit warmer Peripherie', spinalerSchock: false, neurogenerSchock: true },
+  { id: 'bradykardie', label: 'Bradykardie trotz Hypotonie', spinalerSchock: false, neurogenerSchock: true },
+  { id: 'poikilothermie', label: 'Poikilothermie', spinalerSchock: false, neurogenerSchock: true },
+]
+
+/**
+ * Risiko einer bedrohlichen Hyperkaliämie nach Succinylcholin bei
+ * Denervierung: Die Hochregulation extrajunktionaler Rezeptoren beginnt etwa
+ * 24 bis 48 Stunden nach dem Ereignis, ist nach einer Woche voll ausgeprägt
+ * und bleibt Monate bestehen.
+ */
+export function succinylcholineRisk(hoursSinceInjury: number): 'sicher' | 'Übergangsbereich' | 'kontraindiziert' {
+  if (hoursSinceInjury < 24) return 'sicher'
+  if (hoursSinceInjury < 48) return 'Übergangsbereich'
+  return 'kontraindiziert'
+}
+
+/* --------------------------------------------------------------------------
+ * Antiepileptika und Muskelrelaxanzien
+ * ------------------------------------------------------------------------ */
+
+export interface AedProfile {
+  id: string
+  label: string
+  /** Enzyminduktion am Cytochrom P450. */
+  inducer: boolean
+  /** Faktor, um den sich die Wirkdauer von Rocuronium ändert. */
+  rocuroniumFactor: number
+  note: string
+}
+
+export const AED_PROFILES: AedProfile[] = [
+  {
+    id: 'keine',
+    label: 'keine Dauertherapie',
+    inducer: false,
+    rocuroniumFactor: 1,
+    note: 'Normale Wirkdauer; Dosierung nach Relaxometrie',
+  },
+  {
+    id: 'phenytoin',
+    label: 'Phenytoin oder Carbamazepin',
+    inducer: true,
+    rocuroniumFactor: 0.45,
+    note: 'Enzyminduktion und Hochregulation der Acetylcholinrezeptoren: Resistenz gegen nichtdepolarisierende Relaxanzien',
+  },
+  {
+    id: 'valproat',
+    label: 'Valproat',
+    inducer: false,
+    rocuroniumFactor: 1,
+    note: 'Keine Induktion; Hemmung der Thrombozytenfunktion und des Harnstoffzyklus beachten',
+  },
+  {
+    id: 'levetiracetam',
+    label: 'Levetiracetam',
+    inducer: false,
+    rocuroniumFactor: 1,
+    note: 'Keine relevanten Interaktionen; daher perioperativ bevorzugt',
+  },
+]
+
+/** Erwartete Wirkdauer von Rocuronium unter einer antiepileptischen Dauertherapie. */
+export function rocuroniumDuration(baselineMin: number, profile: AedProfile) {
+  return baselineMin * profile.rocuroniumFactor
+}
