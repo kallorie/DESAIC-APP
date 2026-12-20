@@ -1,51 +1,30 @@
 import Figure, { type FigureProps } from '../../components/Figure'
+import AnatomyImage, { type AnatomyMark } from '../../components/AnatomyImage'
+import img from '../../assets/anatomie/reflexbogen.webp'
 
 /** Monosynaptischer Dehnungsreflex und polysynaptischer Beugereflex im Vergleich. */
 
+const MARKS: AnatomyMark[] = [
+  { n: 1, x: 12, y: 15, label: <><b>Muskelspindel</b> im M. quadriceps</> },
+  { n: 2, x: 28, y: 16, label: <><b>Ia-Afferenz</b>: Dehnungsreflex, monosynaptisch</> },
+  { n: 3, x: 52, y: 39, label: <><b>Spinalganglion</b> der Hinterwurzel, nur afferente Fasern</> },
+  { n: 4, x: 66, y: 56, label: <><b>α-Motoneuron der Strecker</b>: eine Synapse, Kontraktion des gedehnten Muskels</> },
+  { n: 5, x: 4, y: 70, label: <><b>Nozizeptor</b> der Haut, Aδ- und C-Faser: Beugereflex, polysynaptisch</> },
+  { n: 6, x: 77, y: 45, label: <><b>Interneurone</b>, über mehrere Segmente</> },
+  { n: 7, x: 77, y: 63, label: <><b>α-Motoneuron der Beuger</b>: Beuger an, Strecker gehemmt</> },
+  { n: 8, x: 56, y: 75, label: <><b>Vorderwurzel</b>, nur efferente Fasern</> },
+]
+
 export default function ReflexArcs(props: FigureProps) {
-  const cordX = 430
   return (
     <Figure title="Monosynaptischer und polysynaptischer Reflexbogen" {...props}>
-      <svg viewBox="0 0 720 280" className="chart" role="img" aria-label="Reflexbögen im Rückenmark">
-        <rect x={cordX} y={20} width={120} height={225} rx={50} fill="var(--fig-tissue)" opacity={0.18} />
-        <text x={cordX + 60} y={16} textAnchor="middle" className="fig-label">
-          Rückenmark
-        </text>
-
-        <text x={20} y={46} className="fig-value" style={{ fontSize: 14 }}>
-          Dehnungsreflex, monosynaptisch
-        </text>
-        <text x={20} y={66} className="fig-note">
-          Muskelspindel · Ia-Afferenz
-        </text>
-        <path d={`M 150 76 H ${cordX + 35}`} stroke="var(--fig-ven)" strokeWidth={2.5} fill="none" markerEnd="" />
-        <circle cx={cordX + 45} cy={76} r={7} fill="var(--fig-ven)" />
-        <path d={`M ${cordX + 52} 86 V 108 H 150`} stroke="var(--fig-art)" strokeWidth={2.5} fill="none" />
-        <text x={20} y={128} className="fig-note">
-          α-Motoneuron · Kontraktion
-        </text>
-        <text x={cordX + 70} y={80} className="fig-note">
-          eine Synapse
-        </text>
-
-        <text x={20} y={164} className="fig-value" style={{ fontSize: 14 }}>
-          Beugereflex, polysynaptisch
-        </text>
-        <text x={20} y={184} className="fig-note">
-          Nozizeptor · Aδ- und C-Faser
-        </text>
-        <path d={`M 150 194 H ${cordX + 20}`} stroke="var(--fig-ven)" strokeWidth={2.5} fill="none" />
-        {[0, 1, 2].map((i) => (
-          <circle key={i} cx={cordX + 30 + i * 22} cy={194} r={6} fill="var(--fig-cond)" />
-        ))}
-        <path d={`M ${cordX + 82} 204 V 226 H 150`} stroke="var(--fig-art)" strokeWidth={2.5} fill="none" />
-        <text x={20} y={246} className="fig-note">
-          Beuger an, Strecker gehemmt
-        </text>
-        <text x={cordX + 20} y={178} className="fig-note">
-          Interneurone, mehrere Segmente
-        </text>
-      </svg>
+      <AnatomyImage
+        src={img}
+        width={1600}
+        height={848}
+        alt="Kniegelenk mit Muskelspindel und Hautnozizeptor, verbunden über Hinter- und Vorderwurzel mit dem Rückenmarksquerschnitt"
+        marks={MARKS}
+      />
       <p className="muted small">
         Der Dehnungsreflex läuft über eine einzige Synapse zwischen Ia-Afferenz und α-Motoneuron; seine Latenz beträgt wenige
         Millisekunden, und er ist durch Anästhetika erst spät zu unterdrücken. Der nozizeptive Beugereflex schaltet über Interneurone mehrere
