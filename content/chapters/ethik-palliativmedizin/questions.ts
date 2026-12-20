@@ -156,6 +156,58 @@ const questions: Question[] = [
     answer: 1,
     explanation: 'Setting, Perception, Invitation, dann Knowledge, Emotions, Strategy and Summary.',
   },
+  {
+    id: 'ep-mtf-zwischenfall',
+    type: 'mtf',
+    stem: 'Zum Vorgehen nach einem Schadensereignis in der Anästhesie:',
+    items: [
+      { text: 'Die beteiligte Person führt die Narkose möglichst selbst zu Ende, um die Kontinuität zu wahren.', correct: false, explanation: 'Wer unmittelbar betroffen ist, wird abgelöst: zum Schutz des Patienten und der Person.' },
+      { text: 'Das erste Gespräch mit dem Patienten nennt den Verlauf und die nächsten Schritte, nicht die vermutete Ursache.', correct: true, explanation: 'Eine vorschnelle Ursachenzuweisung schadet allen, auch dem Patienten.' },
+      { text: 'Ein Ausdruck des Bedauerns ist rechtlich ein Schuldeingeständnis.', correct: false, explanation: 'Er ist es nicht; Bedauern über das Geschehene ist menschlich geboten.' },
+      { text: 'Beteiligte Geräte werden gesichert und nicht zurückgesetzt.', correct: true, explanation: 'Sie sind Teil der Aufklärung des Ereignisses; Daten können sonst verloren gehen.' },
+      { text: 'Ein Meldesystem für kritische Ereignisse erfasst nur Ereignisse mit eingetretenem Schaden.', correct: false, explanation: 'Beinahe-Ereignisse zeigen dieselben Schwachstellen ohne Schaden und werden ebenfalls gemeldet.' },
+    ],
+  },
+  {
+    id: 'ep-sba-secondvictim',
+    type: 'sba',
+    stem: 'Eine Kollegin war an einem Zwischenfall mit schwerem Schaden beteiligt und wirkt erschüttert. Was ist der beste nächste Schritt?',
+    options: [
+      'Sie aus der laufenden Versorgung ablösen und noch am selben Tag ein Gespräch anbieten',
+      'Sie weiterarbeiten lassen, damit sie nicht grübelt',
+      'Das Ereignis im Team nicht ansprechen, um sie zu schonen',
+      'Sie sofort schriftlich zur Stellungnahme auffordern',
+      'Sie bis zum Abschluss der Untersuchung vom Dienst suspendieren',
+    ],
+    answer: 0,
+    explanation: 'Ablösung, frühe kollegiale Ansprache und die Feststellung, dass eine Untersuchung keine Vorverurteilung ist, sind die wirksamen Maßnahmen für das zweite Opfer.',
+  },
+  {
+    id: 'ep-mtf-forschung',
+    type: 'mtf',
+    stem: 'Zur klinischen Forschung am Patienten:',
+    items: [
+      { text: 'Eine randomisierte Studie setzt voraus, dass kein Arm als überlegen bekannt ist.', correct: true, explanation: 'Das ist die Gleichwertigkeit; sobald sie entfällt, wird die Studie beendet.' },
+      { text: 'Die Aufklärung trennt, was ohnehin geschähe, von dem, was nur wegen der Studie geschieht.', correct: true, explanation: 'Sonst verschwimmen Behandlung und Forschung.' },
+      { text: 'Der Rücktritt von der Teilnahme darf die weitere Behandlung beeinflussen.', correct: false, explanation: 'Er ist jederzeit und ohne Nachteil möglich.' },
+      { text: 'Negative Ergebnisse müssen nicht veröffentlicht werden.', correct: false, explanation: 'Auch sie werden veröffentlicht, sonst entsteht ein verzerrtes Bild der Evidenz.' },
+      { text: 'Für die Notfallforschung gibt es eng begrenzte Ausnahmen mit nachträglicher Einwilligung.', correct: true, explanation: 'Gebunden an geringe Belastung und an einen nicht anders erreichbaren Erkenntnisgewinn.' },
+    ],
+  },
+  {
+    id: 'ep-sba-priorisierung',
+    type: 'sba',
+    stem: 'Zwei Patienten benötigen gleichzeitig das letzte freie Intensivbett. Welches Kriterium ist ethisch tragfähig?',
+    options: [
+      'Die Aussicht auf Erfolg der Intensivbehandlung',
+      'Das Lebensalter als alleiniges Kriterium',
+      'Der berufliche oder gesellschaftliche Beitrag',
+      'Die Reihenfolge des Eintreffens unabhängig vom Zustand',
+      'Der Wunsch der Angehörigen',
+    ],
+    answer: 0,
+    explanation: 'Entschieden wird nach Dringlichkeit und Erfolgsaussicht, im Mehraugenprinzip und dokumentiert; der soziale Wert eines Menschen ist kein Kriterium.',
+  },
 ]
 
 export default questions

@@ -23,6 +23,15 @@ const cards: Flashcard[] = [
   { id: 'ep-rasseln', front: 'Rasselatmung?', back: 'Lagerung, Flüssigkeit reduzieren, Angehörige aufklären, Anticholinergika (Butylscopolamin, Glycopyrronium); kein routinemäßiges Absaugen.' },
   { id: 'ep-sedierung', front: 'Palliative Sedierung?', back: 'Bei therapierefraktären Symptomen, Teamentscheidung und Einwilligung; Midazolam erste Wahl; so tief wie nötig; Opioide nicht als Sedativa.' },
   { id: 'ep-spikes', front: 'SPIKES?', back: 'Setting, Perception, Invitation, Knowledge, Emotions, Strategy and Summary.' },
+  { id: 'ep-zwischenfall-reihenfolge', front: 'Reihenfolge nach einem Zwischenfall?', back: 'Patient versorgen, Beteiligte ablösen, offen mitteilen, dokumentieren und Geräte sichern, melden, Team begleiten, aufarbeiten.' },
+  { id: 'ep-disclosure', front: 'Was gehört in das erste Gespräch nach einem Schadensereignis?', back: 'Was geschehen ist, was es bedeutet, was jetzt getan wird, Ausdruck des Bedauerns. Keine Ursachenvermutung, keine Schuldzuweisung.' },
+  { id: 'ep-second-victim', front: 'Zweites Opfer: was hilft?', back: 'Sofortige Ablösung, Gespräch am selben Tag, kollegiale Ansprechperson, klare Aussage, dass die Untersuchung keine Vorverurteilung ist.' },
+  { id: 'ep-just-culture', front: 'Gerechte Fehlerkultur: drei Kategorien?', back: 'Menschliches Versehen (Trost, System ändern), riskantes Verhalten (Gespräch, Anreize ändern), bewusste Missachtung (Konsequenz).' },
+  { id: 'ep-cirs', front: 'Was macht ein Meldesystem wirksam?', back: 'Anonym, sanktionsfrei, mit Rückmeldung; auch Beinahe-Ereignisse werden gemeldet.' },
+  { id: 'ep-mum', front: 'Was macht eine M&M-Konferenz wirksam?', back: 'Entpersonalisierte Falldarstellung, Frage nach den damaligen Bedingungen, am Ende benannte Maßnahme mit Verantwortlichem und Termin.' },
+  { id: 'ep-equipoise', front: 'Gleichwertigkeit (Äquipoise)?', back: 'Randomisierung ist nur zulässig, solange nicht bekannt ist, welcher Arm überlegen ist. Sonst wird die Studie beendet.' },
+  { id: 'ep-studie-einwilligung', front: 'Einwilligung in eine Studie: Besonderheiten?', back: 'Trennung von Behandlung und Forschung, Bedenkzeit, Schriftform, jederzeitiger Rücktritt ohne Nachteil, Vorsicht bei Abhängigkeit.' },
+  { id: 'ep-triage', front: 'Kriterien der Priorisierung knapper Ressourcen?', back: 'Dringlichkeit und Erfolgsaussicht. Nicht: Alter allein, Behinderung, Herkunft, sozialer Wert. Mehraugenprinzip, Dokumentation, Überprüfung.' },
 ]
 
 export default cards
