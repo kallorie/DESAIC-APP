@@ -18,7 +18,8 @@ const meta: ChapterMeta = {
       url: 'https://pubmed.ncbi.nlm.nih.gov/30312372/',
     },
   ],
-  minutes: 80,
+  minutes: 40,
+  practiceMinutes: 35,
   version: 2,
 }
 

@@ -16,7 +16,8 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 21 Anesthesia for Patients with Cardiovascular Disease' },
     { book: 'esc_ncs2022', chapter: '2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery', url: 'https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/non-cardiac-surgery/' },
   ],
-  minutes: 50,
+  minutes: 25,
+  practiceMinutes: 30,
   version: 1,
 }
 

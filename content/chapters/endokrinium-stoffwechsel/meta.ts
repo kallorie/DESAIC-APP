@@ -11,7 +11,8 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 34 Anesthesia for Patients with Endocrine Disease' },
     { book: 'striebel', chapter: 'Kap. 21 Endokrine Erkrankungen und Anästhesie' },
   ],
-  minutes: 100,
+  minutes: 50,
+  practiceMinutes: 45,
   version: 2,
 }
 

@@ -127,6 +127,26 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'PMC Zahnschäden in der Anästhesie',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6465742/',
   },
+  hrs_ica: {
+    title: 'Club International Ascites: Diagnosis and management of hepatorenal syndrome (HRS-AKI). PMC, National Library of Medicine',
+    short: 'PMC Hepatorenales Syndrom',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8637104/',
+  },
+  crrt_dosing: {
+    title: 'Antimicrobial dosing during continuous renal replacement therapy. PMC, National Library of Medicine',
+    short: 'PMC Dosierung unter CRRT',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7079471/',
+  },
+  portal_hypertension: {
+    title: 'Portal hypertension: pressure gradient, variceal bleeding and ascites management. PMC, National Library of Medicine',
+    short: 'PMC Portale Hypertension',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9099117/',
+  },
+  acute_liver_failure: {
+    title: 'Acute liver failure: intensive care management, cerebral oedema and transplantation criteria. PMC, National Library of Medicine',
+    short: 'PMC Akutes Leberversagen',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6396327/',
+  },
   pris: {
     title: 'Singh, Anjankar: Propofol-Related Infusion Syndrome. StatPearls, National Library of Medicine',
     short: 'StatPearls PRIS',
@@ -244,5 +264,18 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
   ewgsop2: {
     title: 'Cruz-Jentoft et al.: Sarcopenia – revised European consensus on definition and diagnosis (EWGSOP2), Age Ageing 2019',
     short: 'EWGSOP2',
+  },
+  or_fire_advisory: {
+    title: 'American Society of Anesthesiologists Task Force: Practice Advisory for the Prevention and Management of Operating Room Fires (Update), Anesthesiology 2013',
+    short: 'ASA Advisory OR Fires 2013',
+  },
+  eras_esophagectomy: {
+    title: 'Low et al.: Guidelines for Perioperative Care in Esophagectomy – Enhanced Recovery After Surgery (ERAS) Society Recommendations, World J Surg 2019',
+    short: 'ERAS Ösophagektomie 2019',
+  },
+  erc_special2021: {
+    title: 'Lott et al.: European Resuscitation Council Guidelines 2021 – Cardiac arrest in special circumstances. Resuscitation 2021;161:152–219',
+    short: 'ERC 2021 Sondersituationen',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/33773826/',
   },
 }

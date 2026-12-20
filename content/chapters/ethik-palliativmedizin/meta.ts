@@ -24,7 +24,8 @@ const meta: ChapterMeta = {
     },
     { book: 'zwissler', chapter: 'Kap. 155 Patientenverfügungsgesetz', pages: '2140–2144' },
   ],
-  minutes: 45,
+  minutes: 25,
+  practiceMinutes: 25,
   version: 1,
 }
 

@@ -109,7 +109,7 @@ export default function ChapterPage() {
       <header className="chapter-head">
         <h1>{chapter.title}</h1>
         <p className="muted">
-          {chapter.summary} · ca. {chapter.minutes} min
+          {chapter.summary} · ca. {chapter.minutes} min lesen, dazu {chapter.practiceMinutes} min für Fragen und Karten
         </p>
         <ProgressBar value={progress} />
         <DepthControl

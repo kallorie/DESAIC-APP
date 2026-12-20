@@ -33,7 +33,8 @@ const meta: ChapterMeta = {
       chapter: 'Kap. 29 Anesthesia for Patients with Neuromuscular Disease',
     },
   ],
-  minutes: 75,
+  minutes: 40,
+  practiceMinutes: 55,
   version: 2,
 }
 

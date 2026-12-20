@@ -26,7 +26,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/cardiovascular-system/Chapter-0284/concept-mean-systemic-filling-pressure',
     },
   ],
-  minutes: 100,
+  minutes: 45,
+  practiceMinutes: 40,
   version: 3,
 }
 

@@ -114,3 +114,125 @@ export function etco2Trend(t: number, tRosc: number): number {
   if (t < tRosc) return 22 + 6 * Math.min(1, t / 60)
   return 28 + 14 * (1 - Math.exp(-(t - tRosc) / 8))
 }
+
+/* ------------------------------------------------------------------ *
+ * Traumatischer Kreislaufstillstand
+ * ------------------------------------------------------------------ */
+
+export interface TraumaCause {
+  id: 'hypovolaemie' | 'oxygenierung' | 'spannungspneumothorax' | 'tamponade'
+  letter: string
+  label: string
+  sign: string
+  action: string
+  /** Kurzform für die Abbildung, je Zeile wenige Wörter. */
+  brief: string[]
+}
+
+/** HOTT: die vier behandelbaren Ursachen des traumatischen Kreislaufstillstands. */
+export const TRAUMA_CAUSES: TraumaCause[] = [
+  {
+    id: 'hypovolaemie',
+    letter: 'H',
+    label: 'Hypovolämie',
+    sign: 'äußere Blutung, instabiles Becken, gespanntes Abdomen, leere Vena cava im Ultraschall',
+    action: 'Blutung komprimieren, Beckenschlinge, Tourniquet, Transfusion von Erythrozyten und Plasma, Tranexamsäure, operative Blutstillung',
+    brief: ['Blutung komprimieren', 'Beckenschlinge, Tourniquet', 'Erythrozyten und Plasma', 'Tranexamsäure'],
+  },
+  {
+    id: 'oxygenierung',
+    letter: 'O',
+    label: 'Oxygenierung',
+    sign: 'Atemwegsverlegung, Aspiration, Thoraxtrauma, Hypoxie vor dem Stillstand',
+    action: 'Atemweg sichern, mit hohem Sauerstoffanteil beatmen, Tubuslage und Beatmungsdrücke prüfen',
+    brief: ['Atemweg sichern', 'hoher Sauerstoffanteil', 'Tubuslage prüfen', 'Beatmungsdruck prüfen'],
+  },
+  {
+    id: 'spannungspneumothorax',
+    letter: 'T',
+    label: 'Spannungspneumothorax',
+    sign: 'fehlendes Atemgeräusch, hoher Beatmungsdruck, gestaute Halsvenen, fehlendes Pleuragleiten',
+    action: 'beidseitige Thorakostomie, danach Thoraxdrainagen; die Nadeldekompression ist bei beatmeten Patienten unzuverlässig',
+    brief: ['beidseitige', 'Thorakostomie', 'dann Drainagen', 'Nadel unzuverlässig'],
+  },
+  {
+    id: 'tamponade',
+    letter: 'T',
+    label: 'Herzbeuteltamponade',
+    sign: 'penetrierende Verletzung nahe am Herzen, Perikarderguss im Ultraschall, elektrische Aktivität ohne Auswurf',
+    action: 'Notfallthorakotomie mit Perikarderöffnung; die Punktion entlastet geronnenes Blut nicht',
+    brief: ['Notfallthorakotomie', 'Perikard eröffnen', 'Punktion hilft nicht', 'geronnenes Blut'],
+  },
+]
+
+export type TraumaMechanism = 'penetrierend-thorakal' | 'penetrierend-extrathorakal' | 'stumpf'
+
+export interface ThoracotomyInput {
+  mechanism: TraumaMechanism
+  /** Zeit seit dem Pulsverlust in Minuten. */
+  downtime: number
+  /** Lebenszeichen bei Eintreffen: Pupillenreaktion, Atembewegung, Bewegung, elektrische Aktivität. */
+  signsOfLife: boolean
+}
+
+export interface ThoracotomyResult {
+  /** Zeitgrenze in Minuten, innerhalb derer die Thorakotomie Aussicht auf Erfolg hat. */
+  limit: number
+  indicated: boolean
+  verdict: 'indiziert' | 'erwägen' | 'aussichtslos'
+  reason: string
+}
+
+/**
+ * Zeitfenster der Notfallthorakotomie nach den Leitlinien des ERC: bis etwa 15 min
+ * nach Pulsverlust beim penetrierenden Thoraxtrauma, bis etwa 10 min sonst. Ohne
+ * Lebenszeichen und jenseits des Fensters ist sie aussichtslos.
+ */
+export function thoracotomyIndication({ mechanism, downtime, signsOfLife }: ThoracotomyInput): ThoracotomyResult {
+  const limit = mechanism === 'penetrierend-thorakal' ? 15 : 10
+  if (downtime > limit) {
+    return {
+      limit,
+      indicated: false,
+      verdict: 'aussichtslos',
+      reason: `Mehr als ${limit} min nach dem Pulsverlust ist ein Überleben nach Thorakotomie nicht mehr beschrieben.`,
+    }
+  }
+  if (mechanism === 'penetrierend-thorakal') {
+    return {
+      limit,
+      indicated: true,
+      verdict: 'indiziert',
+      reason: signsOfLife
+        ? 'Penetrierendes Thoraxtrauma mit Lebenszeichen: beste Überlebensaussicht, sofortige Thorakotomie mit Perikarderöffnung.'
+        : 'Penetrierendes Thoraxtrauma innerhalb des Zeitfensters: Thorakotomie auch ohne Lebenszeichen, solange ein erfahrenes Team bereitsteht.',
+    }
+  }
+  if (signsOfLife) {
+    return {
+      limit,
+      indicated: true,
+      verdict: 'erwägen',
+      reason:
+        mechanism === 'stumpf'
+          ? 'Stumpfes Trauma mit Lebenszeichen: Thorakotomie nur bei sofort verfügbarem Team, die Überlebensrate bleibt sehr niedrig.'
+          : 'Penetrierende Verletzung außerhalb des Thorax: Thorakotomie zur Aortenabklemmung erwägen, wenn die Blutung unterhalb des Zwerchfells liegt.',
+    }
+  }
+  return {
+    limit,
+    indicated: false,
+    verdict: 'aussichtslos',
+    reason: 'Ohne Lebenszeichen und ohne penetrierende Thoraxverletzung überwiegt der Schaden für das Team den erwartbaren Nutzen.',
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Kreislaufstillstand nach Herzchirurgie
+ * ------------------------------------------------------------------ */
+
+/** Zeitziel für die Resternotomie nach erfolglosen Erstmaßnahmen, in Minuten. */
+export const RESTERNOTOMY_TARGET = 5
+
+/** Die drei gestapelten Schocks vor Beginn der Thoraxkompression bei beobachtetem Kammerflimmern. */
+export const STACKED_SHOCKS = 3

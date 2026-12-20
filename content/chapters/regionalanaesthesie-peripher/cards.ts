@@ -124,6 +124,51 @@ const cards: Flashcard[] = [
   { id: 'an-plexus-brachialis', front: 'Aufbau des Plexus brachialis?', back: 'Wurzeln C5–Th1 → Trunci (superior, medius, inferior) → Divisionen → Faszikel (lateral, medial, posterior zur A. axillaris) → Endäste.' },
   { id: 'an-faszikel', front: 'Endäste der Faszikel?', back: 'Lateral: N. musculocutaneus, Anteil N. medianus\nMedial: N. ulnaris, Anteil N. medianus\nPosterior: N. radialis, N. axillaris' },
   { id: 'an-dermatome', front: 'Dermatom-Landmarken?', back: 'C4 Schulter, Th4 Mamille, Th6 Xiphoid, Th10 Nabel, L1 Leiste, S1 lateraler Fußrand' },
+  {
+    id: 'rp-punctum',
+    front: 'Punctum nervosum und Plexus cervicalis?',
+    back: 'Mitte des Hinterrands des M. sternocleidomastoideus; dort treten N. occipitalis minor, N. auricularis magnus, N. transversus colli und Nn. supraclaviculares aus (C1–C4).',
+  },
+  {
+    id: 'rp-hals-tiefen',
+    front: 'Drei Tiefen der Plexus-cervicalis-Blockade?',
+    back: 'Oberflächlich subkutan: sicher, Standard.\nIntermediär unter der Lamina superficialis: wirksamer, ebenso sicher.\nTief an den Querfortsätzen C2–C4: kein belegter Vorteil, dafür Phrenikus- und Rekurrensparese, A. vertebralis, hohe Spinalanästhesie.',
+  },
+  {
+    id: 'rp-karotis-wach',
+    front: 'Karotisendarteriektomie am wachen Patienten?',
+    back: 'Oberflächlicher oder intermediärer Plexus-cervicalis-Block, Patient spricht und drückt einen Ball zur neurologischen Überwachung. Die Karotisgabel (N. glossopharyngeus) infiltriert der Operateur. Umstieg auf Allgemeinanästhesie jederzeit möglich halten.',
+  },
+  {
+    id: 'rp-skalpblock',
+    front: 'Skalpblock: welche Nerven?',
+    back: 'Beidseits sechs Nerven: N. supraorbitalis und N. supratrochlearis (V1), N. zygomaticotemporalis (V2), N. auriculotemporalis (V3), N. occipitalis major (C2), N. occipitalis minor.\nDazu Pinstellen infiltrieren, Gesamtdosis rechnen, Adrenalin zusetzen.',
+  },
+  {
+    id: 'rp-gesichtspunkte',
+    front: 'Austrittspunkte im Gesicht?',
+    back: 'N. supraorbitalis am Orbitaoberrand, N. infraorbitalis 1 cm unter dem Orbitarand, N. mentalis zwischen den Prämolaren – alle drei auf einer senkrechten Linie durch die Pupille. 1–2 ml je Nerv.',
+  },
+  {
+    id: 'rp-kern-mantel',
+    front: 'Kern-Mantel-Anordnung?',
+    back: 'Das Lokalanästhetikum diffundiert von außen nach innen: Mantelfasern fallen zuerst aus. Am Plexus brachialis liegen die distalen Fasern außen, deshalb wird die Hand oft vor dem Oberarm taub.',
+  },
+  {
+    id: 'rp-differenziell',
+    front: 'Reihenfolge des Ausfalls bei der Nervenblockade?',
+    back: 'Sympathisch (B-Fasern) → Temperatur und Schmerz → Berührung → Motorik. Rückbildung umgekehrt.\nFolge: Eine warme Hand belegt noch keine Schnittfähigkeit.',
+  },
+  {
+    id: 'rp-ausgespart',
+    front: 'Regelhaft ausgesparte Gebiete?',
+    back: 'Axillär: N. musculocutaneus (im M. coracobrachialis ergänzen).\nInterskalenär: Ulnarisgebiet C8/Th1.\nPopliteal: N. saphenus (am Adduktorenkanal ergänzen).',
+  },
+  {
+    id: 'rp-rescue',
+    front: 'Unvollständige Blockade: Vorgehen?',
+    back: 'Vor 20 min abwarten.\nEin fehlendes Gebiet: diesen Nerv gezielt mit kleinem Volumen ergänzen.\nMehrere Gebiete: Nadel neu platzieren, Infiltration oder Verfahrenswechsel.\nAb etwa 90 % der Höchstdosis: Allgemeinanästhesie statt weiterer Spritze.',
+  },
 ]
 
 export default cards

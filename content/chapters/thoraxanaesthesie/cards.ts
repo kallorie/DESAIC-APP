@@ -13,13 +13,8 @@ const cards: Flashcard[] = [
   },
   {
     id: 'vo2max',
-    front: 'VO₂max vor Lungenresektion?',
-    back: 'Über 20 ml/kg/min: geringes Risiko.\nUnter 10 ml/kg/min: hohes Risiko.',
-  },
-  {
-    id: 'treppen',
-    front: 'Treppensteigen als Test?',
-    back: 'Wer 2–3 Stockwerke steigen kann, hat ein geringeres Risiko; weniger als 2 Stockwerke: erhöhtes Risiko.',
+    front: 'Belastungstests vor Lungenresektion?',
+    back: 'VO₂max über 20 ml/kg/min: geringes Risiko, unter 10 ml/kg/min: hohes Risiko.\nTreppensteigen: 2–3 Stockwerke sprechen für ein geringeres, weniger als 2 für ein erhöhtes Risiko.',
   },
   {
     id: 'rauchstopp',
@@ -38,13 +33,8 @@ const cards: Flashcard[] = [
   },
   {
     id: 'seitenlage-wach',
-    front: 'Seitenlage wach?',
-    back: 'Untere Lunge: mehr Perfusion und mehr Ventilation (wirksameres Zwerchfell) → V/Q ausgeglichen.',
-  },
-  {
-    id: 'seitenlage-narkose',
-    front: 'Seitenlage in Narkose?',
-    back: 'FRC ↓: obere Lunge auf günstigerem Teil der Compliancekurve → mehr Ventilation oben, Perfusion bleibt unten → Mismatch. Offener Thorax und Relaxierung verstärken.',
+    front: 'Seitenlage wach und in Narkose?',
+    back: 'Wach: untere Lunge mehr Perfusion und mehr Ventilation (wirksameres Zwerchfell) → V/Q ausgeglichen.\nNarkose: FRC ↓, obere Lunge auf dem günstigeren Teil der Compliancekurve → mehr Ventilation oben, Perfusion bleibt unten → Mismatch; offener Thorax und Relaxierung verstärken ihn.',
   },
   {
     id: 'mediastinalpendeln',
@@ -73,13 +63,8 @@ const cards: Flashcard[] = [
   },
   {
     id: 'dlt-flach',
-    front: 'Doppellumentubus zu flach?',
-    back: 'Bronchialer Cuff auf der Carina: tracheales Lumen beatmet nicht, bronchiales Lumen beatmet beide Seiten. Vorschieben.',
-  },
-  {
-    id: 'dlt-tief',
-    front: 'Doppellumentubus zu tief?',
-    back: 'Linker Oberlappen verlegt, einseitiges Atemgeräusch über das bronchiale Lumen. Zurückziehen.',
+    front: 'Doppellumentubus zu flach oder zu tief?',
+    back: 'Zu flach: bronchialer Cuff auf der Carina, tracheales Lumen beatmet nicht, bronchiales Lumen beatmet beide Seiten → vorschieben.\nZu tief: linker Oberlappen verlegt, einseitiges Atemgeräusch über das bronchiale Lumen → zurückziehen.',
   },
   {
     id: 'blocker',
@@ -156,10 +141,38 @@ const cards: Flashcard[] = [
     front: 'Massive Hämoptyse?',
     back: 'Über 500–600 ml in 24 h, Tod meist durch Asphyxie. Blutende Seite nach unten, RSI, Doppellumentubus oder Blocker, notfalls Einlumentubus in den gesunden Hauptbronchus.',
   },
-  { id: 'an-trachea-masse', front: 'Maße von Trachea und Hauptbronchien beim Erwachsenen?', back: 'Trachea 10–13 cm, Ø 15–20 mm, Carina Th4/5\nRechter Hauptbronchus etwa 2,5 cm, 20–25°\nLinker Hauptbronchus etwa 5 cm, 40–45°' },
-  { id: 'an-rul', front: 'Abgang des rechten Oberlappenbronchus?', back: '1,5–2 cm nach der Carina, selten direkt aus der Trachea; Grund für linksseitige Doppellumentuben.' },
-  { id: 'an-interkostal', front: 'Lage des interkostalen Gefäß-Nerven-Bündels?', back: 'Im Sulcus costae am Unterrand der Rippe, von kranial Vene, Arterie, Nerv; Punktion am Oberrand der unteren Rippe.' },
-  { id: 'an-phrenicus', front: 'Ursprung des N. phrenicus?', back: 'C3–C5; verläuft auf dem M. scalenus anterior; beim Interskalenusblock fast immer mitbetroffen.' },
+  { id: 'an-trachea-masse', front: 'Maße von Trachea und Hauptbronchien beim Erwachsenen?', back: 'Trachea 10–13 cm, Ø 15–20 mm, Carina Th4/5\nRechter Hauptbronchus etwa 2,5 cm, 20–25°, Oberlappenabgang 1,5–2 cm nach der Carina (Grund für linksseitige Doppellumentuben)\nLinker Hauptbronchus etwa 5 cm, 40–45°' },
+  { id: 'an-interkostal', front: 'Interkostalbündel und N. phrenicus?', back: 'Bündel im Sulcus costae am Unterrand der Rippe, von kranial Vene, Arterie, Nerv; Punktion am Oberrand der unteren Rippe.\nN. phrenicus aus C3–C5, auf dem M. scalenus anterior; beim Interskalenusblock fast immer mitbetroffen.' },
+  {
+    id: 'th-starr-beatmung',
+    front: 'Starre Bronchoskopie: Beatmungsformen?',
+    back: 'Offenes System ohne verlässliche Kapnographie. Vier Formen: Apnoeoxygenierung, Jet-Ventilation, erhaltene Spontanatmung, kontrollierte Beatmung über das Instrument. Narkose als TIVA, weil volatile Anästhetika nicht dosiert und gemessen werden können.',
+  },
+  {
+    id: 'th-jet',
+    front: 'Jet-Ventilation: Hauptgefahr?',
+    back: 'Barotrauma bis zum Spannungspneumothorax, wenn der Ausstrom durch Tumor, Sekret oder Blut behindert ist. Thorax beobachten, bei Druckanstieg pausieren; CO₂ nur über Blutgase beurteilbar.',
+  },
+  {
+    id: 'th-stenose',
+    front: 'Zentrale Atemwegsstenose: warum Spontanatmung?',
+    back: 'Überdruck drückt die weiche Wand zusammen und verengt weiter; der negative Pleuradruck der Spontanatmung hält sie offen. Einleitung langsam, tief, ohne Relaxans, starres Bronchoskop bereit, nach Möglichkeit extrakorporale Option. Dieselbe Logik beim Fremdkörper.',
+  },
+  {
+    id: 'th-brand',
+    front: 'Atemwegsbrand: Vorbeugung und Vorgehen?',
+    back: 'Vorbeugung: FiO₂ unter 0,3 mit etwa einer Minute Auswaschzeit, kein Lachgas, laserfester Tubus, Cuff mit gefärbter Kochsalzlösung.\nBrandfall: Gase trennen, Tubus heraus, Kochsalzlösung hinein, dann bronchoskopieren und reintubieren – erst danach wieder Sauerstoff.',
+  },
+  {
+    id: 'th-hochzug',
+    front: 'Magenhochzug: Kreislaufziel?',
+    back: 'Die Spitze lebt nur noch von der rechten gastroepiploischen Arkade und dem submukösen Netz. MAP um 70 mmHg, aber niedrige Noradrenalindosis statt großzügiger Volumengabe; Bilanz unter etwa zwei bis drei Litern, weil Wandödem den Abfluss behindert. Thorakaler PDK Th6–Th8, Extubation im Saal; seine Hypotonie wird mit Noradrenalin, nicht mit Volumen beantwortet.',
+  },
+  {
+    id: 'th-anastomose',
+    front: 'Ösophagusresektion: Komplikationen?',
+    back: 'Anastomoseninsuffizienz (Tag 3–7: neues Vorhofflimmern, steigende Entzündungswerte, Tachykardie, schlechtere Oxygenierung), Rekurrensparese beim zervikalen Zugang, Chylothorax, Vorhofflimmern. Magensonde nie blind vorschieben oder wechseln.',
+  },
 ]
 
 export default cards

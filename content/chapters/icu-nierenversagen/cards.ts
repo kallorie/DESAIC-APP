@@ -33,13 +33,8 @@ const cards: Flashcard[] = [
   },
   {
     id: 'nv-wirksam',
-    front: 'Was schützt die Niere nachweislich?',
-    back: 'Perfusionsdruck sichern, Volumen nach Bedarf, Überwässerung vermeiden, HES meiden, Nephrotoxine absetzen, Dosierungen anpassen.',
-  },
-  {
-    id: 'nv-unwirksam',
-    front: 'Was schützt die Niere nicht?',
-    back: 'Dopamin in Nierendosis, Furosemid, Mannit, Acetylcystein, Theophyllin.',
+    front: 'Was schützt die Niere, was nicht?',
+    back: 'Wirksam: Perfusionsdruck sichern, Volumen nach Bedarf, Überwässerung vermeiden.\nWirksam: HES meiden, Nephrotoxine absetzen, Dosierungen anpassen.\nUnwirksam: Dopamin in Nierendosis, Furosemid, Mannit.\nUnwirksam: Acetylcystein, Theophyllin.',
   },
   {
     id: 'nv-furosemid',
@@ -68,13 +63,8 @@ const cards: Flashcard[] = [
   },
   {
     id: 'nv-diffusion',
-    front: 'Diffusion bei Nierenersatz?',
-    back: 'Stofftransport entlang des Konzentrationsgefälles zum Dialysat im Gegenstrom; effektiv für kleine Moleküle.',
-  },
-  {
-    id: 'nv-konvektion',
-    front: 'Konvektion bei Nierenersatz?',
-    back: 'Druckgetriebener Wasserfluss nimmt gelöste Stoffe mit (solvent drag); erreicht mittelgroße Moleküle; Ersatz durch Substitutionslösung.',
+    front: 'Diffusion und Konvektion bei Nierenersatz?',
+    back: 'Diffusion: Transport entlang des Konzentrationsgefälles zum Dialysat im Gegenstrom.\nDiffusion erreicht vor allem kleine Moleküle.\nKonvektion: druckgetriebener Wasserfluss nimmt gelöste Stoffe mit (solvent drag).\nKonvektion erreicht auch mittelgroße Moleküle; Ersatz durch Substitutionslösung.',
   },
   {
     id: 'nv-verfahren',
@@ -117,29 +107,19 @@ const cards: Flashcard[] = [
     back: 'Großlumiger Doppellumenkatheter, bevorzugt rechte V. jugularis interna, dann V. femoralis; V. subclavia meiden.',
   },
   {
-    id: 'nv-pk',
-    front: 'Pharmakokinetik unter CRRT?',
-    back: 'Wasserlösliche, gering proteingebundene Medikamente (β-Laktame, Vancomycin) werden eliminiert; Unterdosierung droht. Spiegel und Tabellen nutzen.',
-  },
-  {
     id: 'nv-rca',
     front: 'Regionale Citratantikoagulation: Prinzip?',
     back: 'Citrat bindet ionisiertes Ca²⁺ vor dem Filter (postfilter 0,25–0,35 mmol/l), Ca-Ersatz vor Rückgabe; Abbau in der Leber zu Bikarbonat.',
   },
   {
     id: 'nv-rca-vorteil',
-    front: 'Citrat vs. Heparin?',
-    back: 'Citrat: längere Filterlaufzeit, weniger Blutungen, keine HIT; bevorzugt nach KDIGO. Heparin: systemische Wirkung, Blutung, HIT.',
+    front: 'Citrat oder Heparin zur Antikoagulation?',
+    back: 'Citrat: längere Filterlaufzeit, weniger Blutungen, keine HIT; nach KDIGO bevorzugt.\nHeparin: systemische Wirkung mit Blutungsrisiko und HIT.\nHeparindosis: Bolus, dann etwa 10–20 IE/kg/h nach aPTT.\nBei HIT Argatroban.',
   },
   {
     id: 'nv-akkumulation',
     front: 'Citratakkumulation?',
     back: 'Bei Leberversagen oder Schock: Gesamt- zu ionisiertem Ca über 2,5, fallendes ionisiertes Ca, Azidose mit Anionenlücke. Citrat reduzieren.',
-  },
-  {
-    id: 'nv-heparin',
-    front: 'Heparin bei CRRT?',
-    back: 'Bolus, dann etwa 10–20 IE/kg/h nach aPTT; bei HIT Argatroban.',
   },
   {
     id: 'nv-km',
@@ -148,13 +128,8 @@ const cards: Flashcard[] = [
   },
   {
     id: 'nv-rhabdo',
-    front: 'Rhabdomyolyse: Labor und Therapie?',
-    back: 'CK stark erhöht, Myoglobinurie, Hyperkaliämie, Hyperphosphatämie, frühe Hypokalzämie. Frühe großzügige Kristalloide, hohe Diurese, Kompartmente prüfen.',
-  },
-  {
-    id: 'nv-rhabdo-urin',
-    front: 'Urinbefund bei Myoglobinurie?',
-    back: 'Brauner Urin, Teststreifen positiv für Blut, keine Erythrozyten im Sediment.',
+    front: 'Rhabdomyolyse: Labor, Urin und Therapie?',
+    back: 'CK stark erhöht, Hyperkaliämie, Hyperphosphatämie, frühe Hypokalzämie.\nUrin braun, Teststreifen positiv für Blut, keine Erythrozyten im Sediment.\nFrühe großzügige Kristalloide und hohe Diurese.\nKompartmente prüfen.',
   },
   {
     id: 'nv-acs',
@@ -162,14 +137,44 @@ const cards: Flashcard[] = [
     back: 'Blasendruck über 20 mmHg mit neuem Organversagen; prärenale Nierenschädigung durch Perfusions- und Abflussstörung. Entlastung.',
   },
   {
-    id: 'nv-hrs',
-    front: 'Hepatorenales Syndrom?',
-    back: 'Funktionelles Nierenversagen bei Leberzirrhose durch renale Vasokonstriktion; Albumin und Terlipressin, definitiv Transplantation.',
-  },
-  {
     id: 'nv-intox',
     front: 'Welche Gifte sind dialysierbar?',
     back: 'Klein, wasserlöslich, gering proteingebunden, kleines Verteilungsvolumen: Lithium, Methanol, Ethylenglykol, Salicylate, Metformin.',
+  },
+  {
+    id: 'hrs-mechanismus',
+    front: 'Wie entsteht das hepatorenale Syndrom?',
+    back: 'Pfortaderhochdruck und Stickstoffmonoxid führen zur splanchnischen Vasodilatation.\nDas effektive arterielle Volumen fällt trotz Überwässerung.\nSympathikus, RAAS und Vasopressin verengen die Nierengefäße.\nDie Niere ist dabei morphologisch gesund: ein funktionelles Versagen.',
+  },
+  {
+    id: 'hrs-abgrenzung',
+    front: 'Prärenal, hepatorenal oder Tubulusnekrose?',
+    back: 'Prärenal: Urin-Na unter 20, FE_Na unter 1 %, Kreatinin fällt nach Volumen.\nHepatorenal: gleiche Werte, aber kein Ansprechen auf Albumin.\nTubulusnekrose: Urin-Na über 40, FE_Na über 2 %, granulierte Zylinder.\nTest: zwei Tage Albumin 1 g/kg/d ohne Diuretika.',
+  },
+  {
+    id: 'hrs-therapie',
+    front: 'Wie wird das hepatorenale Syndrom behandelt?',
+    back: 'Albumin 1 g/kg am ersten Tag, dann 20–40 g täglich.\nTerlipressin 1 mg alle 4–6 h oder als Infusion; Ansprechen etwa 40 %.\nAuf der Intensivstation gleichwertig: Noradrenalin mit Albumin, MAD plus 10 mmHg.\nHeilend nur die Lebertransplantation; Dialyse überbrückt.',
+  },
+  {
+    id: 'hrs-prophylaxe',
+    front: 'Wie beugt man dem hepatorenalen Syndrom vor?',
+    back: 'Albumin 8 g je Liter bei großvolumiger Parazentese.\nAlbumin 1,5 g/kg und 1 g/kg bei spontan bakterieller Peritonitis.\nKeine NSAR, keine Aminoglykoside.\nAuslöser früh behandeln: Infektion, Blutung, Diuretikaüberdosierung.',
+  },
+  {
+    id: 'crrt-dosis-prinzip',
+    front: 'Was bestimmt die Entfernung eines Medikaments durch CRRT?',
+    back: 'Eiweißbindung: nur der freie Anteil wird gesiebt.\nVerteilungsvolumen: großes Volumen schützt vor Entfernung.\nMolekulargewicht und Wasserlöslichkeit.\nAnteil der nichtrenalen Elimination an der Gesamtclearance.',
+  },
+  {
+    id: 'crrt-ladedosis',
+    front: 'Ladedosis und Erhaltungsdosis unter CRRT?',
+    back: 'Ladedosis nach Verteilungsvolumen, nie reduziert; bei Sepsis eher größer.\nVancomycin 25 mg/kg laden, Fluconazol 800 mg.\nErhaltungsdosis nach Clearance und, wo möglich, nach Spiegel.\n25 ml/kg/h bei 80 kg ersetzen rund 33 ml/min.',
+  },
+  {
+    id: 'crrt-betalaktame',
+    front: 'Wie werden Betalaktame unter CRRT dosiert?',
+    back: 'Zeitabhängige Wirkung: Zeit über der MHK entscheidet.\nDosis nicht senken, sondern über 3–4 h infundieren.\nMeropenem 1 g alle 8 h, Piperacillin-Tazobactam 4,5 g alle 8 h.\nDie häufigste Fehldosierung ist die Reduktion wie bei chronischer Niereninsuffizienz.',
   },
 ]
 

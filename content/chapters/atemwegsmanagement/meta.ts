@@ -47,7 +47,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/required-reading/airway-management/Chapter-115/risk-extubation',
     },
   ],
-  minutes: 110,
+  minutes: 60,
+  practiceMinutes: 45,
   version: 3,
 }
 

@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
+  BLOCK_FAILURE_CAUSES,
   CAUDAL_MAX_ML_PER_KG,
+  CERVICAL_PLEXUS_LEVELS,
+  HEAD_NECK_NERVES,
+  HEAD_NECK_PROCEDURES,
+  rescuePlan,
   CAUDAL_TARGETS,
   LOCAL_ANAESTHETICS,
   caudalTopSegment,
@@ -101,5 +106,55 @@ describe('Kaudalanästhesie', () => {
   it('die Höchstdosis begrenzt das Volumen der 0,25-prozentigen Lösung', () => {
     expect(CAUDAL_MAX_ML_PER_KG).toBeCloseTo(0.8, 2)
     expect(caudalVolume(lumbal, 10).volume / 10).toBeGreaterThan(CAUDAL_MAX_ML_PER_KG)
+  })
+})
+
+describe('Blockaden an Kopf und Hals', () => {
+  it('ordnet jedem Eingriff nur bekannte Nerven zu', () => {
+    const ids = new Set(HEAD_NECK_NERVES.map((n) => n.id))
+    for (const p of HEAD_NECK_PROCEDURES) {
+      expect(p.nerves.length).toBeGreaterThan(2)
+      for (const n of p.nerves) expect(ids.has(n), `unbekannter Nerv ${n}`).toBe(true)
+    }
+  })
+
+  it('nennt für den Skalpblock sechs Nerven', () => {
+    const scalp = HEAD_NECK_PROCEDURES.find((p) => p.id === 'wachkraniotomie')!
+    expect(scalp.nerves).toHaveLength(6)
+    expect(scalp.nerves).toContain('occipitalis-major')
+  })
+
+  it('warnt beim Halsblock vor dem tiefen Zugang', () => {
+    const karotis = HEAD_NECK_PROCEDURES.find((p) => p.id === 'karotis')!
+    expect(karotis.caution).toMatch(/tiefe/)
+    expect(karotis.nerves).not.toContain('supraorbitalis')
+  })
+
+  it('beschreibt drei Tiefen des Plexus cervicalis mit steigendem Risiko', () => {
+    expect(CERVICAL_PLEXUS_LEVELS.map((l) => l.id)).toEqual(['oberflaechlich', 'intermediaer', 'tief'])
+    expect(CERVICAL_PLEXUS_LEVELS[2].risk).toMatch(/Phrenikusparese/)
+  })
+})
+
+describe('rescuePlan', () => {
+  it('rät vor der Anschlagzeit zum Abwarten', () => {
+    expect(rescuePlan({ minutes: 12, singleTerritory: true, doseUsed: 0.3 }).plan).toBe('abwarten')
+  })
+
+  it('ergänzt ein einzelnes fehlendes Gebiet', () => {
+    expect(rescuePlan({ minutes: 30, singleTerritory: true, doseUsed: 0.5 }).plan).toBe('ergaenzen')
+  })
+
+  it('rät bei mehreren Lücken nicht zur gezielten Ergänzung', () => {
+    expect(rescuePlan({ minutes: 30, singleTerritory: false, doseUsed: 0.5 }).plan).toBe('infiltration')
+  })
+
+  it('wechselt nahe der Höchstdosis auf die Allgemeinanästhesie', () => {
+    expect(rescuePlan({ minutes: 30, singleTerritory: true, doseUsed: 0.95 }).plan).toBe('allgemeinanaesthesie')
+  })
+
+  it('nennt fünf Ursachen der unvollständigen Blockade mit Abhilfe', () => {
+    expect(BLOCK_FAILURE_CAUSES).toHaveLength(5)
+    for (const c of BLOCK_FAILURE_CAUSES) expect(c.remedy.length).toBeGreaterThan(20)
   })
 })

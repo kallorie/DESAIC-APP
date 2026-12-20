@@ -13,7 +13,8 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 36 Anesthesia for Ophthalmic Surgery' },
     { book: 'morgan', chapter: 'Kap. 37 Anesthesia for Otolaryngology–Head & Neck Surgery' },
   ],
-  minutes: 75,
+  minutes: 35,
+  practiceMinutes: 55,
   version: 2,
 }
 

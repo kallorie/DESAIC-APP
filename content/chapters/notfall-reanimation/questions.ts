@@ -270,6 +270,100 @@ const questions: Question[] = [
     explanation:
       'Der Uterus komprimiert in Rückenlage die Vena cava; er wird manuell nach links verlagert. Gelingt kein rascher Spontankreislauf, soll die Notsectio innerhalb von etwa 5 min erfolgen. Defibrillation und Medikamente werden wie üblich eingesetzt.',
   },
+  {
+    id: 'rea-mtf-trauma',
+    type: 'mtf',
+    stem: 'Zum traumatischen Kreislaufstillstand:',
+    items: [
+      {
+        text: 'Die Thoraxkompression hat Vorrang vor der Behandlung der reversiblen Ursachen.',
+        correct: false,
+        explanation: 'In einem leeren Kreislauf erzeugt sie kaum Auswurf; Blutstillung, Oxygenierung und Entlastung laufen parallel und zuerst.',
+      },
+      {
+        text: 'Beim beatmeten Patienten ist die beidseitige Thorakostomie zuverlässiger als die Nadeldekompression.',
+        correct: true,
+        explanation: 'Die Nadel ist oft zu kurz oder verlegt sich; die Thorakostomie entlastet sicher und wird anschließend mit Drainagen versorgt.',
+      },
+      {
+        text: 'Die Hypovolämie wird bevorzugt mit großen Mengen Kristalloid behandelt.',
+        correct: false,
+        explanation: 'Behandelt wird mit Erythrozyten und Plasma; Kristalloide verdünnen die Gerinnung und verschlechtern das Ergebnis.',
+      },
+      {
+        text: 'Adrenalin in voller Dosis steht beim blutenden Patienten nicht im Vordergrund.',
+        correct: true,
+        explanation: 'Es verengt Gefäße, füllt aber kein Gefäßbett, und kann die Gewebedurchblutung weiter senken.',
+      },
+      {
+        text: 'Die Notfallthorakotomie hat auch 30 min nach Pulsverlust noch Aussicht auf Erfolg.',
+        correct: false,
+        explanation: 'Das Fenster reicht etwa 15 min beim penetrierenden Thoraxtrauma und etwa 10 min sonst.',
+      },
+    ],
+  },
+  {
+    id: 'rea-sba-thorakotomie',
+    type: 'sba',
+    stem: 'Ein Patient mit Stichverletzung links parasternal verliert vor Ihren Augen den Puls. Was ist die wirksamste Maßnahme?',
+    options: [
+      'Adrenalin 1 mg intravenös und Fortführung der Kompressionen.',
+      'Notfallthorakotomie mit Eröffnung des Perikards.',
+      'Perikardpunktion unter Ultraschallsicht.',
+      'Zwei Liter kristalloide Lösung im Druckbeutel.',
+      'Defibrillation mit 200 Joule biphasisch.',
+    ],
+    answer: 1,
+    explanation:
+      'Die Stichverletzung nahe am Herzen spricht für eine Tamponade. Geronnenes Blut lässt sich nicht punktieren; die Thorakotomie mit Perikarderöffnung ist innerhalb des Zeitfensters von etwa 15 min die Maßnahme mit der besten Überlebensaussicht.',
+  },
+  {
+    id: 'rea-mtf-herzchirurgie',
+    type: 'mtf',
+    stem: 'Zum Kreislaufstillstand nach herzchirurgischem Eingriff:',
+    items: [
+      {
+        text: 'Bei beobachtetem Kammerflimmern werden drei Schocks hintereinander abgegeben, bevor komprimiert wird.',
+        correct: true,
+        explanation: 'Der Stillstand ist monitorüberwacht und die Erfolgsaussicht sofortiger Schocks hoch; die Kompression kann frische Anastomosen schädigen.',
+      },
+      {
+        text: 'Bei Asystolie wird zuerst der epikardiale Schrittmacher geprüft.',
+        correct: true,
+        explanation: 'Eine Betriebsart ohne Stimulation oder ein gelöstes Kabel sind häufige und sofort behebbare Ursachen; DOO oder VVO einstellen.',
+      },
+      {
+        text: 'Adrenalin wird routinemäßig als 1-mg-Bolus gegeben.',
+        correct: false,
+        explanation: 'Der schlagartige Widerstandsanstieg belastet frische Nähte; Katecholamine werden klein und titriert gegeben.',
+      },
+      {
+        text: 'Die Resternotomie soll innerhalb von etwa 5 min erfolgen, wenn die Erstmaßnahmen erfolglos bleiben.',
+        correct: true,
+        explanation: 'Dafür liegt ein Set auf der Station bereit und die Rollen im Team sind vorher verteilt.',
+      },
+      {
+        text: 'Eine Tamponade nach Herzchirurgie wird zuverlässig durch Punktion entlastet.',
+        correct: false,
+        explanation: 'Das Blut ist meist geronnen und im Echokardiogramm schwer zu sehen; es muss offen ausgeräumt werden.',
+      },
+    ],
+  },
+  {
+    id: 'rea-sba-resternotomie',
+    type: 'sba',
+    stem: 'Vier Stunden nach aortokoronarer Bypassoperation fällt der Patient in eine Asystolie. Der Schrittmacher ist geprüft, zwei Minuten Reanimation bleiben erfolglos. Was geschieht als Nächstes?',
+    options: [
+      'Adrenalin 1 mg intravenös wiederholen.',
+      'Vorbereitung und Durchführung der Resternotomie am Bett.',
+      'Transport in den Operationssaal zur Reexploration.',
+      'Perikardpunktion unter Ultraschallsicht.',
+      'Thrombolyse wegen vermuteten Graftverschlusses.',
+    ],
+    answer: 1,
+    explanation:
+      'Das Zeitziel der Resternotomie liegt bei etwa fünf Minuten und sie erfolgt am Bett, weil der Transport zu lange dauert. Sie erlaubt die Entlastung einer Tamponade, die Blutstillung und die offene Herzdruckmassage.',
+  },
 ]
 
 export default questions

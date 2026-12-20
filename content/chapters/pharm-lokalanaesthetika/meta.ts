@@ -26,7 +26,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/pharmacology/Chapter-414/local-anaesthetics',
     },
   ],
-  minutes: 85,
+  minutes: 45,
+  practiceMinutes: 40,
   version: 2,
 }
 

@@ -201,3 +201,144 @@ export const LATERAL_STATES: LateralState[] = [
     note: 'Die obere Lunge ist nicht belüftet; ihre Restdurchblutung ist Shunt. Die HPV halbiert sie etwa.',
   },
 ]
+
+/* --------------------------------------------------------------------------
+ * Interventionelle Bronchoskopie und Atemwegsbrand
+ * ------------------------------------------------------------------------ */
+
+export interface RigidMode {
+  id: string
+  label: string
+  pro: string
+  con: string
+}
+
+/** Beatmungsformen bei der starren Bronchoskopie. */
+export const RIGID_MODES: RigidMode[] = [
+  {
+    id: 'apnoe',
+    label: 'Apnoeoxygenierung',
+    pro: 'völlig ruhiges Operationsfeld, kein Gerät im Weg',
+    con: 'begrenzt durch den CO₂-Anstieg von etwa 3 bis 6 mmHg je Minute; nur für kurze Abschnitte',
+  },
+  {
+    id: 'jet',
+    label: 'Jet-Ventilation',
+    pro: 'offenes System, freie Sicht, kleine Katheter',
+    con: 'Barotrauma bei behindertem Ausstrom, unsichere CO₂-Elimination, kein verlässliches Monitoring der Tidalvolumina',
+  },
+  {
+    id: 'spontan',
+    label: 'erhaltene Spontanatmung',
+    pro: 'Mittel der Wahl bei Stenose und beim vorderen Mediastinaltumor, weil der Atemweg offen gehalten wird',
+    con: 'braucht eine tiefe Narkose ohne Relaxans, Husten und Bewegung stören',
+  },
+  {
+    id: 'kontrolliert',
+    label: 'kontrollierte Beatmung über das Bronchoskop',
+    pro: 'sichere Ventilation und Kapnographie',
+    con: 'Leckage am offenen Instrument, Unterbrechung bei jeder Manipulation',
+  },
+]
+
+export interface FireRisk {
+  score: number
+  band: 'gering' | 'erhöht' | 'hoch'
+  advice: string
+}
+
+/**
+ * Brandrisiko im Atemweg. Sauerstoff und Lachgas unterhalten die Verbrennung,
+ * Laser oder Elektrokauter sind die Zündquelle, Tubus und Gewebe der Brennstoff.
+ */
+export function airwayFireRisk(fio2: number, nitrousOxide: boolean, ignition: boolean, laserTube: boolean): FireRisk {
+  let score = 0
+  if (fio2 > 0.3) score += 2
+  if (fio2 > 0.5) score += 2
+  if (nitrousOxide) score += 2
+  if (ignition) score += 2
+  if (!laserTube && ignition) score += 2
+  const band: FireRisk['band'] = score >= 6 ? 'hoch' : score >= 3 ? 'erhöht' : 'gering'
+  const advice =
+    band === 'hoch'
+      ? 'FiO₂ unter 0,3 senken, Lachgas abstellen, laserfesten Tubus verwenden, Cuff mit gefärbter Kochsalzlösung füllen und erst dann schneiden.'
+      : band === 'erhöht'
+        ? 'FiO₂ so weit senken, wie die Sättigung es erlaubt, und vor jeder Aktivierung der Zündquelle eine Pause von etwa einer Minute einhalten.'
+        : 'Brandrisiko gering; Spülflüssigkeit und feuchte Kompressen bleiben dennoch bereit.'
+  return { score, band, advice }
+}
+
+/** Die vier Schritte beim Atemwegsbrand, in dieser Reihenfolge. */
+export const FIRE_STEPS = [
+  'Beatmung sofort trennen und alle Gase abstellen',
+  'Tubus entfernen und brennendes Material aus dem Atemweg nehmen',
+  'Kochsalzlösung in den Atemweg geben, dann mit Raumluft beatmen',
+  'Bronchoskopie zur Beurteilung des Schadens, Reintubation und Verlegung auf die Intensivstation',
+]
+
+/* --------------------------------------------------------------------------
+ * Ösophagusresektion
+ * ------------------------------------------------------------------------ */
+
+export interface EsophagectomyApproach {
+  id: string
+  label: string
+  access: string
+  anaesthesia: string
+  risk: string
+}
+
+/** Die gebräuchlichen Zugangswege zur Ösophagusresektion. */
+export const ESOPHAGECTOMY_APPROACHES: EsophagectomyApproach[] = [
+  {
+    id: 'ivor-lewis',
+    label: 'Ivor Lewis (zwei Höhlen)',
+    access: 'Laparotomie und rechte Thorakotomie, intrathorakale Anastomose',
+    anaesthesia: 'Einlungenventilation, thorakaler Periduralkatheter, Umlagerung während des Eingriffs',
+    risk: 'Insuffizienz der Anastomose im Thorax mit Mediastinitis',
+  },
+  {
+    id: 'mckeown',
+    label: 'McKeown (drei Höhlen)',
+    access: 'Thorax, Abdomen und Hals, zervikale Anastomose',
+    anaesthesia: 'wie Ivor Lewis, zusätzlich Halszugang',
+    risk: 'Rekurrensparese und zervikale Insuffizienz, die sich leichter beherrschen lässt',
+  },
+  {
+    id: 'transhiatal',
+    label: 'transhiatal',
+    access: 'Abdomen und Hals, stumpfe Präparation durch den Hiatus',
+    anaesthesia: 'keine Einlungenventilation nötig, aber Kreislaufeinbrüche bei der Präparation am Herzen',
+    risk: 'Rhythmusstörungen und Blutung ohne direkte Sicht',
+  },
+  {
+    id: 'mie',
+    label: 'minimalinvasiv',
+    access: 'Thorakoskopie und Laparoskopie, oft in Bauchlage',
+    anaesthesia: 'Einlungenventilation oder Kapnothorax, längere Operationszeit',
+    risk: 'weniger pulmonale Komplikationen, gleiche onkologische Ergebnisse',
+  },
+]
+
+export interface ConduitInput {
+  /** Arterieller Mitteldruck in mmHg. */
+  map: number
+  /** Noradrenalin in µg/kg/min. */
+  noradrenaline: number
+  /** Positive Volumenbilanz in Litern. */
+  balance: number
+}
+
+/**
+ * Durchblutung des Magenhochzugs, als Anteil des Ausgangswerts. Der Schlauch
+ * wird nur noch von submukösen Gefäßen versorgt: Zu niedriger Druck, zu viel
+ * Vasopressor und eine Überwässerung gefährden ihn gleichermaßen.
+ */
+export function conduitPerfusion({ map, noradrenaline, balance }: ConduitInput) {
+  const pressure = Math.min(1, Math.max(0, (map - 50) / 30))
+  const vasoconstriction = Math.max(0.5, 1 - 1.2 * noradrenaline)
+  const oedema = Math.max(0.5, 1 - 0.09 * Math.max(0, balance - 2))
+  const perfusion = pressure * vasoconstriction * oedema
+  const band = perfusion >= 0.8 ? 'gut' : perfusion >= 0.6 ? 'grenzwertig' : 'gefährdet'
+  return { perfusion, pressure, vasoconstriction, oedema, band }
+}

@@ -10,7 +10,8 @@ const meta: ChapterMeta = {
     { book: 'zwissler', chapter: 'Kap. 24 Herz-Kreislauf-wirksame Medikamente in der Anästhesiologie', pages: '433–458' },
     { book: 'morgan', chapter: 'Kap. 15 Adrenergic Agonists and Antagonists' },
   ],
-  minutes: 60,
+  minutes: 35,
+  practiceMinutes: 30,
   version: 1,
 }
 

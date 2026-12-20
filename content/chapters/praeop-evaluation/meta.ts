@@ -14,7 +14,8 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 18 Preoperative Assessment, Premedication, & Perioperative Documentation', pages: '295–310' },
     { book: 'morgan', chapter: 'Kap. 21 Anesthesia for Patients with Cardiovascular Disease', pages: '935' },
   ],
-  minutes: 95,
+  minutes: 60,
+  practiceMinutes: 35,
   version: 2,
 }
 

@@ -10,7 +10,8 @@ const meta: ChapterMeta = {
     { book: 'zwissler', chapter: 'Kap. 62 Periphere Regionalanästhesie im Kindesalter', pages: '939–942' },
     { book: 'morgan', chapter: 'Kap. 42 Pediatric Anesthesia' },
   ],
-  minutes: 100,
+  minutes: 50,
+  practiceMinutes: 40,
   version: 2,
 }
 

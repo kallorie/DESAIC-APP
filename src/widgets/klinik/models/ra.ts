@@ -170,3 +170,269 @@ export const CAUDAL_MAX_ML_PER_KG = 0.8
 export function caudalMaxPercent(mlPerKg: number): number {
   return Math.min(0.25, 0.2 / mlPerKg)
 }
+
+/* ------------------------------------------------------------------ *
+ * Blockaden an Kopf und Hals
+ * ------------------------------------------------------------------ */
+
+export interface HeadNeckNerve {
+  id: string
+  label: string
+  origin: string
+  /** Versorgungsgebiet. */
+  area: string
+  /** Orientierungspunkt für die Injektion. */
+  landmark: string
+}
+
+export const HEAD_NECK_NERVES: HeadNeckNerve[] = [
+  {
+    id: 'supraorbitalis',
+    label: 'N. supraorbitalis',
+    origin: 'V1',
+    area: 'Stirn und vorderer Scheitel',
+    landmark: 'Incisura supraorbitalis in der Pupillarlinie am Orbitarand',
+  },
+  {
+    id: 'supratrochlearis',
+    label: 'N. supratrochlearis',
+    origin: 'V1',
+    area: 'mediale Stirn und Nasenwurzel',
+    landmark: 'etwa 1 cm medial des N. supraorbitalis',
+  },
+  {
+    id: 'zygomaticotemporalis',
+    label: 'N. zygomaticotemporalis',
+    origin: 'V2',
+    area: 'Schläfe über dem Jochbein',
+    landmark: 'lateraler Orbitarand, Infiltration bis zum Jochbogen',
+  },
+  {
+    id: 'auriculotemporalis',
+    label: 'N. auriculotemporalis',
+    origin: 'V3',
+    area: 'Schläfe vor dem Ohr und vorderer Gehörgang',
+    landmark: 'etwa 1 cm ventral des Tragus, oberhalb der A. temporalis superficialis',
+  },
+  {
+    id: 'occipitalis-major',
+    label: 'N. occipitalis major',
+    origin: 'C2',
+    area: 'Hinterkopf bis zum Scheitel',
+    landmark: 'medial der A. occipitalis auf der Linie zwischen Protuberantia occipitalis und Mastoid',
+  },
+  {
+    id: 'occipitalis-minor',
+    label: 'N. occipitalis minor',
+    origin: 'Plexus cervicalis C2–C3',
+    area: 'seitlicher Hinterkopf hinter dem Ohr',
+    landmark: 'Hinterrand des M. sternocleidomastoideus, laterales Drittel der Mastoidlinie',
+  },
+  {
+    id: 'auricularis-magnus',
+    label: 'N. auricularis magnus',
+    origin: 'Plexus cervicalis C2–C3',
+    area: 'Ohrmuschel, Kieferwinkel, Haut über der Parotis',
+    landmark: 'Punctum nervosum in der Mitte des Hinterrands des M. sternocleidomastoideus',
+  },
+  {
+    id: 'transversus-colli',
+    label: 'N. transversus colli',
+    origin: 'Plexus cervicalis C2–C3',
+    area: 'vordere Halsregion',
+    landmark: 'vom Punctum nervosum nach ventral infiltriert',
+  },
+  {
+    id: 'supraclaviculares',
+    label: 'Nn. supraclaviculares',
+    origin: 'Plexus cervicalis C3–C4',
+    area: 'untere Halsregion und Schulterkappe',
+    landmark: 'vom Punctum nervosum nach kaudal infiltriert',
+  },
+  {
+    id: 'infraorbitalis',
+    label: 'N. infraorbitalis',
+    origin: 'V2',
+    area: 'Unterlid, Nasenflügel, Oberlippe',
+    landmark: 'Foramen infraorbitale etwa 1 cm unter dem Orbitarand in der Pupillarlinie',
+  },
+  {
+    id: 'mentalis',
+    label: 'N. mentalis',
+    origin: 'V3',
+    area: 'Unterlippe und Kinn',
+    landmark: 'Foramen mentale in der Pupillarlinie zwischen den Prämolaren',
+  },
+]
+
+export interface HeadNeckProcedure {
+  id: string
+  label: string
+  nerves: string[]
+  /** Was bei diesem Eingriff zusätzlich bedacht werden muss. */
+  caution: string
+}
+
+export const HEAD_NECK_PROCEDURES: HeadNeckProcedure[] = [
+  {
+    id: 'karotis',
+    label: 'Karotisendarteriektomie wach',
+    nerves: ['occipitalis-minor', 'auricularis-magnus', 'transversus-colli', 'supraclaviculares'],
+    caution:
+      'Der oberflächliche oder intermediäre Block genügt; der tiefe Block erhöht Phrenikusparese, Rekurrensparese und das Risiko einer Injektion in die A. vertebralis oder den Duralsack. Der Operateur ergänzt die Karotisgabel mit Lokalanästhetikum.',
+  },
+  {
+    id: 'wachkraniotomie',
+    label: 'Wachkraniotomie, Skalpblock',
+    nerves: [
+      'supraorbitalis',
+      'supratrochlearis',
+      'zygomaticotemporalis',
+      'auriculotemporalis',
+      'occipitalis-major',
+      'occipitalis-minor',
+    ],
+    caution:
+      'Sechs Nerven beidseits, dazu die Infiltration der Pinstellen. Hohe Resorption aus der gut durchbluteten Kopfhaut: Gesamtdosis berechnen und Adrenalin zusetzen.',
+  },
+  {
+    id: 'ohr',
+    label: 'Ohrchirurgie',
+    nerves: ['auriculotemporalis', 'auricularis-magnus', 'occipitalis-minor'],
+    caution:
+      'Der Gehörgang wird zusätzlich vom N. vagus (Ramus auricularis) versorgt; dort kann ein Vagusreflex mit Bradykardie auftreten.',
+  },
+  {
+    id: 'gesicht',
+    label: 'Lippen-, Nasen- und Kinnchirurgie',
+    nerves: ['supraorbitalis', 'supratrochlearis', 'infraorbitalis', 'mentalis'],
+    caution:
+      'Die Austrittspunkte liegen auf einer senkrechten Linie durch die Pupille. Kleine Volumina von 1 bis 2 ml je Nerv genügen; mehr verzieht das Gewebe und stört den Operateur.',
+  },
+]
+
+export type CervicalPlexusDepth = 'oberflaechlich' | 'intermediaer' | 'tief'
+
+export interface CervicalPlexusLevel {
+  id: CervicalPlexusDepth
+  label: string
+  target: string
+  use: string
+  risk: string
+}
+
+export const CERVICAL_PLEXUS_LEVELS: CervicalPlexusLevel[] = [
+  {
+    id: 'oberflaechlich',
+    label: 'oberflächlich',
+    target: 'subkutan am Punctum nervosum, Hinterrand des M. sternocleidomastoideus',
+    use: 'Standard für die Karotischirurgie und oberflächliche Eingriffe am Hals',
+    risk: 'sehr gering; keine Phrenikusparese zu erwarten',
+  },
+  {
+    id: 'intermediaer',
+    label: 'intermediär',
+    target: 'unter die Lamina superficialis der Halsfaszie, oberhalb der Lamina prevertebralis',
+    use: 'wirksamer als der oberflächliche Block bei gleicher Sicherheit',
+    risk: 'gering; gelegentlich Mitbetäubung des N. accessorius',
+  },
+  {
+    id: 'tief',
+    label: 'tief',
+    target: 'an die Querfortsätze von C2 bis C4, hinter der Lamina prevertebralis',
+    use: 'heute selten, weil er keinen klaren Vorteil bringt',
+    risk: 'Phrenikusparese fast regelhaft, Rekurrensparese, Injektion in die A. vertebralis, hohe Spinalanästhesie',
+  },
+]
+
+/* ------------------------------------------------------------------ *
+ * Die unvollständige Blockade
+ * ------------------------------------------------------------------ */
+
+export interface BlockFailureCause {
+  id: string
+  label: string
+  sign: string
+  remedy: string
+}
+
+export const BLOCK_FAILURE_CAUSES: BlockFailureCause[] = [
+  {
+    id: 'zeit',
+    label: 'zu früh geprüft',
+    sign: 'die Blockade breitet sich noch aus, einzelne Gebiete sind bereits warm',
+    remedy: 'abwarten: Mepivacain braucht 10 bis 15, Ropivacain 20 bis 30 Minuten bis zur vollen Wirkung',
+  },
+  {
+    id: 'mantel',
+    label: 'Kern-Mantel-Anordnung',
+    sign: 'proximale Gebiete sind blockiert, distale nicht, oder umgekehrt',
+    remedy: 'Die äußeren Faszikel werden zuerst erreicht; am Plexus brachialis liegen die distalen Fasern außen. Zeit oder gezielte Nachinjektion.',
+  },
+  {
+    id: 'ausgespart',
+    label: 'regelhaft ausgespartes Gebiet',
+    sign: 'axillär der N. musculocutaneus, interskalenär das Ulnarisgebiet, popliteal der N. saphenus',
+    remedy: 'den fehlenden Nerv gezielt ergänzen, statt die Hauptblockade zu wiederholen',
+  },
+  {
+    id: 'verteilung',
+    label: 'Lokalanästhetikum am falschen Ort',
+    sign: 'im Ultraschall keine Umspülung des Nervs, Ausbreitung in den Muskel oder subkutan',
+    remedy: 'Nadel neu platzieren und unter Sicht nachinjizieren; die Gesamtdosis mitrechnen',
+  },
+  {
+    id: 'differenziell',
+    label: 'differenzielle Blockade',
+    sign: 'kalt und warm werden nicht mehr unterschieden, Berührung und Motorik bleiben erhalten',
+    remedy: 'Sympathikus und dünne Fasern fallen zuerst aus; für den Hautschnitt ist die Kältetestung allein nicht ausreichend',
+  },
+]
+
+export interface RescueInput {
+  /** Minuten seit der Injektion. */
+  minutes: number
+  /** Nur ein einzelnes Nervengebiet betroffen. */
+  singleTerritory: boolean
+  /** Anteil der Höchstdosis, der bereits gegeben wurde. */
+  doseUsed: number
+}
+
+export type RescuePlan = 'abwarten' | 'ergaenzen' | 'infiltration' | 'allgemeinanaesthesie'
+
+export interface RescueResult {
+  plan: RescuePlan
+  advice: string
+}
+
+/**
+ * Vorgehen bei unvollständiger Blockade: zuerst Zeit, dann die gezielte
+ * Ergänzung des fehlenden Nervs, und erst wenn die Höchstdosis erreicht ist,
+ * die Allgemeinanästhesie.
+ */
+export function rescuePlan({ minutes, singleTerritory, doseUsed }: RescueInput): RescueResult {
+  if (minutes < 20) {
+    return {
+      plan: 'abwarten',
+      advice: 'Die Blockade ist noch nicht ausgereift. Vor der 20. Minute wird nicht nachinjiziert, sondern geprüft und gewartet.',
+    }
+  }
+  if (doseUsed >= 0.9) {
+    return {
+      plan: 'allgemeinanaesthesie',
+      advice:
+        'Die Höchstdosis ist nahezu ausgeschöpft. Jede weitere Gabe erhöht das Risiko einer systemischen Toxizität; der Eingriff wird in Allgemeinanästhesie fortgeführt.',
+    }
+  }
+  if (singleTerritory) {
+    return {
+      plan: 'ergaenzen',
+      advice: 'Nur ein Gebiet fehlt: den betreffenden Nerv gezielt und unter Sicht mit kleinem Volumen ergänzen.',
+    }
+  }
+  return {
+    plan: 'infiltration',
+    advice:
+      'Mehrere Gebiete sind unvollständig: Infiltration durch den Operateur, Analgosedierung oder der Wechsel auf die Allgemeinanästhesie, je nach Eingriff und Restdosis.',
+  }
+}

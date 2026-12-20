@@ -220,6 +220,112 @@ const questions: Question[] = [
     explanation:
       'Etwa 95 % der Gallensäuren werden im terminalen Ileum aktiv rückresorbiert und über die Pfortader zur Leber zurückgeführt. Eine Resektion dieses Abschnitts unterbricht den Kreislauf und führt zu Fettmalabsorption.',
   },
+  {
+    id: 'leber-mtf-7',
+    type: 'mtf',
+    stem: 'Zur portalen Hypertension:',
+    items: [
+      {
+        text: 'Der Druck steigt sowohl durch erhöhten Widerstand in der Leber als auch durch gesteigerten Zufluss.',
+        correct: true,
+        explanation: 'Innerhalb der Leber fehlt Stickstoffmonoxid, im Splanchnikusgebiet wird zu viel gebildet; beides zusammen erzeugt den Hochdruck.',
+      },
+      {
+        text: 'Ab einem Gradienten von 10 mmHg wird die portale Hypertension klinisch bedeutsam.',
+        correct: true,
+        explanation: 'Ab dieser Schwelle werden Varizen und Aszites möglich; ab 12 mmHg können Varizen bluten.',
+      },
+      {
+        text: 'Nichtselektive Betablocker wirken allein über die Senkung des Herzzeitvolumens.',
+        correct: false,
+        explanation: 'Die unblockierte α-Wirkung verengt zusätzlich das Splanchnikusgebiet; gerade deshalb wirken nichtselektive besser als kardioselektive Substanzen.',
+      },
+      {
+        text: 'Ein Serum-Aszites-Albumin-Gradient ab 1,1 g/dl spricht für eine portale Ursache.',
+        correct: true,
+        explanation: 'Darunter liegen Peritonealkarzinose, Tuberkulose, Pankreatitis oder ein nephrotisches Syndrom nahe.',
+      },
+      {
+        text: 'Bei der akuten Varizenblutung wird großzügig transfundiert.',
+        correct: false,
+        explanation: 'Das Ziel liegt bei 7 bis 8 g/dl: Eine Volumenüberladung hebt den Pfortaderdruck und verstärkt die Blutung.',
+      },
+    ],
+  },
+  {
+    id: 'leber-mtf-8',
+    type: 'mtf',
+    stem: 'Zum akuten Leberversagen:',
+    items: [
+      {
+        text: 'Zur Definition gehören Ikterus, INR über 1,5 und eine Enzephalopathie bei vorher gesunder Leber.',
+        correct: true,
+        explanation: 'Der Zeitrahmen beträgt 26 Wochen; die Unterteilung in hyperakut, akut und subakut richtet sich nach dem Abstand zwischen Ikterus und Enzephalopathie.',
+      },
+      {
+        text: 'Das Hirnödem beruht auf osmotisch wirksamem Glutamin in Astrozyten.',
+        correct: true,
+        explanation: 'Ammoniak wird dort mit Glutamat verbunden; ab etwa 150 bis 200 µmol/l Ammoniak steigt das Risiko deutlich.',
+      },
+      {
+        text: 'Eine INR von 3 ist eine Indikation zur Plasmagabe.',
+        correct: false,
+        explanation: 'Pro- und antikoagulatorische Faktoren fallen gemeinsam; Plasma wird bei Blutung gegeben, nicht zur Korrektur des Werts, der als Prognosemarker gebraucht wird.',
+      },
+      {
+        text: 'Ab Enzephalopathie Grad III wird der Atemweg gesichert.',
+        correct: true,
+        explanation: 'Die Schutzreflexe fehlen, und eine Hyperkapnie würde den Hirndruck weiter steigern.',
+      },
+      {
+        text: 'Bei der chronischen Enzephalopathie wird die Eiweißzufuhr eingeschränkt.',
+        correct: false,
+        explanation: 'Das ist verlassen: Die Muskulatur baut beim Zirrhotiker Ammoniak ab, und die Restriktion verschlechtert die Sarkopenie.',
+      },
+    ],
+  },
+  {
+    id: 'leber-sba-4',
+    type: 'sba',
+    stem: 'Bei einem Patienten mit Zirrhose werden sieben Liter Aszites abgelassen. Was ist zu tun?',
+    options: [
+      'Etwa 56 g Albumin ersetzen',
+      'Kristalloide im Verhältnis 1:1 ersetzen',
+      'Kein Ersatz, weil der Aszites ohnehin nachläuft',
+      'Erythrozytenkonzentrat bereitstellen',
+    ],
+    answer: 0,
+    explanation:
+      'Ab fünf Litern werden 8 g Albumin je entnommenem Liter gegeben, hier also rund 56 g. Ohne diesen Ersatz droht die Kreislaufstörung nach Parazentese mit Hyponatriämie und Nierenversagen; Kristalloide können das nicht ersetzen, weil der onkotische Druck fehlt.',
+  },
+  {
+    id: 'leber-sba-5',
+    type: 'sba',
+    stem: 'Eine Patientin mit akutem Leberversagen nach Paracetamol hat eine Enzephalopathie Grad III. Welche Maßnahme steht im Vordergrund?',
+    options: [
+      'Atemweg sichern und den Hirndruck senkende Maßnahmen beginnen',
+      'Plasma geben, um die INR von 4,2 zu korrigieren',
+      'Eiweißzufuhr auf 0,5 g/kg senken',
+      'Benzodiazepine zur Sedierung bei Unruhe',
+    ],
+    answer: 0,
+    explanation:
+      'Ab Grad III fehlen die Schutzreflexe, und jede Hyperkapnie steigert den Hirndruck; dazu kommen Oberkörperhochlagerung, Normoglykämie, Natrium im oberen Normbereich und Fiebervermeidung. Die INR wird als Prognosemarker gebraucht und nicht korrigiert, Eiweißrestriktion ist verlassen, und Benzodiazepine verschleiern und verlängern die Enzephalopathie.',
+  },
+  {
+    id: 'leber-sba-6',
+    type: 'sba',
+    stem: 'Welche Maßnahme senkt bei der akuten Varizenblutung nachweislich die Sterblichkeit?',
+    options: [
+      'Antibiotikaprophylaxe mit Ceftriaxon',
+      'Protonenpumpenhemmer hoch dosiert',
+      'Frischplasma nach INR',
+      'Transfusion auf ein Hämoglobin von 10 g/dl',
+    ],
+    answer: 0,
+    explanation:
+      'Die Antibiotikaprophylaxe senkt Infektionen, Rezidivblutungen und Sterblichkeit und gehört zu den wenigen belegten Maßnahmen. Protonenpumpenhemmer haben hier keinen belegten Nutzen, Plasma nach INR verschiebt nur den Wert, und ein höheres Transfusionsziel steigert den Pfortaderdruck.',
+  },
 ]
 
 export default questions

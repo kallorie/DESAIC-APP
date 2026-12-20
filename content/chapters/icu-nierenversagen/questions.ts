@@ -537,6 +537,98 @@ const questions: Question[] = [
     explanation:
       'Bei Rhabdomyolyse steht die frühe Volumentherapie mit hoher Urinausscheidung im Vordergrund; Kompartmente werden geprüft, Kalium überwacht. Dialyse bei refraktären Komplikationen.',
   },
+  {
+    id: 'nv-mtf-16',
+    type: 'mtf',
+    stem: 'Zum hepatorenalen Syndrom:',
+    items: [
+      {
+        text: 'Die Niere ist morphologisch gesund; das Versagen ist funktionell.',
+        correct: true,
+        explanation: 'Deshalb erholt sich die Nierenfunktion nach einer Lebertransplantation bei den meisten Empfängern wieder.',
+      },
+      {
+        text: 'Am Anfang steht die splanchnische Vasodilatation durch Stickstoffmonoxid.',
+        correct: true,
+        explanation: 'Das effektive arterielle Volumen fällt, Sympathikus und Renin-Angiotensin-System verengen daraufhin die Nierengefäße.',
+      },
+      {
+        text: 'Ein Urin-Natrium über 40 mmol/l stützt die Diagnose.',
+        correct: false,
+        explanation: 'Wie beim prärenalen Versagen liegt es unter 20 mmol/l; ein hoher Wert spricht für eine akute Tubulusnekrose.',
+      },
+      {
+        text: 'Terlipressin wird stets zusammen mit Albumin gegeben.',
+        correct: true,
+        explanation: 'Albumin füllt das effektive Volumen auf; die Kombination kehrt das Nierenversagen in etwa 40 Prozent der Fälle um.',
+      },
+      {
+        text: 'Die Nierenersatztherapie behebt die Ursache.',
+        correct: false,
+        explanation: 'Sie überbrückt bis zur Erholung der Leber oder zur Transplantation; heilend ist allein die Lebertransplantation.',
+      },
+    ],
+  },
+  {
+    id: 'nv-mtf-17',
+    type: 'mtf',
+    stem: 'Zur Dosierung von Antiinfektiva unter kontinuierlicher Nierenersatztherapie:',
+    items: [
+      {
+        text: 'Der Siebkoeffizient entspricht näherungsweise dem ungebundenen Anteil der Substanz.',
+        correct: true,
+        explanation: 'Nur der freie Anteil passiert die Membran; Meropenem mit 2 Prozent Bindung wird fast vollständig gesiebt.',
+      },
+      {
+        text: 'Die Ladedosis wird wie die Erhaltungsdosis reduziert.',
+        correct: false,
+        explanation: 'Sie richtet sich allein nach dem Verteilungsvolumen, das beim septischen Patienten eher vergrößert ist, und wird nie reduziert.',
+      },
+      {
+        text: 'Eine Effluentdosis von 25 ml/kg/h ersetzt bei 80 kg etwa 33 ml/min Clearance.',
+        correct: true,
+        explanation: '25 × 80 = 2.000 ml/h, geteilt durch 60 ergibt rund 33 ml/min; das entspricht einer mittelgradig eingeschränkten Nierenfunktion.',
+      },
+      {
+        text: 'Betalaktame werden in der Einzeldosis gesenkt statt verlängert infundiert.',
+        correct: false,
+        explanation: 'Sie wirken zeitabhängig: Entscheidend ist die Zeit über der minimalen Hemmkonzentration, deshalb Infusion über drei bis vier Stunden.',
+      },
+      {
+        text: 'Ein großes Verteilungsvolumen schützt eine Substanz vor der Entfernung durch das Verfahren.',
+        correct: true,
+        explanation: 'Ciprofloxacin mit 2,5 l/kg liegt überwiegend im Gewebe; der extrakorporale Anteil an der Gesamtelimination bleibt klein.',
+      },
+    ],
+  },
+  {
+    id: 'nv-sba-6',
+    type: 'sba',
+    stem: 'Ein Patient mit Zirrhose und Aszites hat ein Kreatinin von 2,4 mg/dl. Urin-Natrium 12 mmol/l, Sediment unauffällig, kein Schock, keine nephrotoxische Substanz. Was ist der nächste Schritt?',
+    options: [
+      'Diuretika pausieren und zwei Tage Albumin 1 g/kg/d geben',
+      'Sofort Terlipressin beginnen',
+      'Nierenersatztherapie beginnen',
+      'Furosemid steigern, weil der Aszites die Niere komprimiert',
+    ],
+    answer: 0,
+    explanation:
+      'Das hepatorenale Syndrom ist eine Ausschlussdiagnose; die Laborwerte sind von einem prärenalen Versagen nicht zu unterscheiden. Erst wenn das Kreatinin nach zwei Tagen Albumin ohne Diuretika oben bleibt, ist die Diagnose gestellt und Terlipressin angezeigt. Diuretika zu steigern würde das effektive Volumen weiter senken.',
+  },
+  {
+    id: 'nv-sba-7',
+    type: 'sba',
+    stem: 'Ein 80 kg schwerer Patient mit Sepsis erhält eine kontinuierliche Nierenersatztherapie mit 25 ml/kg/h. Wie wird Meropenem dosiert?',
+    options: [
+      '1 g alle 8 h, möglichst als verlängerte Infusion',
+      '500 mg alle 24 h wie bei dialysepflichtiger Niereninsuffizienz',
+      '1 g einmal täglich',
+      '2 g alle 8 h, weil das Verfahren die Substanz vollständig entfernt',
+    ],
+    answer: 0,
+    explanation:
+      'Das Verfahren ersetzt hier rund 33 ml/min Clearance; Meropenem ist kaum eiweißgebunden und wird gut gesiebt. Nach der Tabelle für Dialysepflicht zu dosieren, führt beim septischen Patienten zu Spiegeln unterhalb der minimalen Hemmkonzentration. Weil die Wirkung zeitabhängig ist, wird über drei Stunden infundiert statt die Dosis zu erhöhen.',
+  },
 ]
 
 export default questions

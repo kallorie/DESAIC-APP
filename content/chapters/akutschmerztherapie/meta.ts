@@ -19,7 +19,8 @@ const meta: ChapterMeta = {
     { book: 'zwissler', chapter: 'Kap. 133 Postoperative Schmerztherapie bei ambulanten Patienten', pages: '1890–1892' },
     { book: 'morgan', chapter: 'Kap. 48 Enhanced Recovery Protocols & Optimization of Perioperative Outcomes' },
   ],
-  minutes: 85,
+  minutes: 45,
+  practiceMinutes: 40,
   version: 2,
 }
 

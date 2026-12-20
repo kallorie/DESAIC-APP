@@ -13,7 +13,8 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 41–43 Obstetric, Pediatric and Geriatric Anesthesia' },
     { book: 'striebel', chapter: 'Kap. 40 Kinderanästhesie und Kap. 42 Geburtshilfliche Anästhesie' },
   ],
-  minutes: 80,
+  minutes: 40,
+  practiceMinutes: 40,
   version: 2,
 }
 

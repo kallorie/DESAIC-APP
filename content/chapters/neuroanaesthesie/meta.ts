@@ -13,7 +13,8 @@ const meta: ChapterMeta = {
     { book: 'zwissler', chapter: 'Kap. 74 Anästhesie bei Eingriffen an der Wirbelsäule', pages: '1149–1166' },
     { book: 'morgan', chapter: 'Kap. 37 Anesthesia for Patients with Neuromuscular Disease' },
   ],
-  minutes: 100,
+  minutes: 45,
+  practiceMinutes: 55,
   version: 2,
 }
 

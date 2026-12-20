@@ -9,7 +9,8 @@ const meta: ChapterMeta = {
   sources: [
     { book: 'davis', chapter: 'Gas supply, flowmeters, vaporizers, breathing systems and ventilators' },
   ],
-  minutes: 90,
+  minutes: 45,
+  practiceMinutes: 40,
   version: 2,
 }
 

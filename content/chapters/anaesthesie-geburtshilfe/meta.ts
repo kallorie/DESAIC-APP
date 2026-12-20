@@ -11,7 +11,8 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 41 Obstetric Anesthesia' },
     { book: 'kinsella2018', chapter: 'Gesamtwerk', url: 'https://pubmed.ncbi.nlm.nih.gov/29090733/' },
   ],
-  minutes: 60,
+  minutes: 30,
+  practiceMinutes: 25,
   version: 1,
 }
 

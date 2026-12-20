@@ -13,7 +13,8 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 51 Fluid Management & Blood Component Therapy' },
     { book: 'striebel', chapter: 'Kap. 9 Gerinnung und gerinnungsaktive Medikamente' },
   ],
-  minutes: 80,
+  minutes: 40,
+  practiceMinutes: 40,
   version: 2,
 }
 

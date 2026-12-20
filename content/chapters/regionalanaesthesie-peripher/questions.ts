@@ -297,6 +297,100 @@ const questions: Question[] = [
     explanation:
       'Ausbreitung zum zervikalen Grenzstrang erzeugt ein Horner-Syndrom; es ist harmlos und klingt mit dem Block ab. Phrenicus- und Recurrensbeteiligung zeigen sich als Zwerchfellhochstand bzw. Heiserkeit.',
   },
+  {
+    id: 'rp-mtf-hals',
+    type: 'mtf',
+    stem: 'Zur Blockade des Plexus cervicalis:',
+    items: [
+      {
+        text: 'Die sensiblen Äste treten am Hinterrand des M. sternocleidomastoideus aus.',
+        correct: true,
+        explanation: 'Am Punctum nervosum, auf halber Höhe zwischen Mastoid und Klavikula; es ist der Orientierungspunkt aller drei Tiefen.',
+      },
+      {
+        text: 'Der tiefe Block ist für die Karotisendarteriektomie dem oberflächlichen überlegen.',
+        correct: false,
+        explanation: 'Studien zeigen keinen Vorteil; oberflächlicher und intermediärer Block sind Standard.',
+      },
+      {
+        text: 'Der tiefe Block blockiert häufig den N. phrenicus.',
+        correct: true,
+        explanation: 'Er aus C3 bis C5 liegt unmittelbar neben dem Injektionsort; die Parese tritt fast regelhaft auf.',
+      },
+      {
+        text: 'Eine Injektion in die A. vertebralis führt erst nach Minuten zu Symptomen.',
+        correct: false,
+        explanation: 'Schon kleinste Mengen erreichen sofort das Gehirn und lösen unmittelbar einen Krampfanfall aus.',
+      },
+      {
+        text: 'Die Karotisgabel muss vom Operateur zusätzlich infiltriert werden.',
+        correct: true,
+        explanation: 'Ihre Innervation über den N. glossopharyngeus wird von der Plexusblockade nicht erfasst.',
+      },
+    ],
+  },
+  {
+    id: 'rp-sba-skalp',
+    type: 'sba',
+    stem: 'Welche Nervenkombination beschreibt den Skalpblock für eine Wachkraniotomie?',
+    options: [
+      'N. supraorbitalis, N. infraorbitalis, N. mentalis beidseits.',
+      'N. supraorbitalis, N. supratrochlearis, N. zygomaticotemporalis, N. auriculotemporalis, N. occipitalis major und minor beidseits.',
+      'Plexus cervicalis superficialis beidseits.',
+      'N. trigeminus im Ganglion Gasseri beidseits.',
+      'N. facialis und N. auricularis magnus beidseits.',
+    ],
+    answer: 1,
+    explanation:
+      'Der Skalpblock umfasst sechs Nerven je Seite aus allen drei Trigeminusästen sowie aus C2. Infraorbitalis und Mentalis versorgen das Gesicht, nicht die Kopfhaut.',
+  },
+  {
+    id: 'rp-mtf-unvollstaendig',
+    type: 'mtf',
+    stem: 'Zur unvollständigen peripheren Blockade:',
+    items: [
+      {
+        text: 'Die Kältetestung allein belegt die Schnittfähigkeit.',
+        correct: false,
+        explanation: 'Sympathikus und Temperaturempfinden fallen vor Berührung und Motorik aus; geprüft wird zusätzlich spitz-stumpf und die Motorik.',
+      },
+      {
+        text: 'Nach axillärer Blockade bleibt häufig das Gebiet des N. musculocutaneus ausgespart.',
+        correct: true,
+        explanation: 'Er verlässt die Gefäß-Nerven-Scheide früh und wird im M. coracobrachialis gezielt ergänzt.',
+      },
+      {
+        text: 'Bei der Kern-Mantel-Anordnung werden die inneren Faszikel zuerst blockiert.',
+        correct: false,
+        explanation: 'Das Lokalanästhetikum diffundiert von außen nach innen; die Mantelfasern fallen zuerst aus.',
+      },
+      {
+        text: 'Eine Nachinjektion zählt zur selben Höchstdosis wie die erste Gabe.',
+        correct: true,
+        explanation: 'Die Grenzdosis gilt für die Summe aller Depots; sonst droht eine systemische Toxizität.',
+      },
+      {
+        text: 'Vor Ablauf der Anschlagzeit wird nachinjiziert, um Zeit zu sparen.',
+        correct: false,
+        explanation: 'Ropivacain braucht 20 bis 30 Minuten; eine frühe Nachinjektion erhöht nur die Dosis.',
+      },
+    ],
+  },
+  {
+    id: 'rp-sba-rescue',
+    type: 'sba',
+    stem: 'Dreißig Minuten nach einem poplitealen Ischiadicusblock mit halber Höchstdosis ist die mediale Unterschenkelseite noch empfindlich, alles andere blockiert. Was tun Sie?',
+    options: [
+      'Weitere 20 ml an dieselbe Stelle nachinjizieren.',
+      'Den N. saphenus am Adduktorenkanal gezielt mit kleinem Volumen blockieren.',
+      'Auf Allgemeinanästhesie wechseln.',
+      'Weitere 20 Minuten abwarten und dann erneut prüfen.',
+      'Eine Spinalanästhesie anschließen.',
+    ],
+    answer: 1,
+    explanation:
+      'Die mediale Unterschenkelseite wird vom N. saphenus aus dem N. femoralis versorgt und ist nach poplitealem Block regelhaft ausgespart. Fehlt nur ein bekanntes Gebiet, wird dieser Nerv gezielt ergänzt; die Restdosis lässt das zu.',
+  },
 ]
 
 export default questions
