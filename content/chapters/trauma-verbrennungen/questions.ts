@@ -550,6 +550,100 @@ const questions: Question[] = [
     explanation:
       'Nach 24 h droht unter Succinylcholin eine Hyperkaliämie. Für nichtdepolarisierende Relaxanzien besteht eine Resistenz, daher ist der Dosisbedarf erhöht.',
   },
+  {
+    id: 'tr-mtf-kind',
+    type: 'mtf',
+    stem: 'Zum Trauma beim Kind:',
+    items: [
+      {
+        text: 'Ein normaler Blutdruck schließt einen erheblichen Blutverlust aus.',
+        correct: false,
+        explanation: 'Das Kind hält den Druck bis zu einem Verlust von etwa 30 % des Blutvolumens; die Hypotonie ist ein spätes Zeichen.',
+      },
+      {
+        text: 'Der Volumenbolus beträgt 10 ml/kg.',
+        correct: true,
+        explanation: 'Er wird nach Wirkung wiederholt; sind zwei Boli nötig, werden Blutprodukte gegeben.',
+      },
+      {
+        text: 'Eine Lungenkontusion ohne Rippenfraktur ist beim Kind ungewöhnlich.',
+        correct: false,
+        explanation: 'Die nachgiebige Brustwand überträgt die Energie nach innen, ohne selbst zu brechen; genau das ist typisch.',
+      },
+      {
+        text: 'Beim Immobilisieren wird der Hinterkopf unterpolstert oder der Rumpf unterlegt.',
+        correct: true,
+        explanation: 'Der große, schwere Kopf beugt die Halswirbelsäule sonst auf flacher Unterlage.',
+      },
+      {
+        text: 'Tranexamsäure wird mit 15 mg/kg über 10 Minuten gegeben, höchstens 1 g.',
+        correct: true,
+        explanation: 'Anschließend 2 mg/kg/h; die erste Gabe erfolgt innerhalb von drei Stunden nach dem Unfall.',
+      },
+    ],
+  },
+  {
+    id: 'tr-sba-kind',
+    type: 'sba',
+    stem: 'Ein vierjähriges Kind nach Sturz aus dem Fenster: Puls 160/min, systolisch 95 mmHg, Rekapillarisierungszeit 4 s, blass, teilnahmslos. Wie bewerten Sie den Kreislauf?',
+    options: [
+      'Stabil, weil der Blutdruck altersentsprechend normal ist.',
+      'Kompensierter Schock mit erheblichem Volumenmangel.',
+      'Vagale Reaktion ohne Volumenmangel.',
+      'Kardiogener Schock bei Myokardkontusion.',
+      'Schmerzbedingte Tachykardie ohne Blutverlust.',
+    ],
+    answer: 1,
+    explanation:
+      'Tachykardie, verlängerte Rekapillarisierungszeit, Blässe und Teilnahmslosigkeit zeigen die Zentralisation. Der normale Blutdruck gehört zum kompensierten Schock des Kindes und kippt abrupt; behandelt wird sofort mit Boli von 10 ml/kg und früher Transfusion.',
+  },
+  {
+    id: 'tr-mtf-alter',
+    type: 'mtf',
+    stem: 'Zum Trauma im Alter:',
+    items: [
+      {
+        text: 'Der Sturz aus dem Stand ist die häufigste Ursache eines schweren Traumas im Alter.',
+        correct: true,
+        explanation: 'Trotz geringer Energie drohen Becken- und Rippenfrakturen sowie subdurale Hämatome.',
+      },
+      {
+        text: 'Ein systolischer Druck von 110 mmHg schließt einen Schock aus.',
+        correct: false,
+        explanation: 'Bei chronischer Hypertonie kann das bereits eine Hypotonie sein; Betablocker verhindern zusätzlich die Tachykardie.',
+      },
+      {
+        text: 'Basendefizit und Laktat sind im Alter zuverlässiger als Herzfrequenz und Blutdruck.',
+        correct: true,
+        explanation: 'Sie zeigen die Minderperfusion auch dann, wenn die Vitalparameter unauffällig bleiben.',
+      },
+      {
+        text: 'Bei unauffälligem erstem Schädel-CT unter Antikoagulation ist keine Kontrolle nötig.',
+        correct: false,
+        explanation: 'Die Blutung kann sich verzögert zeigen; kontrolliert wird auch nach unauffälligem Erstbefund.',
+      },
+      {
+        text: 'Die Analgesie bei Rippenfrakturen senkt Pneumonierate und Sterblichkeit.',
+        correct: true,
+        explanation: 'Sie ermöglicht Husten, Atemtherapie und Mobilisation; Regionalverfahren sind früh zu erwägen.',
+      },
+    ],
+  },
+  {
+    id: 'tr-sba-alter',
+    type: 'sba',
+    stem: 'Eine 84-jährige Patientin unter Apixaban stürzt zu Hause, ist wach und orientiert, das Schädel-CT ist unauffällig. Was ist richtig?',
+    options: [
+      'Entlassung nach Hause, da das CT unauffällig ist.',
+      'Stationäre Überwachung mit Kontrollbildgebung, weil sich eine Blutung verzögert zeigen kann.',
+      'Sofortige Gabe von Andexanet alfa auch ohne Blutungsnachweis.',
+      'Umstellung auf niedermolekulares Heparin und ambulante Kontrolle.',
+      'Verzicht auf weitere Diagnostik bei fehlendem Bewusstseinsverlust.',
+    ],
+    answer: 1,
+    explanation:
+      'Unter direkten oralen Antikoagulanzien kann eine intrakranielle Blutung verzögert auftreten. Überwacht und kontrolliert wird deshalb; die Aufhebung der Gerinnungshemmung erfolgt erst bei nachgewiesener Blutung.',
+  },
 ]
 
 export default questions

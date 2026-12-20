@@ -127,6 +127,41 @@ const entries: GlossaryEntry[] = [
     section: 'inhalationstrauma-elektrounfall-und-narkose-beim-brandverletzten',
     short: 'Antidot bei Cyanidvergiftung; bindet Cyanid zu Cyanocobalamin.',
   },
+  {
+    term: 'SCIWORA',
+    aliases: ['spinal cord injury without radiographic abnormality', 'Rückenmarkverletzung ohne Röntgenbefund'],
+    chapter: 'trauma-verbrennungen',
+    section: 'das-verletzte-kind',
+    short: 'Schädigung des kindlichen Rückenmarks durch kurzzeitige Dehnung der elastischen Wirbelsäule ohne nachweisbare Fraktur.',
+  },
+  {
+    term: 'Kompensierter Schock beim Kind',
+    aliases: ['compensated shock'],
+    chapter: 'trauma-verbrennungen',
+    section: 'das-verletzte-kind',
+    short: 'Erhaltener Blutdruck bei bereits erheblichem Blutverlust durch Tachykardie und Vasokonstriktion; die Hypotonie tritt erst ab etwa 30 % Verlust auf.',
+  },
+  {
+    term: 'Kindesmisshandlung',
+    aliases: ['non-accidental injury', 'Schütteltrauma'],
+    chapter: 'trauma-verbrennungen',
+    section: 'das-verletzte-kind',
+    short: 'Verdacht bei Verletzungen unterschiedlichen Alters, verzögerter Vorstellung oder einem Muster, das nicht zum geschilderten Hergang passt.',
+  },
+  {
+    term: 'Untertriage',
+    aliases: ['undertriage'],
+    chapter: 'trauma-verbrennungen',
+    section: 'das-trauma-im-alter',
+    short: 'Zuweisung eines Schwerverletzten in eine zu niedrige Versorgungsstufe; im Alter häufig, weil Unfallmechanismus und Vitalparameter das Ausmaß verschleiern.',
+  },
+  {
+    term: 'Sturz aus dem Stand',
+    aliases: ['ground level fall', 'Niedrigenergietrauma im Alter'],
+    chapter: 'trauma-verbrennungen',
+    section: 'das-trauma-im-alter',
+    short: 'Häufigste Ursache des schweren Traumas im Alter; trotz geringer Energie drohen Becken- und Rippenfrakturen sowie subdurale Hämatome.',
+  },
 ]
 
 export default entries
