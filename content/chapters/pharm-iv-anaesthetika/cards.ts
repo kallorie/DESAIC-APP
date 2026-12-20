@@ -116,6 +116,61 @@ const cards: Flashcard[] = [
     front: 'Was unterscheidet Esketamin vom Racemat?',
     back: 'Etwa doppelte Wirkstärke am NMDA-Rezeptor, daher halbe Dosis.\nGeringfügig kürzere Aufwachzeit.\nWeniger psychotrope Nebenwirkungen nicht sicher belegt.\nAls Nasenspray bei therapieresistenter Depression zugelassen.',
   },
+  {
+    id: 'iv-alpha2-mechanismus',
+    front: 'Wie wirken α₂-Agonisten?',
+    back: 'Präsynaptische α₂-Rezeptoren im Locus coeruleus hemmen die Noradrenalinfreisetzung.\nFolge: Sedierung, Anxiolyse, Analgesie, Sympathikolyse.\nEEG zeigt Spindeln und langsame Wellen wie im Non-REM-Schlaf.\nKein GABA-A-Rezeptor beteiligt, daher kaum Atemdepression.',
+  },
+  {
+    id: 'iv-alpha2-erweckbar',
+    front: 'Was heißt erweckbare Sedierung?',
+    back: 'Patient reagiert auf Ansprache, befolgt Aufforderungen, schläft wieder ein.\nSpontanatmung bleibt erhalten.\nDeshalb geeignet für wache fiberoptische Intubation.\nUnd für tiefe Hirnstimulation mit Mikroelektrodenableitung.',
+  },
+  {
+    id: 'iv-alpha2-biphasisch',
+    front: 'Warum ist die Kreislaufwirkung biphasisch?',
+    back: 'Hohe Konzentration nach Bolus besetzt postsynaptische α₂B-Rezeptoren der Gefäße.\nDiese wirken α₁-artig: Vasokonstriktion, Hypertonie, Reflexbradykardie.\nBei fallender Konzentration überwiegt die zentrale Sympathikolyse.\nDann Blutdruckabfall bei weiter bestehender Bradykardie.',
+  },
+  {
+    id: 'iv-clonidin-dexmed',
+    front: 'Clonidin gegen Dexmedetomidin?',
+    back: 'Clonidin: Selektivität etwa 200:1, Halbwertszeit rund 12 h, i.v./oral/transdermal.\nDexmedetomidin: etwa 1600:1, Halbwertszeit rund 2 h, gut steuerbar.\nDosis Dexmedetomidin 0,2 bis 1,4 µg/kg/h, ohne Bolus.\nClonidin nicht abrupt absetzen: Rebound-Hypertonie.',
+  },
+  {
+    id: 'iv-alpha2-grenzen',
+    front: 'Wann sind α₂-Agonisten zurückhaltend einzusetzen?',
+    back: 'AV-Block höheren Grades ohne Schrittmacher.\nDekompensierte Herzinsuffizienz.\nHypovolämie und manifester Schock.\nAusgeprägte Bradykardie: Atropin geben und Infusion reduzieren.',
+  },
+  {
+    id: 'iv-alpha2-delir',
+    front: 'Was ist zur Delirprophylaxe mit Dexmedetomidin belegt?',
+    back: 'Nächtliche niedrige Dosis senkte Delirraten in kleinen randomisierten Studien.\nSPICE III zeigte keinen Letalitätsvorteil, ältere Patienten profitierten in der Subgruppe.\nBradykardie und Hypotonie traten häufiger auf.\nKeine prophylaktische Indikation; wirksamer sind nichtmedikamentöse Maßnahmen.',
+  },
+  {
+    id: 'iv-gewichtsbezuege',
+    front: 'Welche vier Gewichtsbezüge gibt es?',
+    back: 'Tatsächliches Gewicht: die gewogene Masse.\nIdealgewicht nach Devine: 50 bzw. 45,5 kg plus 0,91 kg je cm über 152,4 cm.\nMagermasse: fettfreie Masse, wächst mit dem Gewicht etwas mit.\nAngepasstes Gewicht: Idealgewicht plus 40 Prozent des Überschusses.',
+  },
+  {
+    id: 'iv-dosis-zuordnung',
+    front: 'Welche Substanz nach welchem Gewicht?',
+    back: 'Propofol und Thiopental zur Einleitung nach Magermasse, zur Erhaltung nach angepasstem Gewicht.\nRemifentanil nach Magermasse.\nRocuronium nach Idealgewicht, weil hydrophil.\nSuccinylcholin nach tatsächlichem Gewicht.',
+  },
+  {
+    id: 'iv-succinylcholin-ausnahme',
+    front: 'Warum ist Succinylcholin die Ausnahme?',
+    back: 'Plasmacholinesterase-Aktivität steigt mit der Gesamtmasse.\nDas extrazelluläre Volumen, in dem es sich verteilt, ebenfalls.\nDeshalb Dosierung nach tatsächlichem Körpergewicht.\nNach Idealgewicht dosiert droht unzureichende Relaxierung bei der Intubation.',
+  },
+  {
+    id: 'iv-dosis-alter',
+    front: 'Warum sinkt die Dosis im Alter um 30 bis 50 Prozent?',
+    back: 'Vor allem Pharmakodynamik: höhere zerebrale Empfindlichkeit bei gleicher Wirkortkonzentration.\nDazu kleineres zentrales Verteilungsvolumen und geringere Clearance.\nVerlängerte Kreislaufzeit täuscht fehlende Wirkung vor.\nAntwort: langsam titrieren, nicht nachinjizieren.',
+  },
+  {
+    id: 'iv-dosis-organ-schock',
+    front: 'Was ändert sich bei Organversagen und Schock?',
+    back: 'Zirrhose und Niereninsuffizienz: niedriges Albumin, höhere freie Fraktion, stärkere Wirkung.\nSchock: kleineres zentrales Verteilungsvolumen, höherer Hirnanteil am Herzzeitvolumen.\nDosis auf ein Viertel bis die Hälfte reduzieren.\nLangsam injizieren, Vasopressor bereithalten; Substanzwahl ist zweitrangig.',
+  },
 ]
 
 export default cards

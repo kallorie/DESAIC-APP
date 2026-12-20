@@ -14,6 +14,8 @@ const S4 = 'thiopental-und-etomidat'
 const S5 = 'ketamin-und-esketamin'
 const S6 = 'benzodiazepine-und-remimazolam'
 const S7 = 'tiva-zielsteuerung-und-die-wahl-beim-kranken-patienten'
+const S8 = 'alpha-2-agonisten-clonidin-und-dexmedetomidin'
+const S9 = 'dosierung-nach-gewicht-alter-und-organfunktion'
 
 export const entries: GlossaryEntry[] = [
   {
@@ -169,5 +171,89 @@ export const entries: GlossaryEntry[] = [
     chapter: C,
     section: S7,
     short: 'Einfachstes Propofolmodell, nur mit dem Körpergewicht als Kovariate; im modifizierten Modell ke0 1,21 min⁻¹.',
+  },
+  {
+    term: 'α₂-Agonist',
+    aliases: ['Alpha-2-Agonist', 'Alpha-2-Agonisten'],
+    chapter: C,
+    section: S8,
+    short: 'Substanz, die präsynaptische α₂-Rezeptoren im Locus coeruleus besetzt: Sedierung, Anxiolyse, Analgesie und Sympathikolyse ohne wesentliche Atemdepression.',
+  },
+  {
+    term: 'Erweckbare Sedierung',
+    aliases: ['kooperative Sedierung', 'arousable sedation'],
+    chapter: C,
+    section: S8,
+    short: 'Dem Non-REM-Schlaf ähnlicher Zustand unter α₂-Agonisten: Der Patient reagiert auf Ansprache, befolgt Aufforderungen und schläft danach wieder ein.',
+  },
+  {
+    term: 'Biphasische Kreislaufantwort',
+    aliases: ['biphasische Druckwirkung', 'paradoxe Hypertonie'],
+    chapter: C,
+    section: S8,
+    short: 'Nach raschem Bolus eines α₂-Agonisten kurz Vasokonstriktion mit Hypertonie und Reflexbradykardie, danach zentrale Sympathikolyse mit Blutdruckabfall.',
+  },
+  {
+    term: 'α₂B-Rezeptor',
+    aliases: ['postsynaptischer α₂B-Rezeptor'],
+    chapter: C,
+    section: S8,
+    short: 'Rezeptorsubtyp der Gefäßmuskulatur; bei hoher Konzentration α₁-artig wirksam und damit Ursache der paradoxen Hypertonie nach Bolus.',
+  },
+  {
+    term: 'α₂-Selektivität',
+    aliases: ['Selektivitätsverhältnis α₂/α₁'],
+    chapter: C,
+    section: S8,
+    short: 'Verhältnis der Affinität zu α₂ gegenüber α₁: Clonidin rund 200:1, Dexmedetomidin rund 1600:1.',
+  },
+  {
+    term: 'Dexmedetomidin ohne Bolus',
+    aliases: ['bolusfreier Beginn'],
+    chapter: C,
+    section: S8,
+    short: 'Heutige Praxis, die Infusion mit 0,2 bis 1,4 µg/kg/h ohne Ladedosis zu beginnen, weil der Bolus Hypertonie und ausgeprägte Bradykardie auslöst.',
+  },
+  {
+    term: 'Gewichtsbezug der Dosis',
+    aliases: ['Dosisbezugsgewicht', 'dosing weight'],
+    chapter: C,
+    section: S9,
+    short: 'Festlegung, auf welche der vier Gewichtsgrößen eine mg/kg-Angabe bezogen wird; je nach Substanz tatsächliches, ideales, mageres oder angepasstes Gewicht.',
+  },
+  {
+    term: 'Dosierung nach Magermasse',
+    aliases: ['Einleitung nach fettfreier Masse'],
+    chapter: C,
+    section: S9,
+    short: 'Bezug für Einleitungsdosen von Propofol, Thiopental und Remifentanil, weil das initiale Verteilungsvolumen vom gut durchbluteten mageren Gewebe bestimmt wird.',
+  },
+  {
+    term: 'Succinylcholin nach tatsächlichem Gewicht',
+    aliases: ['Ausnahme Succinylcholin'],
+    chapter: C,
+    section: S9,
+    short: 'Einzige Substanz, die bei Adipositas nach der gewogenen Masse dosiert wird, weil Plasmacholinesterase-Aktivität und extrazelluläres Volumen mit ihr zunehmen.',
+  },
+  {
+    term: 'Injektionsgeschwindigkeit',
+    aliases: ['Titrationsgeschwindigkeit'],
+    chapter: C,
+    section: S9,
+    short: 'Beim Kreislaufinstabilen ebenso entscheidend wie die Dosis: langsame Titration halbiert den Druckabfall bei der Einleitung.',
+  },
+  {
+    term: 'Erhöhte zerebrale Empfindlichkeit im Alter',
+    aliases: ['pharmakodynamische Altersänderung'],
+    chapter: C,
+    section: S9,
+    short: 'Hauptgrund der Dosisreduktion um 30 bis 50 Prozent beim alten Patienten: Dieselbe Wirkortkonzentration erzeugt eine tiefere Narkose.',
+  },
+  {
+    term: 'Dosisreduktion im Schock',
+    aliases: ['Einleitung beim Schockpatienten'],
+    chapter: C,
+    section: S9,
+    short: 'Ein Viertel bis die Hälfte der üblichen Dosis, langsam injiziert: kleines zentrales Verteilungsvolumen und erhöhter Hirnanteil am Herzzeitvolumen.',
   },
 ]

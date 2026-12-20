@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
   CHOLINESTERASE_GENOTYPES,
+  MAGNESIUM_TARGET,
+  PREGNANCY_NOTES,
+  PRIMING_STRATEGIES,
+  magnesiumEffect,
+  primingCourse,
   NMB_DRUGS,
   NMB_MODIFIERS,
   RESIDUAL_BLOCK,
@@ -204,5 +209,71 @@ describe('Restblockade', () => {
     const rate = (id: string) => RESIDUAL_BLOCK.find((g) => g.id === id)!.rate
     expect(rate('mit')).toBeLessThan(rate('ohne'))
     expect(rate('sugammadex')).toBeLessThan(rate('neostigmin'))
+  })
+})
+
+describe('Priming und Präkurarisierung', () => {
+  it('führt die vier Strategien mit stimmigen Dosen', () => {
+    const ids = PRIMING_STRATEGIES.map((s) => s.id)
+    expect(ids).toEqual(['standard', 'priming', 'hoch', 'praekurarisierung'])
+    const priming = PRIMING_STRATEGIES.find((s) => s.id === 'priming')!
+    expect(priming.prime + priming.dose).toBeCloseTo(0.6, 6)
+    expect(priming.interval).toBe(3)
+    expect(PRIMING_STRATEGIES.find((s) => s.id === 'hoch')!.dose).toBe(1.2)
+  })
+
+  it('überlagert Vordosis und Hauptdosis', () => {
+    const roc = drugById('rocuronium')
+    const priming = PRIMING_STRATEGIES.find((s) => s.id === 'priming')!
+    const course = primingCourse(roc, priming, 10, 0.02)
+    const vorher = course.find((p) => p.t >= 2.5)!
+    // Die Vordosis erzeugt eine messbare, aber geringe Blockade.
+    expect(vorher.t1).toBeLessThan(1)
+    expect(vorher.t1).toBeGreaterThan(0.5)
+    const spaeter = course.find((p) => p.t >= 6)!
+    expect(spaeter.t1).toBeLessThan(0.1)
+  })
+
+  it('lässt die hohe Dosis am schnellsten anschlagen', () => {
+    const t = (id: string) => PRIMING_STRATEGIES.find((s) => s.id === id)!.readySeconds
+    expect(t('hoch')).toBeLessThan(t('standard'))
+    expect(t('priming')).toBeLessThan(t('standard'))
+    expect(t('hoch')).toBeLessThanOrEqual(60)
+    for (const s of PRIMING_STRATEGIES) expect(s.ready.length).toBeGreaterThan(5)
+  })
+
+  it('erkauft die hohe Dosis mit längerer Wirkdauer', () => {
+    const roc = drugById('rocuronium')
+    expect(clinicalDuration(roc, 1.2)).toBeGreaterThan(clinicalDuration(roc, 0.6))
+  })
+})
+
+describe('Magnesium und Schwangerschaft', () => {
+  it('ordnet den Spiegel dem richtigen Bereich zu', () => {
+    expect(magnesiumEffect(0.9).band).toBe('normal')
+    expect(magnesiumEffect(2.5).band).toBe('therapeutisch')
+    expect(magnesiumEffect(4.5).band).toBe('toxisch')
+    expect(MAGNESIUM_TARGET.low).toBeLessThan(MAGNESIUM_TARGET.high)
+  })
+
+  it('senkt den Dosisbedarf und verzögert die Erholung', () => {
+    const normal = magnesiumEffect(0.9)
+    const therapeutisch = magnesiumEffect(2.5)
+    expect(normal.doseFactor).toBeCloseTo(1, 6)
+    expect(normal.slow).toBeCloseTo(1, 6)
+    expect(therapeutisch.doseFactor).toBeLessThan(1)
+    expect(therapeutisch.slow).toBeLessThan(1)
+  })
+
+  it('verlängert die klinische Wirkdauer von Rocuronium', () => {
+    const roc = drugById('rocuronium')
+    const mg = magnesiumEffect(3)
+    expect(clinicalDuration(roc, 0.6, mg.slow)).toBeGreaterThan(clinicalDuration(roc, 0.6))
+    expect(recoveryToRatio(roc, 0.6, 0.9, mg.slow)).toBeGreaterThan(recoveryToRatio(roc, 0.6, 0.9))
+  })
+
+  it('nennt Plazenta, Cholinesterase, Magnesium, Sugammadex und Stillzeit', () => {
+    expect(PREGNANCY_NOTES.map((n) => n.id)).toEqual(['plazenta', 'cholinesterase', 'magnesium', 'sugammadex', 'stillen'])
+    for (const n of PREGNANCY_NOTES) expect(n.text.length).toBeGreaterThan(40)
   })
 })

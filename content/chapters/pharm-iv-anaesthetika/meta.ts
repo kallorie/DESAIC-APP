@@ -4,7 +4,7 @@ const meta: ChapterMeta = {
   id: 'pharm-iv-anaesthetika',
   title: 'Intravenöse Anästhetika',
   summary:
-    'GABA-A und NMDA als Angriffspunkte, Umverteilung als Ende der Einzeldosis, Propofol und das Infusionssyndrom, Thiopental und Etomidat, Ketamin, Benzodiazepine und Remimazolam, TIVA und Zielsteuerung',
+    'GABA-A und NMDA als Angriffspunkte, Umverteilung als Ende der Einzeldosis, Propofol und das Infusionssyndrom, Thiopental und Etomidat, Ketamin, Benzodiazepine und Remimazolam, TIVA und Zielsteuerung, α₂-Agonisten sowie die Dosierung nach Gewicht, Alter und Organfunktion',
   syllabus: ['pharm.iv'],
   sources: [
     { book: 'zwissler', chapter: 'Kap. 14 Hypnotika in der Anästhesiologie: Barbiturate, Propofol, Etomidat', pages: '260–273' },
@@ -31,13 +31,18 @@ const meta: ChapterMeta = {
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11568430/',
     },
     {
+      book: 'dexmedetomidin',
+      chapter: 'Dexmedetomidin: Pharmakologie, biphasische Kreislaufwirkung und Anwendungen in der Anästhesie',
+      url: 'https://www.ncbi.nlm.nih.gov/books/NBK513303/',
+    },
+    {
       book: 'deranged',
       chapter: 'Intravenous anaesthetic agents',
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/pharmacology/Chapter-412/intravenous-anaesthetic-agents',
     },
   ],
-  minutes: 55,
-  version: 1,
+  minutes: 85,
+  version: 2,
 }
 
 export default meta

@@ -162,6 +162,41 @@ const cards: Flashcard[] = [
     back: 'Hyponatriämie mit Natriurese und Hypovolämie (natriuretische Peptide), v. a. nach SAB. Volumen und Natrium ersetzen, nie restringieren.',
   },
   { id: 'an-okulokardial', front: 'Okulokardialer Reflex?', back: 'Afferenz V1 (N. trigeminus), Efferenz N. vagus; Bradykardie bis Asystolie. Zug beenden, Atropin.' },
+  {
+    id: 'neuro-spinaler-vs-neurogener-schock',
+    front: 'Spinaler gegen neurogenen Schock?',
+    back: 'Spinaler Schock: Verlust aller Reflexe unterhalb der Läsion, neurologisches Phänomen ohne eigene Kreislaufwirkung, endet mit Rückkehr des Bulbocavernosus-Reflexes.\nNeurogener Schock: nur bei Läsionen oberhalb Th6, Ausfall des Sympathikotonus – hypoton, warm, bradykard.',
+  },
+  {
+    id: 'neuro-neurogener-schock-therapie',
+    front: 'Therapie des neurogenen Schocks?',
+    back: 'Maßvolle Volumengabe plus Vasopressor; Noradrenalin deckt Gefäßtonus und Chronotropie ab.\nReine Volumentherapie führt ins Lungenödem.\nZielkorridor: MAP 85–90 mmHg für 5–7 Tage (schwache Evidenz).\nHochdosierte Kortikosteroide werden nicht mehr empfohlen.',
+  },
+  {
+    id: 'neuro-succinylcholin-fenster',
+    front: 'Succinylcholin nach Denervierung: Zeitfenster?',
+    back: 'Erste 24 Stunden: noch sicher.\nAb 24–48 Stunden bis über Monate: kontraindiziert, Gefahr der Hyperkaliämie mit Herzstillstand.\nUrsache: hochregulierte extrajunktionale Acetylcholinrezeptoren – ebenso nach Verbrennung, bei Immobilisation und neuromuskulären Erkrankungen.\nAb der chronischen Phase droht zusätzlich die autonome Dysreflexie: ausreichend tiefe Anästhesie als Prophylaxe.',
+  },
+  {
+    id: 'neuro-mep-anaesthesie',
+    front: 'Welche Narkose erlaubt MEP-Monitoring?',
+    back: 'TIVA mit Propofol und Remifentanil, kein Lachgas, Relaxierung nur zur Intubation.\nRangfolge der Dämpfung: Lachgas und volatile Anästhetika stark (schon 0,5 MAC), Propofol deutlich schwächer, Relaxans dämpft die muskuläre Antwort unmittelbar.\nUnter 30 % der Ausgangsamplitude ist das Signal nicht mehr beurteilbar.\nBei Abfall (MEP −50 %, SSEP-Latenz +10 %) zuerst Narkose, Blutdruck, Temperatur und Hämoglobin prüfen, dann den Chirurgen informieren.',
+  },
+  {
+    id: 'neuro-ecog-anaesthetika',
+    front: 'Welche Substanzen stören die Elektrokortikographie?',
+    back: 'Unterdrückend: Benzodiazepine am stärksten, dann Propofol und volatile Anästhetika über 0,5 MAC.\nPropofol 15–20 min vor der Ableitung reduzieren oder beenden.\nAktivierend in niedriger Dosis: Etomidat, Methohexital, Alfentanil.',
+  },
+  {
+    id: 'neuro-aed-perioperativ',
+    front: 'Antiepileptika perioperativ?',
+    back: 'Dauertherapie fortführen, auch am Morgen des Eingriffs – ein Entzug provoziert Anfälle.\nEnzyminduktoren (Phenytoin, Carbamazepin, Phenobarbital): Resistenz gegen nichtdepolarisierende Relaxanzien, Wirkdauer etwa halbiert.\nValproat: keine Induktion, aber Thrombozytenfunktionsstörung und Hyperammonämie möglich. Levetiracetam: praktisch interaktionsfrei.',
+  },
+  {
+    id: 'neuro-dbs-sedierung',
+    front: 'Tiefe Hirnstimulation: Besonderheiten der Anästhesie?',
+    back: 'Mikroelektrodenableitung und Testung von Rigor und Tremor verlangen einen wachen oder leicht sedierten Patienten.\nAntiparkinsonmedikation pausiert: Patient steif, Schluckstörung, eingeschränkte Atemmechanik.\nDexmedetomidin niedrig dosiert stört weniger als Propofol.\nStereotaktischer Rahmen: Atemwegsplan und Rahmenschlüssel bereit.\nImplantierte Stimulatoren vor Elektrochirurgie ausschalten, bipolar koagulieren, danach prüfen lassen.',
+  },
 ]
 
 export default cards

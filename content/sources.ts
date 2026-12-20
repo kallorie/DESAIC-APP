@@ -107,6 +107,26 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'Sneyd 2023',
     url: 'https://link.springer.com/article/10.1007/s44254-023-00021-7',
   },
+  dexmedetomidin: {
+    title: 'Weerink et al.: Clinical Pharmacokinetics and Pharmacodynamics of Dexmedetomidine. StatPearls/Clinical Pharmacokinetics, National Library of Medicine',
+    short: 'StatPearls Dexmedetomidin',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK513303/',
+  },
+  nmb_pregnancy: {
+    title: 'Neuromuscular blocking agents in obstetric anaesthesia: placental transfer, magnesium interaction and reversal. PMC, National Library of Medicine',
+    short: 'PMC Relaxanzien in der Geburtshilfe',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6688427/',
+  },
+  medication_safety: {
+    title: 'Wahr et al.: Medication safety in the operating room — literature and expert-based recommendations. PMC, National Library of Medicine',
+    short: 'PMC Medikationssicherheit im OP',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5704774/',
+  },
+  dental_injury: {
+    title: 'Dental injury associated with anaesthesia: incidence, risk factors and management. PMC, National Library of Medicine',
+    short: 'PMC Zahnschäden in der Anästhesie',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6465742/',
+  },
   pris: {
     title: 'Singh, Anjankar: Propofol-Related Infusion Syndrome. StatPearls, National Library of Medicine',
     short: 'StatPearls PRIS',
@@ -220,5 +240,9 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
   starling_revised: {
     title: 'Woodcock & Woodcock: Revised Starling equation and the glycocalyx model of transvascular fluid exchange, Br J Anaesth 2012',
     short: 'Woodcock & Woodcock 2012',
+  },
+  ewgsop2: {
+    title: 'Cruz-Jentoft et al.: Sarcopenia – revised European consensus on definition and diagnosis (EWGSOP2), Age Ageing 2019',
+    short: 'EWGSOP2',
   },
 }

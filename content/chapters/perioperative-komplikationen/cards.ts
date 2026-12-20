@@ -83,23 +83,13 @@ const cards: Flashcard[] = [
   },
   {
     id: 'bronchospasmus',
-    front: 'Bronchospasmus: Zeichen?',
-    back: 'Giemen oder stiller Thorax, steigender Spitzendruck, Haifischflosse in der Kapnographie, verlängerte Exspiration, Hypoxämie.',
-  },
-  {
-    id: 'bronchospasmus-th',
-    front: 'Bronchospasmus: Therapie?',
-    back: 'FiO₂ 1,0, Narkose vertiefen (Propofol, Volatila), β₂-Mimetika inhalativ, Steroide, Magnesium 1–2 g, Adrenalin; niedrige Frequenz, lange Exspiration.',
+    front: 'Bronchospasmus: Zeichen und Therapie?',
+    back: 'Giemen oder stiller Thorax, steigender Spitzendruck, Haifischflosse in der Kapnographie, verlängerte Exspiration, Hypoxämie.\nFiO₂ 1,0, Narkose vertiefen (Propofol, Volatila), β₂-Mimetika inhalativ, Steroide, Magnesium 1–2 g, Adrenalin.\nBeatmung mit niedriger Frequenz und langer Exspiration.',
   },
   {
     id: 'aspiration',
-    front: 'Aspiration: Häufigkeit und Zeitpunkt?',
-    back: 'Etwa 2–5 auf 10.000 Narkosen; vor allem bei Einleitung und Ausleitung, gehäuft bei Notfällen, Ileus, Adipositas, Schwangerschaft.',
-  },
-  {
-    id: 'aspiration-th',
-    front: 'Aspiration: Vorgehen?',
-    back: 'Kopftieflage, Absaugen vor Beatmung, Intubation, bronchoskopische Entfernung fester Partikel. Keine Lavage mit großem Volumen, keine prophylaktischen Antibiotika, keine Steroide.',
+    front: 'Aspiration: Häufigkeit und Vorgehen?',
+    back: 'Etwa 2–5 auf 10.000 Narkosen, vor allem bei Einleitung und Ausleitung; gehäuft bei Notfällen, Ileus, Adipositas, Schwangerschaft.\nKopftieflage, Absaugen vor Beatmung, Intubation, bronchoskopische Entfernung fester Partikel.\nKeine Lavage mit großem Volumen, keine prophylaktischen Antibiotika, keine Steroide.',
   },
   {
     id: 'lungenoedem',
@@ -113,13 +103,8 @@ const cards: Flashcard[] = [
   },
   {
     id: 'nerven',
-    front: 'Häufigste lagerungsbedingte Nervenschäden?',
-    back: 'N. ulnaris (Ellenbogen, pronierter Unterarm), Plexus brachialis (Abduktion über 90°), N. peronaeus (Fibulaköpfchen, Steinschnittlage).',
-  },
-  {
-    id: 'nerven-schutz',
-    front: 'Schutz der oberen Extremität?',
-    back: 'Abduktion unter 90°, Unterarm supiniert oder neutral, Ellenbogen polstern, Kopf nicht stark zur Gegenseite drehen.',
+    front: 'Lagerungsbedingte Nervenschäden und ihr Schutz?',
+    back: 'N. ulnaris (Ellenbogen, pronierter Unterarm), Plexus brachialis (Abduktion über 90°), N. peronaeus (Fibulaköpfchen, Steinschnittlage).\nAbduktion unter 90°, Unterarm supiniert oder neutral, Ellenbogen polstern.\nKopf nicht stark zur Gegenseite drehen.',
   },
   {
     id: 'steinschnitt',
@@ -153,13 +138,43 @@ const cards: Flashcard[] = [
   },
   {
     id: 'vae',
-    front: 'Venöse Luftembolie: Risiko?',
-    back: 'OP-Gebiet über Herzniveau: sitzende Kraniotomie (20–40 %), Schulter, Wirbelsäule, Leber, Sectio, ZVK-Anlage und -Entfernung.',
+    front: 'Venöse Luftembolie: Risiko und Therapie?',
+    back: 'OP-Gebiet über Herzniveau: sitzende Kraniotomie (20–40 %), Schulter, Wirbelsäule, Leber, Sectio, ZVK-Anlage und -Entfernung.\nOperateur informieren, Wunde fluten, Lachgas stoppen, FiO₂ 1,0.\nOP-Gebiet unter Herzniveau, Jugularvenen komprimieren, Luft über ZVK aspirieren, Kreislauf stützen.',
   },
   {
-    id: 'vae-th',
-    front: 'Venöse Luftembolie: Therapie?',
-    back: 'Operateur informieren, Wunde fluten, Lachgas stoppen, FiO₂ 1,0, OP-Gebiet unter Herzniveau, Jugularvenen komprimieren, Luft über ZVK aspirieren, Kreislauf stützen.',
+    id: 'medfehler-haeufigkeit',
+    front: 'Wie häufig sind Medikationsfehler, und warum gerade in der Anästhesie?',
+    back: 'Etwa jede 130. bis 200. Anästhesie, zwei Drittel der Anästhesisten berichten mindestens einen.\nVerordnen, Aufziehen, Etikettieren und Geben liegen in einer Hand.\nDie Kontrolle durch Pflege und Apotheke entfällt.\nDazu kleine therapeutische Breite, Verdünnungen im Kopf, ähnliche Ampullen.',
+  },
+  {
+    id: 'medfehler-arten',
+    front: 'Welche Fehlerarten gibt es, und welche ist die gefährlichste?',
+    back: 'Häufig: falsche Dosis (30 %), falsche Substanz (25 %), Auslassung, Wiederholung.\nGefährlichste: falscher Applikationsweg, vor allem rückenmarknah, meist nicht behandelbar.\nGegenmaßnahme: eigene Ansätze, eigene Lagerung, eigene Vorbereitung.\nDasselbe gilt für konzentrierte Elektrolyte und Zytostatika.',
+  },
+  {
+    id: 'medfehler-schranken',
+    front: 'Welche Schranken senken Medikationsfehler belegbar?',
+    back: 'Genormte Etiketten nach ISO 26825: gelb Hypnotika, blau Opioide, rot Relaxanzien, violett Vasopressoren.\nFertigspritzen: beseitigen Aufziehen und Verdünnen ganz.\nLaut gesprochene Doppelkontrolle bei Hochrisikosubstanzen.\nBarcode-Scannen mit akustischer Rückmeldung vor der Gabe.',
+  },
+  {
+    id: 'medfehler-patzer',
+    front: 'Warum hilft gegen Spritzenverwechslungen keine Ermahnung?',
+    back: 'Sie sind Patzer: Fehler der Ausführung bei richtiger Absicht.\nPatzer treten gerade bei automatisierten Handlungen auf.\nDagegen hilft nur eine veränderte Umgebung: Farbe, Griff, unpassende Ansätze, entfallene Schritte.\nGegen Irrtümer, also Fehler der Absicht, helfen Wissen und Standards.',
+  },
+  {
+    id: 'zahnschaden-risiko',
+    front: 'Zahnschaden: Häufigkeit, Mechanismus, Risiko?',
+    back: 'Etwa 1 : 1.000 bis 1 : 4.500 Narkosen; häufigste Ursache von Haftpflichtansprüchen.\nMechanismus: Laryngoskop wird gegen die obere Zahnreihe gekippt, Oberkieferfront als Hebellager.\nRisiko: Parodontitis, Kronen, wurzelbehandelte und einzelstehende Zähne.\nDazu Mallampati III–IV, enge Mundöffnung, Notfall, Unerfahrenheit, mehrfache Versuche.',
+  },
+  {
+    id: 'zahnschaden-vorgehen',
+    front: 'Was tun nach einem Zahnschaden?',
+    back: 'Fragment suchen: Mund, Rachen, Tubus; fehlt es, Thorax und Hals röntgen.\nBei Verdacht auf Aspiration Bronchoskopie noch in Narkose.\nAvulsierten Zahn feucht aufbewahren: Zahnrettungsbox, Milch oder NaCl, nie trocken, nie Wasser.\nAm selben Tag zahnärztlich vorstellen, offen informieren, dokumentieren, melden.',
+  },
+  {
+    id: 'mundrachen-weichteile',
+    front: 'Welche Weichteilschäden drohen bei der Intubation?',
+    back: 'Eingeklemmte Unterlippe zwischen Spatel und Zahnreihe: häufigste Verletzung.\nDruckschaden der Zunge mit Taubheit und Geschmacksstörung, meist vorübergehend.\nHalsschmerz bei bis zur Hälfte der Intubierten: Tubusgröße, Cuffdruck, Zahl der Versuche.\nSelten Hypopharynx- oder Ösophagusperforation: Halsschmerz, Hautemphysem, Fieber.',
   },
 ]
 

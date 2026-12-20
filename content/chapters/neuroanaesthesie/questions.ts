@@ -558,6 +558,71 @@ const questions: Question[] = [
       { text: 'Der okulokardiale Reflex verstärkt sich bei wiederholter Auslösung.', correct: false, explanation: 'Er ermüdet typischerweise bei wiederholtem Zug.' },
     ],
   },
+  {
+    id: 'neuro-mtf-rueckenmark',
+    type: 'mtf',
+    stem: 'Zur akuten Rückenmarkverletzung:',
+    items: [
+      { text: 'Der neurogene Schock tritt nur bei Läsionen oberhalb von Th6 auf.', correct: true, explanation: 'Erst dort fällt die sympathische Efferenz für Gefäßtonus und Herz aus; tiefere Läsionen verursachen keinen neurogenen Schock.' },
+      { text: 'Typisch sind Hypotonie mit warmer Peripherie und Bradykardie.', correct: true, explanation: 'Das unterscheidet ihn vom hypovolämen Schock mit kalter Peripherie und Tachykardie.' },
+      { text: 'Succinylcholin ist in den ersten 24 Stunden nach dem Trauma kontraindiziert.', correct: false, explanation: 'In den ersten 24 Stunden ist es noch sicher; die Hochregulation extrajunktionaler Rezeptoren beginnt nach 24 bis 48 Stunden und hält Monate an.' },
+      { text: 'Der spinale Schock endet mit der Rückkehr des Bulbocavernosus-Reflexes.', correct: true, explanation: 'Erst dann lässt sich das bleibende neurologische Defizit einschätzen.' },
+      { text: 'Hochdosierte Kortikosteroide verbessern die Prognose und werden empfohlen.', correct: false, explanation: 'Sie werden nach heutigem Stand nicht mehr empfohlen; der Schaden durch Infektionen und Hyperglykämie überwiegt.' },
+    ],
+  },
+  {
+    id: 'neuro-sba-neurogener-schock',
+    type: 'sba',
+    stem: 'Ein Patient mit frischer Verletzung bei C6 ist hypoton (MAP 55 mmHg), bradykard (46/min) und peripher warm. Er hat bereits 2 Liter Kristalloid erhalten. Was ist der nächste Schritt?',
+    options: [
+      'Weitere 2 Liter Kristalloid',
+      'Noradrenalin beginnen und den MAP auf 85 bis 90 mmHg anheben',
+      'Atropin und abwarten',
+      'Methylprednisolon nach dem NASCIS-Schema',
+      'Dobutamin, da eine myokardiale Pumpschwäche vorliegt',
+    ],
+    answer: 1,
+    explanation:
+      'Beim neurogenen Schock fehlt der Gefäßtonus; weitere Volumengaben führen in das Lungenödem, ohne ihn zu ersetzen. Noradrenalin deckt die vasokonstriktorische und die chronotrope Komponente ab. Empfohlen wird ein MAP von 85 bis 90 mmHg für fünf bis sieben Tage. Hochdosierte Steroide sind verlassen, eine Pumpschwäche liegt nicht vor.',
+  },
+  {
+    id: 'neuro-mtf-neuromonitoring',
+    type: 'mtf',
+    stem: 'Zum intraoperativen Neuromonitoring bei Wirbelsäuleneingriffen:',
+    items: [
+      { text: 'Motorisch evozierte Potenziale werden durch volatile Anästhetika stärker gedämpft als somatosensorisch evozierte.', correct: true, explanation: 'Die synaptische Übertragung im Vorderhorn ist besonders empfindlich; schon 0,5 MAC dämpfen erheblich.' },
+      { text: 'Lachgas ist bei Neuromonitoring unproblematisch.', correct: false, explanation: 'Es dämpft überproportional und wird deshalb vermieden.' },
+      { text: 'Eine fortgesetzte Relaxierung beeinflusst die MEP nicht, weil das Signal zentral entsteht.', correct: false, explanation: 'Abgeleitet wird die muskuläre Antwort; jede Blockade dämpft sie unmittelbar.' },
+      { text: 'Bei einem Amplitudenabfall werden zuerst Narkose, Blutdruck, Temperatur und Hämoglobin geprüft.', correct: true, explanation: 'Erst wenn alle anästhesiologischen Ursachen ausgeschlossen sind, ist das Signal ein chirurgisches.' },
+      { text: 'Die Standardführung ist eine TIVA mit Propofol und Remifentanil.', correct: true, explanation: 'Dazu kein Lachgas und eine Relaxierung nur zur Intubation.' },
+    ],
+  },
+  {
+    id: 'neuro-mtf-epilepsiechirurgie',
+    type: 'mtf',
+    stem: 'Zur Anästhesie bei Epilepsiechirurgie:',
+    items: [
+      { text: 'Die antiepileptische Dauertherapie wird am Morgen des Eingriffs pausiert.', correct: false, explanation: 'Sie wird fortgeführt, auch am Operationstag; ein Entzug provoziert Anfälle.' },
+      { text: 'Benzodiazepine unterdrücken die Elektrokortikographie besonders stark.', correct: true, explanation: 'Deshalb werden sie ganz vermieden; volatile Anästhetika bleiben unter 0,5 MAC, Propofol wird 15 bis 20 min vor der Ableitung reduziert.' },
+      { text: 'Etomidat und Methohexital können epileptiforme Entladungen aktivieren.', correct: true, explanation: 'In niedriger Dosis werden sie gelegentlich gezielt dafür eingesetzt, ebenso Alfentanil.' },
+      { text: 'Unter Phenytoin-Dauertherapie wirkt Rocuronium länger als üblich.', correct: false, explanation: 'Es wirkt kürzer und schwächer: Enzyminduktion plus Hochregulation der Acetylcholinrezeptoren. Dosierung nach Relaxometrie.' },
+    ],
+  },
+  {
+    id: 'neuro-sba-dbs',
+    type: 'sba',
+    stem: 'Bei einer tiefen Hirnstimulation mit Mikroelektrodenableitung am Parkinsonpatienten – was trifft zu?',
+    options: [
+      'Die Antiparkinsonmedikation wird fortgeführt, um die Atemmechanik zu schonen',
+      'Propofol in Sedierungsdosis stört die Ableitung weniger als Dexmedetomidin',
+      'Die Medikation wird pausiert; der Patient liegt in seiner schlechtesten Phase auf dem Tisch, der Atemweg ist durch den Rahmen schwer zugänglich',
+      'Eine Allgemeinanästhesie mit Relaxierung ist das Standardverfahren',
+      'Die venöse Luftembolie spielt keine Rolle, weil der Kopf flach liegt',
+    ],
+    answer: 2,
+    explanation:
+      'Die Medikation wird für die Testung von Rigor und Tremor pausiert, sodass Steifigkeit, Schluckstörung und eingeschränkte Atemmechanik ausgeprägt sind. Der stereotaktische Rahmen erschwert den Zugang zum Atemweg, weshalb ein Plan samt Rahmenschlüssel bereitliegen muss. Dexmedetomidin stört die Ableitung in niedriger Dosis weniger als Propofol, und der erhöhte Kopf bedeutet Luftemboliegefahr.',
+  },
 ]
 
 export default questions

@@ -491,3 +491,149 @@ export const RESIDUAL_CONSEQUENCES = [
   'Atelektasen und Pneumonie als pulmonale Folgekomplikationen',
   'subjektive Schwäche, Doppelbilder und Angst beim wachen Patienten',
 ]
+
+/* ---------- Priming und Präkurarisierung ---------- */
+
+export interface PrimingStrategy {
+  id: string
+  label: string
+  /** Vordosis in mg/kg, 0 wenn keine gegeben wird. */
+  prime: number
+  /** Hauptdosis in mg/kg. */
+  dose: number
+  /** Abstand zwischen Vordosis und Hauptdosis in Minuten. */
+  interval: number
+  /** Zeit bis zu guten Intubationsbedingungen nach der Literatur. */
+  ready: string
+  /** Mittlere Zeit bis zu guten Intubationsbedingungen in Sekunden. */
+  readySeconds: number
+  note: string
+}
+
+/** Die gebräuchlichen Strategien, den Anschlag von Rocuronium zu beschleunigen. */
+export const PRIMING_STRATEGIES: PrimingStrategy[] = [
+  {
+    id: 'standard',
+    label: 'Standard 0,6 mg/kg',
+    prime: 0,
+    dose: 0.6,
+    interval: 0,
+    ready: '90 bis 120 s',
+    readySeconds: 105,
+    note: 'Zweifache ED95; Intubationsbedingungen nach etwa 90 bis 120 Sekunden.',
+  },
+  {
+    id: 'priming',
+    label: 'Priming 0,06 + 0,54 mg/kg',
+    prime: 0.06,
+    dose: 0.54,
+    interval: 3,
+    ready: '60 bis 90 s nach der Hauptdosis',
+    readySeconds: 75,
+    note: 'Ein Zehntel der Dosis drei Minuten vorweg besetzt einen Teil der Rezeptorreserve; der Anschlag verkürzt sich um etwa 30 bis 60 Sekunden, der wache Patient spürt jedoch Doppelbilder, Schluckstörung und Luftnot.',
+  },
+  {
+    id: 'hoch',
+    label: 'Hohe Dosis 1,2 mg/kg',
+    prime: 0,
+    dose: 1.2,
+    interval: 0,
+    ready: 'etwa 60 s',
+    readySeconds: 60,
+    note: 'Vierfache ED95; Intubationsbedingungen nach etwa 60 Sekunden, dafür eine Wirkdauer von gut einer Stunde. Der Weg der Wahl für die Blitzeinleitung, weil Sugammadex 16 mg/kg als Ausweg bleibt.',
+  },
+  {
+    id: 'praekurarisierung',
+    label: 'Präkurarisierung vor Succinylcholin',
+    prime: 0.06,
+    dose: 0,
+    interval: 3,
+    ready: '60 s nach Succinylcholin 1,5 mg/kg',
+    readySeconds: 60,
+    note: 'Eine kleine Dosis eines nichtdepolarisierenden Relaxans mindert Faszikulationen und Muskelkater, erhöht aber den Succinylcholinbedarf um etwa die Hälfte und gefährdet den wachen Patienten; bei der Blitzeinleitung ist sie verlassen.',
+  },
+]
+
+/**
+ * Verlauf nach Vordosis und Hauptdosis. Die Wirkstärken beider Gaben werden
+ * überlagert; die Hauptdosis beginnt nach dem angegebenen Abstand.
+ */
+export function primingCourse(drug: NmbDrug, s: PrimingStrategy, minutes = 90, dt = 0.1): NmbPoint[] {
+  const steps = Math.round(minutes / dt)
+  const primed = s.prime > 0 ? nmbCourse(drug, { dose: s.prime, minutes, dt }) : null
+  const main = s.dose > 0 ? nmbCourse(drug, { dose: s.dose, minutes, dt }) : null
+  const shift = Math.round(s.interval / dt)
+  const out: NmbPoint[] = []
+  for (let i = 0; i <= steps; i++) {
+    const a = primed ? primed[i].u : 0
+    const j = i - shift
+    const b = main && j >= 0 ? main[j].u : 0
+    const u = a + b
+    out.push({ t: i * dt, u, t1: twitch(u), ratio: tofRatio(u, drug.cls) })
+  }
+  return out
+}
+
+/* ---------- Magnesium und Schwangerschaft ---------- */
+
+export interface MagnesiumEffect {
+  /** Serumspiegel in mmol/l. */
+  level: number
+  /** Faktor auf die nötige Dosis: unter 1 bedeutet geringeren Bedarf. */
+  doseFactor: number
+  /** Faktor auf die Erholungsgeschwindigkeit: unter 1 bedeutet längere Wirkung. */
+  slow: number
+  /** Einordnung des Spiegels. */
+  band: 'normal' | 'therapeutisch' | 'toxisch'
+}
+
+/** Therapeutischer Bereich der Magnesiumtherapie bei Präeklampsie in mmol/l. */
+export const MAGNESIUM_TARGET = { low: 2, high: 3.5 }
+
+/**
+ * Wirkung des Serummagnesiums auf die nichtdepolarisierende Blockade.
+ * Magnesium hemmt den präsynaptischen Kalziumeinstrom: Der Dosisbedarf sinkt,
+ * die Erholung verzögert sich.
+ */
+export function magnesiumEffect(level: number): MagnesiumEffect {
+  const excess = Math.max(0, level - 0.9)
+  const doseFactor = Math.max(0.4, 1 - 0.18 * excess)
+  const slow = Math.max(0.35, 1 - 0.2 * excess)
+  const band: MagnesiumEffect['band'] = level < MAGNESIUM_TARGET.low ? 'normal' : level <= MAGNESIUM_TARGET.high ? 'therapeutisch' : 'toxisch'
+  return { level, doseFactor, slow, band }
+}
+
+export interface PregnancyNote {
+  id: string
+  topic: string
+  text: string
+}
+
+/** Was in Schwangerschaft und Stillzeit für die Relaxierung gilt. */
+export const PREGNANCY_NOTES: PregnancyNote[] = [
+  {
+    id: 'plazenta',
+    topic: 'Plazentagängigkeit',
+    text: 'Alle Muskelrelaxanzien sind quartäre Ammoniumverbindungen: ständig geladen, wenig lipidlöslich und damit kaum plazentagängig. Das Kind wird durch die Relaxierung der Mutter nicht relaxiert.',
+  },
+  {
+    id: 'cholinesterase',
+    topic: 'Plasmacholinesterase',
+    text: 'Die Aktivität fällt in der Schwangerschaft um etwa ein Viertel und bleibt bis in die erste Woche nach der Geburt vermindert. Die Wirkung von Succinylcholin verlängert sich dadurch nur um wenige Minuten und ist klinisch unbedeutend.',
+  },
+  {
+    id: 'magnesium',
+    topic: 'Magnesium bei Präeklampsie',
+    text: 'Magnesium verstärkt die nichtdepolarisierende Blockade erheblich: Die Dosis wird reduziert, jede Gabe erfolgt unter Relaxometrie, und mit einer verlängerten Erholung ist zu rechnen. Die Dosis von Succinylcholin bleibt unverändert.',
+  },
+  {
+    id: 'sugammadex',
+    topic: 'Sugammadex',
+    text: 'Daten in der Schwangerschaft sind spärlich, und die Bindung von Progesteron ist theoretisch bedenklich; Neostigmin mit Glykopyrronium gilt in der Geburtshilfe weiterhin als Standard. Nach der Gabe ist über die Wirkung auf hormonelle Kontrazeptiva aufzuklären.',
+  },
+  {
+    id: 'stillen',
+    topic: 'Stillzeit',
+    text: 'Relaxanzien gehen praktisch nicht in die Muttermilch über, und was übergeht, wird oral nicht aufgenommen. Eine Stillpause ist nach einer Allgemeinanästhesie nicht nötig.',
+  },
+]

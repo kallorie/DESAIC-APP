@@ -43,3 +43,92 @@ export function autoregFlow(map: number, lower = 60, upper = 150) {
   if (map >= upper) return 100 + (map - upper) * 0.9
   return 100
 }
+
+/* --------------------------------------------------------------------------
+ * Sturzrisiko und sturzbegünstigende Medikamente
+ * ------------------------------------------------------------------------ */
+
+export interface FallFactor {
+  id: string
+  label: string
+  /** Gewicht des Faktors im Modell. */
+  weight: number
+  group: 'person' | 'medikament' | 'umgebung'
+}
+
+/**
+ * Sturzrisikofaktoren, wie sie in geriatrischen Assessments geführt werden.
+ * Die Gewichte sind eine didaktische Rangfolge, kein validierter Score.
+ */
+export const FALL_FACTORS: FallFactor[] = [
+  { id: 'sturz_anamnese', label: 'Sturz im letzten Jahr', weight: 3, group: 'person' },
+  { id: 'gang', label: 'Gang- oder Gleichgewichtsstörung', weight: 3, group: 'person' },
+  { id: 'sarkopenie', label: 'Sarkopenie, Handkraft vermindert', weight: 2, group: 'person' },
+  { id: 'kognition', label: 'kognitive Einschränkung oder Delir', weight: 3, group: 'person' },
+  { id: 'sehen', label: 'Sehstörung', weight: 1, group: 'person' },
+  { id: 'orthostase', label: 'orthostatische Hypotonie', weight: 2, group: 'person' },
+  { id: 'benzo', label: 'Benzodiazepine oder Z-Substanzen', weight: 3, group: 'medikament' },
+  { id: 'antipsych', label: 'Antipsychotika oder Antidepressiva', weight: 2, group: 'medikament' },
+  { id: 'opioid', label: 'Opioide', weight: 2, group: 'medikament' },
+  { id: 'antihypertensiva', label: 'Antihypertensiva oder Diuretika', weight: 1, group: 'medikament' },
+  { id: 'polypharmazie', label: 'fünf oder mehr Dauermedikamente', weight: 2, group: 'medikament' },
+  { id: 'katheter', label: 'Harnwegskatheter oder Infusionsständer', weight: 1, group: 'umgebung' },
+  { id: 'block', label: 'Blockade mit Quadrizepsschwäche', weight: 2, group: 'umgebung' },
+  { id: 'hilfsmittel', label: 'Gehhilfe nicht in Reichweite', weight: 1, group: 'umgebung' },
+]
+
+export interface FallRisk {
+  score: number
+  max: number
+  group: 'niedrig' | 'mittel' | 'hoch'
+  /** Anteil der Punkte, die auf Medikamente entfallen. */
+  drugShare: number
+}
+
+/**
+ * Summiert die gewählten Risikofaktoren. Ab 4 Punkten gilt das Risiko als
+ * mittel, ab 8 als hoch; der Medikamentenanteil zeigt, wie viel davon
+ * unmittelbar beeinflussbar ist.
+ */
+export function fallRisk(selected: string[]): FallRisk {
+  const chosen = FALL_FACTORS.filter((f) => selected.includes(f.id))
+  const score = chosen.reduce((a, f) => a + f.weight, 0)
+  const drug = chosen.filter((f) => f.group === 'medikament').reduce((a, f) => a + f.weight, 0)
+  const max = FALL_FACTORS.reduce((a, f) => a + f.weight, 0)
+  const group = score >= 8 ? 'hoch' : score >= 4 ? 'mittel' : 'niedrig'
+  return { score, max, group, drugShare: score > 0 ? drug / score : 0 }
+}
+
+/* --------------------------------------------------------------------------
+ * Einwilligungsfähigkeit
+ * ------------------------------------------------------------------------ */
+
+export interface CapacityCriterion {
+  id: string
+  label: string
+  question: string
+}
+
+/** Die vier Teilfähigkeiten, aus denen sich die Einwilligungsfähigkeit zusammensetzt. */
+export const CAPACITY_CRITERIA: CapacityCriterion[] = [
+  {
+    id: 'verstehen',
+    label: 'Verstehen',
+    question: 'Kann der Patient die Informationen über Eingriff, Alternativen und Risiken in eigenen Worten wiedergeben?',
+  },
+  {
+    id: 'verarbeiten',
+    label: 'Verarbeiten',
+    question: 'Kann er sie auf die eigene Lage beziehen und benennen, was sie für ihn bedeuten?',
+  },
+  {
+    id: 'bewerten',
+    label: 'Bewerten',
+    question: 'Kann er Nutzen und Risiken gegeneinander abwägen und seine Abwägung begründen?',
+  },
+  {
+    id: 'aeussern',
+    label: 'Äußern',
+    question: 'Kann er eine Entscheidung treffen und sie mitteilen, und bleibt sie über das Gespräch hinweg stabil?',
+  },
+]

@@ -541,6 +541,98 @@ const questions: Question[] = [
     explanation:
       'Nach DES werden elektive Eingriffe möglichst 6–12 Monate aufgeschoben; Bridging mit Heparin schützt nicht vor Stentthrombose.',
   },
+  {
+    id: 'pc-mtf-16',
+    type: 'mtf',
+    stem: 'Zu Medikationsfehlern in der Anästhesie:',
+    items: [
+      {
+        text: 'Die Anästhesie ist besonders anfällig, weil Verordnung, Aufziehen und Gabe in einer Hand liegen.',
+        correct: true,
+        explanation: 'Die auf Station übliche Kontrolle durch Pflege und Apotheke entfällt; das System hat an dieser Stelle keine Redundanz.',
+      },
+      {
+        text: 'Der falsche Applikationsweg ist die häufigste Fehlerart.',
+        correct: false,
+        explanation: 'Er ist selten, aber die gefährlichste Form; häufigste Arten sind die falsche Dosis und die falsche Substanz.',
+      },
+      {
+        text: 'Spritzenetiketten nach ISO 26825 kennzeichnen Relaxanzien rot und Opioide blau.',
+        correct: true,
+        explanation: 'Hypnotika sind gelb, Vasopressoren violett, Lokalanästhetika grau, Anticholinergika grün; Relaxansantagonisten tragen rote Streifen.',
+      },
+      {
+        text: 'Fertigspritzen senken das Fehlerrisiko, weil sie den Aufzieh- und Verdünnungsschritt beseitigen.',
+        correct: true,
+        explanation: 'Der sicherste Schritt ist der, den es nicht mehr gibt; das gilt ebenso für die Verdünnungsrechnung im Kopf.',
+      },
+      {
+        text: 'Nach einem Fehler ist das Verschweigen gegenüber dem Patienten rechtlich unbedenklich.',
+        correct: false,
+        explanation: 'Es verschlechtert die rechtliche Lage und verhindert, dass die Lücke im Ablauf geschlossen wird; die Reihenfolge lautet behandeln, informieren, dokumentieren, melden.',
+      },
+    ],
+  },
+  {
+    id: 'pc-mtf-17',
+    type: 'mtf',
+    stem: 'Zu Zahnschäden bei der Atemwegssicherung:',
+    items: [
+      {
+        text: 'Betroffen sind überwiegend die mittleren oberen Schneidezähne.',
+        correct: true,
+        explanation: 'Sie dienen als Hebellager, wenn das Laryngoskop gekippt statt angehoben wird.',
+      },
+      {
+        text: 'Ein ausgeschlagener Zahn wird trocken aufbewahrt.',
+        correct: false,
+        explanation: 'Er gehört feucht in eine Zahnrettungsbox, ersatzweise in Milch oder sterile Kochsalzlösung, nicht in Wasser; die Replantation ist binnen Stunden möglich.',
+      },
+      {
+        text: 'Ein fehlendes Fragment erfordert eine Suche einschließlich Röntgen von Thorax und Hals.',
+        correct: true,
+        explanation: 'Verschlucktes ist meist harmlos, Aspiriertes nicht; bei Verdacht wird noch in Narkose bronchoskopiert.',
+      },
+      {
+        text: 'Herausnehmbare Prothesen werden bei schwieriger Maskenbeatmung bewusst zunächst belassen.',
+        correct: true,
+        explanation: 'Sie stützen die Wange und verbessern den Maskensitz; vor der Intubation werden sie entfernt.',
+      },
+      {
+        text: 'Postoperativer Halsschmerz ist eine seltene Komplikation.',
+        correct: false,
+        explanation: 'Er betrifft bis zur Hälfte der intubierten Patienten und hängt an Tubusgröße, Cuffdruck und der Zahl der Versuche.',
+      },
+    ],
+  },
+  {
+    id: 'pc-sba-6',
+    type: 'sba',
+    stem: 'Welche Maßnahme senkt die Zahl der Spritzenverwechslungen am ehesten?',
+    options: [
+      'Barcode-Scannen der Ampulle mit akustischer Rückmeldung vor der Gabe',
+      'Eine schriftliche Ermahnung zur Sorgfalt im Qualitätszirkel',
+      'Das Aufziehen aller Spritzen zu Beginn des Programms',
+      'Die Beschriftung der Spritzen mit Kugelschreiber am Ampullenwagen',
+    ],
+    answer: 0,
+    explanation:
+      'Spritzenverwechslungen sind Patzer, also Fehler der Ausführung bei richtiger Absicht. Gegen Patzer hilft keine Ermahnung und keine gesteigerte Aufmerksamkeit, sondern nur eine veränderte Umgebung: Scannen mit Rückmeldung, genormte Etiketten, Fertigspritzen. Handschriftliche Etiketten und Vorratsspritzen erhöhen das Risiko eher.',
+  },
+  {
+    id: 'pc-sba-7',
+    type: 'sba',
+    stem: 'Nach schwieriger Intubation fehlt die Hälfte eines oberen Schneidezahns. Was ist der nächste Schritt?',
+    options: [
+      'Mund, Rachen und Tubus absuchen und bei fehlendem Fragment Thorax und Hals röntgen',
+      'Den Eingriff abbrechen und den Patienten aufwecken',
+      'Den Befund dokumentieren und den Patienten am Folgetag zahnärztlich vorstellen',
+      'Zunächst abwarten, weil Fragmente regelhaft verschluckt werden und abgehen',
+    ],
+    answer: 0,
+    explanation:
+      'Jedes Fragment muss gefunden werden, weil ein aspiriertes Stück entfernt werden muss; bei begründetem Verdacht wird noch in Narkose bronchoskopiert. Verschlucktes ist dagegen meist harmlos. Die zahnärztliche Vorstellung erfolgt am selben Tag, der Eingriff muss deswegen nicht abgebrochen werden.',
+  },
 ]
 
 export default questions

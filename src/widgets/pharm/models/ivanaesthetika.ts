@@ -299,3 +299,144 @@ export function adrenalSuppressionHours(threshold = 0.1): number {
   while (h < 72 && 0.85 * Math.exp(-h / 8) > threshold) h += 0.5
   return h
 }
+
+/* --------------------------------------------------------------------------
+ * α₂-Agonisten
+ * ------------------------------------------------------------------------ */
+
+export interface Alpha2Drug {
+  id: string
+  label: string
+  /** Selektivität α₂ zu α₁. */
+  selectivity: number
+  /** Halbwertszeit in Minuten. */
+  halfLife: number
+  dose: string
+  note: string
+}
+
+export const ALPHA2_DRUGS: Alpha2Drug[] = [
+  {
+    id: 'clonidin',
+    label: 'Clonidin',
+    selectivity: 200,
+    halfLife: 12 * 60,
+    dose: '1–2 µg/kg i. v. langsam, oral 75–150 µg',
+    note: 'lange Wirkdauer, auch oral und transdermal; Rebound-Hypertonie beim abrupten Absetzen',
+  },
+  {
+    id: 'dexmedetomidin',
+    label: 'Dexmedetomidin',
+    selectivity: 1600,
+    halfLife: 2 * 60,
+    dose: '0,2–1,4 µg/kg/h ohne Bolus',
+    note: 'achtfach selektiver als Clonidin, gut steuerbar; der Bolus verursacht die paradoxe Hypertonie',
+  },
+]
+
+export interface Alpha2Response {
+  /** Mittlerer arterieller Druck in mmHg. */
+  map: number
+  /** Herzfrequenz pro Minute. */
+  hr: number
+  /** Sedierungstiefe, 0 bis 1. */
+  sedation: number
+  /** Ob die biphasische α₁-Wirkung überwiegt. */
+  vasoconstriction: boolean
+}
+
+/**
+ * Biphasische Kreislaufwirkung der α₂-Agonisten. Bei rascher Anflutung
+ * überwiegt kurz die periphere α₁-artige Vasokonstriktion mit Druckanstieg
+ * und Reflexbradykardie; danach überwiegt die zentrale Sympathikolyse mit
+ * Blutdruckabfall und Bradykardie.
+ */
+export function alpha2Response(doseRate: number, bolus: boolean, baselineMap = 90, baselineHr = 75): Alpha2Response {
+  const sedation = Math.min(1, 1 - Math.exp(-1.6 * doseRate))
+  const centralDrop = 22 * sedation
+  const peripheralRise = bolus ? 18 + 10 * Math.min(1, doseRate) : 0
+  const map = baselineMap - centralDrop + peripheralRise
+  const hr = baselineHr - 26 * sedation - (bolus ? 6 * Math.min(1, doseRate) : 0)
+  return { map, hr, sedation, vasoconstriction: peripheralRise > centralDrop }
+}
+
+/* --------------------------------------------------------------------------
+ * Gewichtsbezug der Dosierung
+ * ------------------------------------------------------------------------ */
+
+export interface WeightScalars {
+  /** Tatsächliches Körpergewicht in kg. */
+  total: number
+  /** Idealgewicht nach Devine in kg. */
+  ideal: number
+  /** Magermasse (lean body weight) nach Janmahasatian in kg. */
+  lean: number
+  /** Angepasstes Körpergewicht: Idealgewicht plus 40 % des Überschusses. */
+  adjusted: number
+  /** Body-Mass-Index. */
+  bmi: number
+}
+
+/** Die vier gebräuchlichen Gewichtsbezüge aus Größe, Gewicht und Geschlecht. */
+export function weightScalars(heightCm: number, weightKg: number, female: boolean): WeightScalars {
+  const m = heightCm / 100
+  const bmi = weightKg / (m * m)
+  const ideal = (female ? 45.5 : 50) + 0.91 * (heightCm - 152.4)
+  const lean = female ? (9270 * weightKg) / (8780 + 244 * bmi) : (9270 * weightKg) / (6680 + 216 * bmi)
+  const adjusted = ideal + 0.4 * Math.max(0, weightKg - ideal)
+  return { total: weightKg, ideal, lean, adjusted, bmi }
+}
+
+export type WeightBasis = 'total' | 'ideal' | 'lean' | 'adjusted'
+
+export interface DosingRule {
+  id: string
+  label: string
+  induction: WeightBasis
+  maintenance: WeightBasis
+  note: string
+}
+
+/** Gewichtsbezug der gebräuchlichen intravenösen Anästhetika bei Adipositas. */
+export const DOSING_RULES: DosingRule[] = [
+  {
+    id: 'propofol',
+    label: 'Propofol',
+    induction: 'lean',
+    maintenance: 'adjusted',
+    note: 'Einleitung nach Magermasse, sonst droht die Überdosierung; Erhaltung nach angepasstem Gewicht, weil auch Fettgewebe durchblutet wird',
+  },
+  {
+    id: 'thiopental',
+    label: 'Thiopental',
+    induction: 'lean',
+    maintenance: 'adjusted',
+    note: 'wie Propofol; die Einleitungsdosis richtet sich nach dem initialen Verteilungsvolumen',
+  },
+  {
+    id: 'succinylcholin',
+    label: 'Succinylcholin',
+    induction: 'total',
+    maintenance: 'total',
+    note: 'die Plasmacholinesterase-Aktivität steigt mit dem tatsächlichen Gewicht, deshalb volle Dosis',
+  },
+  {
+    id: 'rocuronium',
+    label: 'Rocuronium',
+    induction: 'ideal',
+    maintenance: 'ideal',
+    note: 'hydrophil, verteilt sich kaum in Fettgewebe; nach tatsächlichem Gewicht dosiert wirkt es unnötig lange',
+  },
+  {
+    id: 'remifentanil',
+    label: 'Remifentanil',
+    induction: 'lean',
+    maintenance: 'lean',
+    note: 'Dosierung nach Magermasse; der Abbau durch unspezifische Esterasen ist vom Fettanteil unabhängig',
+  },
+]
+
+/** Dosis in mg oder µg aus Dosis je kg und dem passenden Gewichtsbezug. */
+export function dosePerBasis(perKg: number, basis: WeightBasis, w: WeightScalars) {
+  return perKg * w[basis]
+}
