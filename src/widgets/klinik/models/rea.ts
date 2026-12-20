@@ -125,6 +125,8 @@ export interface TraumaCause {
   label: string
   sign: string
   action: string
+  /** Kurzform für die Abbildung, je Zeile wenige Wörter. */
+  brief: string[]
 }
 
 /** HOTT: die vier behandelbaren Ursachen des traumatischen Kreislaufstillstands. */
@@ -135,6 +137,7 @@ export const TRAUMA_CAUSES: TraumaCause[] = [
     label: 'Hypovolämie',
     sign: 'äußere Blutung, instabiles Becken, gespanntes Abdomen, leere Vena cava im Ultraschall',
     action: 'Blutung komprimieren, Beckenschlinge, Tourniquet, Transfusion von Erythrozyten und Plasma, Tranexamsäure, operative Blutstillung',
+    brief: ['Blutung komprimieren', 'Beckenschlinge, Tourniquet', 'Erythrozyten und Plasma', 'Tranexamsäure'],
   },
   {
     id: 'oxygenierung',
@@ -142,6 +145,7 @@ export const TRAUMA_CAUSES: TraumaCause[] = [
     label: 'Oxygenierung',
     sign: 'Atemwegsverlegung, Aspiration, Thoraxtrauma, Hypoxie vor dem Stillstand',
     action: 'Atemweg sichern, mit hohem Sauerstoffanteil beatmen, Tubuslage und Beatmungsdrücke prüfen',
+    brief: ['Atemweg sichern', 'hoher Sauerstoffanteil', 'Tubuslage prüfen', 'Beatmungsdruck prüfen'],
   },
   {
     id: 'spannungspneumothorax',
@@ -149,6 +153,7 @@ export const TRAUMA_CAUSES: TraumaCause[] = [
     label: 'Spannungspneumothorax',
     sign: 'fehlendes Atemgeräusch, hoher Beatmungsdruck, gestaute Halsvenen, fehlendes Pleuragleiten',
     action: 'beidseitige Thorakostomie, danach Thoraxdrainagen; die Nadeldekompression ist bei beatmeten Patienten unzuverlässig',
+    brief: ['beidseitige', 'Thorakostomie', 'dann Drainagen', 'Nadel unzuverlässig'],
   },
   {
     id: 'tamponade',
@@ -156,6 +161,7 @@ export const TRAUMA_CAUSES: TraumaCause[] = [
     label: 'Herzbeuteltamponade',
     sign: 'penetrierende Verletzung nahe am Herzen, Perikarderguss im Ultraschall, elektrische Aktivität ohne Auswurf',
     action: 'Notfallthorakotomie mit Perikarderöffnung; die Punktion entlastet geronnenes Blut nicht',
+    brief: ['Notfallthorakotomie', 'Perikard eröffnen', 'Punktion hilft nicht', 'geronnenes Blut'],
   },
 ]
 

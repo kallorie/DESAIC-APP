@@ -3,75 +3,63 @@ import Figure, { type FigureProps } from '../../components/Figure'
 import { CERVICAL_PLEXUS_LEVELS, HEAD_NECK_NERVES, HEAD_NECK_PROCEDURES } from './models/ra'
 
 const W = 720
-const H = 300
+const ROW = 23
 
-/** Lage der Einstichpunkte im Schema: x, y auf dem Kopf-Hals-Umriss. */
-const POINTS: Record<string, [number, number]> = {
-  supratrochlearis: [196, 92],
-  supraorbitalis: [214, 84],
-  zygomaticotemporalis: [238, 104],
-  auriculotemporalis: [262, 124],
-  'occipitalis-major': [168, 112],
-  'occipitalis-minor': [182, 138],
-  'auricularis-magnus': [232, 168],
-  'transversus-colli': [250, 196],
-  supraclaviculares: [236, 222],
-  infraorbitalis: [224, 124],
-  mentalis: [226, 160],
-}
+/** Reihenfolge der Darstellung: von der Stirn nach kaudal. */
+const ORDER = [
+  'supraorbitalis',
+  'supratrochlearis',
+  'zygomaticotemporalis',
+  'infraorbitalis',
+  'auriculotemporalis',
+  'mentalis',
+  'occipitalis-major',
+  'occipitalis-minor',
+  'auricularis-magnus',
+  'transversus-colli',
+  'supraclaviculares',
+]
 
 /**
- * Blockaden an Kopf und Hals: welche Nerven ein Eingriff braucht, wo sie
- * erreicht werden und welche Tiefe am Plexus cervicalis gewählt wird.
+ * Blockaden an Kopf und Hals: welche Nerven ein Eingriff braucht, woher sie
+ * stammen, was sie versorgen und wo sie erreicht werden.
  */
 export default function RpHeadNeckBlocks(props: FigureProps) {
   const [procedure, setProcedure] = useState(HEAD_NECK_PROCEDURES[0].id)
   const p = HEAD_NECK_PROCEDURES.find((x) => x.id === procedure)!
   const needed = new Set(p.nerves)
+  const rows = ORDER.map((id) => HEAD_NECK_NERVES.find((n) => n.id === id)!)
+  const H = 54 + rows.length * ROW
 
   return (
     <Figure title="Blockaden an Kopf und Hals" interactive {...props}>
       <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label={`Nerven für ${p.label}`}>
-        {/* Kopf-Hals-Umriss, von der Seite nach links blickend */}
-        <path
-          d="M214 44 C254 44 274 70 274 104 C274 126 266 140 258 148 L258 170 C258 186 268 196 282 202 L282 258 L160 258 L160 200 C160 182 168 168 176 158 C164 146 156 126 156 102 C156 68 176 44 214 44 Z"
-          fill="var(--fig-tissue)"
-          opacity={0.25}
-          stroke="var(--fig-line)"
-          strokeWidth={1.2}
-        />
-        <circle cx={252} cy={126} r={13} fill="none" stroke="var(--fig-line)" strokeWidth={1} />
-        {HEAD_NECK_NERVES.map((n) => {
-          const pt = POINTS[n.id]
-          if (!pt) return null
-          const on = needed.has(n.id)
-          return (
-            <circle
-              key={n.id}
-              cx={pt[0]}
-              cy={pt[1]}
-              r={on ? 6 : 3.5}
-              fill={on ? 'var(--fig-art)' : 'var(--fig-line)'}
-              opacity={on ? 1 : 0.45}
-            />
-          )
-        })}
-        <text x={160} y={278} className="fig-note">
-          Kopf von links, Tragus als Kreis
-        </text>
-
-        <text x={330} y={26} className="fig-label">
+        <text x={16} y={20} className="fig-label">
           {p.label}
         </text>
-        {p.nerves.map((id, i) => {
-          const n = HEAD_NECK_NERVES.find((x) => x.id === id)!
+        <text x={16} y={42} className="fig-note">
+          Nerv
+        </text>
+        <text x={230} y={42} className="fig-note">
+          Ursprung
+        </text>
+        <text x={400} y={42} className="fig-note">
+          Versorgungsgebiet
+        </text>
+        {rows.map((n, i) => {
+          const on = needed.has(n.id)
+          const y = 54 + i * ROW
           return (
-            <g key={id} transform={`translate(330 ${40 + i * 38})`}>
-              <circle cx={6} cy={10} r={5} fill="var(--fig-art)" />
-              <text x={20} y={14} className="fig-label" style={{ fontSize: 12 }}>
-                {n.label} ({n.origin})
+            <g key={n.id} opacity={on ? 1 : 0.42}>
+              {on && <rect x={10} y={y - 1} width={W - 20} height={ROW - 3} rx={4} fill="var(--fig-art)" opacity={0.14} />}
+              <circle cx={20} cy={y + 9} r={on ? 5 : 3} fill={on ? 'var(--fig-art)' : 'var(--fig-line)'} />
+              <text x={34} y={y + 13} className={on ? 'fig-label' : 'fig-note'} style={{ fontSize: 12 }}>
+                {n.label}
               </text>
-              <text x={20} y={29} className="fig-note">
+              <text x={230} y={y + 13} className="fig-note">
+                {n.origin.replace('Plexus cervicalis ', 'Pl. cerv. ')}
+              </text>
+              <text x={400} y={y + 13} className="fig-note">
                 {n.area}
               </text>
             </g>

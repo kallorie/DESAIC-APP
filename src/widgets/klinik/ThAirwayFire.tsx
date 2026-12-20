@@ -18,7 +18,7 @@ export default function ThAirwayFire(props: FigureProps) {
 
   return (
     <Figure title="Brandrisiko im Atemweg" interactive {...props}>
-      <svg viewBox="0 0 720 220" className="chart" role="img" aria-label={`Brandrisiko ${r.band} bei FiO₂ ${fio2.toFixed(2).replace('.', ',')}`}>
+      <svg viewBox="0 0 720 190" className="chart" role="img" aria-label={`Brandrisiko ${r.band} bei FiO₂ ${fio2.toFixed(2).replace('.', ',')}`}>
         <text x={16} y={24} className="fig-label">
           Branddreieck im Atemweg
         </text>
@@ -42,9 +42,6 @@ export default function ThAirwayFire(props: FigureProps) {
         </text>
         <text x={16} y={166} className="fig-note">
           {r.advice}
-        </text>
-        <text x={16} y={198} className="fig-note">
-          Im Brandfall: {FIRE_STEPS.map((s, i) => `${i + 1}. ${s.split(' ').slice(0, 4).join(' ')}`).join(' · ')}
         </text>
       </svg>
 

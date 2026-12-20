@@ -31,8 +31,8 @@ export default function RpBlockRescue(props: FigureProps) {
             <text x={10} y={19} className="fig-label" style={{ fontSize: 12 }}>
               {c.label}
             </text>
-            <text x={210} y={19} className="fig-note">
-              {c.sign.length > 92 ? `${c.sign.slice(0, 90)}…` : c.sign}
+            <text x={262} y={19} className="fig-note">
+              {c.sign.length > 84 ? `${c.sign.slice(0, 82)}…` : c.sign}
             </text>
           </g>
         ))}
