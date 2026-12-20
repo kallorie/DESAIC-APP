@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import Figure, { type FigureProps } from '../../components/Figure'
+import AnatomyImage from '../../components/AnatomyImage'
+import img from '../../assets/anatomie/plexus-brachialis.webp'
 
 /**
  * Plexus brachialis von den Wurzeln bis zu den Endästen. Je nach Zugang wird
@@ -124,6 +126,14 @@ const APPROACHES: Approach[] = [
   },
 ]
 
+/** Injektionsort der Zugänge im anatomischen Bild (Prozent). */
+const SITE: Record<string, { x: number; y: number; tag: string }> = {
+  isb: { x: 70, y: 22, tag: 'IS' },
+  scb: { x: 59, y: 38, tag: 'SC' },
+  icb: { x: 41, y: 51, tag: 'IC' },
+  axb: { x: 24, y: 72, tag: 'AX' },
+}
+
 const COLOR: Record<State, string> = { voll: 'var(--brand)', teil: 'var(--warn)', aus: 'var(--bad)' }
 const pos = Object.fromEntries(NODES.map((n) => [n.id, n]))
 
@@ -141,6 +151,24 @@ export default function RpBrachialPlexus(props: FigureProps) {
           </button>
         ))}
       </div>
+      <AnatomyImage
+        src={img}
+        alt="Rechter Plexus brachialis von vorn mit Skalenusmuskeln, Klavikula, A. und V. subclavia und M. pectoralis minor"
+        width={1600}
+        height={1419}
+        maxHeight={420}
+        marks={APPROACHES.map((x) => ({
+          n: SITE[x.id]?.tag,
+          x: SITE[x.id]?.x ?? 0,
+          y: SITE[x.id]?.y ?? 0,
+          label: x.label,
+          active: x.id === id,
+          noLegend: true,
+        }))}
+      />
+      <p className="muted small" style={{ margin: '0.4rem 0 0.8rem', textAlign: 'center' }}>
+        Rechter Plexus von vorn. IS interskalenär, SC supraklavikulär, IC infraklavikulär, AX axillär.
+      </p>
       <svg viewBox="0 0 720 336" className="chart" role="img" aria-label={`Plexus brachialis, Zugang ${a.label}: ${a.note}`}>
         <rect x={bandX - 26} y={40} width={52} height={240} rx={8} fill="var(--brand-soft)" opacity={0.7} />
         <text x={bandX} y={298} textAnchor="middle" className="fig-note" style={{ fill: 'var(--brand)', fontWeight: 600 }}>

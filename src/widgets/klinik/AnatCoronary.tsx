@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import Figure, { type FigureProps } from '../../components/Figure'
+import AnatomyImage, { AnatomyLegend, type AnatomyMark } from '../../components/AnatomyImage'
+import img from '../../assets/anatomie/koronarien.webp'
 
 /**
  * Koronararterien in der Ansicht von vorn (schematisch) mit Versorgungsgebiet
@@ -35,10 +37,34 @@ const V: Record<Vessel, { name: string; area: string; leads: string; extra: stri
   },
 }
 
+/** Lage der Gefäße im Bild (Prozent) und Kürzel auf der Markierung. */
+const POS: Record<Vessel, { x: number; y: number; tag: string }> = {
+  lm: { x: 63, y: 47, tag: 'HS' },
+  lad: { x: 70, y: 74, tag: 'RIVA' },
+  cx: { x: 85, y: 53, tag: 'RCX' },
+  rca: { x: 22, y: 64, tag: 'RCA' },
+}
+
+const STRUCTURES: AnatomyMark[] = [
+  { n: 1, x: 40, y: 14, label: 'Aorta ascendens und Aortenbogen' },
+  { n: 2, x: 56, y: 33, label: 'Truncus pulmonalis' },
+  { n: 3, x: 26, y: 26, label: 'V. cava superior' },
+  { n: 4, x: 22, y: 47, label: 'Rechter Vorhof mit Herzohr' },
+  { n: 5, x: 45, y: 68, label: 'Rechter Ventrikel' },
+  { n: 6, x: 86, y: 76, label: 'Linker Ventrikel' },
+]
+
 export default function AnatCoronary(props: FigureProps) {
   const [sel, setSel] = useState<Vessel>('lad')
-  const stroke = (v: Vessel) => (sel === v || (sel === 'lm' && (v === 'lad' || v === 'cx')) ? 'var(--fig-art)' : 'var(--fig-line)')
-  const sw = (v: Vessel) => (sel === v || (sel === 'lm' && (v === 'lad' || v === 'cx')) ? 4 : 2)
+  const on = (v: Vessel) => sel === v || (sel === 'lm' && (v === 'lad' || v === 'cx'))
+  const vessels: AnatomyMark[] = (Object.keys(POS) as Vessel[]).map((v) => ({
+    n: POS[v].tag,
+    x: POS[v].x,
+    y: POS[v].y,
+    label: V[v].name,
+    active: on(v),
+    noLegend: true,
+  }))
   return (
     <Figure title="Koronararterien, Versorgungsgebiete und EKG-Ableitungen" interactive {...props}>
       <div className="chips row">
@@ -48,50 +74,29 @@ export default function AnatCoronary(props: FigureProps) {
           </button>
         ))}
       </div>
-      <svg viewBox="0 0 640 330" className="chart" role="img" aria-label="Schema der Koronararterien">
-        {/* Herzsilhouette */}
-        <path d="M150,60 C80,70 60,170 110,240 C150,295 220,315 270,300 C330,280 350,200 330,130 C315,80 270,50 220,55 C195,58 170,55 150,60 Z" fill="var(--fig-muscle)" stroke="var(--fig-line)" />
-        {/* Aorta */}
-        <path d="M200,60 C200,30 230,10 270,14" fill="none" stroke="var(--fig-line)" strokeWidth={14} strokeLinecap="round" opacity={0.35} />
-        <text x={280} y={20} className="fig-note">
-          Aorta
-        </text>
-        {/* Sulcus interventricularis anterior */}
-        <path d="M230,95 C230,160 215,230 200,300" fill="none" stroke="var(--fig-line)" strokeDasharray="3 4" strokeWidth={0.8} />
-        {/* Hauptstamm */}
-        <path d="M214,72 L238,92" fill="none" stroke={stroke('lm')} strokeWidth={sel === 'lm' ? 4 : 2} />
-        {/* RIVA */}
-        <path d="M238,92 C236,160 220,230 202,298" fill="none" stroke={stroke('lad')} strokeWidth={sw('lad')} />
-        <path d="M232,150 C260,165 285,180 300,200" fill="none" stroke={stroke('lad')} strokeWidth={sw('lad') - 0.6} />
-        {/* RCX */}
-        <path d="M238,92 C275,90 310,105 332,140 C340,165 335,190 325,210" fill="none" stroke={stroke('cx')} strokeWidth={sw('cx')} />
-        {/* RCA */}
-        <path d="M190,74 C150,80 110,120 100,180 C100,220 120,260 160,285 C175,292 190,296 200,298" fill="none" stroke={stroke('rca')} strokeWidth={sw('rca')} />
-        <text x={70} y={150} textAnchor="end" className="fig-label">
-          RCA
-        </text>
-        <text x={246} y={210} className="fig-label">
-          RIVA
-        </text>
-        <text x={340} y={120} className="fig-label">
-          RCX
-        </text>
-        <text x={248} y={80} className="fig-note">
-          Hauptstamm
-        </text>
-        <foreignObject x={390} y={20} width={240} height={300}>
-          <div style={{ fontSize: 12, lineHeight: 1.35, color: 'var(--text)' }}>
-            <strong>{V[sel].name}</strong>
+      <AnatomyImage
+        src={img}
+        alt="Herz von vorn mit rechter Koronararterie, Hauptstamm, R. interventricularis anterior und R. circumflexus"
+        width={1123}
+        height={1518}
+        maxHeight={500}
+        marks={[...STRUCTURES, ...vessels]}
+        aside={
+          <>
+            <p style={{ margin: 0 }}>
+              <strong>{V[sel].name}</strong>
+            </p>
             <p style={{ margin: '0.4rem 0 0' }}>
               <em>Versorgung:</em> {V[sel].area}
             </p>
             <p style={{ margin: '0.4rem 0 0' }}>
               <em>EKG:</em> {V[sel].leads}
             </p>
-            <p style={{ margin: '0.4rem 0 0' }}>{V[sel].extra}</p>
-          </div>
-        </foreignObject>
-      </svg>
+            <p style={{ margin: '0.4rem 0 0.9rem' }}>{V[sel].extra}</p>
+            <AnatomyLegend marks={STRUCTURES} />
+          </>
+        }
+      />
     </Figure>
   )
 }

@@ -1,21 +1,24 @@
 import { useState } from 'react'
 import Figure, { type FigureProps } from '../../components/Figure'
 import { POSITIONS, SITES, sitesFor, type SiteId } from './models/komplikationen'
+import AnatomyImage from '../../components/AnatomyImage'
+import img from '../../assets/anatomie/lagerung.webp'
 
 /**
  * Lagerungsschäden: gefährdete Nerven, Augen und Hautareale je nach
  * Lagerung, auf einer schematischen Körperfigur markiert.
  */
 
+/** Prädilektionsstellen im Bild (Prozent); rechte Körperseite. */
 const POS: Record<SiteId, [number, number]> = {
-  auge: [160, 52],
-  plexus: [128, 112],
-  radialis: [96, 160],
-  ulnaris: [84, 200],
-  femoralis: [142, 262],
-  ischiadicus: [182, 270],
-  peronaeus: [190, 380],
-  haut: [160, 440],
+  auge: [18, 9],
+  plexus: [24, 21],
+  radialis: [22, 40],
+  ulnaris: [28, 50],
+  femoralis: [47, 43],
+  ischiadicus: [53, 50],
+  peronaeus: [62, 64],
+  haut: [86, 74],
 }
 
 export default function PcPositioning(props: FigureProps) {
@@ -31,37 +34,36 @@ export default function PcPositioning(props: FigureProps) {
           </button>
         ))}
       </div>
-      <svg viewBox="0 0 720 470" className="chart" role="img" aria-label={`${p.label}: gefährdet ${active.map((s) => SITES[s]).join(', ')}`}>
-        <g fill="var(--fig-line)" opacity={0.18}>
-          <circle cx={160} cy={55} r={32} />
-          <rect x={118} y={92} width={84} height={160} rx={24} />
-          <rect x={86} y={100} width={28} height={150} rx={14} transform="rotate(8 100 100)" />
-          <rect x={206} y={100} width={28} height={150} rx={14} transform="rotate(-8 220 100)" />
-          <rect x={124} y={240} width={34} height={200} rx={16} />
-          <rect x={162} y={240} width={34} height={200} rx={16} />
-        </g>
-        {(Object.keys(POS) as SiteId[]).map((s) => {
-          const [x, y] = POS[s]
-          const on = active.includes(s)
-          return <circle key={s} cx={x} cy={y} r={on ? 9 : 5} fill={on ? 'var(--bad)' : 'var(--fig-line)'} opacity={on ? 0.9 : 0.4} />
-        })}
-        <g transform="translate(300 60)">
-          <text x={0} y={0} className="fig-label">
-            Gefährdet bei {p.label}
-          </text>
-          {active.map((s, i) => (
-            <text key={s} x={0} y={32 + i * 26} className="fig-note" style={{ fontSize: 14 }}>
-              • {SITES[s]}
-            </text>
-          ))}
-          <text x={0} y={60 + active.length * 26} className="fig-note">
-            {p.note}
-          </text>
-        </g>
-      </svg>
+      <AnatomyImage
+        src={img}
+        alt={`Patient in Rückenlage auf dem OP-Tisch mit markierten Prädilektionsstellen; ${p.label}: gefährdet ${active.map((x) => SITES[x]).join(', ')}`}
+        width={1600}
+        height={1113}
+        maxHeight={400}
+        marks={(Object.keys(POS) as SiteId[]).map((x) => ({
+          x: POS[x][0],
+          y: POS[x][1],
+          label: SITES[x],
+          active: active.includes(x),
+          noLegend: true,
+        }))}
+        aside={
+          <>
+            <p style={{ margin: 0 }}>
+              <strong>Gefährdet bei {p.label}</strong>
+            </p>
+            <ul style={{ margin: '0.4rem 0', paddingLeft: '1.1rem' }}>
+              {active.map((x) => (
+                <li key={x}>{SITES[x]}</li>
+              ))}
+            </ul>
+            <p style={{ margin: 0 }}>{p.note}</p>
+          </>
+        }
+      />
       <div className="controls">
         <p className="muted small">
-          Schematische Lage der Prädilektionsstellen. Druck, Dehnung und Minderperfusion wirken zusammen; Hypotension, lange OP-Dauer, Diabetes,
+          Rote Punkte: gefährdete Stellen, unabhängig von der Lagerung an einer Figur in Rückenlage gezeigt. Druck, Dehnung und Minderperfusion wirken zusammen; Hypotension, lange OP-Dauer, Diabetes,
           sehr schlanker oder adipöser Habitus erhöhen das Risiko.
         </p>
       </div>

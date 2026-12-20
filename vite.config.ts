@@ -58,7 +58,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,woff,ttf}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,woff,ttf}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // Neue Fassung sofort übernehmen, statt auf das Schließen aller Tabs zu warten.
         skipWaiting: true,
