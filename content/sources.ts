@@ -117,6 +117,16 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'PMC Relaxanzien in der Geburtshilfe',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6688427/',
   },
+  medication_safety: {
+    title: 'Wahr et al.: Medication safety in the operating room — literature and expert-based recommendations. PMC, National Library of Medicine',
+    short: 'PMC Medikationssicherheit im OP',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5704774/',
+  },
+  dental_injury: {
+    title: 'Dental injury associated with anaesthesia: incidence, risk factors and management. PMC, National Library of Medicine',
+    short: 'PMC Zahnschäden in der Anästhesie',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6465742/',
+  },
   pris: {
     title: 'Singh, Anjankar: Propofol-Related Infusion Syndrome. StatPearls, National Library of Medicine',
     short: 'StatPearls PRIS',
