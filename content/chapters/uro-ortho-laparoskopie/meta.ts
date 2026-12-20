@@ -16,7 +16,7 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 27 Anesthesia for Neurosurgery' },
     { book: 'morgan', chapter: 'Kap. 48 Enhanced Recovery Protocols & Optimization of Perioperative Outcomes' },
   ],
-  minutes: 80,
+  minutes: 95,
   version: 2,
 }
 

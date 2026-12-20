@@ -15,7 +15,7 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 5 Cardiovascular Monitoring' },
     { book: 'morgan', chapter: 'Kap. 6 Noncardiovascular Monitoring' },
   ],
-  minutes: 85,
+  minutes: 75,
   version: 2,
 }
 

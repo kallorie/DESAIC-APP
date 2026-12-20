@@ -16,7 +16,7 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 29 Anesthesia for Patients with Neuromuscular Disease' },
     { book: 'morgan', chapter: 'Kap. 35 Anesthesia for Patients with Endocrine Disease' },
   ],
-  minutes: 45,
+  minutes: 50,
   version: 1,
 }
 

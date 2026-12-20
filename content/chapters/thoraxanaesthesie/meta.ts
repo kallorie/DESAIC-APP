@@ -10,7 +10,7 @@ const meta: ChapterMeta = {
     { book: 'zwissler', chapter: 'Kap. 79 Anästhesie in der Thoraxchirurgie', pages: '1287–1313' },
     { book: 'morgan', chapter: 'Kap. 25 Anesthesia for Thoracic Surgery' },
   ],
-  minutes: 50,
+  minutes: 80,
   version: 1,
 }
 

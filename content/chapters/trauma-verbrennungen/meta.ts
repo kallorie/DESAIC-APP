@@ -15,7 +15,7 @@ const meta: ChapterMeta = {
     },
     { book: 'morgan', chapter: 'Kap. 39 Anesthesia for Trauma & Emergency Surgery' },
   ],
-  minutes: 55,
+  minutes: 75,
   version: 1,
 }
 

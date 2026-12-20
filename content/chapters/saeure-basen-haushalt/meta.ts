@@ -36,7 +36,7 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/acid-base-physiology/Chapter-803/causes-acidosis-hyperlactataemia',
     },
   ],
-  minutes: 100,
+  minutes: 90,
   version: 3,
 }
 

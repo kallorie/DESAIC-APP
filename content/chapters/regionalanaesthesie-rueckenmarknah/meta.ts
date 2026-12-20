@@ -13,7 +13,7 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 45 Spinal, Epidural & Caudal Blocks' },
     { book: 'zwissler', chapter: 'Kap. 88 Kinderanästhesie: Regionalanästhesie' },
   ],
-  minutes: 95,
+  minutes: 90,
   version: 2,
 }
 

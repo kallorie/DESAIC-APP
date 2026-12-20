@@ -21,7 +21,7 @@ const meta: ChapterMeta = {
       pages: '2084–2102',
     },
   ],
-  minutes: 70,
+  minutes: 90,
   version: 2,
 }
 

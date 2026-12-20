@@ -21,7 +21,7 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/core-topics-intensive-care/arterial-blood-gas-interpretation/Chapter%208.0.1/relationship-venous-oxygenation-and-cellular-metabolism',
     },
   ],
-  minutes: 95,
+  minutes: 85,
   version: 3,
 }
 

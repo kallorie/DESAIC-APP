@@ -22,7 +22,7 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/renal-system/Chapter-006/counter-current-mechanisms-kidney',
     },
   ],
-  minutes: 100,
+  minutes: 95,
   version: 3,
 }
 

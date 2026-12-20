@@ -23,7 +23,7 @@ const meta: ChapterMeta = {
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6465742/',
     },
   ],
-  minutes: 85,
+  minutes: 90,
   version: 2,
 }
 

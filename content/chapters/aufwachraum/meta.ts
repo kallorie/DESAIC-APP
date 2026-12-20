@@ -12,7 +12,7 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 56 Postanesthesia Care' },
     { book: 'zwissler', chapter: 'Kap. 130 Postoperative Schmerztherapie' },
   ],
-  minutes: 90,
+  minutes: 100,
   version: 2,
 }
 

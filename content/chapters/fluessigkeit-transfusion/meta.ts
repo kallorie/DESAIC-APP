@@ -17,7 +17,7 @@ const meta: ChapterMeta = {
     },
     { book: 'morgan', chapter: 'Kap. 51 Fluid Management & Blood Component Therapy' },
   ],
-  minutes: 85,
+  minutes: 90,
   version: 2,
 }
 

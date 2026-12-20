@@ -14,7 +14,7 @@ const meta: ChapterMeta = {
       url: 'https://jamanetwork.com/journals/jama/fullarticle/1548570',
     },
   ],
-  minutes: 95,
+  minutes: 80,
   version: 2,
 }
 

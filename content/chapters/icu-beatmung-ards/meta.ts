@@ -20,7 +20,7 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/required-reading/respiratory-system/Chapter%20552/interpreting-shape-pressure-waveform',
     },
   ],
-  minutes: 95,
+  minutes: 85,
   version: 3,
 }
 

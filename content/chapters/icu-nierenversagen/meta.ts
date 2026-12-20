@@ -11,7 +11,7 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 30 Kidney Physiology & Anesthesia' },
     { book: 'morgan', chapter: 'Kap. 31 Anesthesia for Patients with Kidney Disease' },
   ],
-  minutes: 50,
+  minutes: 70,
   version: 1,
 }
 

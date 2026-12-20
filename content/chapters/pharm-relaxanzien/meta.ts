@@ -36,7 +36,7 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/pharmacology/Chapter-413/neuromuscular-junction-blockers',
     },
   ],
-  minutes: 85,
+  minutes: 75,
   version: 2,
 }
 

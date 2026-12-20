@@ -17,7 +17,7 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 24 Anesthesia for Patients with Respiratory Disease' },
     { book: 'gold2026', chapter: 'Global Strategy for the Diagnosis, Management and Prevention of COPD, Pocket Guide 2026', url: 'https://goldcopd.org/wp-content/uploads/2025/11/GOLD-Pocket-Guide-2026-v1.1-20Nov2025_WMV.pdf' },
   ],
-  minutes: 50,
+  minutes: 55,
   version: 1,
 }
 

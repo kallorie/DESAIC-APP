@@ -15,7 +15,7 @@ const meta: ChapterMeta = {
     { book: 'zwissler', chapter: 'Kap. 106 Anästhesie bei Patienten mit Diabetes mellitus', pages: '1661–1669' },
     { book: 'morgan', chapter: 'Kap. 35 Anesthesia for Patients with Endocrine Disease' },
   ],
-  minutes: 70,
+  minutes: 90,
   version: 2,
 }
 

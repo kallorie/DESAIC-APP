@@ -11,7 +11,7 @@ const meta: ChapterMeta = {
     { book: 'zwissler', chapter: 'Kap. 96 Anästhesie bei Patienten mit Erkrankungen der Herzklappen', pages: '1596–1604' },
     { book: 'morgan', chapter: 'Kap. 22 Anesthesia for Cardiovascular Surgery' },
   ],
-  minutes: 55,
+  minutes: 60,
   version: 1,
 }
 

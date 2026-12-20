@@ -12,7 +12,7 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 26 Neurophysiology & Anesthesia' },
     { book: 'striebel', chapter: 'Kap. 6 Muskelrelaxanzien und Kap. 15 Neuromuskuläres Monitoring' },
   ],
-  minutes: 75,
+  minutes: 65,
   version: 2,
 }
 
