@@ -1,4 +1,6 @@
 import Figure, { type FigureProps } from '../../components/Figure'
+import AnatomyImage, { AnatomyLegend, type AnatomyMark } from '../../components/AnatomyImage'
+import img from '../../assets/anatomie/tee-positionen.webp'
 
 /**
  * TEE: Sondenpositionen im Ösophagus und Magen mit den zugehörigen
@@ -6,8 +8,11 @@ import Figure, { type FigureProps } from '../../components/Figure'
  * Versorgungsgebieten der Koronararterien.
  */
 
-const W = 720
-const H = 380
+const PROBE: AnatomyMark[] = [
+  { n: 'UE', x: 51, y: 28, label: 'oberer Ösophagus' },
+  { n: 'ME', x: 61, y: 55, label: 'mittlerer Ösophagus, direkt hinter dem linken Vorhof' },
+  { n: 'TG', x: 41, y: 77, label: 'transgastral, Sondenspitze zum linken Ventrikel abgewinkelt' },
+]
 
 function arcPath(cx: number, cy: number, r1: number, r2: number, a0: number, a1: number) {
   const p = (r: number, a: number) => `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`
@@ -26,30 +31,17 @@ export default function CsTeeViews(props: FigureProps) {
   ]
   return (
     <Figure title="Transösophageale Echokardiographie" {...props}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Sondenpositionen der TEE und transgastrale kurze Achse mit koronaren Versorgungsgebieten">
-        <g transform="translate(70 0)">
-        {/* Ösophagus und Magen */}
-        <path d="M120 20 L120 250 C120 300 150 320 200 320 L280 320" fill="none" stroke="var(--fig-tissue)" strokeWidth="26" strokeLinecap="round" />
-        <path d="M120 20 L120 250 C120 300 150 320 200 320 L280 320" fill="none" stroke="var(--fig-line)" strokeWidth="1" strokeDasharray="3 3" />
-        {/* Herz ventral */}
-        <ellipse cx="210" cy="190" rx="62" ry="78" fill="var(--fig-muscle)" stroke="var(--fig-line)" strokeWidth="1.4" />
-        <text x="210" y="194" textAnchor="middle" className="fig-label">Herz</text>
-        <path d="M170 60 C190 30 240 30 250 70" fill="none" stroke="var(--fig-art)" strokeWidth="8" opacity="0.5" />
-        <text x="255" y="44" className="fig-note">Aortenbogen</text>
-
-        {[
-          { y: 70, k: 'UE', t: 'oberer Ösophagus' },
-          { y: 180, k: 'ME', t: 'mittlerer Ösophagus' },
-          { y: 300, k: 'TG', t: 'transgastral' },
-        ].map((p) => (
-          <g key={p.k}>
-            <circle cx={p.y === 300 ? 175 : 120} cy={p.y === 300 ? 316 : p.y} r="9" fill="var(--fig-line)" />
-            <text x={p.y === 300 ? 175 : 120} y={(p.y === 300 ? 316 : p.y) + 4} textAnchor="middle" className="fig-note" style={{ fill: 'var(--surface)' }}>{p.k}</text>
-            <text x={p.y === 300 ? 175 : 104} y={p.y === 300 ? 350 : p.y + 4} textAnchor={p.y === 300 ? 'middle' : 'end'} className="fig-label">{p.t}</text>
-          </g>
-        ))}
-        </g>
-
+      <AnatomyImage
+        src={img}
+        alt="Sagittalschnitt durch Hals, Thorax und Oberbauch mit TEE-Sonde im oberen und mittleren Ösophagus und transgastral"
+        width={1052}
+        height={1670}
+        maxHeight={520}
+        marks={PROBE}
+        aside={
+          <>
+            <AnatomyLegend marks={PROBE} />
+      <svg viewBox="420 10 290 345" className="chart" role="img" aria-label="Transgastrale kurze Achse mit koronaren Versorgungsgebieten" style={{ marginTop: '1rem' }}>
         {/* kurze Achse */}
         <text x="560" y="28" textAnchor="middle" className="fig-label">transgastrale kurze Achse (mittpapillär)</text>
         {segs.map((s) => (
@@ -67,8 +59,11 @@ export default function CsTeeViews(props: FigureProps) {
         <circle cx="560" cy="190" r="70" fill="var(--surface)" stroke="var(--fig-line)" strokeWidth="1" />
         <text x="560" y="186" textAnchor="middle" className="fig-note">LV-Kavum</text>
         <text x="560" y="201" textAnchor="middle" className="fig-note">alle drei Koronargebiete</text>
-        <text x="534" y="340" textAnchor="middle" className="fig-note">Bildschirm oben = Sonde = inferiore Wand; Verteilung vereinfacht</text>
+        <text x="560" y="340" textAnchor="middle" className="fig-note">oben = Sonde = inferiore Wand; vereinfacht</text>
       </svg>
+          </>
+        }
+      />
     </Figure>
   )
 }
