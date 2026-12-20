@@ -4,7 +4,7 @@ const meta: ChapterMeta = {
   id: 'innere-herz-kreislauf',
   title: 'Herz-Kreislauf-Erkrankungen bei nichtkardialen Eingriffen',
   summary:
-    'Koronare Herzkrankheit mit Stents, dualer Plättchenhemmung und MINS, arterielle Hypertonie, Aortenstenose und weitere Klappenvitien, hypertrophe obstruktive Kardiomyopathie, Vorhofflimmern, AV-Blockierungen, WPW- und Long-QT-Syndrom, angeborene Herzfehler beim Erwachsenen und Endokarditisprophylaxe',
+    'Koronare Herzkrankheit mit Stents, dualer Plättchenhemmung und MINS, arterielle Hypertonie, Aortenstenose und weitere Klappenvitien, hypertrophe obstruktive Kardiomyopathie, Vorhofflimmern, AV-Blockierungen, WPW- und Long-QT-Syndrom, angeborene Herzfehler beim Erwachsenen und Endokarditisprophylaxe; Kardiomyopathien und Myokarditis; Perikarditis, Tamponade und konstriktive Perikarditis',
   syllabus: ['special.disease'],
   sources: [
     { book: 'zwissler', chapter: 'Kap. 91 Anästhesie bei Patienten mit Erkrankungen von Herz und Kreislauf: Allgemeine Prinzipien', pages: '1547–1563' },
@@ -16,9 +16,9 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 21 Anesthesia for Patients with Cardiovascular Disease' },
     { book: 'esc_ncs2022', chapter: '2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery', url: 'https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/non-cardiac-surgery/' },
   ],
-  minutes: 25,
-  practiceMinutes: 30,
-  version: 1,
+  minutes: 35,
+  practiceMinutes: 40,
+  version: 2,
 }
 
 export default meta

@@ -66,6 +66,62 @@ const entries: GlossaryEntry[] = [
     section: 'eingriffe-an-schilddrüse-und-nebenniere',
     short: 'Hydrocortisongabe nach Eingriffsgröße bei Nebennierensuppression durch Steroiddauertherapie.',
   },
+  {
+    term: 'Krampfschwelle',
+    aliases: ['seizure threshold'],
+    chapter: CHAPTER,
+    section: 'epilepsie-und-perioperatives-anfallsrisiko',
+    short: 'Maß für die Anfallsbereitschaft; Sevofluran in hoher Konzentration, Etomidat, Methohexital und Pethidin senken sie.',
+  },
+  {
+    term: 'Vagusnervstimulator',
+    aliases: ['vagus nerve stimulator', 'VNS'],
+    chapter: CHAPTER,
+    section: 'epilepsie-und-perioperatives-anfallsrisiko',
+    short: 'Implantat zur Anfallskontrolle; vor monopolarer Elektrochirurgie deaktivieren und danach kontrollieren.',
+  },
+  {
+    term: 'Ketogene Ernährung',
+    aliases: ['ketogenic diet'],
+    chapter: CHAPTER,
+    section: 'epilepsie-und-perioperatives-anfallsrisiko',
+    short: 'Fettreiche Ernährung bei schwer behandelbarer Epilepsie; glukosehaltige Infusionen heben die Ketose auf.',
+  },
+  {
+    term: 'Mitochondriale Erkrankung',
+    aliases: ['mitochondrial disease', 'Mitochondriopathie'],
+    chapter: CHAPTER,
+    section: 'mitochondriale-erkrankungen-und-stoffwechselkrisen',
+    short: 'Störung der Atmungskette mit Beteiligung energiehungriger Organe; Katabolismus und Laktatbelastung sind die Hauptgefahren.',
+  },
+  {
+    term: 'Laktatazidose bei Mitochondriopathie',
+    aliases: ['lactic acidosis in mitochondrial disease'],
+    chapter: CHAPTER,
+    section: 'mitochondriale-erkrankungen-und-stoffwechselkrisen',
+    short: 'Warnzeichen der Entgleisung; Ringer-Laktat wird gemieden, Laktat und Blutzucker werden wiederholt gemessen.',
+  },
+  {
+    term: 'Malignes Syndrom bei Parkinson',
+    aliases: ['parkinsonism-hyperpyrexia syndrome', 'neuroleptic malignant-like syndrome'],
+    chapter: CHAPTER,
+    section: 'morbus-parkinson-perioperativ',
+    short: 'Fieber, Rigor, Bewusstseinsstörung und Rhabdomyolyse nach abruptem Absetzen der dopaminergen Therapie.',
+  },
+  {
+    term: 'Rotigotin',
+    aliases: ['rotigotine'],
+    chapter: CHAPTER,
+    section: 'morbus-parkinson-perioperativ',
+    short: 'Transdermaler Dopaminagonist zur Überbrückung, wenn orale Gaben nicht möglich sind.',
+  },
+  {
+    term: 'Apomorphin',
+    aliases: ['apomorphine'],
+    chapter: CHAPTER,
+    section: 'morbus-parkinson-perioperativ',
+    short: 'Subkutan gegebener Dopaminagonist zur Überbrückung bei ausgefallenem Magen-Darm-Trakt.',
+  },
 ]
 
 export default entries

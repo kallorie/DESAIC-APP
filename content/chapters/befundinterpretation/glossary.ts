@@ -87,6 +87,34 @@ const entries: GlossaryEntry[] = [
     section: 'laborbefunde',
     short: 'Antiphospholipid-Antikörper, die die aPTT in vitro verlängern und in vivo Thrombosen begünstigen.',
   },
+  {
+    term: 'Gemischte Säure-Basen-Störung',
+    aliases: ['mixed acid-base disorder'],
+    chapter: CHAPTER,
+    section: 'blutgasanalyse-strukturiert-befunden',
+    short: 'Zwei gleichzeitige Störungen; erkennbar an einer Kompensation, die zu klein oder zu groß ausfällt.',
+  },
+  {
+    term: 'Albuminkorrigierte Anionenlücke',
+    aliases: ['albumin-corrected anion gap'],
+    chapter: CHAPTER,
+    section: 'blutgasanalyse-strukturiert-befunden',
+    short: 'Anionenlücke plus 2,5 mmol/l je 10 g/l fehlendem Albumin; ohne Korrektur werden Lücken übersehen.',
+  },
+  {
+    term: 'Plasmatauschversuch',
+    aliases: ['mixing study', 'Mischversuch'],
+    chapter: CHAPTER,
+    section: 'gerinnungsbefunde-zusammen-lesen',
+    short: 'Mischung von Patienten- und Normalplasma: Normalisierung spricht für Faktorenmangel, Persistenz für einen Hemmkörper.',
+  },
+  {
+    term: 'Kalibrierte Anti-Xa-Aktivität',
+    aliases: ['calibrated anti-Xa activity'],
+    chapter: CHAPTER,
+    section: 'gerinnungsbefunde-zusammen-lesen',
+    short: 'Messgröße für Faktor-Xa-Hemmer und niedermolekulares Heparin, wenn Globaltests nicht aussagen.',
+  },
 ]
 
 export default entries

@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { classifyQtc, classifySpirometry, flowVolumeLoop, goldGrade, heartAxis, qtc } from '../widgets/klinik/models/befund'
-import { apgar, nlsDoses, nlsSpo2Target, plsDoses, weightFromAge } from '../widgets/klinik/models/neugeborene'
+import { classifyQtc, classifySpirometry, COAG_PATTERNS, flowVolumeLoop, goldGrade, heartAxis, qtc, readBloodGas } from '../widgets/klinik/models/befund'
+import {
+  apgar,
+  hypothermicArrestAdvice,
+  nlsDoses,
+  nlsSpo2Target,
+  PAED_POSTARREST,
+  PAED_SPECIAL_ARREST,
+  plsDoses,
+  weightFromAge,
+} from '../widgets/klinik/models/neugeborene'
 import {
   ariscat,
   ARISCAT_ITEMS,
@@ -22,6 +31,14 @@ import {
   PLEURAL_CONDITIONS,
   PVR_RAISERS,
   SAFE_DRAINAGE_ML,
+  CARDIOMYOPATHIES,
+  fixedStrokeOutput,
+  MYOCARDITIS_FLAGS,
+  PERICARDIAL_ENTITIES,
+  ENZYME_INDUCERS,
+  inducedRelaxantNeed,
+  MITOCHONDRIAL_RULES,
+  SEIZURE_DRUGS,
 } from '../widgets/klinik/models/innere'
 
 describe('Spirometrie', () => {
@@ -284,5 +301,194 @@ describe('Pleuraerguss', () => {
 
   it('begrenzt die Entlastung auf 1,5 Liter je Sitzung', () => {
     expect(SAFE_DRAINAGE_ML).toBe(1500)
+  })
+})
+
+describe('Kardiomyopathien', () => {
+  it('führt die fünf Formen mit vollständigen Angaben', () => {
+    expect(CARDIOMYOPATHIES).toHaveLength(5)
+    for (const c of CARDIOMYOPATHIES) {
+      expect(c.hallmark.length).toBeGreaterThan(10)
+      expect(c.pitfall.length).toBeGreaterThan(10)
+      expect(['niedrig', 'normal', 'hoch']).toContain(c.preload)
+      expect(['niedrig', 'normal', 'hoch']).toContain(c.afterload)
+      expect(['niedrig', 'normal', 'hoch']).toContain(c.rate)
+    }
+  })
+
+  it('stellt dilatative und hypertrophe Form gegensätzlich ein', () => {
+    const dcm = CARDIOMYOPATHIES.find((c) => c.id === 'dcm')
+    const hcm = CARDIOMYOPATHIES.find((c) => c.id === 'hcm')
+    expect(dcm?.afterload).toBe('niedrig')
+    expect(hcm?.afterload).toBe('hoch')
+    expect(hcm?.preload).toBe('hoch')
+    expect(hcm?.rate).toBe('niedrig')
+  })
+
+  it('verlangt bei der restriktiven Form eine hohe Vorlast', () => {
+    expect(CARDIOMYOPATHIES.find((c) => c.id === 'rcm')?.preload).toBe('hoch')
+  })
+
+  it('nennt Warnzeichen der Myokarditis', () => {
+    expect(MYOCARDITIS_FLAGS.length).toBeGreaterThanOrEqual(4)
+    expect(MYOCARDITIS_FLAGS.join(' ')).toMatch(/Troponin/)
+  })
+})
+
+describe('Perikarderkrankungen', () => {
+  it('unterscheidet Tamponade und Konstriktion an der Venendruckkurve', () => {
+    const t = PERICARDIAL_ENTITIES.find((e) => e.id === 'tamponade')
+    const k = PERICARDIAL_ENTITIES.find((e) => e.id === 'konstriktion')
+    expect(t?.venousWave).toMatch(/y-Senke fehlt/)
+    expect(k?.venousWave).toMatch(/steile y-Senke/)
+    expect(t?.pulsusParadoxus).toMatch(/ausgeprägt/)
+    expect(k?.pulsusParadoxus).toMatch(/gering|fehlend/)
+  })
+
+  it('rechnet das Herzzeitvolumen bei festem Schlagvolumen aus der Frequenz', () => {
+    expect(fixedStrokeOutput(34, 110)).toBeCloseTo(3.74, 2)
+    expect(fixedStrokeOutput(34, 55)).toBeCloseTo(1.87, 2)
+  })
+})
+
+describe('Epilepsie und Narkose', () => {
+  it('ordnet die Anästhetika der Krampfschwelle zu', () => {
+    const by = (id: string) => SEIZURE_DRUGS.find((d) => d.id === id)
+    expect(by('propofol')?.effect).toBe('hebt die Schwelle')
+    expect(by('sevofluran')?.effect).toBe('senkt die Schwelle')
+    expect(by('etomidat')?.effect).toBe('senkt die Schwelle')
+    expect(by('ketamin')?.effect).toBe('neutral')
+    expect(by('la')?.effect).toBe('senkt die Schwelle')
+  })
+
+  it('gibt zu jeder Substanz eine Begründung', () => {
+    for (const d of SEIZURE_DRUGS) expect(d.note.length).toBeGreaterThan(15)
+  })
+
+  it('nennt die vier enzyminduzierenden Antiepileptika', () => {
+    expect(ENZYME_INDUCERS).toEqual(['Carbamazepin', 'Phenytoin', 'Phenobarbital', 'Primidon'])
+  })
+
+  it('erhöht den Relaxanzienbedarf unter Enzyminduktion und deckelt ihn', () => {
+    expect(inducedRelaxantNeed(0.6, 0)).toBe(0.6)
+    expect(inducedRelaxantNeed(0.6, 1)).toBeCloseTo(0.8, 1)
+    expect(inducedRelaxantNeed(0.6, 5)).toBeCloseTo(1.2, 1)
+  })
+})
+
+describe('Mitochondriale Erkrankungen', () => {
+  it('nennt die Regeln zu Nüchternheit, Laktat und Propofol', () => {
+    const ids = MITOCHONDRIAL_RULES.map((r) => r.id)
+    expect(ids).toContain('fasten')
+    expect(ids).toContain('laktat')
+    expect(ids).toContain('propofol')
+    expect(MITOCHONDRIAL_RULES.find((r) => r.id === 'laktat')?.rule).toMatch(/Ringer-Laktat/)
+    expect(MITOCHONDRIAL_RULES.find((r) => r.id === 'volatile')?.rule).toMatch(/keine erhöhte Neigung/)
+  })
+})
+
+describe('Blutgasanalyse strukturiert befunden', () => {
+  const base = { natrium: 140, chlorid: 104, albumin: 40 }
+
+  it('erkennt die metabolische Azidose mit passender Kompensation', () => {
+    const r = readBloodGas({ ...base, ph: 7.12, pco2: 17, hco3: 6 })
+    expect(r.primary).toBe('metabolische Azidose')
+    expect(r.expected).toBeCloseTo(17, 0)
+    expect(r.compensation).toBe('passend')
+  })
+
+  it('erkennt die unzureichende Kompensation als zweite Störung', () => {
+    const r = readBloodGas({ ...base, ph: 7.05, pco2: 40, hco3: 10 })
+    expect(r.primary).toBe('metabolische Azidose')
+    expect(r.compensation).toBe('unzureichend')
+    expect(r.steps.join(' ')).toMatch(/gemischte Störung/)
+  })
+
+  it('erkennt die chronisch kompensierte respiratorische Azidose', () => {
+    const r = readBloodGas({ ...base, ph: 7.32, pco2: 70, hco3: 35 })
+    expect(r.primary).toBe('respiratorische Azidose')
+    expect(r.compensation).toBe('passend')
+    expect(r.steps.join(' ')).toMatch(/chronischer Störung/)
+  })
+
+  it('erkennt die akute respiratorische Azidose', () => {
+    const r = readBloodGas({ ...base, ph: 7.2, pco2: 70, hco3: 26 })
+    expect(r.primary).toBe('respiratorische Azidose')
+    expect(r.steps.join(' ')).toMatch(/akuter Störung/)
+  })
+
+  it('erkennt die metabolische Alkalose beim Erbrechen', () => {
+    const r = readBloodGas({ ...base, chlorid: 92, ph: 7.52, pco2: 46, hco3: 37 })
+    expect(r.primary).toBe('metabolische Alkalose')
+  })
+
+  it('korrigiert die Anionenlücke um das Albumin', () => {
+    const r = readBloodGas({ natrium: 139, chlorid: 103, albumin: 20, ph: 7.3, pco2: 30, hco3: 14 })
+    expect(r.anionGap).toBe(22)
+    expect(r.correctedAnionGap).toBeCloseTo(27, 0)
+    expect(r.steps.join(' ')).toMatch(/erhöhte Lücke/)
+  })
+})
+
+describe('Gerinnungsbefunde', () => {
+  it('ordnet jeder Konstellation Ursachen und nächsten Schritt zu', () => {
+    expect(COAG_PATTERNS).toHaveLength(5)
+    for (const p of COAG_PATTERNS) {
+      expect(p.causes.length).toBeGreaterThan(20)
+      expect(p.action.length).toBeGreaterThan(10)
+    }
+  })
+
+  it('trennt das INR-Muster vom aPTT-Muster', () => {
+    const vka = COAG_PATTERNS.find((p) => p.id === 'vka')
+    const hep = COAG_PATTERNS.find((p) => p.id === 'heparin')
+    expect(vka?.pt).toBe('verlängert')
+    expect(vka?.aptt).toBe('normal')
+    expect(hep?.pt).toBe('normal')
+    expect(hep?.aptt).toBe('verlängert')
+    expect(hep?.causes).toMatch(/Lupusantikoagulans/)
+  })
+
+  it('nennt bei unauffälligen Globaltests die gezielten Messungen', () => {
+    expect(COAG_PATTERNS.find((p) => p.id === 'doak')?.action).toMatch(/Anti-Xa/)
+  })
+})
+
+describe('Kinderreanimation unter besonderen Umständen', () => {
+  it('führt sieben Umstände mit Mechanismus, Abweichung und Kennzahl', () => {
+    expect(PAED_SPECIAL_ARREST).toHaveLength(7)
+    for (const c of PAED_SPECIAL_ARREST) {
+      expect(c.mechanism.length).toBeGreaterThan(20)
+      expect(c.change.length).toBeGreaterThan(20)
+      expect(c.key.length).toBeGreaterThan(10)
+    }
+  })
+
+  it('beginnt beim Ertrinken mit Beatmungen und gibt bei Intoxikation Lipid', () => {
+    expect(PAED_SPECIAL_ARREST.find((c) => c.id === 'ertrinken')?.change).toMatch(/fünf Beatmungen/)
+    expect(PAED_SPECIAL_ARREST.find((c) => c.id === 'last')?.key).toMatch(/1,5 ml\/kg/)
+  })
+
+  it('schränkt unter 30 Grad Schocks und Medikamente ein', () => {
+    const kalt = hypothermicArrestAdvice(27)
+    expect(kalt.shocks).toBe(3)
+    expect(kalt.drugs).toBe(false)
+
+    const mittel = hypothermicArrestAdvice(32)
+    expect(mittel.shocks).toBe('unbegrenzt')
+    expect(mittel.drugs).toBe(true)
+    expect(mittel.note).toMatch(/doppelten Abstand/)
+
+    const warm = hypothermicArrestAdvice(36)
+    expect(warm.note).toMatch(/ohne Einschränkung/)
+  })
+})
+
+describe('Nach der Reanimation beim Kind', () => {
+  it('nennt Zielwerte, Temperatur und die Regel zur Prognose', () => {
+    expect(PAED_POSTARREST.oxygenation).toMatch(/94 bis 98/)
+    expect(PAED_POSTARREST.temperature).toMatch(/Fieber/)
+    expect(PAED_POSTARREST.prognosis).toMatch(/72 Stunden/)
+    expect(PAED_POSTARREST.family).toMatch(/Eltern/)
   })
 })

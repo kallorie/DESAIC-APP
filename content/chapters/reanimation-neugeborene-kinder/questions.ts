@@ -151,6 +151,58 @@ const questions: Question[] = [
       { text: 'Ein systolischer Blutdruck unter der 5. Perzentile wird toleriert.', correct: false, explanation: 'Hypotension wird verhindert.' },
     ],
   },
+  {
+    id: 'rn-mtf-besondere',
+    type: 'mtf',
+    stem: 'Zur Reanimation des Kindes unter besonderen Umständen:',
+    items: [
+      { text: 'Beim Ertrinken wird mit fünf Beatmungen begonnen.', correct: true, explanation: 'Der Stillstand ist hypoxisch bedingt; die Beatmung steht am Anfang.' },
+      { text: 'Bei einer Körperkerntemperatur unter 30 °C werden Adrenalin und Amiodaron nach Algorithmus gegeben.', correct: false, explanation: 'Unter 30 °C werden keine Medikamente gegeben und höchstens drei Schocks abgegeben.' },
+      { text: 'Beim traumatischen Kreislaufstillstand steht die Behandlung der Ursache im Vordergrund.', correct: true, explanation: 'Blutung, Spannungspneumothorax, Tamponade und Hypoxie werden sofort angegangen.' },
+      { text: 'Bei Hyperkaliämie entfernt Kalziumglukonat Kalium aus dem Körper.', correct: false, explanation: 'Kalzium stabilisiert nur die Membran; Insulin mit Glukose und Salbutamol verschieben, die Dialyse entfernt.' },
+      { text: 'Bei Lokalanästhetikaintoxikation wird die Lipidemulsion früh gegeben und Adrenalin niedrig dosiert.', correct: true, explanation: 'Hohe Adrenalindosen erschweren die Erholung des Herzens.' },
+    ],
+  },
+  {
+    id: 'rn-sba-hypothermie-see',
+    type: 'sba',
+    stem: 'Ein sechsjähriges Kind wird nach einem Sturz in einen zugefrorenen See reanimiert; die Körperkerntemperatur beträgt 27 °C, es besteht Kammerflimmern nach drei erfolglosen Schocks. Was ist richtig?',
+    options: [
+      'Keine weiteren Schocks und keine Medikamente, Reanimation fortsetzen und extrakorporale Erwärmung anstreben',
+      'Weiter alle zwei Minuten defibrillieren und Adrenalin nach Algorithmus geben',
+      'Reanimation nach 20 Minuten beenden',
+      'Nur Beatmung fortsetzen und auf spontane Erwärmung warten',
+      'Amiodaron in doppelter Dosis geben',
+    ],
+    answer: 0,
+    explanation: 'Unter 30 °C werden höchstens drei Schocks abgegeben und keine Medikamente gegeben. Die Wiederbelebung wird bis zur Erwärmung fortgesetzt, vorzugsweise extrakorporal.',
+  },
+  {
+    id: 'rn-mtf-postreanimation',
+    type: 'mtf',
+    stem: 'Zur Behandlung nach der Wiederbelebung eines Kindes:',
+    items: [
+      { text: 'Die Sättigung wird auf 94 bis 98 Prozent titriert.', correct: true, explanation: 'Hyperoxie verstärkt den Reperfusionsschaden.' },
+      { text: 'Eine prophylaktische Hyperventilation verbessert das neurologische Ergebnis.', correct: false, explanation: 'Sie senkt die Hirndurchblutung; angestrebt wird Normokapnie.' },
+      { text: 'Fieber wird konsequent verhindert.', correct: true, explanation: 'Fieber nach Kreislaufstillstand verschlechtert das Ergebnis.' },
+      { text: 'Die Prognose wird innerhalb der ersten 24 Stunden anhand der Pupillenreaktion gestellt.', correct: false, explanation: 'Frühestens nach 72 Stunden und nie aus einem einzelnen Zeichen.' },
+      { text: 'Eltern dürfen bei der Wiederbelebung anwesend sein, wenn eine Person sie begleitet.', correct: true, explanation: 'Die Leitlinien ermöglichen dies ausdrücklich.' },
+    ],
+  },
+  {
+    id: 'rn-sba-debriefing',
+    type: 'sba',
+    stem: 'Unmittelbar nach einer erfolglosen Reanimation eines Kleinkindes: Was ist der beste nächste Schritt für das Team?',
+    options: [
+      'Eine kurze, bewertungsfreie Nachbesprechung von etwa zehn Minuten',
+      'Eine sofortige Fehleranalyse mit Benennung der Verantwortlichen',
+      'Keine Besprechung, um niemanden zu belasten',
+      'Eine schriftliche Stellungnahme aller Beteiligten noch am selben Tag',
+      'Erst eine Besprechung nach Abschluss der Obduktion',
+    ],
+    answer: 0,
+    explanation: 'Die Kurznachbesprechung ordnet die Fakten und entlastet. Die vertiefte Analyse folgt später in der Morbiditäts- und Mortalitätskonferenz.',
+  },
 ]
 
 export default questions

@@ -92,11 +92,11 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 | 52 | atmung-sauerstofftransport | 5.362 | 10 | 11 | 25 | Atemmechanik (Compliance, Resistance, Surfactant, Atemarbeit) und Atemregulation (CO₂-Antwortkurve) laut Abgleichsbericht nur gestreift | vertieft 18.12.2026, #86, 6.479 Wörter |
 | 53 | narkosetiefe-eeg | 5.949 | 7 | 9 | 29 | Abgleich mit Zwißler Kap. 28; zu wenige Fragen | vertieft 19.12.2026, #87, 6.251 Wörter |
 | 54 | innere-lunge | 2.559 | 6 | 11 | 19 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 24, Zwißler); Schlafapnoe, pulmonale Hypertonie, Lungenfunktion präoperativ vertiefen; zu wenige Fragen und Karten | vertieft 20.12.2026, #91, 3.205 Wörter |
-| 55 | innere-herz-kreislauf | 2.589 | 5 | 14 | 21 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 21, ESC/ESAIC-Leitlinie 2022); Klappenvitien, Herzinsuffizienz, Schrittmacher und ICD | offen |
-| 56 | innere-endokrin-neuromuskulaer | 2.642 | 6 | 13 | 20 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 34–35, Zwißler Kap. 85, 106); Schilddrüse, Phäochromozytom, Myasthenie | offen |
-| 57 | befundinterpretation | 2.851 | 6 | 14 | 21 | Neu aus PR 79: Abgleich mit EDAIC-Teil-2-Format; Blutgase, Gerinnung, Echo vertiefen | offen |
-| 58 | ethik-palliativmedizin | 3.135 | 6 | 12 | 22 | Neu aus PR 79: Lehrbuchabgleich (Zwißler, Morgan Kap. 58); Abbildungen ergänzen | offen |
-| 59 | reanimation-neugeborene-kinder | 3.206 | 6 | 12 | 21 | Neu aus PR 79: Abgleich mit ERC 2025 und Zwißler; Kinderdosierungen, Neugeborenenversorgung | offen |
+| 55 | innere-herz-kreislauf | 2.589 | 5 | 14 | 21 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 21, ESC/ESAIC-Leitlinie 2022); Klappenvitien, Herzinsuffizienz, Schrittmacher und ICD | vertieft 20.12.2026, #92, 3.602 Wörter |
+| 56 | innere-endokrin-neuromuskulaer | 2.642 | 6 | 13 | 20 | Neu aus PR 79: Lehrbuchabgleich (Morgan Kap. 34–35, Zwißler Kap. 85, 106); Schilddrüse, Phäochromozytom, Myasthenie | vertieft 20.12.2026, #92, 3.383 Wörter |
+| 57 | befundinterpretation | 2.851 | 6 | 14 | 21 | Neu aus PR 79: Abgleich mit EDAIC-Teil-2-Format; Blutgase, Gerinnung, Echo vertiefen | vertieft 20.12.2026, #92, 3.220 Wörter |
+| 58 | ethik-palliativmedizin | 3.135 | 6 | 12 | 22 | Neu aus PR 79: Lehrbuchabgleich (Zwißler, Morgan Kap. 58); Abbildungen ergänzen | vertieft 20.12.2026, #92, 3.424 Wörter |
+| 59 | reanimation-neugeborene-kinder | 3.206 | 6 | 12 | 21 | Neu aus PR 79: Abgleich mit ERC 2025 und Zwißler; Kinderdosierungen, Neugeborenenversorgung | vertieft 20.12.2026, #92, 3.456 Wörter |
 | 60 | allgemeinanaesthesie | 4.183 | 8 | 15 | 24 | Neu aus PR 79: Länge erreicht; Lehrbuchabgleich, Karten ergänzen | vertieft 19.12.2026, #87, 4.206 Wörter |
 
 Die Kapitel aus PR 79 sind seit dem 16.12.2026 als Zeilen 54–60 aufgenommen. Spätere neue Kapitel werden nach ihrem Merge

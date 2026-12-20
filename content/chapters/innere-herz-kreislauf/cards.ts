@@ -22,6 +22,16 @@ const cards: Flashcard[] = [
   { id: 'ih-shunt', front: 'Wie wird die Shuntrichtung beeinflusst?', back: 'PVR ↑: Hypoxie, Hyperkapnie, Azidose, PEEP, Schmerz\nPVR ↓: O₂, Hyperventilation, NO\nSVR ↓ verstärkt Rechts-links-Shunt' },
   { id: 'ih-fontan', front: 'Ziele beim Fontan-Kreislauf?', back: 'Spontanatmung, niedrige Beatmungsdrücke, ausreichende Vorlast, PVR niedrig, frühe Extubation.' },
   { id: 'ih-endokarditis', front: 'Wer erhält eine Endokarditisprophylaxe?', back: 'Klappenersatz oder Rekonstruktion mit Fremdmaterial, frühere Endokarditis, zyanotische oder mit Fremdmaterial korrigierte Vitien (6 Monate); nur bei Eingriffen an der Gingiva.' },
+  { id: 'ih-dcm', front: 'Hämodynamisches Ziel bei dilatativer Kardiomyopathie?', back: 'Vorlast erhalten, Nachlast senken, Frequenz normal, Sinusrhythmus halten. Langsame, titrierte Einleitung mit Vasopressor bereit.' },
+  { id: 'ih-rcm', front: 'Warum ist Bradykardie bei restriktiver Kardiomyopathie gefährlich?', back: 'Das Schlagvolumen ist nahezu fix; das Herzzeitvolumen hängt fast nur noch an der Frequenz.' },
+  { id: 'ih-amyloid', front: 'Vier anästhesiologische Punkte bei kardialer Amyloidose?', back: 'Fixes Schlagvolumen (Vasopressor früh), autonome Neuropathie, Reizleitungsstörungen mit Schrittmacherbereitschaft, Digitalis und Kalziumantagonisten meiden.' },
+  { id: 'ih-takotsubo', front: 'Stresskardiomyopathie: Befund und Behandlung?', back: 'Apikale Ballonierung nach Katecholaminsturm, Troponin erhöht, Koronarien frei. Unterstützend; bei Obstruktion keine Katecholamine, sondern Volumen und Vasokonstriktor.' },
+  { id: 'ih-lvot', front: 'Dynamische LVOT-Obstruktion: was tun?', back: 'Volumen, reiner Vasokonstriktor, Frequenz senken, Narkose vertiefen, Inotropika absetzen.' },
+  { id: 'ih-myokarditis', front: 'Akute Myokarditis vor einem elektiven Eingriff?', back: 'Verschieben. Troponin erhöht ohne Koronarbefund, neue Rhythmusstörungen, eingeschränkte Pumpfunktion nach Infekt.' },
+  { id: 'ih-tamponade-cvp', front: 'Venendruckkurve bei Tamponade und bei Konstriktion?', back: 'Tamponade: y-Senke fehlt, Pulsus paradoxus. Konstriktion: steile y-Senke mit frühdiastolischem Stopp, Kußmaul-Zeichen.' },
+  { id: 'ih-tamponade-einleitung', front: 'Narkoseeinleitung bei Tamponade?', back: 'Wenn möglich zuerst in Lokalanästhesie entlasten. Sonst Ketamin oder Etomidat, Spontanatmung erhalten, Feld schon abgedeckt, voll und schnell: Volumen, hohe Frequenz, Vasopressor.' },
+  { id: 'ih-perikardpunktion', front: 'Perikardpunktion: Technik und Falle?', back: 'Ultraschallgesteuert dort, wo der Erguss am größten ist, Pigtail-Katheter einlegen. Schon 50 bis 100 ml bessern viel; zu rasche Entlastung kann ein Perikarddekompressionssyndrom auslösen.' },
+  { id: 'ih-perikarditis', front: 'EKG bei akuter Perikarditis?', back: 'Konkave ST-Hebungen in vielen Ableitungen und PQ-Senkung, ohne spiegelbildliche Senkungen.' },
 ]
 
 export default cards

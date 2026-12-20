@@ -22,6 +22,16 @@ const cards: Flashcard[] = [
   { id: 'rn-beatmungsfrequenz', front: 'Beatmungsfrequenz mit gesichertem Atemweg beim Kind?', back: 'Säugling 25, 1–8 Jahre 20, 8–12 Jahre 15, über 12 Jahre 10 pro Minute.' },
   { id: 'rn-gewicht', front: 'Gewichtsschätzung beim Kind?', back: 'Messen oder Längenmaßband; grob (Alter + 4) · 2 kg für 1–10 Jahre.' },
   { id: 'rn-rosc', front: 'Ziele nach ROSC beim Kind?', back: 'SpO₂ 94–98 %, Normokapnie, Blutdruck über der 5. Perzentile, Normoglykämie, kein Fieber für 72 h, Prognose frühestens nach 72 h.' },
+  { id: 'rn-ertrinken', front: 'Reanimation nach Ertrinken beim Kind?', back: 'Hypoxischer Stillstand: fünf initiale Beatmungen, früh Sauerstoff, kein Entfernen von Wasser. Prognose besser als beim Erwachsenen, länger reanimieren.' },
+  { id: 'rn-hypothermie', front: 'Reanimation bei Unterkühlung: Grenzen?', back: 'Unter 30 °C höchstens drei Schocks, keine Medikamente. 30 bis 35 °C: Medikamente im doppelten Abstand. Erwärmung extrakorporal; niemand ist tot, bevor er warm und tot ist.' },
+  { id: 'rn-trauma', front: 'Traumatischer Kreislaufstillstand beim Kind?', back: 'Ursachen sofort beheben: Blutung komprimieren, Blutprodukte, beide Thoraxhälften entlasten, Atemweg sichern. Keine großen kristalloiden Boli.' },
+  { id: 'rn-hyperkaliaemie', front: 'Hyperkaliämie: schützen, verschieben, entfernen?', back: 'Kalziumglukonat 10 % 0,5 ml/kg schützt die Membran; Insulin mit Glukose und Salbutamol verschieben; Dialyse entfernt.' },
+  { id: 'rn-last', front: 'Lokalanästhetikaintoxikation beim Kind?', back: 'Lipidemulsion 20 %: Bolus 1,5 ml/kg, dann 15 ml/kg/h. Adrenalin in kleinen Dosen, lange reanimieren.' },
+  { id: 'rn-fontan', front: 'Reanimation bei Fontan-Kreislauf oder pulmonaler Hypertonie?', back: 'Niedriger mittlerer Atemwegsdruck, Widerstand senken mit Sauerstoff und inhalativem NO, früh an extrakorporale Unterstützung denken.' },
+  { id: 'rn-post-ziele', front: 'Zielwerte nach Wiederbelebung eines Kindes?', back: 'Sättigung 94 bis 98 %, Normokapnie, Blutdruck über dem Altersgrenzwert, Normoglykämie, kein Fieber.' },
+  { id: 'rn-post-temp', front: 'Temperatur nach Kreislaufstillstand beim Kind?', back: 'Fieber konsequent verhindern; 36 bis 37,5 °C oder kontrollierte Hypothermie 32 bis 34 °C für mindestens 24 Stunden, langsam wiedererwärmen.' },
+  { id: 'rn-post-prognose', front: 'Wann wird die Prognose gestellt?', back: 'Frühestens nach 72 Stunden, bei Kühlung nach dem Wiedererwärmen, nie aus einem einzelnen Zeichen, unter Berücksichtigung der Sedierung.' },
+  { id: 'rn-eltern', front: 'Eltern bei der Reanimation?', back: 'Erlaubt und empfohlen, mit eigener Begleitperson, freiem Platz zum Sehen und der Freiheit, jederzeit zu gehen. Die Teamleitung entscheidet in Ausnahmefällen.' },
 ]
 
 export default cards

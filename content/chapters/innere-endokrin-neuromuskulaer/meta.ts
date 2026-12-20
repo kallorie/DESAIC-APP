@@ -4,7 +4,7 @@ const meta: ChapterMeta = {
   id: 'innere-endokrin-neuromuskulaer',
   title: 'Neuromuskuläre und endokrine Erkrankungen',
   summary:
-    'Myasthenia gravis mit Leventhal-Score, Lambert-Eaton-Syndrom und Succinylcholin-Hyperkaliämie bei denervierter Muskulatur, Muskeldystrophien, Myotonien und RYR1-Myopathien, Multiple Sklerose, ALS und autonome Neuropathie, perioperatives Diabetesmanagement mit SGLT2-Hemmern und GLP-1-Rezeptoragonisten, Eingriffe an Schilddrüse und Nebenniere, Steroidsubstitution',
+    'Myasthenia gravis mit Leventhal-Score, Lambert-Eaton-Syndrom und Succinylcholin-Hyperkaliämie bei denervierter Muskulatur, Muskeldystrophien, Myotonien und RYR1-Myopathien, Multiple Sklerose, ALS und autonome Neuropathie, perioperatives Diabetesmanagement mit SGLT2-Hemmern und GLP-1-Rezeptoragonisten, Eingriffe an Schilddrüse und Nebenniere, Steroidsubstitution; Epilepsie und Krampfschwelle; mitochondriale Erkrankungen; Morbus Parkinson perioperativ',
   syllabus: ['special.disease', 'special.other'],
   sources: [
     { book: 'zwissler', chapter: 'Kap. 116 Anästhesie bei Patienten mit Myopathien', pages: '1762–1768' },
@@ -16,9 +16,9 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 29 Anesthesia for Patients with Neuromuscular Disease' },
     { book: 'morgan', chapter: 'Kap. 35 Anesthesia for Patients with Endocrine Disease' },
   ],
-  minutes: 20,
-  practiceMinutes: 30,
-  version: 1,
+  minutes: 35,
+  practiceMinutes: 40,
+  version: 2,
 }
 
 export default meta

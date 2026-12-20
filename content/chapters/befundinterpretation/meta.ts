@@ -4,7 +4,7 @@ const meta: ChapterMeta = {
   id: 'befundinterpretation',
   title: 'Befundinterpretation: Lungenfunktion, Röntgen, EKG, Echo und Labor',
   summary:
-    'Spirometrie und Fluss-Volumen-Kurve, Bodyplethysmographie, Diffusionskapazität und Spiroergometrie vor Lungenresektion, Systematik des Thoraxröntgenbilds, EKG-Leseschema mit Lagetyp und QTc, Echokardiographie- und Rechtsherzkatheterbefund, Labormuster',
+    'Spirometrie und Fluss-Volumen-Kurve, Bodyplethysmographie, Diffusionskapazität und Spiroergometrie vor Lungenresektion, Systematik des Thoraxröntgenbilds, EKG-Leseschema mit Lagetyp und QTc, Echokardiographie- und Rechtsherzkatheterbefund, Labormuster; Blutgasanalyse strukturiert befunden; Gerinnungsbefunde zusammen lesen',
   syllabus: ['anaes.investigations', 'anaes.preop'],
   sources: [
     { book: 'zwissler', chapter: 'Kap. 2 Anästhesiologische Beurteilung des Patienten: Kardiovaskuläres System', pages: '43–75' },
@@ -17,9 +17,9 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 24 Anesthesia for Patients with Respiratory Disease' },
     { book: 'gold2026', chapter: 'Global Strategy for the Diagnosis, Management and Prevention of COPD, Pocket Guide 2026', url: 'https://goldcopd.org/wp-content/uploads/2025/11/GOLD-Pocket-Guide-2026-v1.1-20Nov2025_WMV.pdf' },
   ],
-  minutes: 25,
-  practiceMinutes: 30,
-  version: 1,
+  minutes: 35,
+  practiceMinutes: 40,
+  version: 2,
 }
 
 export default meta

@@ -141,3 +141,162 @@ export function heartAxis(netI: number, netAvf: number): { deg: number; type: Ax
   else type = 'überdrehter Rechtstyp'
   return { deg, type }
 }
+
+/* ------------------------------------------------------------------ *
+ * Blutgasanalyse und Gerinnungsbefunde strukturiert lesen
+ * ------------------------------------------------------------------ */
+
+export type AcidBaseDisorder =
+  | 'normal'
+  | 'respiratorische Azidose'
+  | 'respiratorische Alkalose'
+  | 'metabolische Azidose'
+  | 'metabolische Alkalose'
+
+export interface BloodGasInput {
+  ph: number
+  /** Kohlendioxidpartialdruck in mmHg. */
+  pco2: number
+  /** Bikarbonat in mmol je Liter. */
+  hco3: number
+  natrium: number
+  chlorid: number
+  albumin: number
+}
+
+export interface BloodGasResult {
+  primary: AcidBaseDisorder
+  /** Erwartetes Kohlendioxid oder Bikarbonat der Kompensation. */
+  expected: number | null
+  compensation: 'passend' | 'unzureichend' | 'überschießend' | 'nicht beurteilbar'
+  anionGap: number
+  correctedAnionGap: number
+  steps: string[]
+}
+
+/**
+ * Strukturierte Befundung einer Blutgasanalyse in vier Schritten: pH,
+ * Primärstörung, Kompensation, Anionenlücke. Die Kompensationsregeln sind die
+ * gebräuchlichen Faustformeln und ersetzen die klinische Beurteilung nicht.
+ */
+export function readBloodGas(v: BloodGasInput): BloodGasResult {
+  const steps: string[] = []
+  const acidaemia = v.ph < 7.35
+  const alkalaemia = v.ph > 7.45
+  steps.push(acidaemia ? 'pH erniedrigt: Azidämie' : alkalaemia ? 'pH erhöht: Alkalämie' : 'pH im Normbereich')
+
+  let primary: AcidBaseDisorder = 'normal'
+  if (acidaemia) primary = v.pco2 > 45 ? 'respiratorische Azidose' : 'metabolische Azidose'
+  else if (alkalaemia) primary = v.pco2 < 35 ? 'respiratorische Alkalose' : 'metabolische Alkalose'
+  else if (v.pco2 > 45 || v.pco2 < 35 || v.hco3 > 26 || v.hco3 < 22) primary = v.pco2 > 45 ? 'respiratorische Azidose' : v.pco2 < 35 ? 'respiratorische Alkalose' : v.hco3 < 22 ? 'metabolische Azidose' : 'metabolische Alkalose'
+  steps.push(`Primärstörung: ${primary}`)
+
+  let expected: number | null = null
+  let compensation: BloodGasResult['compensation'] = 'nicht beurteilbar'
+  if (primary === 'metabolische Azidose') {
+    // Winter-Formel
+    expected = 1.5 * v.hco3 + 8
+    const diff = v.pco2 - expected
+    compensation = Math.abs(diff) <= 2 ? 'passend' : diff > 0 ? 'unzureichend' : 'überschießend'
+    steps.push(`Erwartetes pCO₂ nach Winter: ${Math.round(expected * 10) / 10} mmHg`)
+  } else if (primary === 'metabolische Alkalose') {
+    expected = 0.7 * (v.hco3 - 24) + 40
+    const diff = v.pco2 - expected
+    compensation = Math.abs(diff) <= 3 ? 'passend' : diff < 0 ? 'unzureichend' : 'überschießend'
+    steps.push(`Erwartetes pCO₂: ${Math.round(expected * 10) / 10} mmHg`)
+  } else if (primary === 'respiratorische Azidose' || primary === 'respiratorische Alkalose') {
+    // akut 1 bzw. 2 mmol je 10 mmHg, chronisch 4 bzw. 5 mmol je 10 mmHg
+    const delta = (v.pco2 - 40) / 10
+    const acidosis = primary === 'respiratorische Azidose'
+    const acute = 24 + (acidosis ? 1 : -2) * (acidosis ? delta : -delta)
+    const chronic = 24 + (acidosis ? 4 : -5) * (acidosis ? delta : -delta)
+    const nearChronic = Math.abs(v.hco3 - chronic) < Math.abs(v.hco3 - acute)
+    expected = nearChronic ? chronic : acute
+    const diff = v.hco3 - expected
+    compensation = Math.abs(diff) <= 3 ? 'passend' : diff > 0 ? 'überschießend' : 'unzureichend'
+    steps.push(
+      `Erwartetes Bikarbonat ${nearChronic ? 'bei chronischer' : 'bei akuter'} Störung: ${Math.round(expected * 10) / 10} mmol/l`,
+    )
+    if (nearChronic && compensation === 'passend') {
+      steps.push('Die Anpassung spricht für eine seit Tagen bestehende Störung')
+    }
+  }
+  if (compensation === 'unzureichend' || compensation === 'überschießend') {
+    steps.push('Abweichung von der Erwartung: an eine zweite, gemischte Störung denken')
+  }
+
+  const anionGap = v.natrium - (v.chlorid + v.hco3)
+  const correctedAnionGap = anionGap + 2.5 * ((40 - v.albumin) / 10)
+  steps.push(
+    `Anionenlücke ${Math.round(anionGap * 10) / 10} mmol/l, albuminkorrigiert ${Math.round(correctedAnionGap * 10) / 10} mmol/l`,
+  )
+  if (correctedAnionGap > 16) steps.push('erhöhte Lücke: Laktat, Ketone, Urämie oder Toxine suchen')
+
+  return { primary, expected, compensation, anionGap, correctedAnionGap, steps }
+}
+
+export interface CoagPattern {
+  id: string
+  label: string
+  /** Quick-Wert beziehungsweise INR. */
+  pt: 'normal' | 'verlängert'
+  aptt: 'normal' | 'verlängert'
+  fibrinogen: 'normal' | 'niedrig'
+  platelets: 'normal' | 'niedrig'
+  causes: string
+  action: string
+}
+
+/** Typische Konstellationen der Gerinnungsglobaltests. */
+export const COAG_PATTERNS: CoagPattern[] = [
+  {
+    id: 'vka',
+    label: 'INR erhöht, aPTT normal',
+    pt: 'verlängert',
+    aptt: 'normal',
+    fibrinogen: 'normal',
+    platelets: 'normal',
+    causes: 'Vitamin-K-Antagonist, Vitamin-K-Mangel, beginnende Leberfunktionsstörung, Faktor-VII-Mangel',
+    action: 'Vitamin K, bei Blutung Prothrombinkomplexkonzentrat',
+  },
+  {
+    id: 'heparin',
+    label: 'aPTT verlängert, INR normal',
+    pt: 'normal',
+    aptt: 'verlängert',
+    fibrinogen: 'normal',
+    platelets: 'normal',
+    causes: 'unfraktioniertes Heparin, Hämophilie A oder B, Von-Willebrand-Syndrom, Lupusantikoagulans',
+    action: 'Heparin pausieren oder antagonisieren; ohne Blutungsanamnese an ein Lupusantikoagulans denken',
+  },
+  {
+    id: 'leber',
+    label: 'beide verlängert, Fibrinogen niedrig',
+    pt: 'verlängert',
+    aptt: 'verlängert',
+    fibrinogen: 'niedrig',
+    platelets: 'niedrig',
+    causes: 'Leberversagen, Verlust- und Verdünnungskoagulopathie, disseminierte intravasale Gerinnung',
+    action: 'Ursache behandeln, Fibrinogen ersetzen, Thrombozyten nach Zielwert, viskoelastischen Test ergänzen',
+  },
+  {
+    id: 'doak',
+    label: 'Globaltests unauffällig trotz Antikoagulation',
+    pt: 'normal',
+    aptt: 'normal',
+    fibrinogen: 'normal',
+    platelets: 'normal',
+    causes: 'direkte orale Antikoagulanzien, Plättchenhemmer, Von-Willebrand-Syndrom, Faktor-XIII-Mangel',
+    action: 'gezielt messen: Anti-Xa-Aktivität, Thrombinzeit, Von-Willebrand-Diagnostik, Faktor XIII',
+  },
+  {
+    id: 'thrombopenie',
+    label: 'nur Thrombozyten niedrig',
+    pt: 'normal',
+    aptt: 'normal',
+    fibrinogen: 'normal',
+    platelets: 'niedrig',
+    causes: 'Immunthrombozytopenie, Heparin-induzierte Thrombozytopenie, Sepsis, Pseudothrombozytopenie durch EDTA',
+    action: 'Ausstrich und Kontrolle im Citratröhrchen, Heparinanamnese, 4T-Score',
+  },
+]
