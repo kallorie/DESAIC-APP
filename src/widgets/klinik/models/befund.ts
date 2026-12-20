@@ -205,12 +205,21 @@ export function readBloodGas(v: BloodGasInput): BloodGasResult {
     compensation = Math.abs(diff) <= 3 ? 'passend' : diff < 0 ? 'unzureichend' : 'überschießend'
     steps.push(`Erwartetes pCO₂: ${Math.round(expected * 10) / 10} mmHg`)
   } else if (primary === 'respiratorische Azidose' || primary === 'respiratorische Alkalose') {
-    // akute Faustregel: 1 bzw. 2 mmol je 10 mmHg
+    // akut 1 bzw. 2 mmol je 10 mmHg, chronisch 4 bzw. 5 mmol je 10 mmHg
     const delta = (v.pco2 - 40) / 10
-    expected = 24 + (primary === 'respiratorische Azidose' ? 1 : 2) * delta
+    const acidosis = primary === 'respiratorische Azidose'
+    const acute = 24 + (acidosis ? 1 : -2) * (acidosis ? delta : -delta)
+    const chronic = 24 + (acidosis ? 4 : -5) * (acidosis ? delta : -delta)
+    const nearChronic = Math.abs(v.hco3 - chronic) < Math.abs(v.hco3 - acute)
+    expected = nearChronic ? chronic : acute
     const diff = v.hco3 - expected
-    compensation = Math.abs(diff) <= 2 ? 'passend' : diff > 0 ? 'überschießend' : 'unzureichend'
-    steps.push(`Erwartetes Bikarbonat bei akuter Störung: ${Math.round(expected * 10) / 10} mmol/l`)
+    compensation = Math.abs(diff) <= 3 ? 'passend' : diff > 0 ? 'überschießend' : 'unzureichend'
+    steps.push(
+      `Erwartetes Bikarbonat ${nearChronic ? 'bei chronischer' : 'bei akuter'} Störung: ${Math.round(expected * 10) / 10} mmol/l`,
+    )
+    if (nearChronic && compensation === 'passend') {
+      steps.push('Die Anpassung spricht für eine seit Tagen bestehende Störung')
+    }
   }
   if (compensation === 'unzureichend' || compensation === 'überschießend') {
     steps.push('Abweichung von der Erwartung: an eine zweite, gemischte Störung denken')

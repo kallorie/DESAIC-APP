@@ -4,7 +4,7 @@ import { CARDIOMYOPATHIES, type HaemoTarget, MYOCARDITIS_FLAGS } from './models/
 
 const W = 720
 const ROW = 34
-const COL = 150
+const COL = 140
 
 const TARGETS: { key: 'preload' | 'afterload' | 'rate'; label: string }[] = [
   { key: 'preload', label: 'Vorlast' },
@@ -28,7 +28,7 @@ export default function InCardiomyopathy(props: FigureProps) {
     <Figure title="Kardiomyopathien und ihre hämodynamischen Ziele" interactive {...props}>
       <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label={`${cm.label}: Vorlast ${cm.preload}, Nachlast ${cm.afterload}, Frequenz ${cm.rate}`}>
         {TARGETS.map((t, j) => (
-          <text key={t.key} x={300 + j * COL + COL / 2} y={24} textAnchor="middle" className="fig-label" style={{ fontSize: 12 }}>
+          <text key={t.key} x={286 + j * COL + COL / 2} y={24} textAnchor="middle" className="fig-label" style={{ fontSize: 12 }}>
             {t.label}
           </text>
         ))}
@@ -52,7 +52,7 @@ export default function InCardiomyopathy(props: FigureProps) {
               {TARGETS.map((t, j) => {
                 const v = c[t.key]
                 return (
-                  <g key={t.key} transform={`translate(${300 + j * COL} ${y + 5})`}>
+                  <g key={t.key} transform={`translate(${286 + j * COL} ${y + 5})`}>
                     <rect width={COL - 16} height={ROW - 15} rx={4} fill={TONE[v]} opacity={active ? 0.3 : 0.14} />
                     <text x={(COL - 16) / 2} y={14} textAnchor="middle" className="fig-value" style={{ fontSize: 12 }}>
                       {v}

@@ -5,8 +5,8 @@ import { de } from '../physio/lib/scale'
 import { readBloodGas } from './models/befund'
 
 const PRESETS: { id: string; label: string; ph: number; pco2: number; hco3: number; na: number; cl: number; alb: number }[] = [
-  { id: 'dka', label: 'diabetische Ketoazidose', ph: 7.12, pco2: 20, hco3: 6, na: 138, cl: 100, alb: 40 },
-  { id: 'copd', label: 'COPD-Exazerbation', ph: 7.26, pco2: 70, hco3: 31, na: 140, cl: 98, alb: 38 },
+  { id: 'dka', label: 'diabetische Ketoazidose', ph: 7.17, pco2: 17, hco3: 6, na: 138, cl: 100, alb: 40 },
+  { id: 'copd', label: 'COPD, chronisch', ph: 7.32, pco2: 70, hco3: 35, na: 140, cl: 98, alb: 38 },
   { id: 'hyperventilation', label: 'Hyperventilation', ph: 7.52, pco2: 28, hco3: 22, na: 140, cl: 104, alb: 42 },
   { id: 'erbrechen', label: 'Erbrechen', ph: 7.52, pco2: 46, hco3: 37, na: 140, cl: 92, alb: 40 },
   { id: 'sepsis', label: 'Sepsis mit Laktat', ph: 7.28, pco2: 30, hco3: 14, na: 139, cl: 103, alb: 22 },

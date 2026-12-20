@@ -33,7 +33,7 @@ function wave(id: PericardialEntity['id']): string {
     }
     pts.push([X0 + (i / n) * (X1 - X0), Y0 - v * (Y0 - Y1)])
   }
-  return pts.map(([x, y]) => `${de(x, 1)},${de(y, 1)}`).join(' ')
+  return pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')
 }
 
 /** Tamponade und konstriktive Perikarditis im Vergleich. */

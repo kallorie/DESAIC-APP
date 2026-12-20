@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { classifyQtc, classifySpirometry, COAG_PATTERNS, flowVolumeLoop, goldGrade, heartAxis, qtc, readBloodGas } from '../widgets/klinik/models/befund'
-import { apgar, nlsDoses, nlsSpo2Target, plsDoses, weightFromAge } from '../widgets/klinik/models/neugeborene'
+import {
+  apgar,
+  hypothermicArrestAdvice,
+  nlsDoses,
+  nlsSpo2Target,
+  PAED_POSTARREST,
+  PAED_SPECIAL_ARREST,
+  plsDoses,
+  weightFromAge,
+} from '../widgets/klinik/models/neugeborene'
 import {
   ariscat,
   ARISCAT_ITEMS,
@@ -395,10 +404,17 @@ describe('Blutgasanalyse strukturiert befunden', () => {
     expect(r.steps.join(' ')).toMatch(/gemischte Störung/)
   })
 
-  it('erkennt die respiratorische Azidose', () => {
-    const r = readBloodGas({ ...base, ph: 7.26, pco2: 70, hco3: 31 })
+  it('erkennt die chronisch kompensierte respiratorische Azidose', () => {
+    const r = readBloodGas({ ...base, ph: 7.32, pco2: 70, hco3: 35 })
     expect(r.primary).toBe('respiratorische Azidose')
-    expect(r.compensation).toBe('überschießend')
+    expect(r.compensation).toBe('passend')
+    expect(r.steps.join(' ')).toMatch(/chronischer Störung/)
+  })
+
+  it('erkennt die akute respiratorische Azidose', () => {
+    const r = readBloodGas({ ...base, ph: 7.2, pco2: 70, hco3: 26 })
+    expect(r.primary).toBe('respiratorische Azidose')
+    expect(r.steps.join(' ')).toMatch(/akuter Störung/)
   })
 
   it('erkennt die metabolische Alkalose beim Erbrechen', () => {
@@ -435,5 +451,44 @@ describe('Gerinnungsbefunde', () => {
 
   it('nennt bei unauffälligen Globaltests die gezielten Messungen', () => {
     expect(COAG_PATTERNS.find((p) => p.id === 'doak')?.action).toMatch(/Anti-Xa/)
+  })
+})
+
+describe('Kinderreanimation unter besonderen Umständen', () => {
+  it('führt sieben Umstände mit Mechanismus, Abweichung und Kennzahl', () => {
+    expect(PAED_SPECIAL_ARREST).toHaveLength(7)
+    for (const c of PAED_SPECIAL_ARREST) {
+      expect(c.mechanism.length).toBeGreaterThan(20)
+      expect(c.change.length).toBeGreaterThan(20)
+      expect(c.key.length).toBeGreaterThan(10)
+    }
+  })
+
+  it('beginnt beim Ertrinken mit Beatmungen und gibt bei Intoxikation Lipid', () => {
+    expect(PAED_SPECIAL_ARREST.find((c) => c.id === 'ertrinken')?.change).toMatch(/fünf Beatmungen/)
+    expect(PAED_SPECIAL_ARREST.find((c) => c.id === 'last')?.key).toMatch(/1,5 ml\/kg/)
+  })
+
+  it('schränkt unter 30 Grad Schocks und Medikamente ein', () => {
+    const kalt = hypothermicArrestAdvice(27)
+    expect(kalt.shocks).toBe(3)
+    expect(kalt.drugs).toBe(false)
+
+    const mittel = hypothermicArrestAdvice(32)
+    expect(mittel.shocks).toBe('unbegrenzt')
+    expect(mittel.drugs).toBe(true)
+    expect(mittel.note).toMatch(/doppelten Abstand/)
+
+    const warm = hypothermicArrestAdvice(36)
+    expect(warm.note).toMatch(/ohne Einschränkung/)
+  })
+})
+
+describe('Nach der Reanimation beim Kind', () => {
+  it('nennt Zielwerte, Temperatur und die Regel zur Prognose', () => {
+    expect(PAED_POSTARREST.oxygenation).toMatch(/94 bis 98/)
+    expect(PAED_POSTARREST.temperature).toMatch(/Fieber/)
+    expect(PAED_POSTARREST.prognosis).toMatch(/72 Stunden/)
+    expect(PAED_POSTARREST.family).toMatch(/Eltern/)
   })
 })
