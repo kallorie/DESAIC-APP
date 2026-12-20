@@ -137,6 +137,16 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'PMC Dosierung unter CRRT',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7079471/',
   },
+  portal_hypertension: {
+    title: 'Portal hypertension: pressure gradient, variceal bleeding and ascites management. PMC, National Library of Medicine',
+    short: 'PMC Portale Hypertension',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9099117/',
+  },
+  acute_liver_failure: {
+    title: 'Acute liver failure: intensive care management, cerebral oedema and transplantation criteria. PMC, National Library of Medicine',
+    short: 'PMC Akutes Leberversagen',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6396327/',
+  },
   pris: {
     title: 'Singh, Anjankar: Propofol-Related Infusion Syndrome. StatPearls, National Library of Medicine',
     short: 'StatPearls PRIS',

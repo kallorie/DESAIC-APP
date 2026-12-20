@@ -251,3 +251,119 @@ export const ENTEROHEPATIC = {
   /** Kreisläufe pro Mahlzeit. */
   cyclesPerMeal: 2,
 } as const
+
+/* --------------------------------------------------------------------------
+ * Portale Hypertension
+ * ------------------------------------------------------------------------ */
+
+/** Schwellen des Lebervenenverschlussdruckgradienten (HVPG) in mmHg. */
+export const HVPG = { normal: 5, klinisch: 10, blutung: 12 }
+
+export interface PortalStage {
+  id: string
+  label: string
+  hvpg: string
+  features: string
+}
+
+/** Stadien der portalen Hypertension nach dem Druckgradienten. */
+export const PORTAL_STAGES: PortalStage[] = [
+  { id: 'normal', label: 'normal', hvpg: '1 bis 5 mmHg', features: 'keine Folgen' },
+  { id: 'subklinisch', label: 'subklinisch', hvpg: '6 bis 9 mmHg', features: 'messbar erhöht, noch ohne Komplikationen' },
+  { id: 'klinisch', label: 'klinisch bedeutsam', hvpg: 'ab 10 mmHg', features: 'Varizen und Aszites werden möglich, Dekompensation droht' },
+  { id: 'blutung', label: 'Blutungsschwelle', hvpg: 'ab 12 mmHg', features: 'Varizenblutung möglich; Ziel jeder Senkung ist ein Wert darunter' },
+]
+
+/** Einordnung eines gemessenen Gradienten. */
+export function portalStage(hvpg: number): PortalStage {
+  if (hvpg >= HVPG.blutung) return PORTAL_STAGES[3]
+  if (hvpg >= HVPG.klinisch) return PORTAL_STAGES[2]
+  if (hvpg > HVPG.normal) return PORTAL_STAGES[1]
+  return PORTAL_STAGES[0]
+}
+
+/**
+ * Serum-Aszites-Albumin-Gradient in g/dl. Ab 1,1 g/dl liegt eine portale
+ * Hypertension zugrunde, darunter eine andere Ursache.
+ */
+export function saag(serumAlbumin: number, ascitesAlbumin: number) {
+  const value = serumAlbumin - ascitesAlbumin
+  return {
+    value,
+    portal: value >= 1.1,
+    hint: value >= 1.1 ? 'portale Hypertension: Zirrhose, Rechtsherzinsuffizienz, Budd-Chiari' : 'andere Ursache: Peritonealkarzinose, Tuberkulose, Pankreatitis, nephrotisches Syndrom',
+  }
+}
+
+/** Albumin in Gramm, das nach einer großvolumigen Parazentese zu ersetzen ist. */
+export function paracentesisAlbumin(litres: number): number {
+  return litres > 5 ? Math.round(litres * 8) : 0
+}
+
+/** Spontan bakterielle Peritonitis: Diagnose ab 250 neutrophilen Granulozyten je µl. */
+export const SBP_THRESHOLD = 250
+
+/* --------------------------------------------------------------------------
+ * Akutes Leberversagen und Enzephalopathie
+ * ------------------------------------------------------------------------ */
+
+export interface HeGrade {
+  grade: number
+  label: string
+  signs: string
+  arousal: string
+}
+
+/** Stadien der hepatischen Enzephalopathie nach West Haven. */
+export const HE_GRADES: HeGrade[] = [
+  { grade: 1, label: 'Grad I', signs: 'Umkehr des Schlaf-Wach-Rhythmus, Konzentrationsstörung, Euphorie oder Reizbarkeit', arousal: 'wach' },
+  { grade: 2, label: 'Grad II', signs: 'Lethargie, Desorientiertheit zur Zeit, Asterixis, verwaschene Sprache', arousal: 'wach, aber verlangsamt' },
+  { grade: 3, label: 'Grad III', signs: 'Somnolenz bis Stupor, Verwirrtheit, grobe Desorientiertheit', arousal: 'auf Ansprache erweckbar' },
+  { grade: 4, label: 'Grad IV', signs: 'Koma, bei akutem Leberversagen Hirnödem mit Einklemmungsgefahr', arousal: 'nicht erweckbar' },
+]
+
+/** Ab Grad III wird der Atemweg gesichert. */
+export function airwayNeeded(grade: number): boolean {
+  return grade >= 3
+}
+
+export interface AlfFeature {
+  id: string
+  label: string
+  detail: string
+}
+
+/** Merkmale und Behandlung des akuten Leberversagens. */
+export const ALF_FEATURES: AlfFeature[] = [
+  { id: 'definition', label: 'Definition', detail: 'Ikterus, INR über 1,5 und Enzephalopathie bei vorher gesunder Leber, binnen 26 Wochen; hyperakut unter 7 Tagen, akut 1 bis 4 Wochen, subakut darüber.' },
+  { id: 'ursachen', label: 'Ursachen', detail: 'In Europa Paracetamol und andere Medikamente, Virushepatitiden, Autoimmunhepatitis, Budd-Chiari, Morbus Wilson, Schwangerschaftsfettleber.' },
+  { id: 'hirnoedem', label: 'Hirnödem', detail: 'Ammoniak wird in Astrozyten zu Glutamin, das osmotisch Wasser bindet; ab etwa 150 bis 200 µmol/l steigt das Risiko, beim hyperakuten Verlauf am höchsten.' },
+  { id: 'gerinnung', label: 'Gerinnung', detail: 'INR ist Prognosemarker, nicht Blutungsmaß: Pro- und antikoagulatorische Faktoren fallen gemeinsam. Plasma nur bei Blutung, nicht zur Korrektur des Werts.' },
+  { id: 'nac', label: 'N-Acetylcystein', detail: 'Bei Paracetamolvergiftung kausal und ohne Zeitfenster zu beginnen; auch beim nicht durch Paracetamol bedingten Versagen wird es gegeben.' },
+  { id: 'transplantation', label: 'Transplantation', detail: 'Die King’s-College-Kriterien zeigen an, wann die Erholung unwahrscheinlich ist: bei Paracetamol pH unter 7,3 oder die Trias aus INR über 6,5, Kreatinin über 3,4 mg/dl und Enzephalopathie Grad III bis IV.' },
+]
+
+export interface KingsInput {
+  paracetamol: boolean
+  ph?: number
+  inr: number
+  creatinine: number
+  heGrade: number
+}
+
+/**
+ * King’s-College-Kriterien für die Listung zur Transplantation beim akuten
+ * Leberversagen, vereinfacht.
+ */
+export function kingsCollege(i: KingsInput): { listing: boolean; reason: string } {
+  if (i.paracetamol) {
+    if (i.ph !== undefined && i.ph < 7.3) return { listing: true, reason: 'pH unter 7,3 nach Volumengabe' }
+    if (i.inr > 6.5 && i.creatinine > 3.4 && i.heGrade >= 3) {
+      return { listing: true, reason: 'INR über 6,5, Kreatinin über 3,4 mg/dl und Enzephalopathie Grad III bis IV' }
+    }
+    return { listing: false, reason: 'Kriterien nicht erfüllt; engmaschig weiter beobachten' }
+  }
+  if (i.inr > 6.5) return { listing: true, reason: 'INR über 6,5 unabhängig vom Stadium der Enzephalopathie' }
+  if (i.inr > 3.5 && i.heGrade >= 1) return { listing: true, reason: 'INR über 3,5 mit Enzephalopathie' }
+  return { listing: false, reason: 'Kriterien nicht erfüllt; engmaschig weiter beobachten' }
+}

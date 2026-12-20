@@ -11,6 +11,8 @@ const S6 = 'bilirubinstoffwechsel-und-die-formen-des-ikterus'
 const S7 = 'galle-und-der-enterohepatische-kreislauf'
 const S8 = 'splanchnikuskreislauf-und-gastrointestinale-funktion'
 const S9 = 'leberfunktionsdiagnostik-child-pugh-und-meld'
+const S11 = 'portale-hypertension-varizen-und-aszites'
+const S12 = 'akutes-leberversagen-und-hepatische-enzephalopathie'
 
 export const entries: GlossaryEntry[] = [
   {
@@ -173,5 +175,89 @@ export const entries: GlossaryEntry[] = [
     chapter: CHAPTER,
     section: S9,
     short: 'Funktionelles Nierenversagen bei fortgeschrittener Lebererkrankung; erklärt das Gewicht des Kreatinins im MELD-Score.',
+  },
+  {
+    term: 'Lebervenenverschlussdruckgradient',
+    aliases: ['HVPG', 'portalvenöser Druckgradient'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Maß des Pfortaderhochdrucks: bis 5 mmHg normal, ab 10 mmHg klinisch bedeutsam, ab 12 mmHg können Varizen bluten.',
+  },
+  {
+    term: 'Splanchnische Hyperämie',
+    aliases: ['gesteigerter Pfortaderzufluss'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Weitstellung des Bauchstrombetts durch vermehrtes Stickstoffmonoxid; erhöht den Zufluss und damit den Druck in einem System mit erhöhtem Widerstand.',
+  },
+  {
+    term: 'Serum-Aszites-Albumin-Gradient',
+    aliases: ['SAAG'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Differenz des Albumins zwischen Serum und Aszites: ab 1,1 g/dl portal bedingt, darunter Karzinose, Tuberkulose oder nephrotisches Syndrom.',
+  },
+  {
+    term: 'Kreislaufstörung nach Parazentese',
+    aliases: ['postparazentetische Kreislaufdysfunktion'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Blutdruckabfall mit Hyponatriämie und Nierenversagen nach Entlastung von über fünf Litern ohne Albuminersatz; verhindert durch 8 g Albumin je Liter.',
+  },
+  {
+    term: 'Spontan bakterielle Peritonitis',
+    aliases: ['SBP'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Infektion des Aszites ohne Perforation; Diagnose ab 250 neutrophilen Granulozyten je µl, Behandlung mit Cefotaxim und Albumin.',
+  },
+  {
+    term: 'Nichtselektive Betablockade bei Zirrhose',
+    aliases: ['Propranolol zur Varizenprophylaxe'],
+    chapter: CHAPTER,
+    section: S11,
+    short: 'Senkt über β₁ das Herzzeitvolumen und lässt über die freie α-Wirkung das Splanchnikusgebiet enger werden; beides senkt den Pfortaderzufluss.',
+  },
+  {
+    term: 'Hyperakutes Leberversagen',
+    aliases: ['hyperakuter Verlauf'],
+    chapter: CHAPTER,
+    section: S12,
+    short: 'Verlaufsform des akuten Leberversagens binnen sieben Tagen: Ikterus, INR über 1,5 und Enzephalopathie bei vorher gesunder Leber, mit dem höchsten Risiko für ein Hirnödem.',
+  },
+  {
+    term: 'West-Haven-Klassifikation',
+    aliases: ['Stadien der hepatischen Enzephalopathie'],
+    chapter: CHAPTER,
+    section: S12,
+    short: 'Vier Grade von der Schlafumkehr bis zum Koma; ab Grad III wird der Atemweg gesichert.',
+  },
+  {
+    term: 'Astrozytenschwellung durch Glutamin',
+    aliases: ['Ammoniak-Glutamin-Hypothese'],
+    chapter: CHAPTER,
+    section: S12,
+    short: 'Ammoniak wird in Astrozyten zu osmotisch wirksamem Glutamin; erklärt das Hirnödem des hyperakuten Leberversagens ab etwa 150 bis 200 µmol/l.',
+  },
+  {
+    term: 'King’s-College-Kriterien',
+    aliases: ['Transplantationskriterien beim Leberversagen'],
+    chapter: CHAPTER,
+    section: S12,
+    short: 'Bei Paracetamol pH unter 7,3 oder die Trias aus INR über 6,5, Kreatinin über 3,4 mg/dl und Enzephalopathie Grad III bis IV; sonst INR über 6,5 allein.',
+  },
+  {
+    term: 'Rebalancierte Hämostase',
+    aliases: ['Gerinnung bei Leberversagen'],
+    chapter: CHAPTER,
+    section: S12,
+    short: 'Pro- und antikoagulatorische Faktoren fallen gemeinsam: Die INR ist Prognosemarker, nicht Blutungsmaß, und wird nicht routinemäßig korrigiert.',
+  },
+  {
+    term: 'Laktulose und Rifaximin',
+    aliases: ['Behandlung der chronischen Enzephalopathie'],
+    chapter: CHAPTER,
+    section: S12,
+    short: 'Laktulose säuert den Darm an und bindet Ammonium, Rifaximin vermindert die ammoniakbildende Flora; Eiweiß wird nicht mehr eingeschränkt.',
   },
 ]
