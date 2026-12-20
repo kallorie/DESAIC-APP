@@ -66,11 +66,11 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 | 26 | pharm-iv-anaesthetika | 3.182 | 7 | 9 | 23 | Dexmedetomidin, Pharmakokinetik-Modelle für TCI (Marsh, Schnider, Eleveld), Propofolinfusionssyndrom im Detail; zu wenige Fragen | vertieft 20.12.2026, #88, 4.021 Wörter |
 | 27 | pharm-relaxanzien | 3.208 | 7 | 9 | 27 | Pharmakokinetik der Einzelsubstanzen, Butyrylcholinesterase-Mangel mit Dibucainzahl, Relaxanzien bei neuromuskulären Erkrankungen; zu wenige Fragen | vertieft 20.12.2026, #88, 4.058 Wörter |
 | 28 | perioperative-komplikationen | 3.230 | 6 | 20 | 32 | Anaphylaxie-Algorithmus, Nervenläsionen, Augenschäden, Zahnschäden, Awareness, Lokalanästhetikaintoxikation | vertieft 20.12.2026, #88, 3.963 Wörter |
-| 29 | icu-nierenversagen | 3.247 | 7 | 20 | 34 | Hepatorenales Syndrom, Elektrolytnotfälle (Hyperkaliämie) und Dosierung von Antiinfektiva unter Nierenersatz | vertieft 20.12.2026, #89, 3.864 Wörter |
-| 30 | leber-gastrointestinal | 3.304 | 10 | 9 | 38 | Akutes Leberversagen, Aszites, hepatische Enzephalopathie, portale Hypertension; zu wenige Fragen | vertieft 20.12.2026, #89, 3.965 Wörter |
-| 31 | thoraxanaesthesie | 3.316 | 6 | 20 | 32 | Mediastinoskopie und Mediastinaltumor, Bronchoskopie und Stents, Lungentransplantation, Ösophaguschirurgie | vertieft 20.12.2026, #89, 4.187 Wörter |
-| 32 | notfall-reanimation | 3.328 | 10 | 10 | 24 | Reanimation in Sondersituationen (Schwangerschaft, Hypothermie, Trauma), eCPR, Atemwegsstrategie | vertieft 20.12.2026, #89, 3.817 Wörter |
-| 33 | regionalanaesthesie-peripher | 3.328 | 7 | 10 | 24 | Kopf- und Halsblockaden, Blockaden an Fuß und Knie, Kinder | vertieft 20.12.2026, #89, 4.154 Wörter |
+| 29 | icu-nierenversagen | 3.247 | 7 | 20 | 34 | Hepatorenales Syndrom, Elektrolytnotfälle (Hyperkaliämie) und Dosierung von Antiinfektiva unter Nierenersatz | vertieft 20.12.2026, #90, 3.864 Wörter |
+| 30 | leber-gastrointestinal | 3.304 | 10 | 9 | 38 | Akutes Leberversagen, Aszites, hepatische Enzephalopathie, portale Hypertension; zu wenige Fragen | vertieft 20.12.2026, #90, 3.965 Wörter |
+| 31 | thoraxanaesthesie | 3.316 | 6 | 20 | 32 | Mediastinoskopie und Mediastinaltumor, Bronchoskopie und Stents, Lungentransplantation, Ösophaguschirurgie | vertieft 20.12.2026, #90, 4.187 Wörter |
+| 32 | notfall-reanimation | 3.328 | 10 | 10 | 24 | Reanimation in Sondersituationen (Schwangerschaft, Hypothermie, Trauma), eCPR, Atemwegsstrategie | vertieft 20.12.2026, #90, 3.817 Wörter |
+| 33 | regionalanaesthesie-peripher | 3.328 | 7 | 10 | 24 | Kopf- und Halsblockaden, Blockaden an Fuß und Knie, Kinder | vertieft 20.12.2026, #90, 4.154 Wörter |
 | 34 | pharm-herz-kreislauf | 3.489 | 9 | 9 | 37 | Antihypertensiva, Nitrate und Phosphodiesterasehemmer, Levosimendan; zu wenige Fragen | offen |
 | 35 | anaesthesie-geburtshilfe | 3.493 | 7 | 10 | 24 | Neugeborenenversorgung, Uterotonika und Tokolytika, Fetales Monitoring | offen |
 | 36 | trauma-verbrennungen | 3.496 | 7 | 20 | 37 | Kinder- und Alterstrauma, Damage Control Surgery | offen |
