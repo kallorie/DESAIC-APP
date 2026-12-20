@@ -16,7 +16,8 @@ const meta: ChapterMeta = {
       url: 'https://asra.com/the-asra-family/special-interest-groups/ultrasonography-sig/ultrasonography-in-pain-medicine-sig-article-item/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity',
     },
   ],
-  minutes: 65,
+  minutes: 35,
+  practiceMinutes: 30,
   version: 1,
 }
 

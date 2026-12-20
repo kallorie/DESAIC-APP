@@ -23,7 +23,8 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 42 Pediatric Anesthesia' },
     { book: 'morgan', chapter: 'Kap. 55 Cardiopulmonary Resuscitation' },
   ],
-  minutes: 55,
+  minutes: 25,
+  practiceMinutes: 25,
   version: 1,
 }
 

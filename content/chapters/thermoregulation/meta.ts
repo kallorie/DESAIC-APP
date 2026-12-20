@@ -12,7 +12,8 @@ const meta: ChapterMeta = {
     { book: 'striebel', chapter: 'Kap. 3 Wärmehaushalt und maligne Hyperthermie' },
     { book: 'zwissler', chapter: 'Kap. 109 Maligne Hyperthermie', pages: '1679–1689' },
   ],
-  minutes: 85,
+  minutes: 40,
+  practiceMinutes: 45,
   version: 2,
 }
 

@@ -19,7 +19,8 @@ const meta: ChapterMeta = {
     { book: 'zwissler', chapter: 'Kap. 149 SIRS, Sepsis und Multiorganversagen', pages: '2084–2100' },
     { book: 'morgan', chapter: 'Kap. 57 Critical Care: Sepsis' },
   ],
-  minutes: 85,
+  minutes: 45,
+  practiceMinutes: 40,
   version: 2,
 }
 

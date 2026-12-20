@@ -117,22 +117,33 @@ describe('Abbildungsnummern', () => {
 })
 
 describe('Geschätzte Lernzeit', () => {
-  // Die Angabe im Kapitelkopf soll mitwachsen, wenn ein Kapitel vertieft wird.
-  // Grundlage: 130 Wörter je Minute für den Text, eine Minute je Abbildung,
-  // anderthalb Minuten je Frage und 24 Sekunden je Karteikarte.
-  it.each(ids)('%s: minutes passt zum Umfang des Kapitels', async (id) => {
+  // Die Angaben im Kapitelkopf sollen mitwachsen, wenn ein Kapitel vertieft wird.
+  // Lesezeit: 130 Wörter je Minute für den Text und eine Minute je Abbildung.
+  // Übungszeit, getrennt ausgewiesen: anderthalb Minuten je Frage und 24 Sekunden je Karteikarte.
+  it.each(ids)('%s: minutes und practiceMinutes passen zum Umfang des Kapitels', async (id) => {
     const mdx = fs.readFileSync(path.join(CHAPTERS, id, 'content.mdx'), 'utf8')
     const words = mdx.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length
     const figures = [...mdx.matchAll(/nr="/g)].length
     const meta = (await import(/* @vite-ignore */ path.join(CHAPTERS, id, 'meta.ts'))).default
     const questions = (await import(/* @vite-ignore */ path.join(CHAPTERS, id, 'questions.ts'))).default
     const cards = (await import(/* @vite-ignore */ path.join(CHAPTERS, id, 'cards.ts'))).default
-    const estimate = words / 130 + figures + questions.length * 1.5 + cards.length * 0.4
-    expect(meta.minutes, `${id}: geschätzt ${Math.round(estimate)} min, eingetragen ${meta.minutes} min`).toBeGreaterThanOrEqual(
-      Math.round(estimate * 0.75),
+
+    const reading = words / 130 + figures
+    expect(meta.minutes, `${id}: Lesezeit geschätzt ${Math.round(reading)} min, eingetragen ${meta.minutes} min`).toBeGreaterThanOrEqual(
+      Math.round(reading * 0.75),
     )
-    expect(meta.minutes, `${id}: geschätzt ${Math.round(estimate)} min, eingetragen ${meta.minutes} min`).toBeLessThanOrEqual(
-      Math.round(estimate * 1.25),
+    expect(meta.minutes, `${id}: Lesezeit geschätzt ${Math.round(reading)} min, eingetragen ${meta.minutes} min`).toBeLessThanOrEqual(
+      Math.round(reading * 1.25),
     )
+
+    const practice = questions.length * 1.5 + cards.length * 0.4
+    expect(
+      meta.practiceMinutes,
+      `${id}: Übungszeit geschätzt ${Math.round(practice)} min, eingetragen ${meta.practiceMinutes} min`,
+    ).toBeGreaterThanOrEqual(Math.round(practice * 0.75))
+    expect(
+      meta.practiceMinutes,
+      `${id}: Übungszeit geschätzt ${Math.round(practice)} min, eingetragen ${meta.practiceMinutes} min`,
+    ).toBeLessThanOrEqual(Math.round(practice * 1.25))
   })
 })

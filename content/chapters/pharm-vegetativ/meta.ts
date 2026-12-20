@@ -13,7 +13,8 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 28 Anesthesia for Patients with Neurological & Psychiatric Diseases' },
     { book: 'striebel', chapter: 'Kap. 8 Pharmakologie des vegetativen Nervensystems' },
   ],
-  minutes: 80,
+  minutes: 40,
+  practiceMinutes: 40,
   version: 2,
 }
 

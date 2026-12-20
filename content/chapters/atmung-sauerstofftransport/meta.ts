@@ -31,7 +31,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/respiratory-system/Chapter-1144/erythrocyte-chloride-shift-hamburger-effect',
     },
   ],
-  minutes: 100,
+  minutes: 60,
+  practiceMinutes: 40,
   version: 3,
 }
 

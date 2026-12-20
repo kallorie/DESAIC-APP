@@ -33,7 +33,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/required-reading/neurological-intensive-care/Chapter-441/utility-eeg-icu',
     },
   ],
-  minutes: 90,
+  minutes: 55,
+  practiceMinutes: 35,
   version: 2,
 }
 

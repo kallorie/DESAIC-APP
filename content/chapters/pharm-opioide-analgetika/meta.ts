@@ -12,7 +12,8 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 10 Analgesic Agents' },
     { book: 'zwissler', chapter: 'Kap. 132 Schmerztherapie bei Opioidabhängigkeit' },
   ],
-  minutes: 95,
+  minutes: 50,
+  practiceMinutes: 45,
   version: 2,
 }
 

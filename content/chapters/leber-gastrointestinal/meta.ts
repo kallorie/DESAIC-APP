@@ -31,7 +31,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/pharmacokinetics/Chapter-3336/hepatic-clearance',
     },
   ],
-  minutes: 80,
+  minutes: 45,
+  practiceMinutes: 35,
   version: 2,
 }
 

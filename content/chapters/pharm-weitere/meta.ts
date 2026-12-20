@@ -15,7 +15,8 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 17 Adjuncts to Anesthesia' },
     { book: 'striebel', chapter: 'Kap. 10 Perioperative Begleitmedikation' },
   ],
-  minutes: 75,
+  minutes: 40,
+  practiceMinutes: 35,
   version: 2,
 }
 

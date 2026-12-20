@@ -13,7 +13,8 @@ const meta: ChapterMeta = {
     { book: 'zwissler', chapter: 'Kap. 126 Postoperative Schmerztherapie: Neurophysiologische Aspekte von Schmerz', pages: '1829–1837' },
     { book: 'zwissler', chapter: 'Kap. 131 Postoperative Schmerztherapie bei opioidgewöhnten Patienten', pages: '1879–1882' },
   ],
-  minutes: 90,
+  minutes: 35,
+  practiceMinutes: 55,
   version: 2,
 }
 

@@ -13,7 +13,8 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 4 The Anesthesia Workstation' },
     { book: 'morgan', chapter: 'Kap. 3 Breathing Systems' },
   ],
-  minutes: 75,
+  minutes: 40,
+  practiceMinutes: 35,
   version: 2,
 }
 

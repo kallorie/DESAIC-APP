@@ -18,7 +18,8 @@ const meta: ChapterMeta = {
     { book: 'nap5', chapter: 'Accidental awareness during general anaesthesia', url: 'https://rcoa.ac.uk/research/research-projects/national-audit-projects-naps/nap5-accidental-awareness-during-general' },
     { book: 'esaic_nmb', chapter: 'Peri-operative management of neuromuscular blockade', url: 'https://pubmed.ncbi.nlm.nih.gov/36377554/' },
   ],
-  minutes: 90,
+  minutes: 45,
+  practiceMinutes: 45,
   version: 2,
 }
 

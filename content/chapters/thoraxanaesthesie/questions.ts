@@ -584,6 +584,100 @@ const questions: Question[] = [
     explanation:
       'Der rechte Oberlappenbronchus geht 1,5–2 cm nach der Carina ab, der linke Hauptbronchus ist etwa 5 cm lang. Ein linksseitiger Tubus hat daher einen größeren Sicherheitsabstand. Der rechte Bronchus ist weiter und steiler, die rechte Lunge größer.',
   },
+  {
+    id: 'th-mtf-bronch',
+    type: 'mtf',
+    stem: 'Zur starren Bronchoskopie und zum interventionellen Atemweg:',
+    items: [
+      {
+        text: 'Die Kapnographie unterschätzt das endtidale CO₂, weil das System offen ist.',
+        correct: true,
+        explanation: 'Ein Teil des Atemgases entweicht am Instrument vorbei; die CO₂-Elimination ist nur über Blutgase sicher zu beurteilen.',
+      },
+      {
+        text: 'Bei hochgradiger zentraler Stenose wird früh relaxiert, um die Beatmung zu sichern.',
+        correct: false,
+        explanation: 'Umgekehrt: Die Spontanatmung wird erhalten, weil der negative Pleuradruck den weichen Atemweg offen hält, während Überdruck ihn weiter zusammendrückt.',
+      },
+      {
+        text: 'Die Jet-Ventilation setzt einen freien Ausstrom voraus.',
+        correct: true,
+        explanation: 'Ist der Ausstrom durch Tumor, Sekret oder Blut behindert, staut sich Luft bis zum Barotrauma und Spannungspneumothorax.',
+      },
+      {
+        text: 'Die Narkose wird bevorzugt mit volatilen Anästhetika geführt.',
+        correct: false,
+        explanation: 'Im offenen System lassen sich volatile Anästhetika weder sicher dosieren noch messen; Standard ist die totale intravenöse Anästhesie.',
+      },
+      {
+        text: 'Selbstexpandierende Metallstents lassen sich später schlechter entfernen als Silikonstents.',
+        correct: true,
+        explanation: 'Metallstents wachsen in die Schleimhaut ein, Silikonstents sind entfernbar.',
+      },
+    ],
+  },
+  {
+    id: 'th-sba-brand',
+    type: 'sba',
+    stem: 'Während einer Laserbronchoskopie entzündet sich der Tubus. Was geschieht zuerst?',
+    options: [
+      'Mit 100 % Sauerstoff beatmen, um die Oxygenierung zu sichern.',
+      'Die Gaszufuhr trennen und den Tubus entfernen.',
+      'Sofort über einen Bougie reintubieren.',
+      'Den Cuff entblocken und den Tubus belassen.',
+      'Zuerst bronchoskopieren, um das Ausmaß zu beurteilen.',
+    ],
+    answer: 1,
+    explanation:
+      'Die Reihenfolge lautet: Gase trennen, Tubus heraus, Kochsalzlösung in den Atemweg, danach bronchoskopieren und reintubieren. Sauerstoff nährt den Brand und wird erst wieder gegeben, wenn die Verbrennung gestoppt ist.',
+  },
+  {
+    id: 'th-mtf-oesophagus',
+    type: 'mtf',
+    stem: 'Zur Anästhesie bei Ösophagusresektion mit Magenhochzug:',
+    items: [
+      {
+        text: 'Die Spitze des Magenschlauchs ist am schlechtesten durchblutet.',
+        correct: true,
+        explanation: 'Dort liegt zugleich die Anastomose; nach Durchtrennung der großen Gefäße versorgt sie nur noch das submuköse Netz aus der rechten gastroepiploischen Arkade.',
+      },
+      {
+        text: 'Eine großzügige Volumengabe schützt die Anastomose besser als niedrig dosiertes Noradrenalin.',
+        correct: false,
+        explanation: 'Die Überwässerung erzeugt ein Wandödem, das den Abfluss behindert; niedrige Noradrenalindosen gelten als unbedenklich.',
+      },
+      {
+        text: 'Der thorakale Periduralkatheter senkt die Rate pulmonaler Komplikationen.',
+        correct: true,
+        explanation: 'Auf Höhe Th6 bis Th8 erlaubt er die Extubation im Saal, Husten und frühe Mobilisation.',
+      },
+      {
+        text: 'Neu aufgetretenes Vorhofflimmern am vierten Tag ist verdächtig auf eine Anastomoseninsuffizienz.',
+        correct: true,
+        explanation: 'Zwischen dem dritten und siebten Tag gilt es als Warnzeichen, nicht nur als eigenständige Rhythmusstörung.',
+      },
+      {
+        text: 'Eine Magensonde darf postoperativ blind gewechselt werden.',
+        correct: false,
+        explanation: 'Dabei kann die Anastomose verletzt werden; der Wechsel erfolgt nur unter Sicht und in Absprache mit der Chirurgie.',
+      },
+    ],
+  },
+  {
+    id: 'th-sba-hochzug',
+    type: 'sba',
+    stem: 'Unter thorakaler Periduralanalgesie fällt während der Ösophagusresektion der arterielle Mitteldruck auf 58 mmHg. Was ist die beste Antwort?',
+    options: [
+      'Ein Volumenbolus von 1000 ml kristalloider Lösung.',
+      'Niedrig dosiertes Noradrenalin, um den Mitteldruck um 70 mmHg zu halten.',
+      'Hoch dosiertes Noradrenalin bis zu einem Mitteldruck von 90 mmHg.',
+      'Den Periduralkatheter für den Rest der Operation pausieren.',
+      'Hydroxyethylstärke zur raschen Volumenauffüllung.',
+    ],
+    answer: 1,
+    explanation:
+      'Die Hypotonie ist Folge der Sympathikolyse, kein Volumenmangel. Sie wird mit niedrig dosiertem Noradrenalin beantwortet; Überwässerung und hohe Vasopressordosen gefährden beide die Durchblutung des Magenhochzugs.',
+  },
 ]
 
 export default questions

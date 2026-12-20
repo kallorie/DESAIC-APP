@@ -265,4 +265,12 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     title: 'Cruz-Jentoft et al.: Sarcopenia – revised European consensus on definition and diagnosis (EWGSOP2), Age Ageing 2019',
     short: 'EWGSOP2',
   },
+  or_fire_advisory: {
+    title: 'American Society of Anesthesiologists Task Force: Practice Advisory for the Prevention and Management of Operating Room Fires (Update), Anesthesiology 2013',
+    short: 'ASA Advisory OR Fires 2013',
+  },
+  eras_esophagectomy: {
+    title: 'Low et al.: Guidelines for Perioperative Care in Esophagectomy – Enhanced Recovery After Surgery (ERAS) Society Recommendations, World J Surg 2019',
+    short: 'ERAS Ösophagektomie 2019',
+  },
 }

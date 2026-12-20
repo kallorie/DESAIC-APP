@@ -27,8 +27,10 @@ export interface ChapterMeta {
   /** Leaf ids of the syllabus this chapter covers. */
   syllabus: string[]
   sources: SourceRef[]
-  /** Rough reading time in minutes. */
+  /** Rough reading time in minutes: running text and figures only. */
   minutes: number
+  /** Extra time in minutes for the chapter's questions and flashcards, counted separately. */
+  practiceMinutes: number
   /** Bump when the content changes substantially. */
   version: number
 }

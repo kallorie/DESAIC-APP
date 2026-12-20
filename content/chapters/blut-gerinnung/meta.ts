@@ -38,7 +38,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/haematological-system/Chapter-018/haemostasis-and-coagulation',
     },
   ],
-  minutes: 95,
+  minutes: 50,
+  practiceMinutes: 45,
   version: 3,
 }
 

@@ -24,7 +24,8 @@ const meta: ChapterMeta = {
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/required-reading/variability-drug-response/Chapter%20321/changes-drug-response-due-obesity',
     },
   ],
-  minutes: 100,
+  minutes: 60,
+  practiceMinutes: 40,
   version: 3,
 }
 

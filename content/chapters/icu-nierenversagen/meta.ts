@@ -21,7 +21,8 @@ const meta: ChapterMeta = {
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7079471/',
     },
   ],
-  minutes: 90,
+  minutes: 40,
+  practiceMinutes: 50,
   version: 2,
 }
 

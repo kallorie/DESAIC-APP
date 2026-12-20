@@ -25,7 +25,8 @@ const meta: ChapterMeta = {
     { book: 'morgan', chapter: 'Kap. 31 Anesthesia for Patients with Kidney Disease' },
     { book: 'morgan', chapter: 'Kap. 34 Anesthesia for Patients with Liver Disease' },
   ],
-  minutes: 90,
+  minutes: 35,
+  practiceMinutes: 55,
   version: 2,
 }
 
