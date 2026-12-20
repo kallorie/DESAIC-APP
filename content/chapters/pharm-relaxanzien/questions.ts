@@ -238,6 +238,112 @@ const questions: Question[] = [
     explanation:
       'Cisatracurium zerfällt durch die Hofmann-Elimination organunabhängig und ist damit beim Nierenversagen die sichere Wahl. Pancuronium und Vecuronium sind deutlich verlängert, Mivacurium ist zu kurz wirksam, und eine Succinylcholininfusion führt zum Phase-II-Block.',
   },
+  {
+    id: 'nmb-mtf-7',
+    type: 'mtf',
+    stem: 'Zum Anschlag der Muskelrelaxanzien:',
+    items: [
+      {
+        text: 'Substanzen mit niedriger Wirkstärke schlagen schneller an.',
+        correct: true,
+        explanation: 'Die größere Molekülzahl baut den Konzentrationsgradienten zur Endplatte rascher auf; Rocuronium ist etwa sechsmal schwächer als Vecuronium und deshalb schneller.',
+      },
+      {
+        text: 'Eine Verdopplung der Dosis verkürzt den Anschlag und verlängert die Wirkdauer.',
+        correct: true,
+        explanation: 'Beides folgt aus dem höheren Gradienten und der längeren Zeit bis zum Unterschreiten der Wirkschwelle; Rocuronium 1,2 mg/kg wirkt gut eine Stunde.',
+      },
+      {
+        text: 'Das Zwerchfell ist empfindlicher als der Daumenadduktor.',
+        correct: false,
+        explanation: 'Es ist etwa anderthalbfach resistenter, wird aber wegen der besseren Durchblutung früher blockiert und erholt sich auch früher.',
+      },
+      {
+        text: 'Priming verkürzt den Anschlag um etwa 30 bis 60 Sekunden.',
+        correct: true,
+        explanation: 'Die Vordosis besetzt einen Teil der Rezeptorreserve; der Gewinn wird mit Doppelbildern, Schluckstörung und Luftnot beim wachen Patienten bezahlt.',
+      },
+      {
+        text: 'Die Präkurarisierung senkt den Succinylcholinbedarf.',
+        correct: false,
+        explanation: 'Sie erhöht ihn um etwa die Hälfte, weil Rezeptoren bereits blockiert sind, und verlängert zugleich den Anschlag.',
+      },
+    ],
+  },
+  {
+    id: 'nmb-mtf-8',
+    type: 'mtf',
+    stem: 'Zur Relaxierung in Schwangerschaft und Stillzeit:',
+    items: [
+      {
+        text: 'Muskelrelaxanzien sind kaum plazentagängig.',
+        correct: true,
+        explanation: 'Als quartäre Ammoniumverbindungen sind sie bei jedem pH geladen; der Nabelschnur-Mutter-Quotient liegt bei etwa 0,1 bis 0,2.',
+      },
+      {
+        text: 'Die Plasmacholinesterase fällt in der Schwangerschaft um etwa ein Viertel.',
+        correct: true,
+        explanation: 'Sie bleibt bis in die erste Woche nach der Geburt vermindert; wegen der großen Enzymreserve verlängert sich Succinylcholin nur um ein bis zwei Minuten.',
+      },
+      {
+        text: 'Magnesium erfordert eine höhere Dosis der nichtdepolarisierenden Relaxanzien.',
+        correct: false,
+        explanation: 'Umgekehrt: Magnesium hemmt den präsynaptischen Kalziumeinstrom, verstärkt die Blockade und erfordert eine Dosisreduktion unter Relaxometrie.',
+      },
+      {
+        text: 'Die Dosis von Succinylcholin bleibt unter Magnesium unverändert.',
+        correct: true,
+        explanation: 'Magnesium beeinflusst die Dauerdepolarisation nicht in gleicher Weise wie die kompetitive Blockade.',
+      },
+      {
+        text: 'Nach einer Allgemeinanästhesie mit Relaxans ist eine Stillpause von 24 Stunden einzuhalten.',
+        correct: false,
+        explanation: 'Relaxanzien gehen kaum in die Milch über und werden oral nicht resorbiert; gestillt werden darf, sobald die Mutter wach und orientiert ist.',
+      },
+    ],
+  },
+  {
+    id: 'nmb-sba-4',
+    type: 'sba',
+    stem: 'Für eine Blitzeinleitung soll schnell und sicher relaxiert werden. Was ist heute das gängige Vorgehen, wenn Succinylcholin vermieden werden soll?',
+    options: [
+      'Rocuronium 1,2 mg/kg, mit Sugammadex 16 mg/kg als Ausweg',
+      'Rocuronium 0,06 mg/kg als Vordosis, drei Minuten später 0,54 mg/kg',
+      'Rocuronium 0,6 mg/kg nach Präkurarisierung mit Atracurium',
+      'Cisatracurium 0,3 mg/kg wegen der organunabhängigen Elimination',
+    ],
+    answer: 0,
+    explanation:
+      'Das Vierfache der ED95 erreicht nach rund 60 Sekunden Intubationsbedingungen, die denen nach Succinylcholin nicht unterlegen sind; die lange Wirkdauer ist seit Sugammadex 16 mg/kg beherrschbar. Priming und Präkurarisierung gefährden den noch wachen Patienten und kaufen nur Sekunden. Cisatracurium schlägt wegen seiner hohen Wirkstärke besonders langsam an.',
+  },
+  {
+    id: 'nmb-sba-5',
+    type: 'sba',
+    stem: 'Eine Patientin mit schwerer Präeklampsie erhält Magnesium und muss für eine Sectio allgemein anästhesiert werden. Was gilt?',
+    options: [
+      'Die Dosis der nichtdepolarisierenden Relaxanzien wird reduziert, die von Succinylcholin nicht',
+      'Beide Substanzgruppen werden in reduzierter Dosis gegeben',
+      'Magnesium verkürzt die Wirkung der nichtdepolarisierenden Relaxanzien',
+      'Das Magnesium wird vor der Einleitung abgesetzt, um die Blockade berechenbar zu halten',
+    ],
+    answer: 0,
+    explanation:
+      'Magnesium hemmt den präsynaptischen Kalziumeinstrom und senkt die Empfindlichkeit der Endplatte: Die kompetitive Blockade wird verstärkt und die Erholung zieht sich hin, weshalb die Dosis sinkt und jede Nachdosierung nach Relaxometrie erfolgt. Die Dauerdepolarisation durch Succinylcholin wird nicht in gleicher Weise beeinflusst. Das Magnesium bleibt, weil es die Eklampsie verhindert.',
+  },
+  {
+    id: 'nmb-sba-6',
+    type: 'sba',
+    stem: 'Warum schlägt Rocuronium schneller an als Vecuronium?',
+    options: [
+      'Weil es die geringere Wirkstärke hat und damit in mehr Molekülen gegeben wird',
+      'Weil es eine höhere Affinität zum Rezeptor besitzt',
+      'Weil es schneller aus dem Plasma in die Leber aufgenommen wird',
+      'Weil es anders als Vecuronium auch präsynaptisch wirkt',
+    ],
+    answer: 0,
+    explanation:
+      'Der Anschlag ist pharmakokinetisch begrenzt: Die Substanz muss in den synaptischen Spalt diffundieren und die Sicherheitsreserve der Endplatte aufbrauchen. Eine niedrigere Wirkstärke bedeutet eine höhere Molzahl je Dosis und damit einen steileren Gradienten. Eine höhere Affinität würde den Anschlag eher verlangsamen, und die hepatische Aufnahme betrifft die Erholung, nicht den Anschlag.',
+  },
 ]
 
 export default questions

@@ -13,6 +13,8 @@ const S4 = 'monitoring-welches-reizmuster-wann-auskunft-gibt'
 const S5 = 'antagonisierung-neostigmin-und-sugammadex'
 const S6 = 'besondere-situationen'
 const S7 = 'restblockade-das-eigentliche-problem'
+const S8 = 'priming-präkurarisierung-und-der-schnelle-anschlag'
+const S9 = 'relaxierung-in-schwangerschaft-und-stillzeit'
 
 export const entries: GlossaryEntry[] = [
   {
@@ -152,5 +154,68 @@ export const entries: GlossaryEntry[] = [
     chapter: C,
     section: S7,
     short: 'Antwort der Glomera carotica auf einen Sauerstoffmangel; schon bei einer TOF-Ratio um 0,7 um etwa ein Drittel gedämpft.',
+  },
+  {
+    term: 'Priming',
+    aliases: ['Priming-Prinzip', 'Vordosis'],
+    chapter: C,
+    section: S8,
+    short: 'Gabe von etwa einem Zehntel der Intubationsdosis drei Minuten vorweg; verkürzt den Anschlag um 30 bis 60 s, belastet aber den wachen Patienten.',
+  },
+  {
+    term: 'Präkurarisierung',
+    aliases: ['Präcurarisierung'],
+    chapter: C,
+    section: S8,
+    short: 'Kleine nichtdepolarisierende Dosis vor Succinylcholin gegen Faszikulationen; erhöht den Succinylcholinbedarf um etwa die Hälfte und ist bei der Blitzeinleitung verlassen.',
+  },
+  {
+    term: 'Wirkstärke und Anschlagzeit',
+    aliases: ['Potenz-Anschlag-Beziehung'],
+    chapter: C,
+    section: S8,
+    short: 'Je schwächer eine Substanz, desto schneller der Anschlag: Die größere Molekülzahl baut den Konzentrationsgradienten zur Endplatte rascher auf.',
+  },
+  {
+    term: 'Zentrale Muskelgruppen',
+    aliases: ['Zwerchfell und Larynxmuskulatur'],
+    chapter: C,
+    section: S8,
+    short: 'Besser durchblutet und etwa anderthalbfach resistenter als der Daumenadduktor: früher blockiert, früher erholt, aber mit höherem Dosisbedarf.',
+  },
+  {
+    term: 'Quartäre Ammoniumverbindung',
+    aliases: ['permanent geladenes Molekül'],
+    chapter: C,
+    section: S9,
+    short: 'Baumerkmal aller Muskelrelaxanzien: bei jedem pH geladen, kaum lipidlöslich, daher weder plazentagängig noch oral wirksam.',
+  },
+  {
+    term: 'Nabelschnur-Mutter-Quotient',
+    aliases: ['UV/MV-Quotient'],
+    chapter: C,
+    section: S9,
+    short: 'Verhältnis der Konzentration in Nabelschnur- und mütterlichem Blut; für Muskelrelaxanzien etwa 0,1 bis 0,2, deshalb wird das Kind nicht mitrelaxiert.',
+  },
+  {
+    term: 'Cholinesteraseabfall in der Schwangerschaft',
+    aliases: ['Enzymabfall im Wochenbett'],
+    chapter: C,
+    section: S9,
+    short: 'Rückgang der Plasmacholinesterase um etwa 25 Prozent bis in die erste Woche nach der Geburt; verlängert Succinylcholin nur um ein bis zwei Minuten.',
+  },
+  {
+    term: 'Magnesiumpotenzierung',
+    aliases: ['Magnesium als Blockadeverstärker'],
+    chapter: C,
+    section: S9,
+    short: 'Verstärkung der nichtdepolarisierenden Blockade durch gehemmten präsynaptischen Kalziumeinstrom; Dosis reduzieren, Relaxometrie, verlängerte Erholung. Succinylcholindosis unverändert.',
+  },
+  {
+    term: 'Relaxierung und Stillen',
+    aliases: ['Stillpause nach Narkose'],
+    chapter: C,
+    section: S9,
+    short: 'Keine Pause nötig: Relaxanzien gehen kaum in die Milch über und werden vom Säugling nicht resorbiert.',
   },
 ]

@@ -4,7 +4,7 @@ const meta: ChapterMeta = {
   id: 'pharm-relaxanzien',
   title: 'Muskelrelaxanzien und Antagonisten',
   summary:
-    'Depolarisierende und nichtdepolarisierende Blockade, Succinylcholin und die Plasmacholinesterase, die nichtdepolarisierenden Substanzen im Vergleich, Monitoring, Antagonisierung mit Neostigmin und Sugammadex, besondere Situationen und die Restblockade',
+    'Depolarisierende und nichtdepolarisierende Blockade, Succinylcholin und die Plasmacholinesterase, die nichtdepolarisierenden Substanzen im Vergleich, Monitoring, Antagonisierung mit Neostigmin und Sugammadex, besondere Situationen, die Restblockade, der schnelle Anschlag sowie Schwangerschaft und Stillzeit',
   syllabus: ['pharm.nmb'],
   sources: [
     { book: 'zwissler', chapter: 'Kap. 22 Muskelrelaxanzien und ihre Antagonisten', pages: '388–418' },
@@ -26,13 +26,18 @@ const meta: ChapterMeta = {
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10395735/',
     },
     {
+      book: 'nmb_pregnancy',
+      chapter: 'Muskelrelaxanzien in der Geburtshilfe: Plazentapassage, Magnesium und Antagonisierung',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6688427/',
+    },
+    {
       book: 'deranged',
       chapter: 'Neuromuscular blocking agents',
       url: 'https://derangedphysiology.com/main/cicm-primary-exam/pharmacology/Chapter-413/neuromuscular-junction-blockers',
     },
   ],
-  minutes: 55,
-  version: 1,
+  minutes: 85,
+  version: 2,
 }
 
 export default meta

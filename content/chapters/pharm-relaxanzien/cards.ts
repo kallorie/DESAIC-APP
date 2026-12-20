@@ -136,6 +136,46 @@ const cards: Flashcard[] = [
     front: 'Welche Folgen hat eine TOF-Ratio unter 0,9?',
     back: 'Abgeschwächte Schluck- und Schutzreflexe mit Aspirationsgefahr.\nGedämpfte hypoxische Atemantwort über die Glomera carotica.\nObstruktion der oberen Atemwege, Atelektasen, Pneumonie.\nSubjektive Schwäche und Doppelbilder beim wachen Patienten.',
   },
+  {
+    id: 'nmb-anschlag-potenz',
+    front: 'Warum schlagen schwächere Relaxanzien schneller an?',
+    back: 'Der Anschlag ist pharmakokinetisch begrenzt: Diffusion in den synaptischen Spalt.\nNiedrige Wirkstärke bedeutet mehr Moleküle je Dosis und einen steileren Gradienten.\nRocuronium ist rund sechsmal schwächer als Vecuronium und deshalb schneller, Cisatracurium als starke Substanz besonders langsam.\nDieselbe Logik gilt für die Dosis: 0,6 mg/kg Rocuronium 90 bis 120 s, 1,2 mg/kg rund 60 s, dafür gut eine Stunde Wirkdauer.',
+  },
+  {
+    id: 'nmb-priming',
+    front: 'Priming und Präkurarisierung: was bringen sie, was kosten sie?',
+    back: 'Priming: ein Zehntel der Dosis drei Minuten vorweg, Gewinn 30 bis 60 Sekunden.\nPräkurarisierung: kleine nichtdepolarisierende Dosis gegen Faszikulationen, wirkt unvollständig und erhöht den Succinylcholinbedarf um etwa 50 Prozent.\nBeide belasten den wachen Patienten: Doppelbilder, Schluckstörung, Luftnot.\nBei Myasthenie oder Muskelschwäche gefährdet schon die Vordosis den Atemweg.',
+  },
+  {
+    id: 'nmb-zentrale-muskeln',
+    front: 'Wie verhalten sich Zwerchfell und Larynx gegenüber dem Daumen?',
+    back: 'Etwa anderthalbfach resistenter, also höherer Dosisbedarf.\nBesser durchblutet: ein bis zwei Minuten früher blockiert.\nAuch früher wieder erholt.\nEine tiefe Blockade am Daumen bedeutet nicht dasselbe am Zwerchfell.',
+  },
+  {
+    id: 'nmb-rsi-heute',
+    front: 'Wie wird heute ohne Succinylcholin blitzeingeleitet?',
+    back: 'Rocuronium 1,2 mg/kg, also das Vierfache der ED95.\nIntubationsbedingungen nach rund 60 Sekunden, Succinylcholin nicht unterlegen.\nPreis: Wirkdauer gut eine Stunde.\nAusweg: Sugammadex 16 mg/kg hebt auch die frische Dosis in Minuten auf.',
+  },
+  {
+    id: 'nmb-plazenta',
+    front: 'Warum erreichen Relaxanzien das Kind nicht?',
+    back: 'Alle sind quartäre Ammoniumverbindungen, bei jedem pH geladen.\nGeringe Lipidlöslichkeit, kaum Plazentapassage; Nabelschnur-Mutter-Quotient etwa 0,1 bis 0,2.\nEin schlaffes Neugeborenes hat andere Ursachen: Hypnotika, Opioide, Asphyxie.\nAus demselben Grund keine Stillpause: kaum Übertritt in die Milch, oral nicht resorbiert.',
+  },
+  {
+    id: 'nmb-cholinesterase-schwangerschaft',
+    front: 'Was macht die Plasmacholinesterase in der Schwangerschaft?',
+    back: 'Aktivität fällt ab dem ersten Trimenon um etwa 25 Prozent.\nBleibt bis in die erste Woche nach der Geburt vermindert.\nWegen großer Enzymreserve verlängert sich Succinylcholin nur um 1 bis 2 Minuten.\nRelevant wird es erst zusammen mit einem genetischen Mangel.',
+  },
+  {
+    id: 'nmb-magnesium',
+    front: 'Was bewirkt Magnesium bei der Relaxierung?',
+    back: 'Hemmt den präsynaptischen Kalziumeinstrom und senkt die Endplattenempfindlichkeit.\nNichtdepolarisierende Blockade erheblich verstärkt, Erholung verzögert.\nDosis um ein Viertel bis die Hälfte reduzieren, Nachdosierung nur nach Relaxometrie.\nSuccinylcholindosis bleibt unverändert.',
+  },
+  {
+    id: 'nmb-geburtshilfe-antagonist',
+    front: 'Womit wird in der Geburtshilfe antagonisiert?',
+    back: 'Neostigmin mit Glykopyrronium bleibt Standard: beide kaum plazentagängig.\nAtropin passiert die Plazenta und macht fetale Tachykardie.\nSugammadex wenig untersucht, bindet Progesteron; im Notfall dennoch vertretbar.\nStets über die eingeschränkte Wirkung hormoneller Kontrazeptiva aufklären.',
+  },
 ]
 
 export default cards

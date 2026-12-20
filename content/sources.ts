@@ -112,6 +112,11 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'StatPearls Dexmedetomidin',
     url: 'https://www.ncbi.nlm.nih.gov/books/NBK513303/',
   },
+  nmb_pregnancy: {
+    title: 'Neuromuscular blocking agents in obstetric anaesthesia: placental transfer, magnesium interaction and reversal. PMC, National Library of Medicine',
+    short: 'PMC Relaxanzien in der Geburtshilfe',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6688427/',
+  },
   pris: {
     title: 'Singh, Anjankar: Propofol-Related Infusion Syndrome. StatPearls, National Library of Medicine',
     short: 'StatPearls PRIS',
