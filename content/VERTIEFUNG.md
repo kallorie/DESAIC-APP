@@ -61,11 +61,11 @@ die Lehrbücher **geprüft** und gezielt ergänzt.
 | 21 | icu-sepsis | 2.864 | 9 | 10 | 24 | Infektfokus (Pneumonie, Peritonitis, Katheterinfektion), multiresistente Erreger und Hygiene, Pilzinfektionen, Steroide, Immunparalyse | vertieft 19.12.2026, #87, 4.178 Wörter |
 | 22 | physik-statistik | 2.996 | 8 | 10 | 24 | Konfidenzintervalle, Überlebensanalyse, ROC-Kurve, Nichtunterlegenheit, Number Needed to Treat im Detail | vertieft 19.12.2026, #87, 3.813 Wörter |
 | 23 | kreislauf-herzfunktion | 3.394 | 7 | 8 | 21 | EKG-Grundlagen und Ionenströme, Kreislaufregulation (Baroreflex, RAAS), Mikrozirkulation und Starling, Lungenkreislauf; zu wenige Fragen | vertieft 19.12.2026, #87, 4.733 Wörter |
-| 24 | geriatrische-patienten | 3.140 | 7 | 10 | 20 | Demenz und Einwilligung, Sturzrisiko, präoperative Optimierung (Prähabilitation) | vertieft 20.12.2026, #PRNUM, 4.027 Wörter |
-| 25 | neuroanaesthesie | 3.169 | 6 | 20 | 32 | Wirbelsäulen- und Rückenmarkverletzung, Epilepsiechirurgie, tiefe Hirnstimulation, Sitzende Position und Luftembolie | vertieft 20.12.2026, #PRNUM, 4.370 Wörter |
-| 26 | pharm-iv-anaesthetika | 3.182 | 7 | 9 | 23 | Dexmedetomidin, Pharmakokinetik-Modelle für TCI (Marsh, Schnider, Eleveld), Propofolinfusionssyndrom im Detail; zu wenige Fragen | vertieft 20.12.2026, #PRNUM, 4.021 Wörter |
-| 27 | pharm-relaxanzien | 3.208 | 7 | 9 | 27 | Pharmakokinetik der Einzelsubstanzen, Butyrylcholinesterase-Mangel mit Dibucainzahl, Relaxanzien bei neuromuskulären Erkrankungen; zu wenige Fragen | vertieft 20.12.2026, #PRNUM, 4.058 Wörter |
-| 28 | perioperative-komplikationen | 3.230 | 6 | 20 | 32 | Anaphylaxie-Algorithmus, Nervenläsionen, Augenschäden, Zahnschäden, Awareness, Lokalanästhetikaintoxikation | vertieft 20.12.2026, #PRNUM, 3.963 Wörter |
+| 24 | geriatrische-patienten | 3.140 | 7 | 10 | 20 | Demenz und Einwilligung, Sturzrisiko, präoperative Optimierung (Prähabilitation) | vertieft 20.12.2026, #88, 4.027 Wörter |
+| 25 | neuroanaesthesie | 3.169 | 6 | 20 | 32 | Wirbelsäulen- und Rückenmarkverletzung, Epilepsiechirurgie, tiefe Hirnstimulation, Sitzende Position und Luftembolie | vertieft 20.12.2026, #88, 4.370 Wörter |
+| 26 | pharm-iv-anaesthetika | 3.182 | 7 | 9 | 23 | Dexmedetomidin, Pharmakokinetik-Modelle für TCI (Marsh, Schnider, Eleveld), Propofolinfusionssyndrom im Detail; zu wenige Fragen | vertieft 20.12.2026, #88, 4.021 Wörter |
+| 27 | pharm-relaxanzien | 3.208 | 7 | 9 | 27 | Pharmakokinetik der Einzelsubstanzen, Butyrylcholinesterase-Mangel mit Dibucainzahl, Relaxanzien bei neuromuskulären Erkrankungen; zu wenige Fragen | vertieft 20.12.2026, #88, 4.058 Wörter |
+| 28 | perioperative-komplikationen | 3.230 | 6 | 20 | 32 | Anaphylaxie-Algorithmus, Nervenläsionen, Augenschäden, Zahnschäden, Awareness, Lokalanästhetikaintoxikation | vertieft 20.12.2026, #88, 3.963 Wörter |
 | 29 | icu-nierenversagen | 3.247 | 7 | 20 | 34 | Hepatorenales Syndrom, Elektrolytnotfälle (Hyperkaliämie) und Dosierung von Antiinfektiva unter Nierenersatz | offen |
 | 30 | leber-gastrointestinal | 3.304 | 10 | 9 | 38 | Akutes Leberversagen, Aszites, hepatische Enzephalopathie, portale Hypertension; zu wenige Fragen | offen |
 | 31 | thoraxanaesthesie | 3.316 | 6 | 20 | 32 | Mediastinoskopie und Mediastinaltumor, Bronchoskopie und Stents, Lungentransplantation, Ösophaguschirurgie | offen |
