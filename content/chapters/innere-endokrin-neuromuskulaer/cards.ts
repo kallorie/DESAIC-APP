@@ -21,6 +21,17 @@ const cards: Flashcard[] = [
   { id: 'ie-thyreoidektomie', front: 'Komplikationen nach Thyreoidektomie?', back: 'Nachblutung mit Atemwegskompression, Recurrensparese (beidseits: Stridor), Hypokalzämie nach 24–72 h, thyreotoxische Krise.' },
   { id: 'ie-phaeo', front: 'Phäochromozytom-Vorbereitung?', back: 'α-Blockade 10–14 Tage (Phenoxybenzamin, Doxazosin), Volumen; Betablocker erst danach. Nach Tumorentfernung Hypotonie und Hypoglykämie.' },
   { id: 'ie-hydrocortison', front: 'Stressdosis Hydrocortison?', back: 'Klein: Dauerdosis ± 25–50 mg\nMittel: 50 mg, dann 25 mg alle 8 h\nGroß: 100 mg, dann 200 mg/24 h, Reduktion über 2–3 Tage' },
+  { id: 'ie-epi-dauertherapie', front: 'Antiepileptika perioperativ?', back: 'Ohne Unterbrechung weitergeben, bei längerer Pause intravenös (Levetiracetam, Valproat, Lacosamid, Phenytoin) oder über die Sonde. Retardformen nicht mörsern.' },
+  { id: 'ie-epi-induktion', front: 'Folge der Enzyminduktion für die Narkose?', back: 'Carbamazepin, Phenytoin, Phenobarbital, Primidon verkürzen die Wirkung aminosteroidaler Relaxanzien und vieler Opioide: höherer Bedarf, Steuerung nach Relaxometrie.' },
+  { id: 'ie-epi-schwelle', front: 'Welche Anästhetika senken die Krampfschwelle?', back: 'Sevofluran in hoher Konzentration, Etomidat, Methohexital, Pethidin (Norpethidin) und systemisch wirksame Lokalanästhetika. Propofol, Thiopental und Benzodiazepine heben sie.' },
+  { id: 'ie-epi-vns', front: 'Vagusnervstimulator im Operationssaal?', back: 'Vor monopolarer Elektrochirurgie deaktivieren oder mit Magnet unterdrücken, Neutralelektrode fern vom Aggregat, danach kontrollieren.' },
+  { id: 'ie-epi-keto', front: 'Ketogene Ernährung perioperativ?', back: 'Keine glukosehaltigen Infusionen oder Zubereitungen, Blutzucker und Ketone kontrollieren, sonst bricht die Anfallskontrolle ein.' },
+  { id: 'ie-epi-postop', front: 'Anfall nach dem Eingriff: was prüfen?', back: 'Blutzucker, Natrium, Kalzium, Magnesium, Sauerstoff, Medikamentenspiegel, Entzug, Schlaganfall oder Blutung.' },
+  { id: 'ie-mito-regeln', front: 'Mitochondriale Erkrankung: die fünf Regeln?', back: 'Früh operieren und kurz nüchtern, früh Glukose, kein Ringer-Laktat, wenig Volatile und Relaxanzien, kein Dauerpropofol; warm halten.' },
+  { id: 'ie-mito-mh', front: 'Mitochondriopathie und maligne Hyperthermie?', back: 'Keine erhöhte Neigung. Succinylcholin wird dennoch wegen Myopathie und Hyperkaliämierisiko gemieden.' },
+  { id: 'ie-park-dopa', front: 'L-Dopa perioperativ?', back: 'Kurze Halbwertszeit: im gewohnten Takt weitergeben, Morgendosis mit Schluck Wasser, sonst Sonde, Rotigotin transdermal oder Apomorphin subkutan. Keine intravenöse Form.' },
+  { id: 'ie-park-verbot', front: 'Welche Antiemetika sind bei Parkinson verboten?', back: 'Metoclopramid, Haloperidol, Droperidol, Promethazin. Geeignet: Ondansetron, Dexamethason, Domperidon.' },
+  { id: 'ie-park-krise', front: 'Malignes Syndrom bei Parkinson?', back: 'Nach abruptem Absetzen der dopaminergen Therapie: Fieber, Rigor, Bewusstseinsstörung, erhöhte Kreatinkinase. Behandlung: dopaminerge Therapie sofort wieder aufnehmen, unterstützende Maßnahmen.' },
 ]
 
 export default cards

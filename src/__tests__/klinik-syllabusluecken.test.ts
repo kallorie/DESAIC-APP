@@ -22,6 +22,14 @@ import {
   PLEURAL_CONDITIONS,
   PVR_RAISERS,
   SAFE_DRAINAGE_ML,
+  CARDIOMYOPATHIES,
+  fixedStrokeOutput,
+  MYOCARDITIS_FLAGS,
+  PERICARDIAL_ENTITIES,
+  ENZYME_INDUCERS,
+  inducedRelaxantNeed,
+  MITOCHONDRIAL_RULES,
+  SEIZURE_DRUGS,
 } from '../widgets/klinik/models/innere'
 
 describe('Spirometrie', () => {
@@ -284,5 +292,88 @@ describe('Pleuraerguss', () => {
 
   it('begrenzt die Entlastung auf 1,5 Liter je Sitzung', () => {
     expect(SAFE_DRAINAGE_ML).toBe(1500)
+  })
+})
+
+describe('Kardiomyopathien', () => {
+  it('führt die fünf Formen mit vollständigen Angaben', () => {
+    expect(CARDIOMYOPATHIES).toHaveLength(5)
+    for (const c of CARDIOMYOPATHIES) {
+      expect(c.hallmark.length).toBeGreaterThan(10)
+      expect(c.pitfall.length).toBeGreaterThan(10)
+      expect(['niedrig', 'normal', 'hoch']).toContain(c.preload)
+      expect(['niedrig', 'normal', 'hoch']).toContain(c.afterload)
+      expect(['niedrig', 'normal', 'hoch']).toContain(c.rate)
+    }
+  })
+
+  it('stellt dilatative und hypertrophe Form gegensätzlich ein', () => {
+    const dcm = CARDIOMYOPATHIES.find((c) => c.id === 'dcm')
+    const hcm = CARDIOMYOPATHIES.find((c) => c.id === 'hcm')
+    expect(dcm?.afterload).toBe('niedrig')
+    expect(hcm?.afterload).toBe('hoch')
+    expect(hcm?.preload).toBe('hoch')
+    expect(hcm?.rate).toBe('niedrig')
+  })
+
+  it('verlangt bei der restriktiven Form eine hohe Vorlast', () => {
+    expect(CARDIOMYOPATHIES.find((c) => c.id === 'rcm')?.preload).toBe('hoch')
+  })
+
+  it('nennt Warnzeichen der Myokarditis', () => {
+    expect(MYOCARDITIS_FLAGS.length).toBeGreaterThanOrEqual(4)
+    expect(MYOCARDITIS_FLAGS.join(' ')).toMatch(/Troponin/)
+  })
+})
+
+describe('Perikarderkrankungen', () => {
+  it('unterscheidet Tamponade und Konstriktion an der Venendruckkurve', () => {
+    const t = PERICARDIAL_ENTITIES.find((e) => e.id === 'tamponade')
+    const k = PERICARDIAL_ENTITIES.find((e) => e.id === 'konstriktion')
+    expect(t?.venousWave).toMatch(/y-Senke fehlt/)
+    expect(k?.venousWave).toMatch(/steile y-Senke/)
+    expect(t?.pulsusParadoxus).toMatch(/ausgeprägt/)
+    expect(k?.pulsusParadoxus).toMatch(/gering|fehlend/)
+  })
+
+  it('rechnet das Herzzeitvolumen bei festem Schlagvolumen aus der Frequenz', () => {
+    expect(fixedStrokeOutput(34, 110)).toBeCloseTo(3.74, 2)
+    expect(fixedStrokeOutput(34, 55)).toBeCloseTo(1.87, 2)
+  })
+})
+
+describe('Epilepsie und Narkose', () => {
+  it('ordnet die Anästhetika der Krampfschwelle zu', () => {
+    const by = (id: string) => SEIZURE_DRUGS.find((d) => d.id === id)
+    expect(by('propofol')?.effect).toBe('hebt die Schwelle')
+    expect(by('sevofluran')?.effect).toBe('senkt die Schwelle')
+    expect(by('etomidat')?.effect).toBe('senkt die Schwelle')
+    expect(by('ketamin')?.effect).toBe('neutral')
+    expect(by('la')?.effect).toBe('senkt die Schwelle')
+  })
+
+  it('gibt zu jeder Substanz eine Begründung', () => {
+    for (const d of SEIZURE_DRUGS) expect(d.note.length).toBeGreaterThan(15)
+  })
+
+  it('nennt die vier enzyminduzierenden Antiepileptika', () => {
+    expect(ENZYME_INDUCERS).toEqual(['Carbamazepin', 'Phenytoin', 'Phenobarbital', 'Primidon'])
+  })
+
+  it('erhöht den Relaxanzienbedarf unter Enzyminduktion und deckelt ihn', () => {
+    expect(inducedRelaxantNeed(0.6, 0)).toBe(0.6)
+    expect(inducedRelaxantNeed(0.6, 1)).toBeCloseTo(0.8, 1)
+    expect(inducedRelaxantNeed(0.6, 5)).toBeCloseTo(1.2, 1)
+  })
+})
+
+describe('Mitochondriale Erkrankungen', () => {
+  it('nennt die Regeln zu Nüchternheit, Laktat und Propofol', () => {
+    const ids = MITOCHONDRIAL_RULES.map((r) => r.id)
+    expect(ids).toContain('fasten')
+    expect(ids).toContain('laktat')
+    expect(ids).toContain('propofol')
+    expect(MITOCHONDRIAL_RULES.find((r) => r.id === 'laktat')?.rule).toMatch(/Ringer-Laktat/)
+    expect(MITOCHONDRIAL_RULES.find((r) => r.id === 'volatile')?.rule).toMatch(/keine erhöhte Neigung/)
   })
 })

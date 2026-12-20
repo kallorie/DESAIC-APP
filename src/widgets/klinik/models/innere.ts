@@ -207,3 +207,225 @@ export const PLEURAL_CONDITIONS: PleuralCondition[] = [
  * ein Reexpansionsödem; deshalb wird langsam und in Portionen abgelassen.
  */
 export const SAFE_DRAINAGE_ML = 1500
+
+/* ------------------------------------------------------------------ *
+ * Kardiomyopathien und Perikarderkrankungen
+ * ------------------------------------------------------------------ */
+
+export type HaemoTarget = 'niedrig' | 'normal' | 'hoch'
+
+export interface Cardiomyopathy {
+  id: string
+  label: string
+  hallmark: string
+  /** Vorlast, Nachlast, Herzfrequenz: das anästhesiologische Ziel. */
+  preload: HaemoTarget
+  afterload: HaemoTarget
+  rate: HaemoTarget
+  rhythm: string
+  pitfall: string
+}
+
+/**
+ * Die Kardiomyopathien und ihre hämodynamischen Ziele. Die hypertrophe Form
+ * ist im Abschnitt zu den Klappenerkrankungen dargestellt und hier zum
+ * Vergleich aufgeführt.
+ */
+export const CARDIOMYOPATHIES: Cardiomyopathy[] = [
+  {
+    id: 'dcm',
+    label: 'dilatativ',
+    hallmark: 'erweiterter, schlecht kontrahierender linker Ventrikel, Ejektionsfraktion niedrig',
+    preload: 'normal',
+    afterload: 'niedrig',
+    rate: 'normal',
+    rhythm: 'Sinusrhythmus erhalten, Vorhofflimmern frequenzkontrollieren',
+    pitfall: 'Bolusgabe von Propofol oder hohe volatile Konzentrationen führen zum Kreislaufeinbruch',
+  },
+  {
+    id: 'hcm',
+    label: 'hypertroph-obstruktiv',
+    hallmark: 'verdickte Wand, dynamische Obstruktion im Ausflusstrakt, systolische Vorwärtsbewegung des Mitralsegels',
+    preload: 'hoch',
+    afterload: 'hoch',
+    rate: 'niedrig',
+    rhythm: 'Vorhofbeitrag ist entscheidend, Vorhofflimmern wird schlecht vertragen',
+    pitfall: 'Inotropika, Tachykardie und Vasodilatation verstärken die Obstruktion',
+  },
+  {
+    id: 'rcm',
+    label: 'restriktiv',
+    hallmark: 'steife Kammer, gestörte Füllung bei normaler Ejektionsfraktion, hohe Füllungsdrücke',
+    preload: 'hoch',
+    afterload: 'normal',
+    rate: 'normal',
+    rhythm: 'Sinusrhythmus wichtig, Bradykardie wird schlecht vertragen',
+    pitfall: 'Das Herzzeitvolumen ist nahezu fix: Hypovolämie und Tachykardie senken es sofort',
+  },
+  {
+    id: 'takotsubo',
+    label: 'Stresskardiomyopathie (Takotsubo)',
+    hallmark: 'apikale Ballonierung nach Katecholaminsturm, Troponin erhöht, Koronarien frei',
+    preload: 'normal',
+    afterload: 'niedrig',
+    rate: 'normal',
+    rhythm: 'QT-Verlängerung beachten, Torsade möglich',
+    pitfall: 'Katecholamine können die Störung unterhalten; bei Obstruktion sind sie schädlich',
+  },
+  {
+    id: 'peripartal',
+    label: 'peripartal',
+    hallmark: 'Herzinsuffizienz im letzten Schwangerschaftsmonat bis fünf Monate nach der Geburt',
+    preload: 'normal',
+    afterload: 'niedrig',
+    rate: 'normal',
+    rhythm: 'Thromboembolierisiko hoch, Antikoagulation prüfen',
+    pitfall: 'Die Luftnot wird leicht der Schwangerschaft zugeschrieben und die Diagnose verzögert',
+  },
+]
+
+/** Warnzeichen einer akuten Myokarditis vor einem elektiven Eingriff. */
+export const MYOCARDITIS_FLAGS = [
+  'Infekt in den letzten Wochen mit neuer Luftnot oder Leistungsknick',
+  'Troponin erhöht ohne Koronarbefund',
+  'neue Rhythmusstörungen oder Erregungsleitungsstörungen',
+  'Perikarderguss oder neue Einschränkung der Pumpfunktion in der Echokardiographie',
+]
+
+export interface PericardialEntity {
+  id: 'tamponade' | 'konstriktion'
+  label: string
+  /** Kurvenform des zentralvenösen Drucks. */
+  venousWave: string
+  pulsusParadoxus: string
+  filling: string
+  anaesthesia: string
+}
+
+export const PERICARDIAL_ENTITIES: PericardialEntity[] = [
+  {
+    id: 'tamponade',
+    label: 'Perikardtamponade',
+    venousWave: 'x-Senke erhalten, y-Senke fehlt: Die Füllung findet nur in der Systole statt',
+    pulsusParadoxus: 'ausgeprägt, Abfall des systolischen Drucks über 10 mmHg bei Einatmung',
+    filling: 'über den ganzen Zyklus behindert, der Druck steigt mit jedem Milliliter weiter',
+    anaesthesia:
+      'volle Füllung, hohe Frequenz, erhaltene Spontanatmung; wenn möglich zuerst entlasten, dann einleiten',
+  },
+  {
+    id: 'konstriktion',
+    label: 'konstriktive Perikarditis',
+    venousWave: 'steile y-Senke und frühdiastolischer Stopp: Die Füllung endet abrupt',
+    pulsusParadoxus: 'meist gering oder fehlend',
+    filling: 'frühdiastolisch frei, danach durch die starre Hülle begrenzt',
+    anaesthesia:
+      'Füllung erhalten, Bradykardie vermeiden, Perikardektomie mit Blutungs- und Reperfusionsrisiko',
+  },
+]
+
+/**
+ * Faustregel für die Hämodynamik bei behinderter Füllung: Das Schlagvolumen
+ * ist weitgehend festgelegt, das Herzzeitvolumen hängt deshalb fast nur noch
+ * an der Frequenz.
+ */
+export function fixedStrokeOutput(strokeVolumeMl: number, rate: number): number {
+  return (strokeVolumeMl * rate) / 1000
+}
+
+/* ------------------------------------------------------------------ *
+ * Epilepsie und mitochondriale Erkrankungen
+ * ------------------------------------------------------------------ */
+
+export type SeizureEffect = 'senkt die Schwelle' | 'neutral' | 'hebt die Schwelle'
+
+export interface SeizureDrug {
+  id: string
+  label: string
+  effect: SeizureEffect
+  note: string
+}
+
+/**
+ * Wirkung gebräuchlicher Anästhetika auf die Krampfschwelle. Die Zuordnung
+ * ist eine Orientierung: Die meisten Substanzen sind in klinischer Dosis
+ * antikonvulsiv und zeigen prokonvulsive Phänomene nur in Grenzbereichen.
+ */
+export const SEIZURE_DRUGS: SeizureDrug[] = [
+  {
+    id: 'propofol',
+    label: 'Propofol',
+    effect: 'hebt die Schwelle',
+    note: 'antikonvulsiv und Mittel der Wahl im Status; Myoklonien bei der Einleitung sind keine Anfälle',
+  },
+  {
+    id: 'thiopental',
+    label: 'Thiopental',
+    effect: 'hebt die Schwelle',
+    note: 'stark antikonvulsiv, Reserve im refraktären Status; Methohexital dagegen aktiviert Herde',
+  },
+  {
+    id: 'benzo',
+    label: 'Benzodiazepine',
+    effect: 'hebt die Schwelle',
+    note: 'erste Stufe der Anfallsbehandlung, Midazolam auch bukkal oder intramuskulär',
+  },
+  {
+    id: 'sevofluran',
+    label: 'Sevofluran',
+    effect: 'senkt die Schwelle',
+    note: 'epileptiformes Muster im EEG bei hoher Konzentration und Hyperventilation, besonders bei Kindern',
+  },
+  {
+    id: 'etomidat',
+    label: 'Etomidat',
+    effect: 'senkt die Schwelle',
+    note: 'Myoklonien und Aktivierung von Herden; bei Epilepsie eher meiden, in der Elektrokrampftherapie genutzt',
+  },
+  {
+    id: 'ketamin',
+    label: 'Ketamin',
+    effect: 'neutral',
+    note: 'kein klinisch bedeutsames Anfallsrisiko, im refraktären Status sogar wirksam',
+  },
+  {
+    id: 'pethidin',
+    label: 'Pethidin',
+    effect: 'senkt die Schwelle',
+    note: 'der Metabolit Norpethidin kumuliert und wirkt prokonvulsiv, besonders bei Niereninsuffizienz',
+  },
+  {
+    id: 'la',
+    label: 'Lokalanästhetika systemisch',
+    effect: 'senkt die Schwelle',
+    note: 'Krampfanfall als erstes Zeichen der systemischen Intoxikation, vor dem Herzstillstand',
+  },
+]
+
+/** Enzyminduzierende Antiepileptika und ihre Folge für die Narkose. */
+export const ENZYME_INDUCERS = ['Carbamazepin', 'Phenytoin', 'Phenobarbital', 'Primidon']
+
+/**
+ * Enzyminduktion beschleunigt den Abbau aminosteroidaler Relaxanzien: Die
+ * Wirkdauer verkürzt sich, der Bedarf steigt deutlich.
+ */
+export function inducedRelaxantNeed(baseDose: number, inducers: number): number {
+  const factor = Math.min(1 + 0.3 * inducers, 2)
+  return Math.round(baseDose * factor * 10) / 10
+}
+
+export interface MitoRule {
+  id: string
+  topic: string
+  rule: string
+}
+
+/** Narkose bei mitochondrialer Erkrankung: die wichtigsten Regeln. */
+export const MITOCHONDRIAL_RULES: MitoRule[] = [
+  { id: 'fasten', topic: 'Nüchternheit', rule: 'kurz halten und früh Glukose infundieren, weil Katabolismus eine Krise auslöst' },
+  { id: 'laktat', topic: 'Laktat', rule: 'Ringer-Laktat meiden, Laktat und Blutzucker wiederholt messen' },
+  { id: 'propofol', topic: 'Propofol', rule: 'kurze Gabe ist vertretbar, lange Infusion wegen der Hemmung der Atmungskette nicht' },
+  { id: 'volatile', topic: 'Volatile Anästhetika', rule: 'erhöhte Empfindlichkeit, Dosis reduzieren; keine erhöhte Neigung zur malignen Hyperthermie' },
+  { id: 'relax', topic: 'Relaxanzien', rule: 'empfindlich gegenüber nicht depolarisierenden Substanzen, relaxometrisch steuern, Succinylcholin meiden' },
+  { id: 'temp', topic: 'Temperatur', rule: 'Normothermie halten, weil Kältezittern den Sauerstoffbedarf steil steigert' },
+  { id: 'regional', topic: 'Regionalverfahren', rule: 'bevorzugt, weil sie den Stoffwechsel am wenigsten belasten' },
+]

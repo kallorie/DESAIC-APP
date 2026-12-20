@@ -163,6 +163,58 @@ const questions: Question[] = [
     explanation:
       'Volumen vergrößert den Ventrikel, Phenylephrin hebt die Nachlast ohne Inotropie; beides verringert die Obstruktion. Inotropika, Vasodilatatoren und Tachykardie verschlechtern sie.',
   },
+  {
+    id: 'ih-mtf-kardiomyopathie',
+    type: 'mtf',
+    stem: 'Zur Narkoseführung bei Kardiomyopathien:',
+    items: [
+      { text: 'Bei der dilatativen Form ist eine Senkung der Nachlast günstig.', correct: true, explanation: 'Das Herz arbeitet auf dem flachen Teil der Frank-Starling-Kurve; Nachlastsenkung steigert das Schlagvolumen.' },
+      { text: 'Bei der hypertroph-obstruktiven Form bessert Dobutamin die Hämodynamik.', correct: false, explanation: 'Inotropika verstärken die dynamische Obstruktion; richtig sind Volumen, Vasokonstriktor und Frequenzsenkung.' },
+      { text: 'Bei der restriktiven Form wird eine Bradykardie schlecht vertragen.', correct: true, explanation: 'Das Schlagvolumen ist nahezu fix, das Herzzeitvolumen hängt an der Frequenz.' },
+      { text: 'Die Stresskardiomyopathie zeigt typischerweise eine hochgradige Stenose der linken Koronararterie.', correct: false, explanation: 'Die Koronarien sind frei; die Auslenkung ist eine apikale Ballonierung nach Katecholaminsturm.' },
+      { text: 'Bei kardialer Amyloidose wird Vasodilatation schlecht vertragen.', correct: true, explanation: 'Fixes Schlagvolumen und autonome Neuropathie führen zu ausgeprägten Blutdruckabfällen.' },
+    ],
+  },
+  {
+    id: 'ih-sba-myokarditis',
+    type: 'sba',
+    stem: 'Ein 28-jähriger Patient soll elektiv am Kreuzband operiert werden. Drei Wochen nach einem fieberhaften Infekt klagt er über Luftnot bei leichter Belastung, das Troponin ist erhöht, das Elektrokardiogramm zeigt neue ventrikuläre Extrasystolen. Was ist richtig?',
+    options: [
+      'Eingriff verschieben und kardiologisch abklären lassen',
+      'Eingriff in Spinalanästhesie durchführen, weil das Herz dabei entlastet wird',
+      'Eingriff in Allgemeinanästhesie mit erweitertem Monitoring durchführen',
+      'Eingriff durchführen und postoperativ Troponin kontrollieren',
+      'Vor dem Eingriff einen Betablocker neu ansetzen',
+    ],
+    answer: 0,
+    explanation: 'Der Befund passt zu einer akuten Myokarditis. Elektive Eingriffe werden verschoben, weil maligne Rhythmusstörungen und Pumpversagen drohen.',
+  },
+  {
+    id: 'ih-mtf-perikard',
+    type: 'mtf',
+    stem: 'Zur Perikardtamponade und zur konstriktiven Perikarditis:',
+    items: [
+      { text: 'Bei der Tamponade fehlt die y-Senke im zentralvenösen Druck.', correct: true, explanation: 'Die Füllung ist über den ganzen Zyklus behindert; es strömt in der Diastole kein Blut mehr nach.' },
+      { text: 'Das Kußmaul-Zeichen spricht für die Tamponade.', correct: false, explanation: 'Es spricht für die Konstriktion; für die Tamponade spricht der Pulsus paradoxus.' },
+      { text: 'Entscheidend für die Tamponade ist die Geschwindigkeit der Füllung, nicht die Menge.', correct: true, explanation: 'Das Perikard dehnt sich langsam, aber nicht akut: 150 ml können akut tamponieren.' },
+      { text: 'Überdruckbeatmung verbessert bei Tamponade den venösen Rückstrom.', correct: false, explanation: 'Sie drosselt ihn und kann zum Kreislaufstillstand führen.' },
+      { text: 'Vor der Entlastung werden Volumen, hohe Frequenz und Vasopressoren angestrebt.', correct: true, explanation: 'Voll, schnell und eng ist die Faustregel bis zur Entlastung.' },
+    ],
+  },
+  {
+    id: 'ih-sba-lvot',
+    type: 'sba',
+    stem: 'Intraoperativ fällt bei einer 78-jährigen Patientin mit langjährigem Bluthochdruck der Druck auf 70/45 mmHg bei einer Frequenz von 115/min; neu ist ein systolisches Geräusch. Die Echokardiographie zeigt einen kleinen, hypertrophierten Ventrikel mit systolischer Vorwärtsbewegung des Mitralsegels. Was ist der richtige nächste Schritt?',
+    options: [
+      'Volumen geben, Phenylephrin oder Noradrenalin, Frequenz senken',
+      'Dobutamin beginnen',
+      'Nitroglycerin zur Entlastung geben',
+      'Narkose flacher führen',
+      'Adrenalinbolus geben',
+    ],
+    answer: 0,
+    explanation: 'Es liegt eine dynamische Obstruktion im Ausflusstrakt vor. Inotropika, Vasodilatation und Tachykardie verstärken sie; richtig sind Füllung, reiner Vasokonstriktor und Frequenzsenkung.',
+  },
 ]
 
 export default questions

@@ -151,6 +151,58 @@ const questions: Question[] = [
     explanation:
       'Succinylcholin depolarisiert die Membran und löst bei myotoner Dystrophie eine Myotonie aus, die sich durch nichtdepolarisierende Relaxanzien nicht lösen lässt. Neostigmin, Kälte und Kältezittern wirken ähnlich.',
   },
+  {
+    id: 'ie-mtf-epilepsie',
+    type: 'mtf',
+    stem: 'Zur Narkose beim Patienten mit Epilepsie:',
+    items: [
+      { text: 'Die Antiepileptika werden am Operationstag pausiert, um Wechselwirkungen zu vermeiden.', correct: false, explanation: 'Sie werden ohne Unterbrechung fortgeführt; eine ausgelassene Dosis kann einen Anfall auslösen.' },
+      { text: 'Unter Carbamazepin ist der Bedarf an Rocuronium erhöht.', correct: true, explanation: 'Die Enzyminduktion beschleunigt den Abbau aminosteroidaler Relaxanzien; die Wirkung ist kürzer.' },
+      { text: 'Propofol ist wegen seiner prokonvulsiven Wirkung kontraindiziert.', correct: false, explanation: 'Propofol ist antikonvulsiv und wird im Status eingesetzt; Myoklonien bei der Einleitung sind keine Anfälle.' },
+      { text: 'Sevofluran kann in hoher Konzentration epileptiforme EEG-Muster erzeugen.', correct: true, explanation: 'Besonders bei Kindern unter Hyperventilation; eine schnelle Maskeneinleitung mit 8 % wird vermieden.' },
+      { text: 'Bei ketogener Ernährung werden glukosehaltige Infusionen vermieden.', correct: true, explanation: 'Schon geringe Glukosemengen heben die Ketose und damit die Anfallskontrolle auf.' },
+    ],
+  },
+  {
+    id: 'ie-sba-la-krampf',
+    type: 'sba',
+    stem: 'Zwei Minuten nach Anlage eines Plexusblocks krampft die Patientin generalisiert. Was ist die wahrscheinlichste Ursache und der richtige erste Schritt?',
+    options: [
+      'Systemische Lokalanästhetikawirkung: Injektion stoppen, Atemweg sichern, Benzodiazepin geben, Lipidemulsion bereitstellen',
+      'Entzugsanfall: Phenytoin aufsättigen',
+      'Hypoglykämie: Glukose 40 % geben',
+      'Erstmanifestation einer Epilepsie: neurologisches Konsil anfordern',
+      'Psychogener Anfall: abwarten und beruhigen',
+    ],
+    answer: 0,
+    explanation: 'Der Krampfanfall ist das typische erste Zeichen der systemischen Intoxikation und geht dem Kreislaufstillstand voraus.',
+  },
+  {
+    id: 'ie-mtf-mito',
+    type: 'mtf',
+    stem: 'Zur Narkose bei mitochondrialer Erkrankung:',
+    items: [
+      { text: 'Lange Nüchternzeiten werden vermieden und früh Glukose infundiert.', correct: true, explanation: 'Katabolismus ist der wichtigste Auslöser einer Stoffwechselkrise.' },
+      { text: 'Ringer-Laktat ist die Infusionslösung der Wahl.', correct: false, explanation: 'Laktathaltige Lösungen werden gemieden, weil die Verstoffwechslung gestört ist.' },
+      { text: 'Die Empfindlichkeit gegenüber nicht depolarisierenden Relaxanzien ist erhöht.', correct: true, explanation: 'Deshalb wird relaxometrisch gesteuert und vollständig antagonisiert.' },
+      { text: 'Es besteht eine erhöhte Neigung zur malignen Hyperthermie.', correct: false, explanation: 'Diese besteht nicht; Succinylcholin wird dennoch wegen der Myopathie gemieden.' },
+      { text: 'Eine mehrstündige Propofolinfusion ist unproblematisch.', correct: false, explanation: 'Propofol hemmt die Atmungskette; eine kurze Gabe ist vertretbar, eine lange Infusion nicht.' },
+    ],
+  },
+  {
+    id: 'ie-sba-parkinson',
+    type: 'sba',
+    stem: 'Ein 74-jähriger Patient mit Morbus Parkinson klagt nach einer Hüftoperation über Übelkeit. Welches Mittel ist am besten geeignet?',
+    options: [
+      'Ondansetron',
+      'Metoclopramid',
+      'Haloperidol in niedriger Dosis',
+      'Droperidol',
+      'Promethazin',
+    ],
+    answer: 0,
+    explanation: 'Dopaminantagonisten verschlechtern die Parkinsonsymptomatik. Ondansetron, Dexamethason und Domperidon sind geeignet.',
+  },
 ]
 
 export default questions
