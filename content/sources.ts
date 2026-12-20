@@ -127,6 +127,16 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'PMC Zahnschäden in der Anästhesie',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6465742/',
   },
+  hrs_ica: {
+    title: 'Club International Ascites: Diagnosis and management of hepatorenal syndrome (HRS-AKI). PMC, National Library of Medicine',
+    short: 'PMC Hepatorenales Syndrom',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8637104/',
+  },
+  crrt_dosing: {
+    title: 'Antimicrobial dosing during continuous renal replacement therapy. PMC, National Library of Medicine',
+    short: 'PMC Dosierung unter CRRT',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7079471/',
+  },
   pris: {
     title: 'Singh, Anjankar: Propofol-Related Infusion Syndrome. StatPearls, National Library of Medicine',
     short: 'StatPearls PRIS',
