@@ -54,9 +54,9 @@ export default function ObSpinalHypotension(props: FigureProps) {
         >
           <rect
             x={sx(0)}
-            y={sy(0.9 * BASE)}
+            y={sy(BASE)}
             width={sx(20) - sx(0)}
-            height={sy(BASE) - sy(0.9 * BASE)}
+            height={sy(0.9 * BASE) - sy(BASE)}
             fill="var(--brand-soft)"
             opacity={0.6}
           />

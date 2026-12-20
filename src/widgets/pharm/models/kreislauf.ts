@@ -191,3 +191,112 @@ export const baselineHaemodynamics = (): Haemodynamics => ({
  * Pulmonalarterienkatheter berechnet: SVR = (MAP − ZVD) · 80 / HZV.
  */
 export const svrFrom = (map: number, cvp: number, co: number) => ((map - cvp) * 80) / co
+
+/* ------------------------------------------------------------------ *
+ * Verdünnung, Laufrate und Titration
+ * ------------------------------------------------------------------ */
+
+export interface InfusionPreset {
+  key: string
+  name: string
+  /** Wirkstoffmenge je Spritze in mg. */
+  mg: number
+  /** Volumen der Spritze in ml. */
+  ml: number
+  /** Übliche Dosis, Untergrenze. */
+  low: number
+  /** Übliche Dosis, Obergrenze. */
+  high: number
+  /** Einheit der Dosis. */
+  unit: 'µg/kg/min' | 'µg/min' | 'mg/kg/min'
+  note: string
+}
+
+export const INFUSION_PRESETS: InfusionPreset[] = [
+  {
+    key: 'noradrenalin',
+    name: 'Noradrenalin',
+    mg: 5,
+    ml: 50,
+    low: 0.01,
+    high: 0.5,
+    unit: 'µg/kg/min',
+    note: 'zentral geben; kurzfristig peripher nur verdünnt und unter Sicht, weil ein Extravasat Nekrosen verursacht',
+  },
+  {
+    key: 'adrenalin',
+    name: 'Adrenalin',
+    mg: 5,
+    ml: 50,
+    low: 0.01,
+    high: 0.3,
+    unit: 'µg/kg/min',
+    note: 'unter 0,05 µg/kg/min überwiegt β, darüber nimmt die α-Wirkung zu',
+  },
+  {
+    key: 'dobutamin',
+    name: 'Dobutamin',
+    mg: 250,
+    ml: 50,
+    low: 2,
+    high: 20,
+    unit: 'µg/kg/min',
+    note: 'β₁ und β₂: steigert das Herzzeitvolumen, senkt den Widerstand, macht Tachykardie',
+  },
+  {
+    key: 'dopamin',
+    name: 'Dopamin',
+    mg: 250,
+    ml: 50,
+    low: 2,
+    high: 15,
+    unit: 'µg/kg/min',
+    note: 'heute selten; die vermeintliche Nierendosis hat keinen belegten Nutzen',
+  },
+  {
+    key: 'milrinon',
+    name: 'Milrinon',
+    mg: 10,
+    ml: 50,
+    low: 0.25,
+    high: 0.75,
+    unit: 'µg/kg/min',
+    note: 'rezeptorunabhängig, lange Wirkdauer, Dosis bei Niereninsuffizienz reduzieren',
+  },
+  {
+    key: 'nitroglycerin',
+    name: 'Nitroglycerin',
+    mg: 50,
+    ml: 50,
+    low: 10,
+    high: 200,
+    unit: 'µg/min',
+    note: 'gewichtsunabhängig titriert; Toleranz nach etwa 24 Stunden',
+  },
+]
+
+/** Konzentration der fertigen Spritze in µg je ml. */
+export const concentrationUgPerMl = (p: InfusionPreset) => (p.mg * 1000) / p.ml
+
+/** Laufrate in ml/h für eine gewünschte Dosis. */
+export function rateMlPerHour(p: InfusionPreset, dose: number, weightKg: number): number {
+  const ugPerMin = p.unit === 'µg/kg/min' ? dose * weightKg : p.unit === 'mg/kg/min' ? dose * weightKg * 1000 : dose
+  return (ugPerMin * 60) / concentrationUgPerMl(p)
+}
+
+/** Dosis, die sich aus einer abgelesenen Laufrate ergibt. */
+export function doseFromRate(p: InfusionPreset, mlPerHour: number, weightKg: number): number {
+  const ugPerMin = (mlPerHour * concentrationUgPerMl(p)) / 60
+  return p.unit === 'µg/kg/min' ? ugPerMin / weightKg : p.unit === 'mg/kg/min' ? ugPerMin / weightKg / 1000 : ugPerMin
+}
+
+/**
+ * Zeit in Minuten, bis eine Änderung der Laufrate den Patienten erreicht:
+ * Das Totraumvolumen der Leitung muss erst durchgespült werden. Bei kleinen
+ * Raten dauert das lange – der Grund für eigene, kurze Katecholaminschenkel
+ * und dafür, dass eine Spülung einen unbeabsichtigten Bolus auslöst.
+ */
+export function lineDelayMinutes(deadSpaceMl: number, mlPerHour: number): number {
+  if (mlPerHour <= 0) return Infinity
+  return (deadSpaceMl / mlPerHour) * 60
+}

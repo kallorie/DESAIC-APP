@@ -175,3 +175,119 @@ export function parkland(kg: number, tbsa: number, hoursElapsed = 0, given = 0, 
 
 /** Verbrennungsindex (Baux-Faustregel): Alter + %VKOF; über etwa 120 ist ein Überleben unwahrscheinlich. */
 export const burnIndex = (age: number, tbsa: number) => age + tbsa
+
+/* ------------------------------------------------------------------ *
+ * Das verletzte Kind
+ * ------------------------------------------------------------------ */
+
+export type TraumaAge = 'kind' | 'erwachsen'
+
+export interface CompensationPoint {
+  loss: number
+  hr: number
+  sys: number
+}
+
+/**
+ * Kreislaufantwort auf den Blutverlust bei Kind und Erwachsenem. Das Kind
+ * hält den Blutdruck durch eine ausgeprägte Vasokonstriktion und Tachykardie
+ * lange normal und fällt dann abrupt ab; der Erwachsene zeigt den Abfall
+ * früher und allmählicher. Didaktische Näherung mit festgelegtem Knickpunkt.
+ */
+export function compensationCurve(age: TraumaAge, steps = 46): CompensationPoint[] {
+  const knee = age === 'kind' ? 30 : 20
+  const hr0 = age === 'kind' ? 120 : 75
+  const sys0 = age === 'kind' ? 100 : 120
+  return Array.from({ length: steps }, (_, i) => {
+    const loss = (i / (steps - 1)) * 45
+    const hr = hr0 + (age === 'kind' ? 2.2 : 1.8) * Math.min(loss, knee) + (loss > knee ? 1.2 * (loss - knee) : 0)
+    const drop = loss <= knee ? 0.2 * loss : 0.2 * knee + (age === 'kind' ? 3.6 : 2.2) * (loss - knee)
+    return { loss, hr: Math.min(200, hr), sys: Math.max(40, sys0 - drop) }
+  })
+}
+
+/** Blutverlust in Prozent, ab dem der systolische Druck deutlich abfällt. */
+export const decompensationPoint = (age: TraumaAge) => (age === 'kind' ? 30 : 20)
+
+export interface ChildTraumaRule {
+  topic: string
+  rule: string
+}
+
+export const CHILD_TRAUMA_RULES: ChildTraumaRule[] = [
+  {
+    topic: 'Kreislauf',
+    rule: 'Blutvolumen 80 ml/kg beim Kind, 90 ml/kg beim Säugling; Bolus 10 ml/kg, nach zwei Boli Blutprodukte; die Hypotonie ist ein spätes Zeichen',
+  },
+  {
+    topic: 'Zugang',
+    rule: 'nach zwei erfolglosen Versuchen oder 90 Sekunden der intraossäre Zugang, proximale Tibia',
+  },
+  {
+    topic: 'Thorax',
+    rule: 'die nachgiebige Brustwand überträgt Energie nach innen: Lungenkontusion ohne Rippenfraktur ist häufig, eine Rippenserienfraktur bedeutet sehr große Gewalt',
+  },
+  {
+    topic: 'Kopf',
+    rule: 'der große, schwere Kopf führt zu Hyperflexion und zu Verletzungen ohne Nachweis im Röntgenbild (SCIWORA); der Hinterkopf wird beim Immobilisieren unterpolstert',
+  },
+  {
+    topic: 'Wärme',
+    rule: 'große Oberfläche im Verhältnis zum Gewicht: Die Auskühlung beginnt im Schockraum, Wärmeerhalt gehört zur Erstversorgung',
+  },
+  {
+    topic: 'Tranexamsäure',
+    rule: '15 mg/kg über 10 min, höchstens 1 g, dann 2 mg/kg/h; innerhalb von drei Stunden nach dem Unfall',
+  },
+  {
+    topic: 'Misshandlung',
+    rule: 'Verletzungsmuster ohne passende Erklärung, verzögerte Vorstellung und Verletzungen unterschiedlichen Alters müssen an eine Kindesmisshandlung denken lassen',
+  },
+]
+
+/* ------------------------------------------------------------------ *
+ * Das Trauma im Alter
+ * ------------------------------------------------------------------ */
+
+export interface GeriatricTraumaFactor {
+  id: string
+  label: string
+  problem: string
+  answer: string
+}
+
+export const GERIATRIC_TRAUMA: GeriatricTraumaFactor[] = [
+  {
+    id: 'untertriage',
+    label: 'Untertriage',
+    problem: 'Der Sturz aus dem Stand gilt als geringe Energie, verursacht im Alter aber schwere Verletzungen; ältere Verletzte werden deshalb zu selten in ein Traumazentrum gebracht.',
+    answer: 'eigene Kriterien: Alter allein genügt als Grund für eine großzügige Diagnostik und eine Vorstellung im Traumazentrum',
+  },
+  {
+    id: 'vitalparameter',
+    label: 'trügerische Vitalparameter',
+    problem: 'Betablocker und Schrittmacher verhindern die Tachykardie, der chronisch hohe Blutdruck lässt 110 mmHg normal erscheinen, obwohl er für diesen Patienten eine Hypotonie ist.',
+    answer: 'Basendefizit und Laktat statt Herzfrequenz und Blutdruck als Maß für den Schock',
+  },
+  {
+    id: 'antikoagulation',
+    label: 'Antikoagulation',
+    problem: 'Unter Vitamin-K-Antagonisten und direkten oralen Antikoagulanzien wächst eine intrakranielle Blutung rasch und oft ohne freies Intervall.',
+    answer: 'frühe Bildgebung, sofortige Aufhebung der Gerinnungshemmung, Kontroll-CT auch bei zunächst unauffälligem Befund',
+  },
+  {
+    id: 'rippen',
+    label: 'Rippenfrakturen',
+    problem: 'Jede weitere gebrochene Rippe erhöht im Alter Sterblichkeit und Pneumonierate deutlich; die Atemmechanik ist schon vorher eingeschränkt.',
+    answer: 'konsequente Analgesie einschließlich Regionalverfahren, Atemtherapie, frühe Mobilisation',
+  },
+  {
+    id: 'frailty',
+    label: 'Gebrechlichkeit',
+    problem: 'Nicht das kalendarische Alter, sondern die Gebrechlichkeit bestimmt das Ergebnis; Mangelernährung, Sarkopenie und Demenz verschlechtern den Verlauf.',
+    answer: 'Gebrechlichkeit erfassen, Therapieziel früh mit Patient und Angehörigen besprechen, Delirprophylaxe von Anfang an',
+  },
+]
+
+/** Zunahme der Sterblichkeit je zusätzlicher Rippenfraktur beim alten Menschen, grobe Größenordnung. */
+export const RIB_FRACTURE_RISK = { perRib: 0.19, pneumoniaPerRib: 0.27 }

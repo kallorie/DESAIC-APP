@@ -186,6 +186,36 @@ const cards: Flashcard[] = [
     front: 'Verbrennungsindex?',
     back: 'Alter plus % verbrannte KOF; über etwa 120 ist ein Überleben unwahrscheinlich.',
   },
+  {
+    id: 'tr-kind-schock',
+    front: 'Kompensierter Schock beim Kind?',
+    back: 'Der Blutdruck bleibt bis etwa 30 % Blutverlust normal, dann fällt er steil.\nGesteuert wird nach Rekapillarisierungszeit, Herzfrequenz, Hautfarbe und Bewusstsein. Bolus 10 ml/kg, nach zwei Boli Blutprodukte.',
+  },
+  {
+    id: 'tr-kind-anatomie',
+    front: 'Anatomische Besonderheiten beim verletzten Kind?',
+    back: 'Nachgiebige Brustwand: Lungenkontusion ohne Rippenfraktur, Rippenserienfraktur bedeutet sehr große Gewalt.\nGroßer Kopf: Hyperflexion, Hinterkopf unterpolstern, SCIWORA möglich.\nGroße Oberfläche: schnelle Auskühlung.',
+  },
+  {
+    id: 'tr-kind-praktisch',
+    front: 'Zugang und Tranexamsäure beim Kind?',
+    back: 'Intraossär nach zwei Fehlversuchen oder 90 s, proximale Tibia.\nTranexamsäure 15 mg/kg über 10 min (max. 1 g), dann 2 mg/kg/h, innerhalb von 3 h.',
+  },
+  {
+    id: 'tr-alter-untertriage',
+    front: 'Warum wird der alte Traumapatient übersehen?',
+    back: 'Sturz aus dem Stand gilt als geringe Energie, Betablocker und Schrittmacher verhindern die Tachykardie, chronische Hypertonie lässt 110 mmHg normal erscheinen. Folge: Untertriage. Schwelle senken, nach Basendefizit und Laktat steuern.',
+  },
+  {
+    id: 'tr-alter-antikoag',
+    front: 'Schädel-Hirn-Trauma unter Antikoagulation?',
+    back: 'Frühe Bildgebung, sofortige Aufhebung bei Blutung: PPSB und Vitamin K (VKA), Idarucizumab (Dabigatran), Andexanet alfa oder PPSB (Faktor-Xa-Hemmer). Kontrolle auch bei unauffälligem Erstbefund, weil die Blutung verzögert auftreten kann.',
+  },
+  {
+    id: 'tr-alter-rippen',
+    front: 'Rippenfrakturen im Alter?',
+    back: 'Jede weitere Rippe erhöht Sterblichkeit und Pneumonierate deutlich. Behandlung: ausreichende Basisanalgesie, Opioide zurückhaltend (Delir), früh Regionalverfahren (PDK, Erector-spinae-Block, paravertebral), Atemtherapie, Mobilisation.',
+  },
 ]
 
 export default cards

@@ -11,7 +11,18 @@ import {
   stepwiseInfusion,
   ventPressures,
 } from '../widgets/klinik/models/narkosefuehrung'
-import { asGrade, bernoulliGradient, leventhal } from '../widgets/klinik/models/innere'
+import {
+  asGrade,
+  bernoulliGradient,
+  leventhal,
+  lightCriteria,
+  PH_DEFINITION,
+  PH_GROUPS,
+  phRisk,
+  PLEURAL_CONDITIONS,
+  PVR_RAISERS,
+  SAFE_DRAINAGE_ML,
+} from '../widgets/klinik/models/innere'
 
 describe('Spirometrie', () => {
   it('erkennt Obstruktion und GOLD-Grad', () => {
@@ -201,5 +212,77 @@ describe('ARISCAT', () => {
 
   it('ignoriert unbekannte Kennungen', () => {
     expect(ariscat(['gibtesnicht']).score).toBe(0)
+  })
+})
+
+describe('Pulmonale Hypertonie', () => {
+  it('kennt fünf Gruppen in aufsteigender Reihenfolge', () => {
+    expect(PH_GROUPS).toHaveLength(5)
+    expect(PH_GROUPS.map((g) => g.group)).toEqual([1, 2, 3, 4, 5])
+    for (const g of PH_GROUPS) {
+      expect(g.label.length).toBeGreaterThan(5)
+      expect(g.examples.length).toBeGreaterThan(5)
+      expect(g.treatment.length).toBeGreaterThan(5)
+    }
+  })
+
+  it('warnt bei Gruppe 2 vor der gezielten Therapie', () => {
+    const g2 = PH_GROUPS.find((g) => g.group === 2)
+    expect(g2?.treatment).toMatch(/nicht angezeigt/)
+  })
+
+  it('nennt die hämodynamische Definition seit 2022', () => {
+    expect(PH_DEFINITION.mpap).toBe(20)
+    expect(PH_DEFINITION.pvrWoodUnits).toBe(2)
+    expect(PH_DEFINITION.wedge).toBe(15)
+  })
+
+  it('stuft das perioperative Risiko nach Funktionsklasse und Eingriff', () => {
+    const klein = phRisk({ whoClass: 1, rvFailure: false, surgery: 'klein', emergency: false })
+    expect(klein.score).toBe(0)
+    expect(klein.band).toBe('erhöht')
+
+    const mittel = phRisk({ whoClass: 3, rvFailure: false, surgery: 'mittel', emergency: false })
+    expect(mittel.score).toBe(3)
+    expect(mittel.band).toBe('hoch')
+
+    const schwer = phRisk({ whoClass: 4, rvFailure: true, surgery: 'gross', emergency: true })
+    expect(schwer.score).toBe(9)
+    expect(schwer.band).toBe('sehr hoch')
+    expect(schwer.advice).toMatch(/Zentrum/)
+  })
+
+  it('zählt Hypoxie als stärksten Reiz für den Gefäßwiderstand', () => {
+    expect(PVR_RAISERS[0]).toMatch(/Hypoxie/)
+    expect(PVR_RAISERS.length).toBeGreaterThanOrEqual(5)
+  })
+})
+
+describe('Pleuraerguss', () => {
+  it('erkennt ein Exsudat, wenn ein Kriterium erfüllt ist', () => {
+    const r = lightCriteria({ proteinRatio: 0.62, ldhRatio: 0.4, effusionLdh: 120, serumLdhUpperLimit: 250 })
+    expect(r.exudate).toBe(true)
+    expect(r.met).toHaveLength(1)
+  })
+
+  it('erkennt ein Transsudat, wenn kein Kriterium erfüllt ist', () => {
+    const r = lightCriteria({ proteinRatio: 0.3, ldhRatio: 0.4, effusionLdh: 100, serumLdhUpperLimit: 250 })
+    expect(r.exudate).toBe(false)
+    expect(r.met).toEqual([])
+  })
+
+  it('erfüllt alle drei Kriterien beim ausgeprägten Exsudat', () => {
+    const r = lightCriteria({ proteinRatio: 0.8, ldhRatio: 0.9, effusionLdh: 400, serumLdhUpperLimit: 250 })
+    expect(r.met).toHaveLength(3)
+  })
+
+  it('führt Spannungspneumothorax mit sofortiger Entlastung', () => {
+    const sp = PLEURAL_CONDITIONS.find((c) => c.id === 'spannung')
+    expect(sp?.action).toMatch(/sofortige Entlastung/)
+    expect(PLEURAL_CONDITIONS.map((c) => c.id)).toContain('empyem')
+  })
+
+  it('begrenzt die Entlastung auf 1,5 Liter je Sitzung', () => {
+    expect(SAFE_DRAINAGE_ML).toBe(1500)
   })
 })

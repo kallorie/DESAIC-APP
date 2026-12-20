@@ -186,6 +186,36 @@ const cards: Flashcard[] = [
     front: 'Was verschlechtert die Obstruktion bei hypertropher obstruktiver Kardiomyopathie?',
     back: 'Nachlastsenkung, Hypovolämie, Tachykardie und Inotropika.\nTherapie: Volumen, Phenylephrin, Betablocker; keine Katecholamine.',
   },
+  {
+    id: 'hk-ino',
+    front: 'Inhalatives Stickstoffmonoxid?',
+    back: '5–40 ppm, wirkt nur in belüfteten Abschnitten, wird vom Hämoglobin sofort gebunden: senkt den pulmonalen Widerstand, nicht den systemischen, und verkleinert den Shunt.\nÜberwachen: Methämoglobin und NO₂. Nie abrupt absetzen (Rebound).',
+  },
+  {
+    id: 'hk-inhalativ-systemisch',
+    front: 'Inhalativ oder systemisch bei pulmonaler Hypertonie?',
+    back: 'Inhalativ (NO, Iloprost): selektiv auf belüftete Abschnitte, Shunt kleiner, Blutdruck bleibt.\nSystemisch (Epoprostenol, Sildenafil, Milrinon): wirkt überall, Shunt größer, Blutdruck fällt – für die Dauertherapie, selten in der akuten Krise.',
+  },
+  {
+    id: 'hk-rechtsherz',
+    front: 'Akutes Rechtsherzversagen: Reihenfolge?',
+    back: '1. Auslöser beheben: Hypoxie, Hyperkapnie, Azidose, Schmerz, hoher PEEP.\n2. Systemischen Druck anheben (Noradrenalin, Vasopressin) für die rechte Koronarperfusion.\n3. Pulmonalen Widerstand senken, bevorzugt inhalativ.\n4. Kontraktilität stützen, Volumen zurückhaltend, Sinusrhythmus erhalten.',
+  },
+  {
+    id: 'hk-rate-formel',
+    front: 'Von der Dosis zur Laufrate?',
+    back: 'Rate (ml/h) = Dosis × Gewicht × 60 / Konzentration (µg/ml).\nBeispiel: 0,1 µg/kg/min bei 80 kg aus 5 mg/50 ml (100 µg/ml) = 4,8 ml/h.',
+  },
+  {
+    id: 'hk-verduennungen',
+    front: 'Übliche Verdünnungen?',
+    back: 'Noradrenalin und Adrenalin 5 mg/50 ml = 100 µg/ml.\nDobutamin und Dopamin 250 mg/50 ml = 5000 µg/ml.\nNitroglycerin 50 mg/50 ml = 1000 µg/ml, gewichtsunabhängig in µg/min.',
+  },
+  {
+    id: 'hk-totraum',
+    front: 'Totraum der Katecholaminleitung?',
+    back: 'Bei 2 ml/h braucht 1 ml Totraum 30 min. Folgen: eigener kurzer Schenkel nah am Patienten, keine Mitinfusion mit wechselnder Rate, nie spülen (Bolus), Spritzenwechsel überlappend unter arterieller Druckmessung.',
+  },
 ]
 
 export default cards

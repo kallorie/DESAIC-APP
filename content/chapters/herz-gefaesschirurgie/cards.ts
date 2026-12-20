@@ -23,6 +23,36 @@ const cards: Flashcard[] = [
   { id: 'declamping', front: 'Öffnen der Aortenklemme: Prophylaxe der Hypotonie?', back: 'Volumen vorher, Narkose abflachen, Ventilation vor Freigabe erhöhen, schrittweise öffnen, Vasopressor bereit.\nUrsachen: SVR ↓, reaktive Hyperämie, Laktat, K⁺, CO₂.' },
   { id: 'scpp', front: 'Spinaler Perfusionsdruck und Rückenmarksprotektion?', back: 'SCPP = MAP − Liquordruck (bzw. ZVD, wenn höher).\nMAP ≥ 80–90 mmHg, Liquordruck um 10 mmHg, Drainage höchstens 10–15 ml/h, MEP-Monitoring, distale Perfusion.' },
   { id: 'cea-monitoring', front: 'Karotis-TEA: Nachweis der zerebralen Minderperfusion?', back: 'Wachpatient: Sprache, Bewusstsein, kontralaterale Handkraft (Goldstandard).\nIn Narkose: EEG/SSEP (Amplitude −50 %), NIRS (rSO₂ −20 %), Stumpfdruck (< 40–50 mmHg), TCD.' },
+  {
+    id: 'cs-lvad-grundlagen',
+    front: 'Patient mit LVAD: was ist anders?',
+    back: 'Kontinuierlicher Fluss: kein tastbarer Puls, keine verwertbare Pulsoxymetrie, Manschette misst oft nicht.\nZielgröße mittlerer arterieller Druck 70–90 mmHg, invasiv oder per Doppler. Defibrillation ist möglich, Gerät bleibt angeschlossen.',
+  },
+  {
+    id: 'cs-lvad-gefahren',
+    front: 'LVAD: die beiden Gefahren?',
+    back: 'Saugereignis: Ventrikel kollabiert um die Kanüle bei Hypovolämie, Blutung, hohem Beatmungsdruck oder Rechtsherzversagen → Volumen, Ursache beseitigen, Drehzahl senken.\nRechtsherzversagen: Der nicht unterstützte rechte Ventrikel füllt die Pumpe → Hypoxie, Hyperkapnie, Azidose und hohen PEEP vermeiden.',
+  },
+  {
+    id: 'cs-support-vergleich',
+    front: 'IABP, Impella, VA-ECMO und LVAD im Vergleich?',
+    back: 'IABP: braucht Eigenauswurf und Rhythmus, +0,5–1 l/min.\nImpella: entlastet den linken Ventrikel, braucht eine durchgängige Aortenklappe.\nVA-ECMO: 3–6 l/min, übernimmt die Oxygenierung, erhöht aber die Nachlast.\nLVAD: Dauerlösung, abhängig vom rechten Ventrikel.',
+  },
+  {
+    id: 'cs-tavi-ablauf',
+    front: 'TAVI: Ablauf und Anästhesie?',
+    back: 'Transfemoral meist Analgosedierung, andere Zugänge Allgemeinanästhesie.\nArterielle Druckmessung, großlumiger Zugang, Blutprodukte, Defibrillationselektroden, passagerer Schrittmacher.\nRapid Pacing 160–200/min während der Entfaltung.',
+  },
+  {
+    id: 'cs-tavi-komplikationen',
+    front: 'TAVI: Druck bleibt nach dem Pacing unten – woran denken?',
+    back: 'Anulusruptur mit Tamponade, Verlegung eines Koronarostiums (ST-Hebung), akute Klappeninsuffizienz, Blutung am Zugangsgefäß.\nKlärung mit Echokardiographie, EKG und Angiographie; parallel behandeln, Umstieg auf die offene Operation vorbereiten.',
+  },
+  {
+    id: 'cs-tavi-schrittmacher',
+    front: 'TAVI und Erregungsleitung?',
+    back: 'Neuer Linksschenkelblock kündigt den AV-Block an; der passagere Schrittmacher bleibt zunächst liegen. Etwa jeder zehnte Patient braucht einen dauerhaften Schrittmacher.',
+  },
 ]
 
 export default cards

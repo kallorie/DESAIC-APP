@@ -94,6 +94,55 @@ const entries: GlossaryEntry[] = [
     section: 'karotischirurgie',
     short: 'Rückstaudruck in der abgeklemmten A. carotis interna als Maß des Kollateralflusses.',
   },
+  {
+    term: 'Saugereignis',
+    aliases: ['suction event', 'Suck-down'],
+    chapter: C,
+    section: 'unterstützungssysteme-und-der-patient-mit-kunstherz',
+    short: 'Kollaps des linken Ventrikels um die Einflusskanüle bei Hypovolämie oder Rechtsherzversagen; behandelt wird mit Volumen und niedrigerer Drehzahl.',
+  },
+  {
+    term: 'Treibleitung',
+    aliases: ['driveline'],
+    chapter: C,
+    section: 'unterstützungssysteme-und-der-patient-mit-kunstherz',
+    short: 'Kabel des Unterstützungssystems durch die Bauchdecke zum Steuergerät; häufige Eintrittspforte für Infektionen.',
+  },
+  {
+    term: 'Kathetergestützte Aortenklappenimplantation',
+    aliases: ['TAVI', 'TAVR', 'Transkatheter-Aortenklappenersatz'],
+    chapter: C,
+    section: 'kathetergestützte-klappeneingriffe',
+    short: 'Einbringen einer Klappenprothese über einen Katheter, meist transfemoral in Analgosedierung.',
+  },
+  {
+    term: 'Rapid Pacing',
+    aliases: ['schnelle Kammerstimulation', 'rapid ventricular pacing'],
+    chapter: C,
+    section: 'kathetergestützte-klappeneingriffe',
+    short: 'Stimulation mit 160 bis 200 Schlägen je Minute, die den Auswurf fast auf null senkt, damit die Klappe beim Entfalten nicht verrutscht.',
+  },
+  {
+    term: 'Paravalvuläre Insuffizienz',
+    aliases: ['paravalvular leak', 'paravalvuläres Leck'],
+    chapter: C,
+    section: 'kathetergestützte-klappeneingriffe',
+    short: 'Undichtigkeit neben der eingesetzten Klappenprothese; mehr als eine leichte Ausprägung verschlechtert die Prognose.',
+  },
+  {
+    term: 'Anulusruptur',
+    aliases: ['annular rupture'],
+    chapter: C,
+    section: 'kathetergestützte-klappeneingriffe',
+    short: 'Einriss des Klappenrings beim Entfalten der Prothese; führt zu Tamponade und erfordert die sofortige offene Operation.',
+  },
+  {
+    term: 'Hybridoperationssaal',
+    aliases: ['Hybrid-OP', 'hybrid operating room'],
+    chapter: C,
+    section: 'kathetergestützte-klappeneingriffe',
+    short: 'Operationssaal mit fest eingebauter Durchleuchtungsanlage, der katheter- und operationsgestützte Verfahren in einer Sitzung erlaubt.',
+  },
 ]
 
 export default entries

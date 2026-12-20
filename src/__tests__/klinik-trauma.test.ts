@@ -2,6 +2,11 @@ import { describe, expect, it } from 'vitest'
 import {
   burnArea,
   burnIndex,
+  CHILD_TRAUMA_RULES,
+  compensationCurve,
+  decompensationPoint,
+  GERIATRIC_TRAUMA,
+  RIB_FRACTURE_RISK,
   coagChecks,
   gcs,
   hemClass,
@@ -65,5 +70,57 @@ describe('Verbrennungen', () => {
   })
   it('rechnet den Verbrennungsindex', () => {
     expect(burnIndex(70, 55)).toBe(125)
+  })
+})
+
+describe('Kreislaufreserve des Kindes', () => {
+  const child = compensationCurve('kind')
+  const adult = compensationCurve('erwachsen')
+  const at = (c: typeof child, loss: number) => c.reduce((a, b) => (Math.abs(b.loss - loss) < Math.abs(a.loss - loss) ? b : a))
+
+  it('hält beim Kind den Druck bis etwa 30 Prozent nahezu normal', () => {
+    expect(at(child, 25).sys).toBeGreaterThan(90)
+    expect(decompensationPoint('kind')).toBe(30)
+  })
+
+  it('lässt den Erwachsenen früher abfallen', () => {
+    expect(at(adult, 25).sys / 120).toBeLessThan(at(child, 25).sys / 100)
+    expect(decompensationPoint('erwachsen')).toBe(20)
+  })
+
+  it('lässt den Druck des Kindes jenseits des Knickpunkts steil fallen', () => {
+    const vor = at(child, 28).sys
+    const nach = at(child, 40).sys
+    expect(vor - nach).toBeGreaterThan(25)
+  })
+
+  it('steigert die Herzfrequenz monoton mit dem Verlust', () => {
+    for (let i = 1; i < child.length; i++) expect(child[i].hr).toBeGreaterThanOrEqual(child[i - 1].hr)
+  })
+
+  it('nennt Regeln zu Kreislauf, Zugang, Thorax, Kopf und Misshandlung', () => {
+    const topics = CHILD_TRAUMA_RULES.map((r) => r.topic)
+    expect(topics).toContain('Kreislauf')
+    expect(topics).toContain('Misshandlung')
+    expect(CHILD_TRAUMA_RULES.find((r) => r.topic === 'Zugang')!.rule).toMatch(/intraossär/)
+  })
+})
+
+describe('Trauma im Alter', () => {
+  it('nennt fünf Fallstricke mit jeweils einer Antwort', () => {
+    expect(GERIATRIC_TRAUMA).toHaveLength(5)
+    for (const f of GERIATRIC_TRAUMA) {
+      expect(f.problem.length).toBeGreaterThan(30)
+      expect(f.answer.length).toBeGreaterThan(20)
+    }
+  })
+
+  it('verweist bei trügerischen Vitalparametern auf Basendefizit und Laktat', () => {
+    expect(GERIATRIC_TRAUMA.find((f) => f.id === 'vitalparameter')!.answer).toMatch(/Basendefizit/)
+  })
+
+  it('beziffert das steigende Risiko je Rippenfraktur', () => {
+    expect(RIB_FRACTURE_RISK.perRib).toBeGreaterThan(0)
+    expect(RIB_FRACTURE_RISK.pneumoniaPerRib).toBeGreaterThan(RIB_FRACTURE_RISK.perRib)
   })
 })
