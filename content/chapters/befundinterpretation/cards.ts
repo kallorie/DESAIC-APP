@@ -22,6 +22,16 @@ const cards: Flashcard[] = [
   { id: 'bf-ph', front: 'Hämodynamische Definition der pulmonalen Hypertonie?', back: 'mPAP über 20 mmHg. Präkapillär: PAWP bis 15 mmHg und PVR über 2 WE. Postkapillär: PAWP über 15 mmHg.' },
   { id: 'bf-gerinnung', front: 'Isoliert INR oder isoliert aPTT verlängert?', back: 'INR: Vitamin-K-Mangel, VKA, frühe Leberschädigung\naPTT: Heparin, Hämophilie, Lupusantikoagulans, Von-Willebrand' },
   { id: 'bf-anionenluecke', front: 'Anionenlücke?', back: 'Na⁺ − (Cl⁻ + HCO₃⁻), normal 8–16 mmol/l; plus 2,5 pro 10 g/l Albuminverminderung. Erhöht: Laktat, Ketone, Urämie, Toxine.' },
+  { id: 'bf-bga-schritte', front: 'Blutgasanalyse: die vier Schritte?', back: '1. pH, 2. Primärstörung, 3. Kompensation prüfen, 4. Anionenlücke. Danach Oxygenierung und klinischer Zusammenhang.' },
+  { id: 'bf-bga-winter', front: 'Winter-Formel?', back: 'Erwartetes pCO₂ bei metabolischer Azidose = 1,5 × HCO₃⁻ + 8 mmHg (± 2). Abweichung bedeutet eine zweite Störung.' },
+  { id: 'bf-bga-resp', front: 'Erwartetes Bikarbonat bei akuter respiratorischer Störung?', back: 'Azidose: + 1 mmol/l je 10 mmHg pCO₂-Anstieg. Alkalose: − 2 mmol/l je 10 mmHg Abfall. Chronisch fällt die Anpassung größer aus.' },
+  { id: 'bf-bga-albumin', front: 'Anionenlücke bei Hypalbuminämie?', back: 'Plus 2,5 mmol/l je 10 g/l fehlendem Albumin. Bei Albumin 20 g/l verbirgt eine Lücke von 12 eine echte von etwa 17 mmol/l.' },
+  { id: 'bf-bga-delta', front: 'Delta-Ratio?', back: 'Anstieg der Anionenlücke geteilt durch Abfall des Bikarbonats. Unter 1: zusätzlich hyperchlorämische Azidose. Über 2: zusätzlich metabolische Alkalose.' },
+  { id: 'bf-ger-inr', front: 'INR verlängert, aPTT normal?', back: 'Vitamin-K-Mangel oder -Antagonist, beginnendes Leberversagen, Faktor-VII-Mangel.' },
+  { id: 'bf-ger-aptt', front: 'aPTT verlängert, INR normal?', back: 'Unfraktioniertes Heparin, Hämophilie A oder B, Von-Willebrand-Syndrom, Lupusantikoagulans, Faktor-XII-Mangel.' },
+  { id: 'bf-ger-mix', front: 'Plasmatauschversuch: was zeigt er?', back: 'Normalisierung nach Mischung mit Normalplasma: Faktorenmangel. Persistierende Verlängerung: Hemmkörper, etwa erworbene Hämophilie oder Lupusantikoagulans.' },
+  { id: 'bf-ger-doak', front: 'Wie misst man direkte orale Antikoagulanzien?', back: 'Dabigatran: Thrombinzeit (normal schließt es praktisch aus), sonst verdünnte Thrombinzeit. Faktor-Xa-Hemmer: kalibrierte Anti-Xa-Aktivität.' },
+  { id: 'bf-ger-blutung', front: 'Welcher Wert führt in der akuten Blutung?', back: 'Das Fibrinogen; es fällt zuerst kritisch ab. Viskoelastische Tests liefern den Befund in Minuten.' },
 ]
 
 export default cards

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { classifyQtc, classifySpirometry, flowVolumeLoop, goldGrade, heartAxis, qtc } from '../widgets/klinik/models/befund'
+import { classifyQtc, classifySpirometry, COAG_PATTERNS, flowVolumeLoop, goldGrade, heartAxis, qtc, readBloodGas } from '../widgets/klinik/models/befund'
 import { apgar, nlsDoses, nlsSpo2Target, plsDoses, weightFromAge } from '../widgets/klinik/models/neugeborene'
 import {
   ariscat,
@@ -375,5 +375,65 @@ describe('Mitochondriale Erkrankungen', () => {
     expect(ids).toContain('propofol')
     expect(MITOCHONDRIAL_RULES.find((r) => r.id === 'laktat')?.rule).toMatch(/Ringer-Laktat/)
     expect(MITOCHONDRIAL_RULES.find((r) => r.id === 'volatile')?.rule).toMatch(/keine erhöhte Neigung/)
+  })
+})
+
+describe('Blutgasanalyse strukturiert befunden', () => {
+  const base = { natrium: 140, chlorid: 104, albumin: 40 }
+
+  it('erkennt die metabolische Azidose mit passender Kompensation', () => {
+    const r = readBloodGas({ ...base, ph: 7.12, pco2: 17, hco3: 6 })
+    expect(r.primary).toBe('metabolische Azidose')
+    expect(r.expected).toBeCloseTo(17, 0)
+    expect(r.compensation).toBe('passend')
+  })
+
+  it('erkennt die unzureichende Kompensation als zweite Störung', () => {
+    const r = readBloodGas({ ...base, ph: 7.05, pco2: 40, hco3: 10 })
+    expect(r.primary).toBe('metabolische Azidose')
+    expect(r.compensation).toBe('unzureichend')
+    expect(r.steps.join(' ')).toMatch(/gemischte Störung/)
+  })
+
+  it('erkennt die respiratorische Azidose', () => {
+    const r = readBloodGas({ ...base, ph: 7.26, pco2: 70, hco3: 31 })
+    expect(r.primary).toBe('respiratorische Azidose')
+    expect(r.compensation).toBe('überschießend')
+  })
+
+  it('erkennt die metabolische Alkalose beim Erbrechen', () => {
+    const r = readBloodGas({ ...base, chlorid: 92, ph: 7.52, pco2: 46, hco3: 37 })
+    expect(r.primary).toBe('metabolische Alkalose')
+  })
+
+  it('korrigiert die Anionenlücke um das Albumin', () => {
+    const r = readBloodGas({ natrium: 139, chlorid: 103, albumin: 20, ph: 7.3, pco2: 30, hco3: 14 })
+    expect(r.anionGap).toBe(22)
+    expect(r.correctedAnionGap).toBeCloseTo(27, 0)
+    expect(r.steps.join(' ')).toMatch(/erhöhte Lücke/)
+  })
+})
+
+describe('Gerinnungsbefunde', () => {
+  it('ordnet jeder Konstellation Ursachen und nächsten Schritt zu', () => {
+    expect(COAG_PATTERNS).toHaveLength(5)
+    for (const p of COAG_PATTERNS) {
+      expect(p.causes.length).toBeGreaterThan(20)
+      expect(p.action.length).toBeGreaterThan(10)
+    }
+  })
+
+  it('trennt das INR-Muster vom aPTT-Muster', () => {
+    const vka = COAG_PATTERNS.find((p) => p.id === 'vka')
+    const hep = COAG_PATTERNS.find((p) => p.id === 'heparin')
+    expect(vka?.pt).toBe('verlängert')
+    expect(vka?.aptt).toBe('normal')
+    expect(hep?.pt).toBe('normal')
+    expect(hep?.aptt).toBe('verlängert')
+    expect(hep?.causes).toMatch(/Lupusantikoagulans/)
+  })
+
+  it('nennt bei unauffälligen Globaltests die gezielten Messungen', () => {
+    expect(COAG_PATTERNS.find((p) => p.id === 'doak')?.action).toMatch(/Anti-Xa/)
   })
 })

@@ -165,6 +165,58 @@ const questions: Question[] = [
     explanation:
       'Calcium stabilisiert das Membranpotenzial sofort. Danach Insulin mit Glukose und Beta-2-Agonist zur Umverteilung, dann Elimination durch Dialyse. Succinylcholin ist kontraindiziert.',
   },
+  {
+    id: 'bf-mtf-bga',
+    type: 'mtf',
+    stem: 'Zur strukturierten Befundung einer Blutgasanalyse:',
+    items: [
+      { text: 'Ein normaler pH schließt eine Säure-Basen-Störung aus.', correct: false, explanation: 'Zwei gegenläufige Störungen können sich aufheben; pCO₂ und Bikarbonat verraten sie.' },
+      { text: 'Nach der Winter-Formel wird bei metabolischer Azidose ein pCO₂ von 1,5 × Bikarbonat + 8 mmHg erwartet.', correct: true, explanation: 'Weicht der gemessene Wert ab, liegt eine zweite Störung vor.' },
+      { text: 'Die Kompensation stellt den pH vollständig her.', correct: false, explanation: 'Sie nähert sich dem Normbereich an, überschreitet ihn aber nicht.' },
+      { text: 'Bei einem Albumin von 20 g/l wird die Anionenlücke um etwa 5 mmol/l nach oben korrigiert.', correct: true, explanation: '2,5 mmol/l je 10 g/l fehlendem Albumin; sonst werden Lücken übersehen.' },
+      { text: 'Die renale Kompensation einer respiratorischen Störung ist innerhalb einer Stunde abgeschlossen.', correct: false, explanation: 'Sie braucht zwei bis fünf Tage; daraus lässt sich die Dauer der Störung abschätzen.' },
+    ],
+  },
+  {
+    id: 'bf-sba-bga',
+    type: 'sba',
+    stem: 'Blutgasanalyse: pH 7,30, pCO₂ 30 mmHg, Bikarbonat 14 mmol/l, Natrium 139, Chlorid 103 mmol/l, Albumin 22 g/l. Wie lautet der Befund?',
+    options: [
+      'Metabolische Azidose mit erhöhter albuminkorrigierter Anionenlücke und passender Kompensation',
+      'Reine respiratorische Alkalose',
+      'Metabolische Azidose mit normaler Anionenlücke',
+      'Gemischte metabolische und respiratorische Azidose',
+      'Metabolische Alkalose mit respiratorischer Kompensation',
+    ],
+    answer: 0,
+    explanation: 'Die Lücke beträgt 22 mmol/l und albuminkorrigiert etwa 26,5 mmol/l. Das nach Winter erwartete pCO₂ liegt bei 29 mmHg und stimmt mit dem gemessenen überein.',
+  },
+  {
+    id: 'bf-mtf-gerinnung',
+    type: 'mtf',
+    stem: 'Zur Deutung der Gerinnungsglobaltests:',
+    items: [
+      { text: 'Eine normale INR und eine normale aPTT schließen eine Therapie mit einem direkten oralen Antikoagulans aus.', correct: false, explanation: 'Die Globaltests erfassen diese Substanzen unzuverlässig; gemessen werden Thrombinzeit und Anti-Xa-Aktivität.' },
+      { text: 'Ein isoliert verlängertes aPTT ohne Blutungsanamnese spricht häufig für ein Lupusantikoagulans.', correct: true, explanation: 'Dieses begünstigt in vivo eher Thrombosen als Blutungen.' },
+      { text: 'Beim Plasmatauschversuch spricht eine Normalisierung für einen Hemmkörper.', correct: false, explanation: 'Umgekehrt: Normalisierung spricht für einen Faktorenmangel, Persistenz für einen Hemmkörper.' },
+      { text: 'Im blutenden Patienten fällt das Fibrinogen zuerst unter den kritischen Bereich.', correct: true, explanation: 'Deshalb ist es der führende Wert und wird früh ersetzt.' },
+      { text: 'Ein Faktor-XII-Mangel verlängert die aPTT, ohne eine Blutungsneigung zu verursachen.', correct: true, explanation: 'Typischer Zufallsbefund ohne klinische Blutungsneigung.' },
+    ],
+  },
+  {
+    id: 'bf-sba-gerinnung',
+    type: 'sba',
+    stem: 'Präoperativ fällt bei einem beschwerdefreien Patienten eine INR von 1,8 bei normaler aPTT, normalem Fibrinogen und normalen Thrombozyten auf. Was ist die wahrscheinlichste Ursache?',
+    options: [
+      'Vitamin-K-Mangel oder ein Vitamin-K-Antagonist',
+      'Hämophilie A',
+      'Von-Willebrand-Syndrom',
+      'Heparintherapie',
+      'Faktor-XII-Mangel',
+    ],
+    answer: 0,
+    explanation: 'Die INR erfasst den kurzlebigen Faktor VII und reagiert früh auf Vitamin-K-Mangel, Antagonisten und beginnendes Leberversagen. Hämophilie, Von-Willebrand-Syndrom, Heparin und Faktor-XII-Mangel verlängern die aPTT.',
+  },
 ]
 
 export default questions
