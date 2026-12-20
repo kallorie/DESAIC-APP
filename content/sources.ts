@@ -107,6 +107,11 @@ export const SOURCES: Record<string, { title: string; short: string; url?: strin
     short: 'Sneyd 2023',
     url: 'https://link.springer.com/article/10.1007/s44254-023-00021-7',
   },
+  dexmedetomidin: {
+    title: 'Weerink et al.: Clinical Pharmacokinetics and Pharmacodynamics of Dexmedetomidine. StatPearls/Clinical Pharmacokinetics, National Library of Medicine',
+    short: 'StatPearls Dexmedetomidin',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK513303/',
+  },
   pris: {
     title: 'Singh, Anjankar: Propofol-Related Infusion Syndrome. StatPearls, National Library of Medicine',
     short: 'StatPearls PRIS',

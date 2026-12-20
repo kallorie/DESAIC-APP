@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
   AGENT_PROFILES,
+  ALPHA2_DRUGS,
+  DOSING_RULES,
+  alpha2Response,
+  dosePerBasis,
+  weightScalars,
   IV_AGENTS,
   KETAMINE_BANDS,
   PRIS_FEATURES,
@@ -177,5 +182,79 @@ describe('Etomidat und die Nebennierenrinde', () => {
     const h = adrenalSuppressionHours()
     expect(h).toBeGreaterThan(12)
     expect(h).toBeLessThan(30)
+  })
+})
+
+describe('α₂-Agonisten', () => {
+  it('führt Clonidin und Dexmedetomidin mit ihrer Selektivität', () => {
+    const ids = ALPHA2_DRUGS.map((d) => d.id)
+    expect(ids).toContain('clonidin')
+    expect(ids).toContain('dexmedetomidin')
+    const dex = ALPHA2_DRUGS.find((d) => d.id === 'dexmedetomidin')!
+    const clo = ALPHA2_DRUGS.find((d) => d.id === 'clonidin')!
+    expect(dex.selectivity).toBeGreaterThan(clo.selectivity)
+    expect(dex.halfLife).toBeLessThan(clo.halfLife)
+  })
+
+  it('sediert mit steigender Dosisrate monoton', () => {
+    const a = alpha2Response(0.2, false)
+    const b = alpha2Response(0.7, false)
+    const c = alpha2Response(1.4, false)
+    expect(a.sedation).toBeLessThan(b.sedation)
+    expect(b.sedation).toBeLessThan(c.sedation)
+    expect(c.sedation).toBeLessThan(1)
+  })
+
+  it('senkt ohne Bolus Druck und Frequenz', () => {
+    const r = alpha2Response(1, false, 90, 75)
+    expect(r.map).toBeLessThan(90)
+    expect(r.hr).toBeLessThan(75)
+    expect(r.vasoconstriction).toBe(false)
+  })
+
+  it('kehrt die Druckwirkung nach Bolus vorübergehend um', () => {
+    const ohne = alpha2Response(0.4, false, 90, 75)
+    const mit = alpha2Response(0.4, true, 90, 75)
+    expect(mit.map).toBeGreaterThan(ohne.map)
+    expect(mit.vasoconstriction).toBe(true)
+    expect(mit.hr).toBeLessThan(ohne.hr)
+  })
+})
+
+describe('Gewichtsbezug der Dosierung', () => {
+  it('berechnet das Idealgewicht nach Devine allein aus der Größe', () => {
+    const a = weightScalars(170, 120, false)
+    const b = weightScalars(170, 70, false)
+    expect(a.ideal).toBeCloseTo(b.ideal, 6)
+    expect(a.ideal).toBeCloseTo(50 + 0.91 * (170 - 152.4), 6)
+    expect(weightScalars(170, 70, true).ideal).toBeLessThan(b.ideal)
+  })
+
+  it('ordnet die vier Bezüge beim Adipösen der Größe nach', () => {
+    const w = weightScalars(170, 120, false)
+    expect(w.ideal).toBeLessThan(w.lean)
+    expect(w.lean).toBeLessThan(w.adjusted)
+    expect(w.adjusted).toBeLessThan(w.total)
+    expect(w.bmi).toBeCloseTo(120 / 1.7 / 1.7, 3)
+  })
+
+  it('addiert beim angepassten Gewicht 40 Prozent des Überschusses', () => {
+    const w = weightScalars(170, 120, false)
+    expect(w.adjusted).toBeCloseTo(w.ideal + 0.4 * (120 - w.ideal), 6)
+  })
+
+  it('dosiert Propofol nach Magermasse und Succinylcholin nach tatsächlichem Gewicht', () => {
+    const prop = DOSING_RULES.find((r) => r.id === 'propofol')!
+    expect(prop.induction).toBe('lean')
+    expect(prop.maintenance).toBe('adjusted')
+    expect(DOSING_RULES.find((r) => r.id === 'succinylcholin')!.induction).toBe('total')
+    expect(DOSING_RULES.find((r) => r.id === 'rocuronium')!.induction).toBe('ideal')
+  })
+
+  it('rechnet die Dosis auf den gewählten Bezug um', () => {
+    const w = weightScalars(170, 120, false)
+    expect(dosePerBasis(2, 'total', w)).toBeCloseTo(240, 6)
+    expect(dosePerBasis(2, 'lean', w)).toBeCloseTo(2 * w.lean, 6)
+    expect(dosePerBasis(2, 'lean', w)).toBeLessThan(dosePerBasis(2, 'total', w))
   })
 })

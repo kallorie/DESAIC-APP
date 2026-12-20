@@ -237,6 +237,112 @@ const questions: Question[] = [
     explanation:
       'Moderne Pumpen steuern die Konzentration am Effektort und nehmen dafür eine vorübergehend höhere Plasmakonzentration in Kauf. Marsh benutzt nur das Körpergewicht, 4 bis 6 µg/ml ist der Bereich für die Einleitung, und die Anzeige ist stets eine Modellrechnung.',
   },
+  {
+    id: 'iv-mtf-7',
+    type: 'mtf',
+    stem: 'Zu den α₂-Agonisten Clonidin und Dexmedetomidin:',
+    items: [
+      {
+        text: 'Der sedierende Effekt entsteht über präsynaptische α₂-Rezeptoren im Locus coeruleus.',
+        correct: true,
+        explanation: 'Die gehemmte Noradrenalinfreisetzung erzeugt einen dem Non-REM-Schlaf ähnlichen Zustand mit Spindeln und langsamen Wellen im EEG.',
+      },
+      {
+        text: 'Ein rascher Bolus Dexmedetomidin kann zunächst den Blutdruck erhöhen.',
+        correct: true,
+        explanation: 'Bei hoher Konzentration werden postsynaptische α₂B-Rezeptoren der Gefäßmuskulatur besetzt: Vasokonstriktion mit Reflexbradykardie, danach überwiegt die zentrale Sympathikolyse.',
+      },
+      {
+        text: 'Die dosislimitierende Nebenwirkung ist die Atemdepression.',
+        correct: false,
+        explanation: 'Weil kein GABA-A-Rezeptor beteiligt ist, fehlt die Atemdepression weitgehend; dosislimitierend ist die Bradykardie.',
+      },
+      {
+        text: 'Dexmedetomidin ist deutlich α₂-selektiver als Clonidin.',
+        correct: true,
+        explanation: 'Rund 1600:1 gegenüber etwa 200:1; zusammen mit der Halbwertszeit von zwei Stunden statt zwölf macht das die bessere Steuerbarkeit aus.',
+      },
+      {
+        text: 'Clonidin kann nach tagelanger Gabe ohne Weiteres abrupt abgesetzt werden.',
+        correct: false,
+        explanation: 'Es droht eine Rebound-Hypertonie; die Dosis wird ausgeschlichen oder auf eine transdermale Form umgestellt.',
+      },
+    ],
+  },
+  {
+    id: 'iv-mtf-8',
+    type: 'mtf',
+    stem: 'Zur Dosierung intravenöser Anästhetika bei Adipositas:',
+    items: [
+      {
+        text: 'Die Einleitungsdosis von Propofol wird nach der Magermasse bemessen.',
+        correct: true,
+        explanation: 'Für die Einleitung zählt das initiale Verteilungsvolumen, das vom gut durchbluteten mageren Gewebe bestimmt wird.',
+      },
+      {
+        text: 'Rocuronium wird nach dem tatsächlichen Körpergewicht dosiert.',
+        correct: false,
+        explanation: 'Es ist hydrophil und verteilt sich kaum ins Fettgewebe; nach tatsächlichem Gewicht dosiert wirkt es unnötig lange. Bezug ist das Idealgewicht.',
+      },
+      {
+        text: 'Succinylcholin wird nach dem tatsächlichen Körpergewicht dosiert.',
+        correct: true,
+        explanation: 'Plasmacholinesterase-Aktivität und extrazelluläres Volumen nehmen mit der Gesamtmasse zu; es ist die Ausnahme unter den Gewichtsbezügen.',
+      },
+      {
+        text: 'Das angepasste Gewicht addiert zum Idealgewicht 40 Prozent des Übergewichts.',
+        correct: true,
+        explanation: 'Damit wird abgebildet, dass auch Fettgewebe durchblutet ist und Substanz aufnimmt; es ist der Bezug für die Erhaltungsdosis.',
+      },
+      {
+        text: 'Das Idealgewicht nach Devine wird aus Gewicht und Alter berechnet.',
+        correct: false,
+        explanation: 'Es ergibt sich allein aus der Körpergröße: 50 bzw. 45,5 kg plus 0,91 kg je Zentimeter über 152,4 cm.',
+      },
+    ],
+  },
+  {
+    id: 'iv-sba-4',
+    type: 'sba',
+    stem: 'Für eine wache fiberoptische Intubation soll ein Patient mit Schlafapnoe sediert werden. Welches Vorgehen passt am besten?',
+    options: [
+      'Dexmedetomidin als Infusion ohne Bolus, titriert nach Erweckbarkeit',
+      'Dexmedetomidin 1 µg/kg als Bolus über zehn Minuten, dann Infusion',
+      'Midazolam 0,1 mg/kg als Bolus',
+      'Propofol als zielgesteuerte Infusion mit 2 µg/ml am Effektort',
+    ],
+    answer: 0,
+    explanation:
+      'Gebraucht werden Spontanatmung und Kooperation; genau das leistet die erweckbare Sedierung durch α₂-Agonisten. Der Bolus würde paradoxe Hypertonie und ausgeprägte Bradykardie auslösen und ist nach heutiger Praxis verlassen. Midazolam und Propofol dämpfen bei einem Patienten mit Schlafapnoe die Atmung und die obere Atemwegsmuskulatur.',
+  },
+  {
+    id: 'iv-sba-5',
+    type: 'sba',
+    stem: 'Ein 84-jähriger Patient benötigt zur Einleitung deutlich weniger Propofol als ein junger. Was erklärt die Dosisreduktion überwiegend?',
+    options: [
+      'Die erhöhte Empfindlichkeit des Gehirns gegenüber derselben Wirkortkonzentration',
+      'Die verminderte hepatische Clearance',
+      'Die geringere Plasmaeiweißbindung durch niedriges Albumin',
+      'Das vergrößerte Fettkompartiment',
+    ],
+    answer: 0,
+    explanation:
+      'Die Dosisreduktion um 30 bis 50 Prozent beruht in erster Linie auf der Pharmakodynamik: Dieselbe Konzentration am Wirkort erzeugt eine tiefere Narkose. Kleineres zentrales Verteilungsvolumen und geringere Clearance tragen bei, erklären die Größenordnung aber nicht. Die verlängerte Kreislaufzeit verführt zusätzlich zur Nachinjektion; die Antwort darauf ist langsame Titration.',
+  },
+  {
+    id: 'iv-sba-6',
+    type: 'sba',
+    stem: 'Ein polytraumatisierter Patient im hämorrhagischen Schock muss narkotisiert werden. Welche Aussage trifft zu?',
+    options: [
+      'Dosis und Injektionsgeschwindigkeit sind wichtiger als die Wahl der Substanz',
+      'Etomidat ist wegen der Kreislaufstabilität ohne Dosisanpassung einsetzbar',
+      'Ketamin erhöht im Schock zuverlässig den Blutdruck, eine Dosisreduktion erübrigt sich',
+      'Die übliche Einleitungsdosis gilt, weil das Verteilungsvolumen im Schock vergrößert ist',
+    ],
+    answer: 0,
+    explanation:
+      'Im Schock ist das zentrale Verteilungsvolumen verkleinert, und ein größerer Anteil des Herzzeitvolumens fließt zum Gehirn: Die Substanz flutet schneller und höher konzentriert an. Üblich dosiert führen auch Etomidat und Ketamin zum Kreislaufeinbruch, bei Ketamin zusätzlich, weil die sympathische Reserve bereits ausgeschöpft ist. Die Regel lautet ein Viertel bis die Hälfte der Dosis, langsam, mit vorbereitetem Vasopressor.',
+  },
 ]
 
 export default questions
