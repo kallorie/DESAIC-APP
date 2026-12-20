@@ -221,6 +221,94 @@ const questions: Question[] = [
     explanation:
       'Der Auswurf ist durch die Klappe begrenzt und kann einem Widerstandsabfall nicht folgen; Blutdruck und Koronarperfusion brechen ein. Richtig sind das Anheben des Perfusionsdrucks mit einem reinen Vasopressor, ausreichende Vorlast, Erhalt des Sinusrhythmus wegen des wichtigen Vorhofbeitrags und das Vermeiden von Tachykardie, die die Füllungszeit verkürzt.',
   },
+  {
+    id: 'hk-mtf-pulmonal',
+    type: 'mtf',
+    stem: 'Zu pulmonalen Vasodilatatoren:',
+    items: [
+      {
+        text: 'Inhalatives Stickstoffmonoxid senkt den arteriellen Mitteldruck nur wenig.',
+        correct: true,
+        explanation: 'Es wird beim Übertritt ins Blut sofort an Hämoglobin gebunden und inaktiviert; die Wirkung bleibt auf die Lunge beschränkt.',
+      },
+      {
+        text: 'Ein systemischer Vasodilatator verkleinert den Shunt.',
+        correct: false,
+        explanation: 'Er hebt die hypoxische pulmonale Vasokonstriktion auch in nicht belüfteten Abschnitten auf und vergrößert den Shunt.',
+      },
+      {
+        text: 'Unter inhalativem Stickstoffmonoxid werden Methämoglobin und NO₂ überwacht.',
+        correct: true,
+        explanation: 'Beides entsteht dosisabhängig; die übliche Dosis liegt bei 5 bis 40 ppm.',
+      },
+      {
+        text: 'Inhalatives Stickstoffmonoxid kann abrupt beendet werden.',
+        correct: false,
+        explanation: 'Der Rebound mit plötzlichem Druckanstieg kann schwerer sein als der Ausgangszustand; es wird über Stunden ausgeschlichen.',
+      },
+      {
+        text: 'Iloprost wirkt nach Vernebelung etwa 30 bis 90 Minuten.',
+        correct: true,
+        explanation: 'Deshalb sind sechs bis neun Inhalationen am Tag nötig; ein spezielles Gerät braucht es nicht.',
+      },
+    ],
+  },
+  {
+    id: 'hk-sba-rechtsherz',
+    type: 'sba',
+    stem: 'Nach Protamingabe steigt der pulmonalarterielle Druck, der Mitteldruck fällt auf 45 mmHg, die Echokardiographie zeigt einen dilatierten rechten Ventrikel. Was tun Sie zuerst?',
+    options: [
+      'Nitroglycerin, um den pulmonalen Widerstand zu senken.',
+      'Noradrenalin, um den systemischen Druck und damit die rechte Koronarperfusion zu sichern.',
+      'Einen Volumenbolus von 1000 ml.',
+      'Furosemid zur Entlastung des rechten Ventrikels.',
+      'Den PEEP erhöhen, um die Oxygenierung zu verbessern.',
+    ],
+    answer: 1,
+    explanation:
+      'Die rechte Koronararterie wird perfundiert, solange der arterielle Druck über dem rechtsventrikulären liegt. Erst nach dem Anheben des systemischen Drucks wird der pulmonale Widerstand gesenkt, bevorzugt inhalativ. Volumen verschlimmert die Dilatation, hoher PEEP erhöht den pulmonalen Widerstand.',
+  },
+  {
+    id: 'hk-mtf-laufrate',
+    type: 'mtf',
+    stem: 'Zur Dosierung von Katecholaminen über Spritzenpumpen:',
+    items: [
+      {
+        text: 'Bei 5 mg Noradrenalin auf 50 ml beträgt die Konzentration 100 µg/ml.',
+        correct: true,
+        explanation: '5 mg sind 5000 µg, verteilt auf 50 ml.',
+      },
+      {
+        text: 'Nitroglycerin wird üblicherweise in µg/kg/min titriert.',
+        correct: false,
+        explanation: 'Vasodilatatoren werden gewichtsunabhängig in µg/min gesteuert.',
+      },
+      {
+        text: 'Bei 2 ml/h braucht 1 ml Totraum 30 Minuten, bis er durchgespült ist.',
+        correct: true,
+        explanation: 'Deshalb wirkt jede Änderung der Rate verzögert; der Schenkel wird kurz und patientennah gewählt.',
+      },
+      {
+        text: 'Eine Spülung des Katecholaminschenkels ist unbedenklich.',
+        correct: false,
+        explanation: 'Sie gibt den Inhalt der Leitung als Bolus und kann eine schwere Hypertonie auslösen.',
+      },
+      {
+        text: 'Eine Mitinfusion mit wechselnder Rate im selben Schenkel verändert die tatsächliche Katecholaminzufuhr.',
+        correct: true,
+        explanation: 'Sie beschleunigt oder verlangsamt den Transport durch den Totraum; Katecholamine laufen deshalb über einen eigenen Schenkel.',
+      },
+    ],
+  },
+  {
+    id: 'hk-sba-rate',
+    type: 'sba',
+    stem: 'Eine 80 kg schwere Patientin soll 0,1 µg/kg/min Noradrenalin erhalten. Die Spritze enthält 5 mg auf 50 ml. Welche Laufrate stellen Sie ein?',
+    options: ['1,2 ml/h', '2,4 ml/h', '4,8 ml/h', '9,6 ml/h', '12 ml/h'],
+    answer: 2,
+    explanation:
+      '0,1 µg/kg/min × 80 kg sind 8 µg/min, also 480 µg/h. Bei 100 µg/ml ergibt das 4,8 ml/h. Der Rechenweg lautet allgemein: Dosis × Gewicht × 60 geteilt durch die Konzentration in µg/ml.',
+  },
 ]
 
 export default questions

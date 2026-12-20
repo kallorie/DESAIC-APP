@@ -1,7 +1,26 @@
 import { describe, expect, it } from 'vitest'
-import { activations, baselineHaemodynamics, drugByKey, haemodynamics, svrFrom } from '../widgets/pharm/models/kreislauf'
+import {
+  activations,
+  baselineHaemodynamics,
+  concentrationUgPerMl,
+  doseFromRate,
+  drugByKey,
+  haemodynamics,
+  INFUSION_PRESETS,
+  lineDelayMinutes,
+  rateMlPerHour,
+  svrFrom,
+} from '../widgets/pharm/models/kreislauf'
 import { actionPotential, classByKey, QT_LIMIT, torsadeRisk } from '../widgets/pharm/models/antiarrhythmika'
-import { cyanideAdvice, DILATOR_BASE, dilatorByKey, dilatorEffect } from '../widgets/pharm/models/vasodilatatoren'
+import {
+  cyanideAdvice,
+  DILATOR_BASE,
+  dilatorByKey,
+  dilatorEffect,
+  PULMONARY_VASODILATORS,
+  rightHeart,
+  RV_MEASURES,
+} from '../widgets/pharm/models/vasodilatatoren'
 
 const base = baselineHaemodynamics()
 
@@ -185,5 +204,63 @@ describe('Vasodilatatoren', () => {
   it('warnt bei einer Infusionsdauer über 48 Stunden', () => {
     expect(cyanideAdvice(1, 60).tooLong).toBe(true)
     expect(cyanideAdvice(1, 60).text).toMatch(/48/)
+  })
+})
+
+describe('Pulmonale Vasodilatatoren', () => {
+  const no = PULMONARY_VASODILATORS.find((d) => d.key === 'no')!
+  const epo = PULMONARY_VASODILATORS.find((d) => d.key === 'epoprostenol')!
+
+  it('senkt inhalativ den pulmonalen Druck, ohne den arteriellen zu senken', () => {
+    const r = rightHeart({ mpap: 45, map: 75, drug: no, shunt: 0.2 })
+    expect(r.mpap).toBeLessThan(45)
+    expect(r.map).toBeCloseTo(75, 5)
+  })
+
+  it('verkleinert inhalativ den Shunt und vergrößert ihn systemisch', () => {
+    expect(rightHeart({ mpap: 45, map: 75, drug: no, shunt: 0.2 }).shunt).toBeLessThan(0.2)
+    expect(rightHeart({ mpap: 45, map: 75, drug: epo, shunt: 0.2 }).shunt).toBeGreaterThan(0.2)
+  })
+
+  it('senkt systemisch auch den arteriellen Druck', () => {
+    expect(rightHeart({ mpap: 45, map: 75, drug: epo, shunt: 0.2 }).map).toBeLessThan(75)
+  })
+
+  it('stuft den kleinen Druckgradienten als kritisch ein', () => {
+    expect(rightHeart({ mpap: 45, map: 60, drug: null, shunt: 0.2 }).band).toBe('kritisch')
+    expect(rightHeart({ mpap: 20, map: 85, drug: null, shunt: 0.2 }).band).toBe('stabil')
+  })
+
+  it('nennt die Maßnahmen beim Rechtsherzversagen in sinnvoller Reihenfolge', () => {
+    expect(RV_MEASURES[0]).toMatch(/Hypoxie/)
+    expect(RV_MEASURES[1]).toMatch(/Koronararterie|systemisch/i)
+    expect(RV_MEASURES.length).toBeGreaterThanOrEqual(5)
+  })
+})
+
+describe('Laufraten', () => {
+  const nor = INFUSION_PRESETS.find((p) => p.key === 'noradrenalin')!
+  const ntg = INFUSION_PRESETS.find((p) => p.key === 'nitroglycerin')!
+
+  it('rechnet 5 mg auf 50 ml in 100 µg/ml um', () => {
+    expect(concentrationUgPerMl(nor)).toBe(100)
+  })
+
+  it('ergibt für 0,1 µg/kg/min bei 80 kg 4,8 ml/h', () => {
+    expect(rateMlPerHour(nor, 0.1, 80)).toBeCloseTo(4.8, 5)
+  })
+
+  it('rechnet die Rate wieder in die Dosis zurück', () => {
+    expect(doseFromRate(nor, 4.8, 80)).toBeCloseTo(0.1, 6)
+  })
+
+  it('ignoriert bei µg/min das Gewicht', () => {
+    expect(rateMlPerHour(ntg, 60, 60)).toBeCloseTo(rateMlPerHour(ntg, 60, 120), 6)
+  })
+
+  it('verzögert kleine Raten durch den Totraum', () => {
+    expect(lineDelayMinutes(1, 2)).toBeCloseTo(30, 6)
+    expect(lineDelayMinutes(1, 10)).toBeCloseTo(6, 6)
+    expect(lineDelayMinutes(1, 0)).toBe(Infinity)
   })
 })
