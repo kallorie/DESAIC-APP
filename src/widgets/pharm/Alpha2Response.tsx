@@ -16,7 +16,8 @@ export default function Alpha2Response(props: FigureProps) {
   const r = alpha2Response(rate, bolus)
   const plotW = W - PAD.l - PAD.r
   const plotH = H - PAD.t - PAD.b
-  const yMap = (v: number) => PAD.t + plotH - ((v - 40) / 90) * plotH
+  const clamp = (v: number) => Math.min(130, Math.max(40, v))
+  const yMap = (v: number) => PAD.t + plotH - ((clamp(v) - 40) / 90) * plotH
   const ticks = [40, 60, 80, 100, 120]
 
   const barW = 70
@@ -39,30 +40,30 @@ export default function Alpha2Response(props: FigureProps) {
         </text>
 
         <line className="fig-dash" x1={PAD.l} x2={W - PAD.r} y1={yMap(90)} y2={yMap(90)} />
-        <text className="fig-note" x={W - PAD.r} y={yMap(90) - 6} textAnchor="end">
+        <text className="fig-note" x={PAD.l + 6} y={yMap(90) - 6}>
           Ausgangswerte: MAP 90 mmHg, Frequenz 75/min
         </text>
 
-        <rect x={mapX} width={barW} y={yMap(r.map)} height={Math.max(1, yMap(40) - yMap(r.map))} fill="var(--fig-art)" opacity={0.8} />
+        <rect x={mapX} width={barW} y={yMap(r.map)} height={Math.max(2, yMap(40) - yMap(r.map))} fill="var(--fig-art)" opacity={0.8} />
         <text className="fig-label" x={mapX + barW / 2} y={yMap(r.map) - 8} textAnchor="middle">
           MAP {Math.round(r.map)}
         </text>
-        <rect x={hrX} width={barW} y={yMap(r.hr)} height={Math.max(1, yMap(40) - yMap(r.hr))} fill="var(--fig-ven)" opacity={0.8} />
+        <rect x={hrX} width={barW} y={yMap(r.hr)} height={Math.max(2, yMap(40) - yMap(r.hr))} fill="var(--fig-ven)" opacity={0.8} />
         <text className="fig-label" x={hrX + barW / 2} y={yMap(r.hr) - 8} textAnchor="middle">
           Frequenz {Math.round(r.hr)}
         </text>
 
-        <g transform={`translate(${PAD.l + plotW * 0.58} ${PAD.t + 16})`}>
+        <g transform={`translate(${PAD.l + plotW * 0.58} ${PAD.t + 4})`}>
           <text x={0} y={0} className="fig-note">
             Sedierungstiefe
           </text>
-          <text x={0} y={28} className="fig-value" style={{ fontSize: 22, fill: 'var(--brand)' }}>
+          <text x={0} y={26} className="fig-value" style={{ fontSize: 22, fill: 'var(--brand)' }}>
             {Math.round(r.sedation * 100)} %
           </text>
-          <text x={0} y={58} className="fig-note" style={{ fontSize: 10.5 }}>
+          <text x={0} y={52} className="fig-note" style={{ fontSize: 10.5 }}>
             erweckbar, ohne Atemdepression
           </text>
-          <text x={0} y={88} className="fig-value" style={{ fontSize: 13, fill: r.vasoconstriction ? 'var(--fig-art)' : 'var(--fig-ven)' }}>
+          <text x={0} y={74} className="fig-value" style={{ fontSize: 13, fill: r.vasoconstriction ? 'var(--fig-art)' : 'var(--fig-ven)' }}>
             {r.vasoconstriction ? 'frühe Phase: Vasokonstriktion überwiegt' : 'späte Phase: Sympathikolyse überwiegt'}
           </text>
         </g>

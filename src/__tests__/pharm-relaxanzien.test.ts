@@ -4,7 +4,6 @@ import {
   MAGNESIUM_TARGET,
   PREGNANCY_NOTES,
   PRIMING_STRATEGIES,
-  intubationReady,
   magnesiumEffect,
   primingCourse,
   NMB_DRUGS,
@@ -226,7 +225,7 @@ describe('Priming und Präkurarisierung', () => {
   it('überlagert Vordosis und Hauptdosis', () => {
     const roc = drugById('rocuronium')
     const priming = PRIMING_STRATEGIES.find((s) => s.id === 'priming')!
-    const course = primingCourse(roc, priming, 20, 0.02)
+    const course = primingCourse(roc, priming, 10, 0.02)
     const vorher = course.find((p) => p.t >= 2.5)!
     // Die Vordosis erzeugt eine messbare, aber geringe Blockade.
     expect(vorher.t1).toBeLessThan(1)
@@ -236,14 +235,11 @@ describe('Priming und Präkurarisierung', () => {
   })
 
   it('lässt die hohe Dosis am schnellsten anschlagen', () => {
-    const roc = drugById('rocuronium')
-    const standard = PRIMING_STRATEGIES.find((s) => s.id === 'standard')!
-    const priming = PRIMING_STRATEGIES.find((s) => s.id === 'priming')!
-    const hoch = PRIMING_STRATEGIES.find((s) => s.id === 'hoch')!
-    const t = (s: typeof standard) => intubationReady(primingCourse(roc, s, 20, 0.02), s.interval)!
-    expect(t(hoch)).toBeLessThan(t(standard))
-    expect(t(priming)).toBeLessThan(t(standard))
-    expect(t(hoch)).toBeLessThan(120)
+    const t = (id: string) => PRIMING_STRATEGIES.find((s) => s.id === id)!.readySeconds
+    expect(t('hoch')).toBeLessThan(t('standard'))
+    expect(t('priming')).toBeLessThan(t('standard'))
+    expect(t('hoch')).toBeLessThanOrEqual(60)
+    for (const s of PRIMING_STRATEGIES) expect(s.ready.length).toBeGreaterThan(5)
   })
 
   it('erkauft die hohe Dosis mit längerer Wirkdauer', () => {

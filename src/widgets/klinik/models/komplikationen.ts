@@ -270,9 +270,9 @@ export function dentalRisk(selected: string[]): DentalRisk {
 
 /** Was nach einem Zahnschaden zu tun ist. */
 export const DENTAL_STEPS = [
-  { t: 'Zahn oder Fragment suchen', d: 'Mund, Rachen und Tubus absuchen; fehlt das Stück, Röntgen von Thorax und Hals, weil Aspiration und Verschlucken möglich sind.' },
+  { t: 'Fragment suchen', d: 'Mund, Rachen und Tubus absuchen; fehlt das Stück, Röntgen von Thorax und Hals, weil Aspiration und Verschlucken möglich sind.' },
   { t: 'Aspiration ausschließen', d: 'Bei Verdacht Bronchoskopie noch in Narkose; ein aspiriertes Fragment muss entfernt werden.' },
-  { t: 'Zahn aufbewahren', d: 'Vollständig avulsierter Zahn in Zahnrettungsbox, Milch oder steriler Kochsalzlösung; eine Replantation ist binnen Stunden möglich.' },
-  { t: 'Zahnärztliche Vorstellung', d: 'Noch am selben Tag veranlassen und im Protokoll festhalten.' },
+  { t: 'Zahn feucht lagern', d: 'Vollständig avulsierter Zahn in Zahnrettungsbox, Milch oder steriler Kochsalzlösung; eine Replantation ist binnen Stunden möglich.' },
+  { t: 'Zahnarzt am selben Tag', d: 'Noch am selben Tag veranlassen und im Protokoll festhalten.' },
   { t: 'Offen informieren', d: 'Den Patienten im Aufwachraum informieren, den Vorgang dokumentieren und dem Haftpflichtversicherer melden.' },
 ]

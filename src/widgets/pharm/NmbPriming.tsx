@@ -1,116 +1,86 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import Figure, { type FigureProps } from '../../components/Figure'
-import { Axes } from './lib/pkChart'
-import { de, path, scales, type Frame } from './lib/pkScale'
-import {
-  PRIMING_STRATEGIES,
-  clinicalDuration,
-  drugById,
-  intubationReady,
-  primingCourse,
-} from './models/relaxanzien'
+import { de } from './lib/pkScale'
+import { PRIMING_STRATEGIES, clinicalDuration, drugById } from './models/relaxanzien'
 
 /**
- * Priming, hohe Dosis und Präkurarisierung im Vergleich. Gezeigt wird die
- * Einzelzuckung; der Anschlag wird vom Beginn der Hauptdosis gerechnet.
+ * Die vier Wege zum schnellen Anschlag im Vergleich: Zeit bis zu guten
+ * Intubationsbedingungen nach der Literatur und die Wirkdauer, die dafür in
+ * Kauf genommen wird.
  */
 
-const f: Frame = { w: 680, h: 330, pad: { l: 56, r: 150, t: 22, b: 54 }, x: [0, 20], y: [0, 1] }
+const W = 720
+const H = 250
+const PAD = { l: 210, r: 90, t: 40, b: 46 }
+const MAX_S = 120
 
 export default function NmbPriming(props: FigureProps) {
   const [id, setId] = useState('standard')
   const strategy = PRIMING_STRATEGIES.find((s) => s.id === id) ?? PRIMING_STRATEGIES[0]
   const roc = drugById('rocuronium')
   const sux = drugById('succinylcholin')
-  const { sx, sy } = scales(f)
+  const plotW = W - PAD.l - PAD.r
+  const rowH = (H - PAD.t - PAD.b) / PRIMING_STRATEGIES.length
 
-  const data = useMemo(() => {
-    const prae = strategy.id === 'praekurarisierung'
-    const course = primingCourse(roc, strategy, 20, 0.02)
-    const start = strategy.interval
-    const ready = strategy.dose > 0 ? intubationReady(course, start) : null
-    // Bei der Präkurarisierung folgt Succinylcholin; die Vordosis bleibt
-    // sichtbar, der eigentliche Block kommt von der depolarisierenden Substanz.
-    const sucCourse = prae ? primingCourse(sux, { ...strategy, prime: 0, dose: 1.5 }, 20, 0.02) : null
-    return {
-      line: path(f, course.map((p) => [p.t, p.t1] as [number, number])),
-      sux: sucCourse ? path(f, sucCourse.map((p) => [p.t, p.t1] as [number, number])) : null,
-      ready: prae ? intubationReady(sucCourse!, strategy.interval) : ready,
-      duration: strategy.dose > 0 ? clinicalDuration(roc, strategy.dose) : clinicalDuration(sux, 1.5),
-      start,
-    }
-  }, [strategy, roc, sux])
+  const duration = (sid: string) => {
+    const s = PRIMING_STRATEGIES.find((x) => x.id === sid)!
+    return s.dose > 0 ? clinicalDuration(roc, s.dose) : clinicalDuration(sux, 1.5)
+  }
 
   return (
     <Figure title="Den Anschlag beschleunigen: Priming, hohe Dosis, Präkurarisierung" interactive {...props}>
-      <svg
-        viewBox={`0 0 ${f.w} ${f.h}`}
-        className="chart"
-        role="img"
-        aria-label={`${strategy.label}: Verlauf der Einzelzuckung in den ersten zwanzig Minuten`}
-      >
-        <Axes
-          f={f}
-          xTicks={[0, 4, 8, 12, 16, 20]}
-          yTicks={[0, 0.25, 0.5, 0.75, 1]}
-          xLabel="Zeit nach der ersten Gabe [min]"
-          yLabel="Einzelzuckung T1"
-          yFormat={(v) => de(v, 2)}
-        />
-        <line x1={sx(0)} x2={sx(20)} y1={sy(0.05)} y2={sy(0.05)} stroke="var(--fig-line)" strokeWidth={1} strokeDasharray="4 4" />
-        <text x={sx(0.3)} y={sy(0.05) - 8} className="fig-note" paintOrder="stroke" stroke="var(--surface)" strokeWidth={4}>
-          Intubationstiefe T1 5 %
+      <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Zeit bis zu guten Intubationsbedingungen unter den vier Strategien">
+        <text x={16} y={22} className="fig-label">
+          Zeit bis zu guten Intubationsbedingungen
         </text>
-        {data.start > 0 && (
-          <line x1={sx(data.start)} x2={sx(data.start)} y1={sy(0)} y2={sy(1)} stroke="var(--fig-line)" strokeWidth={1} strokeDasharray="2 5" />
-        )}
-        {data.start > 0 && (
-          <text x={sx(data.start) + 6} y={sy(0.98)} className="fig-note">
-            Hauptdosis
-          </text>
-        )}
-        <path d={data.line} fill="none" stroke="var(--fig-ven)" strokeWidth={2.4} />
-        {data.sux && <path d={data.sux} fill="none" stroke="var(--fig-art)" strokeWidth={2.4} />}
-
-        <g transform={`translate(${f.w - f.pad.r + 12} ${f.pad.t + 16})`}>
-          <text className="fig-label">Einzelzuckung</text>
-          <line x1={0} x2={22} y1={28} y2={28} stroke="var(--fig-ven)" strokeWidth={2.4} />
-          <text x={28} y={32} className="fig-note">
-            Rocuronium
-          </text>
-          {data.sux && (
-            <>
-              <line x1={0} x2={22} y1={52} y2={52} stroke="var(--fig-art)" strokeWidth={2.4} />
-              <text x={28} y={56} className="fig-note">
-                Succinylcholin
+        {[0, 30, 60, 90, 120].map((t) => {
+          const x = PAD.l + (t / MAX_S) * plotW
+          return (
+            <g key={t}>
+              <line className="grid" x1={x} x2={x} y1={PAD.t} y2={H - PAD.b} />
+              <text className="tick" x={x} y={H - PAD.b + 18} textAnchor="middle">
+                {t}
               </text>
-            </>
-          )}
-          <text y={92} className="fig-note">
-            ED95 Rocuronium
-          </text>
-          <text y={112} className="fig-note">
-            {de(roc.ed95, 2)} mg/kg
-          </text>
-        </g>
+            </g>
+          )
+        })}
+        <text className="axis-label" x={PAD.l + plotW / 2} y={H - 8} textAnchor="middle">
+          Sekunden
+        </text>
+        {PRIMING_STRATEGIES.map((s, i) => {
+          const y = PAD.t + i * rowH + 6
+          const w = (Math.min(MAX_S, s.readySeconds) / MAX_S) * plotW
+          const active = s.id === id
+          return (
+            <g key={s.id}>
+              <text x={PAD.l - 10} y={y + 15} textAnchor="end" className="fig-note" style={{ fontWeight: active ? 700 : 400 }}>
+                {s.label}
+              </text>
+              <rect x={PAD.l} y={y} width={Math.max(2, w)} height={rowH - 14} rx={4} fill={active ? 'var(--fig-art)' : 'var(--fig-ven)'} opacity={active ? 0.85 : 0.5} />
+              <text x={PAD.l + w + 8} y={y + 15} className="fig-note">
+                {s.readySeconds} s
+              </text>
+            </g>
+          )
+        })}
       </svg>
 
       <div className="controls">
-        <div className="segmented">
+        <div className="chips row">
           {PRIMING_STRATEGIES.map((s) => (
-            <button key={s.id} type="button" className={s.id === id ? 'is-active' : ''} onClick={() => setId(s.id)}>
+            <button key={s.id} type="button" className={`chip ${s.id === id ? 'on' : ''}`} onClick={() => setId(s.id)}>
               {s.label}
             </button>
           ))}
         </div>
         <div className="readout">
           <div>
-            <span className="fig-value">{data.ready === null ? '–' : `${data.ready} s`}</span>
-            <span>von der Hauptdosis bis zur Intubationstiefe</span>
+            <span className="fig-value">{strategy.ready}</span>
+            <span>bis zu guten Intubationsbedingungen (Literatur)</span>
           </div>
           <div>
-            <span className="fig-value">{de(data.duration, 0)} min</span>
-            <span>klinische Wirkdauer bis T1 25 %</span>
+            <span className="fig-value">{de(duration(strategy.id), 0)} min</span>
+            <span>klinische Wirkdauer bis T1 25 % (Modell)</span>
           </div>
         </div>
         <p className="fig-note">{strategy.note}</p>

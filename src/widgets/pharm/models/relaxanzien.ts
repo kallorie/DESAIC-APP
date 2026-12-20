@@ -503,6 +503,10 @@ export interface PrimingStrategy {
   dose: number
   /** Abstand zwischen Vordosis und Hauptdosis in Minuten. */
   interval: number
+  /** Zeit bis zu guten Intubationsbedingungen nach der Literatur. */
+  ready: string
+  /** Mittlere Zeit bis zu guten Intubationsbedingungen in Sekunden. */
+  readySeconds: number
   note: string
 }
 
@@ -514,6 +518,8 @@ export const PRIMING_STRATEGIES: PrimingStrategy[] = [
     prime: 0,
     dose: 0.6,
     interval: 0,
+    ready: '90 bis 120 s',
+    readySeconds: 105,
     note: 'Zweifache ED95; Intubationsbedingungen nach etwa 90 bis 120 Sekunden.',
   },
   {
@@ -522,6 +528,8 @@ export const PRIMING_STRATEGIES: PrimingStrategy[] = [
     prime: 0.06,
     dose: 0.54,
     interval: 3,
+    ready: '60 bis 90 s nach der Hauptdosis',
+    readySeconds: 75,
     note: 'Ein Zehntel der Dosis drei Minuten vorweg besetzt einen Teil der Rezeptorreserve; der Anschlag verkürzt sich um etwa 30 bis 60 Sekunden, der wache Patient spürt jedoch Doppelbilder, Schluckstörung und Luftnot.',
   },
   {
@@ -530,6 +538,8 @@ export const PRIMING_STRATEGIES: PrimingStrategy[] = [
     prime: 0,
     dose: 1.2,
     interval: 0,
+    ready: 'etwa 60 s',
+    readySeconds: 60,
     note: 'Vierfache ED95; Intubationsbedingungen nach etwa 60 Sekunden, dafür eine Wirkdauer von gut einer Stunde. Der Weg der Wahl für die Blitzeinleitung, weil Sugammadex 16 mg/kg als Ausweg bleibt.',
   },
   {
@@ -538,6 +548,8 @@ export const PRIMING_STRATEGIES: PrimingStrategy[] = [
     prime: 0.06,
     dose: 0,
     interval: 3,
+    ready: '60 s nach Succinylcholin 1,5 mg/kg',
+    readySeconds: 60,
     note: 'Eine kleine Dosis eines nichtdepolarisierenden Relaxans mindert Faszikulationen und Muskelkater, erhöht aber den Succinylcholinbedarf um etwa die Hälfte und gefährdet den wachen Patienten; bei der Blitzeinleitung ist sie verlassen.',
   },
 ]
@@ -560,15 +572,6 @@ export function primingCourse(drug: NmbDrug, s: PrimingStrategy, minutes = 90, d
     out.push({ t: i * dt, u, t1: twitch(u), ratio: tofRatio(u, drug.cls) })
   }
   return out
-}
-
-/**
- * Zeit in Sekunden vom Beginn der Hauptdosis bis zur Intubationstiefe, also
- * bis die Einzelzuckung unter den angegebenen Anteil fällt.
- */
-export function intubationReady(points: NmbPoint[], afterMinutes = 0, level = 0.05): number | null {
-  const hit = points.find((p) => p.t >= afterMinutes && p.t1 <= level)
-  return hit ? Math.round((hit.t - afterMinutes) * 60) : null
 }
 
 /* ---------- Magnesium und Schwangerschaft ---------- */

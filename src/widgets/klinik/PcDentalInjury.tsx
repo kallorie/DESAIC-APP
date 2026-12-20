@@ -56,9 +56,9 @@ export default function PcDentalInjury(props: FigureProps) {
         </text>
         {DENTAL_STEPS.map((s, i) => (
           <g key={s.t} transform={`translate(${16 + i * 140} 146)`}>
-            <rect width={128} height={30} rx={6} fill="var(--fig-ven)" opacity={0.14} />
-            <text x={10} y={20} className="fig-note">
-              {i + 1}. {s.t.length > 22 ? `${s.t.slice(0, 21)}…` : s.t}
+            <rect width={136} height={30} rx={6} fill="var(--fig-ven)" opacity={0.14} />
+            <text x={10} y={20} className="fig-note" style={{ fontSize: 10.5 }}>
+              {s.t}
             </text>
           </g>
         ))}
