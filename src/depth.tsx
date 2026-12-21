@@ -25,7 +25,7 @@ export const DEPTH_LABEL: Record<Depth, string> = {
 export const DEPTH_HINT: Record<Depth, string> = {
   kurz: 'Kernaussagen, Merksätze und Abbildung',
   standard: 'vollständiger Kapiteltext',
-  ausfuehrlich: 'zusätzlich Herleitungen und Prüfungsfallen',
+  ausfuehrlich: 'zusätzlich Herleitungen und Prüfungsfallen, farbig abgesetzt',
 }
 
 export const rank = (d: Depth) => DEPTHS.indexOf(d)

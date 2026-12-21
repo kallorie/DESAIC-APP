@@ -26,6 +26,8 @@
   --warn-soft: #fdf1d7;
   --violet: #5a3ea0;
   --violet-soft: #eee9fa;
+  /* Zusatzinhalte der Lerntiefe "Ausführlich": dezent andere Schriftfarbe */
+  --extra: #2b5a8c;
 
   /* Abbildungen: Farbcode wie im Lehrbuch */
   --fig-art: #c0392b;
@@ -74,6 +76,7 @@
     --warn-soft: #382c0f;
     --violet: #b9a3ef;
     --violet-soft: #251f3b;
+    --extra: #93bbe6;
     --fig-art: #ef7b6d;
     --fig-ven: #74aae0;
     --fig-cond: #e4bb49;
@@ -106,6 +109,7 @@
   --warn-soft: #382c0f;
   --violet: #b9a3ef;
   --violet-soft: #251f3b;
+  --extra: #93bbe6;
   --fig-art: #ef7b6d;
   --fig-ven: #74aae0;
   --fig-cond: #e4bb49;
@@ -1029,12 +1033,24 @@ button {
 .box-pruefung .box-title {
   color: var(--warn);
 }
+/* Vertiefung (nur in der Lerntiefe "Ausführlich"): kein Kasten, sondern Fließtext in
+   dezent anderer Schriftfarbe mit feiner Randlinie, damit die Zusatzinhalte im Lesefluss bleiben
+   und trotzdem als solche erkennbar sind. */
 .box-vertiefung {
-  background: var(--surface-2);
-  border-color: var(--border);
+  background: none;
+  border-left: 2px solid color-mix(in srgb, var(--extra) 45%, transparent);
+  border-radius: 0;
+  padding: 0 0 0 0.9rem;
+  color: var(--extra);
 }
 .box-vertiefung .box-title {
-  color: var(--muted);
+  color: var(--extra);
+  opacity: 0.85;
+}
+.box-vertiefung strong,
+.box-vertiefung em,
+.box-vertiefung li::marker {
+  color: inherit;
 }
 
 .box-englisch {
